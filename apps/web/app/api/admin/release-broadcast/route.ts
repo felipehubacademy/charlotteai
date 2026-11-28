@@ -326,11 +326,16 @@ export async function POST(req: NextRequest) {
   if (channels.includes('push')) {
     let sent = 0, errors = 0;
     const BATCH = 100;
-    const tokens = pushRows.map(r => r.expo_push_token!) as string[];
-    for (let i = 0; i < tokens.length; i += BATCH) {
-      const batch = tokens.slice(i, i + BATCH);
-      const messages = batch.map(to => ({
-        to, title: PUSH_TITLE, body: PUSH_BODY,
+    // Um ticket por aluno: o id vai para o registro (metadata.ticket_id + push_token) e a conferência de
+    // recibos de hora em hora (checkExpoReceipts, no scheduler) marca entregue ou erro e apaga token morto.
+    // Antes a campanha só contava os tickets: a entrega real nunca era conferida.
+    const tickets: { row: Row; ticket?: { status?: string; id?: string; message?: string; details?: { error?: string } } }[] = [];
+    const dead: Row[] = [];
+    const errorCodes: Record<string, number> = {};
+    for (let i = 0; i < pushRows.length; i += BATCH) {
+      const batch = pushRows.slice(i, i + BATCH);
+      const messages = batch.map(r => ({
+        to: r.expo_push_token!, title: PUSH_TITLE, body: PUSH_BODY,
         sound: 'default' as const, priority: 'high' as const, channelId: 'charlotte',
         data: { type: LOG_TYPE },
       }));
@@ -341,27 +346,51 @@ export async function POST(req: NextRequest) {
           body: JSON.stringify(messages),
         });
         const json = await resp.json();
-        for (const r of (json.data ?? [])) {
-          if (r.status === 'ok') sent++; else errors++;
-        }
+        const data = (json.data ?? []) as { status?: string; id?: string; message?: string; details?: { error?: string } }[];
+        batch.forEach((row, k) => {
+          const t = data[k];
+          tickets.push({ row, ticket: t });
+          if (t?.status === 'ok') { sent++; return; }
+          errors++;
+          const code = t?.details?.error ?? (t ? 'unknown' : 'no_ticket');
+          errorCodes[code] = (errorCodes[code] ?? 0) + 1;
+          if (code === 'DeviceNotRegistered') dead.push(row);
+        });
       } catch (e) {
         errors += batch.length;
+        errorCodes.request_failed = (errorCodes.request_failed ?? 0) + batch.length;
+        batch.forEach(row => tickets.push({ row }));
         console.error('release-broadcast push batch error:', e);
       }
     }
-    result.push = { sent, errors, targeted: tokens.length };
+    result.push = { sent, errors, targeted: pushRows.length, ...(errors ? { errorCodes } : {}), deadTokensCleared: dead.length };
+
+    // Token que o Expo já recusou no envio: apaga (só se ainda for o mesmo; o aluno pode ter reinstalado).
+    for (const r of dead) {
+      const { error: clrErr } = await supabase.from('charlotte_users').update({ expo_push_token: null } as never)
+        .eq('id', r.id).eq('expo_push_token', r.expo_push_token!);
+      if (clrErr) console.warn('release-broadcast token cleanup warn:', clrErr.message);
+    }
 
     // Log (é ele que faz a trava de 24 h acima funcionar). Erro do banco vem no retorno, não como exceção.
     try {
       const { error: logErr } = await supabase.from('notification_logs').insert(
-        pushRows.map(r => ({
-          user_id: r.id,
-          notification_type: LOG_TYPE,
-          status: 'sent',
-          message_title: PUSH_TITLE,
-          message_body: PUSH_BODY,
-          platform,
-        })),
+        tickets.map(({ row, ticket }) => {
+          const ok = ticket?.status === 'ok';
+          const code = ok ? null : (ticket?.details?.error ?? (ticket ? 'unknown' : 'request_failed'));
+          return {
+            user_id: row.id,
+            notification_type: LOG_TYPE,
+            status: ok ? 'sent' : 'failed',
+            message_title: PUSH_TITLE,
+            message_body: PUSH_BODY,
+            platform,
+            ...(code ? { error_message: code } : {}),
+            metadata: ok && ticket?.id
+              ? { ticket_id: ticket.id, push_token: row.expo_push_token }
+              : { push_token: row.expo_push_token, delivery: 'error', delivery_error: code },
+          };
+        }),
       );
       if (logErr) console.warn('release-broadcast log warn:', logErr.message);
     } catch (e) {
