@@ -9,6 +9,6 @@ alter table notifications.notification_logs add constraint notification_logs_not
   'taste_ended','taste_offer','rank_up','rank_lost','rank_threat','rank_week_won','legacy_trial_ended',
   'release_update','family_grows','app_update','app_update_ios','app_update_android','winback',
   'release_update_email','family_grows_email','app_update_email','app_update_ios_email','app_update_android_email','winback_email',
-  'bf_teaser','bf_offer','bf_sat','bf_sat_night','bf_last','bf_hours',
+  'bf_teaser','bf_offer','bf_sat','bf_sat_night','bf_last','bf_hours','bf_midnight',
   'bf_teaser_email','bf_offer_email','bf_sat_email','bf_sat_night_email','bf_last_email','bf_hours_email','bf_midnight_email'
 ]::text[]));
