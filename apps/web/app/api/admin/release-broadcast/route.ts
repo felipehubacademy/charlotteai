@@ -27,7 +27,7 @@ import { randomUUID } from 'crypto';
 // Email do projeto vai por Microsoft Graph (Office 365), o MESMO caminho do
 // reset de senha / signup / welcome. Template no padrao usual do projeto.
 import { sendEmail as graphSendEmail } from '@/lib/microsoft-graph-email-service';
-import { releaseUpdateTemplate, familyGrowsTemplate, appUpdateTemplate, winbackTemplate, blackFridayTeaserTemplate, blackFridayOfferTemplate, blackFridaySatTemplate, blackFridayLastTemplate } from '@/lib/email-templates';
+import { releaseUpdateTemplate, familyGrowsTemplate, appUpdateTemplate, winbackTemplate, blackFridayTeaserTemplate, blackFridayOfferTemplate, blackFridaySatTemplate, blackFridayLastTemplate, blackFridayMidnightTemplate } from '@/lib/email-templates';
 import { WINBACK_ANSWERS, winbackAnswerUrl } from '@/lib/winback';
 import { unsubscribeUrl } from '@/lib/unsubscribe';
 
@@ -107,8 +107,15 @@ const CAMPAIGNS = {
     pushBody: 'A Black Friday do Queizy acaba hoje às 23h59. Anual com 40% de desconto: o link está no seu e-mail.',
     template: blackFridayLastTemplate,
   },
+  // Domingo 22h, último aviso (push + e-mail): o cupom expira à meia-noite de Brasília.
+  bf_midnight: {
+    logType: 'bf_midnight',
+    pushTitle: 'Acaba à meia-noite',
+    pushBody: 'Último aviso: o BLACK40 vale só até 23h59 de hoje. Anual com 40% de desconto: o link está no seu e-mail.',
+    template: blackFridayMidnightTemplate,
+  },
 } as const;
-const BLACK_FRIDAY_CAMPAIGNS = ['bf_teaser', 'bf_offer', 'bf_sat', 'bf_sat_night', 'bf_last', 'bf_hours'];
+const BLACK_FRIDAY_CAMPAIGNS = ['bf_teaser', 'bf_offer', 'bf_sat', 'bf_sat_night', 'bf_last', 'bf_hours', 'bf_midnight'];
 // Janela da campanha de volta (dias do calendário de Brasília: 20/10 a 27/10).
 const WINBACK_FROM = '2026-10-20T03:00:00Z';
 const WINBACK_TO   = '2026-10-28T03:00:00Z';

@@ -247,7 +247,7 @@ const bfFeatures = () => features([
 ]);
 const bfTerms = () => note('Oferta só pelo site, de 27 a 29/11 (até 23h59 de domingo), para quem ainda não assina. Pagamento na hora: Pix ou cartão à vista. Não gostou? Reembolso em até 7 dias. No cartão, a renovação do 2º ano é de R$ 199,99 e você cancela quando quiser; no Pix não renova sozinho.');
 
-export function blackFridayTemplate(stage: 'teaser' | 'offer' | 'sat' | 'last', opts: { name?: string | null; unsubscribeUrl?: string }) {
+export function blackFridayTemplate(stage: 'teaser' | 'offer' | 'sat' | 'last' | 'midnight', opts: { name?: string | null; unsubscribeUrl?: string }) {
   const first = esc((opts.name ?? '').trim().split(/\s+/)[0]);
   const ola = first ? `Oi, ${first}!` : 'Oi!';
   const unsubscribe = opts.unsubscribeUrl
@@ -276,6 +276,13 @@ export function blackFridayTemplate(stage: 'teaser' | 'offer' | 'sat' | 'last', 
       ${bfPrice()}
       ${btn('Garantir meu desconto', bfUrl('sabado'))}
       ${bfTerms()}`;
+  } else if (stage === 'midnight') {
+    subject = 'Acaba à meia-noite: Queizy Anual com 40% de desconto';
+    body = `${h1('Acaba à meia-noite.')}
+      ${p(`${ola}<br>Último aviso: o cupom ${BLACK_FRIDAY.code} vale só até 23h59 de hoje. Depois, o Anual volta para ${BLACK_FRIDAY.full}.`)}
+      ${bfPrice()}
+      ${btn('Garantir meu desconto', bfUrl('meia_noite'))}
+      ${bfTerms()}`;
   } else {
     subject = 'Último dia: Queizy Anual com 40% de desconto';
     body = `${h1('Hoje é o último dia.')}
@@ -290,6 +297,7 @@ export const blackFridayTeaserTemplate = (o: { name?: string | null; unsubscribe
 export const blackFridayOfferTemplate = (o: { name?: string | null; unsubscribeUrl?: string }) => blackFridayTemplate('offer', o);
 export const blackFridaySatTemplate = (o: { name?: string | null; unsubscribeUrl?: string }) => blackFridayTemplate('sat', o);
 export const blackFridayLastTemplate = (o: { name?: string | null; unsubscribeUrl?: string }) => blackFridayTemplate('last', o);
+export const blackFridayMidnightTemplate = (o: { name?: string | null; unsubscribeUrl?: string }) => blackFridayTemplate('midnight', o);
 
 // ── 6c. Carrinho abandonado (assinatura pelo site): 3 lembretes ──────────────────────
 
