@@ -27,7 +27,7 @@ import { randomUUID } from 'crypto';
 // Email do projeto vai por Microsoft Graph (Office 365), o MESMO caminho do
 // reset de senha / signup / welcome. Template no padrao usual do projeto.
 import { sendEmail as graphSendEmail } from '@/lib/microsoft-graph-email-service';
-import { releaseUpdateTemplate, familyGrowsTemplate, appUpdateTemplate, winbackTemplate, blackFridayTeaserTemplate, blackFridayOfferTemplate, blackFridaySatTemplate, blackFridayLastTemplate, blackFridayMidnightTemplate, cyberMondayTemplate } from '@/lib/email-templates';
+import { releaseUpdateTemplate, familyGrowsTemplate, appUpdateTemplate, winbackTemplate, blackFridayTeaserTemplate, blackFridayOfferTemplate, blackFridaySatTemplate, blackFridayLastTemplate, blackFridayMidnightTemplate, cyberMondayTemplate, cyberMondayMidnightTemplate } from '@/lib/email-templates';
 import { WINBACK_ANSWERS, winbackAnswerUrl } from '@/lib/winback';
 import { unsubscribeUrl } from '@/lib/unsubscribe';
 
@@ -115,7 +115,7 @@ const CAMPAIGNS = {
     template: blackFridayMidnightTemplate,
   },
   // Cyber Monday (30/11): Black Friday estendida por um dia, BLACK40 até 23h59 de segunda.
-  // Meio-dia com push + e-mail; 19h e 22h só push.
+  // Meio-dia e 22h com push + e-mail; 19h só push.
   cm_noon: {
     logType: 'cm_noon',
     pushTitle: 'Cyber Monday no Queizy',
@@ -132,7 +132,7 @@ const CAMPAIGNS = {
     logType: 'cm_midnight',
     pushTitle: 'Acaba à meia-noite',
     pushBody: 'Último aviso: o BLACK40 vale só até 23h59 de hoje. Depois, o Anual volta para R$ 199,99. O link está no seu e-mail.',
-    template: cyberMondayTemplate,
+    template: cyberMondayMidnightTemplate,
   },
 } as const;
 const BLACK_FRIDAY_CAMPAIGNS = ['bf_teaser', 'bf_offer', 'bf_sat', 'bf_sat_night', 'bf_last', 'bf_hours', 'bf_midnight', 'cm_noon', 'cm_evening', 'cm_midnight'];
@@ -186,7 +186,7 @@ export async function POST(req: NextRequest) {
     : ['push', 'email'];
   const campaignId: CampaignId = ['family', 'update', 'winback', ...BLACK_FRIDAY_CAMPAIGNS].includes(body?.campaign) ? body.campaign : 'release';
   const isBlackFriday = BLACK_FRIDAY_CAMPAIGNS.includes(campaignId);
-  if (retryFailedPush || campaignId === 'bf_hours' || campaignId === 'bf_sat_night' || campaignId === 'cm_evening' || campaignId === 'cm_midnight') channels.splice(0, channels.length, 'push'); // lembretes da noite: só push
+  if (retryFailedPush || campaignId === 'bf_hours' || campaignId === 'bf_sat_night' || campaignId === 'cm_evening') channels.splice(0, channels.length, 'push'); // lembretes da noite: só push
   const campaign = CAMPAIGNS[campaignId];
   const platform: Platform | null = body?.platform === 'ios' || body?.platform === 'android' ? body.platform : null;
   if (campaignId === 'update' && !platform) {
@@ -290,6 +290,17 @@ export async function POST(req: NextRequest) {
     for (const k of returned) { const [uid, d] = k.split('|'); if (uid === r.id && d > d0) return true; }
     return false;
   };
+  // Black Friday: quem já comprou com o BLACK40 fica de fora, mesmo que o acesso tenha mudado depois.
+  const bfBuyers = new Set<string>();
+  if (isBlackFriday) {
+    try {
+      const paid = await readAll('compras com BLACK40', () => supabase.from('asaas_checkouts')
+        .select('id, user_id').eq('coupon_code', 'BLACK40').eq('status', 'paid').eq('sandbox', false).order('id'));
+      for (const k of paid as { user_id: string | null }[]) if (k.user_id) bfBuyers.add(String(k.user_id));
+    } catch (e) {
+      return NextResponse.json({ error: `Falha ao ler compras com BLACK40: ${e instanceof Error ? e.message : String(e)}` }, { status: 500 });
+    }
+  }
   // Black Friday: só quem não tem acesso pago hoje (degustação, teste que acabou, expirado, cancelado sem acesso).
   const hasAccess = (r: { subscription_status: string | null; subscription_expires_at: string | null }) =>
     ['active', 'trial', 'cancelled'].includes(r.subscription_status ?? '') && !!r.subscription_expires_at && new Date(r.subscription_expires_at).getTime() > Date.now();
@@ -300,7 +311,7 @@ export async function POST(req: NextRequest) {
     .filter(r => campaignId !== 'winback' || (
       (!r.subscription_status || r.subscription_status === 'none') && !r.is_institutional
       && r.created_at >= WINBACK_FROM && r.created_at < WINBACK_TO && !cameBack(r)))
-    .filter(r => !isBlackFriday || (!r.is_institutional && !hasAccess(r)));
+    .filter(r => !isBlackFriday || (!r.is_institutional && !hasAccess(r) && !bfBuyers.has(r.id)));
 
   let pushRows = rows.filter(r => r.expo_push_token?.startsWith('ExponentPushToken['));
   if (retryFailedPush) {
