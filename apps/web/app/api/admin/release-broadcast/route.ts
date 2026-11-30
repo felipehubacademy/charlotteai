@@ -305,15 +305,27 @@ export async function POST(req: NextRequest) {
   let pushRows = rows.filter(r => r.expo_push_token?.startsWith('ExponentPushToken['));
   if (retryFailedPush) {
     const ago24h = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
-    let logs: { user_id: string; status: string; error_message: string | null }[];
+    let failed: Set<string>;
+    let gotIt: Set<string>;
     try {
-      logs = await readAll('registros do push', () => supabase.from('notification_logs')
+      const logs = await readAll<{ user_id: string; status: string; error_message: string | null }>('registros do push', () => supabase.from('notification_logs')
         .select('user_id, status, error_message').eq('notification_type', LOG_TYPE).gte('created_at', ago24h).order('id'));
+      gotIt = new Set(logs.filter(l => l.status === 'sent').map(l => String(l.user_id)));
+      if (dryRun) {
+        failed = new Set(logs.filter(l => l.status === 'failed' && l.error_message === 'request_failed').map(l => String(l.user_id)));
+      } else {
+        // Reserva atômica: marca as falhas como "em reenvio" e só manda para as que ESTA chamada marcou.
+        // Uma chamada simultânea não acha mais nada para reservar (o UPDATE reavalia a condição por linha).
+        const { data: claimed, error: claimErr } = await supabase.from('notification_logs')
+          .update({ error_message: 'request_failed_retried' } as never)
+          .eq('notification_type', LOG_TYPE).eq('status', 'failed').eq('error_message', 'request_failed').gte('created_at', ago24h)
+          .select('user_id');
+        if (claimErr) throw new Error(claimErr.message);
+        failed = new Set(((claimed ?? []) as { user_id: string }[]).map(l => String(l.user_id)));
+      }
     } catch (e) {
       return NextResponse.json({ error: `Falha ao ler os registros: ${e instanceof Error ? e.message : String(e)}` }, { status: 500 });
     }
-    const gotIt = new Set(logs.filter(l => l.status === 'sent').map(l => String(l.user_id)));
-    const failed = new Set(logs.filter(l => l.status === 'failed' && l.error_message === 'request_failed').map(l => String(l.user_id)));
     pushRows = pushRows.filter(r => failed.has(String(r.id)) && !gotIt.has(String(r.id)));
   }
   // Marketing: exclui descadastrados (LGPD) e emails que ja deram bounce. Push nao e afetado.
