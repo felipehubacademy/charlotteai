@@ -311,17 +311,25 @@ export async function POST(req: NextRequest) {
       const logs = await readAll<{ user_id: string; status: string; error_message: string | null }>('registros do push', () => supabase.from('notification_logs')
         .select('user_id, status, error_message').eq('notification_type', LOG_TYPE).gte('created_at', ago24h).order('id'));
       gotIt = new Set(logs.filter(l => l.status === 'sent').map(l => String(l.user_id)));
+      const candidates = new Set(logs.filter(l => l.status === 'failed' && l.error_message === 'request_failed').map(l => String(l.user_id)));
+      // Só quem está na audiência desta chamada (ex.: filtro before) e ainda não recebeu.
+      const eligible = pushRows.map(r => String(r.id)).filter(id => candidates.has(id) && !gotIt.has(id));
       if (dryRun) {
-        failed = new Set(logs.filter(l => l.status === 'failed' && l.error_message === 'request_failed').map(l => String(l.user_id)));
+        failed = new Set(eligible);
       } else {
-        // Reserva atômica: marca as falhas como "em reenvio" e só manda para as que ESTA chamada marcou.
-        // Uma chamada simultânea não acha mais nada para reservar (o UPDATE reavalia a condição por linha).
-        const { data: claimed, error: claimErr } = await supabase.from('notification_logs')
-          .update({ error_message: 'request_failed_retried' } as never)
-          .eq('notification_type', LOG_TYPE).eq('status', 'failed').eq('error_message', 'request_failed').gte('created_at', ago24h)
-          .select('user_id');
-        if (claimErr) throw new Error(claimErr.message);
-        failed = new Set(((claimed ?? []) as { user_id: string }[]).map(l => String(l.user_id)));
+        // Reserva atômica, em lotes de 400 ids (cada retorno fica bem abaixo do limite de 1.000 linhas):
+        // marca as falhas como "em reenvio" e só manda para quem ESTA chamada marcou. Uma chamada simultânea
+        // não acha mais nada para reservar (o UPDATE reavalia a condição por linha).
+        failed = new Set<string>();
+        for (let i = 0; i < eligible.length; i += 400) {
+          const { data: claimed, error: claimErr } = await supabase.from('notification_logs')
+            .update({ error_message: 'request_failed_retried' } as never)
+            .eq('notification_type', LOG_TYPE).eq('status', 'failed').eq('error_message', 'request_failed').gte('created_at', ago24h)
+            .in('user_id', eligible.slice(i, i + 400))
+            .select('user_id');
+          if (claimErr) throw new Error(claimErr.message);
+          for (const l of (claimed ?? []) as { user_id: string }[]) failed.add(String(l.user_id));
+        }
       }
     } catch (e) {
       return NextResponse.json({ error: `Falha ao ler os registros: ${e instanceof Error ? e.message : String(e)}` }, { status: 500 });
