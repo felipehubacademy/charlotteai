@@ -26,7 +26,7 @@ type Pix = { image: string; payload: string; expiresAt: string };
 type Info = { enabled: boolean; direct?: boolean; fullPrices?: { monthly: number; annual: number }; trialDays: number; renewPrices?: { monthly: number | null; annual: number | null }; renewCycles?: number | null; trialDaysByPlan?: { monthly: number; annual: number }; discountPct: number; prices: { monthly: number; annual: number };
   coupon: { ok: true; code: string; pct: number; expiresAt?: string | null } | { ok: false; error: string } | null };
 
-// Último minuto de validade do cupom no horário de Brasília: "23h59 de hoje" ou "23h59 de 30/11".
+// Último minuto de validade do cupom no horário de Brasília: "23h59 de hoje", "23h59 de amanhã" ou "23h59 de 30/11".
 function couponUntil(expiresAt: string | null | undefined): string | null {
   if (!expiresAt) return null;
   const last = new Date(new Date(expiresAt).getTime() - 60000);
@@ -36,7 +36,7 @@ function couponUntil(expiresAt: string | null | undefined): string | null {
   const day = (d: Date) => d.toLocaleDateString('pt-BR', { ...tz, day: '2-digit', month: '2-digit' });
   const tomorrow = new Date(Date.now() + 86400000);
   const when = day(last) === day(new Date()) ? 'hoje' : day(last) === day(tomorrow) ? 'amanhã' : day(last);
-  return `válido até ${hm} de ${when}`;
+  return `${hm} de ${when}`;
 }
 
 const brl = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -126,7 +126,7 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
       const j = await loadInfo(aff, code);
       if (j.coupon?.ok) {
         setCoupon(code); setCouponInput(code);
-        setCouponMsg({ ok: true, text: (j.coupon.pct > 0 ? `Cupom ${code} aplicado: ${j.coupon.pct}% de desconto` : `Cupom ${code} aplicado`) + (couponUntil(j.coupon.expiresAt) ? `, ${couponUntil(j.coupon.expiresAt)}.` : '.') });
+        setCouponMsg({ ok: true, text: (j.coupon.pct > 0 ? `Cupom ${code} aplicado: ${j.coupon.pct}% de desconto` : `Cupom ${code} aplicado`) + (couponUntil(j.coupon.expiresAt) ? `, válido até ${couponUntil(j.coupon.expiresAt)}.` : '.') });
       } else {
         setCoupon(null);
         setCouponMsg({ ok: false, text: (j.coupon && !j.coupon.ok ? j.coupon.error : null) ?? 'Cupom não encontrado.' });
@@ -160,7 +160,7 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
   async function applyCouponWith(affCode: string | null, raw: string) {
     const code = raw.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
     const j = await loadInfo(affCode, code);
-    if (j.coupon?.ok) { setCoupon(code); setCouponMsg({ ok: true, text: (j.coupon.pct > 0 ? `Cupom ${code} aplicado: ${j.coupon.pct}% de desconto` : `Cupom ${code} aplicado`) + (couponUntil(j.coupon.expiresAt) ? `, ${couponUntil(j.coupon.expiresAt)}.` : '.') }); }
+    if (j.coupon?.ok) { setCoupon(code); setCouponMsg({ ok: true, text: (j.coupon.pct > 0 ? `Cupom ${code} aplicado: ${j.coupon.pct}% de desconto` : `Cupom ${code} aplicado`) + (couponUntil(j.coupon.expiresAt) ? `, válido até ${couponUntil(j.coupon.expiresAt)}.` : '.') }); }
     else { setCouponMsg({ ok: false, text: (j.coupon && !j.coupon.ok ? j.coupon.error : null) ?? 'Cupom não encontrado.' }); await loadInfo(affCode, null); }
   }
 
@@ -325,7 +325,7 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
           <div className="wc-pays" role="radiogroup" aria-label="Como pagar o Anual">
             {annualOff && (
               <div className="wc-offer">
-                <s style={{ color: LIGHT }}>{brl(fullAnnual)}</s> <strong>{brl(annual)}</strong> no cartão ou no Pix{couponValid ? ` · ${couponValid}` : ''}
+                <s style={{ color: LIGHT }}>{brl(fullAnnual)}</s> <strong>{brl(annual)}</strong> no cartão ou no Pix{couponValid ? ` · válido até ${couponValid}` : ''}
               </div>
             )}
             <div className="wc-pays-title">Como você quer pagar o Anual?</div>
@@ -557,7 +557,7 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
         <button className="wc-btn" type="submit" disabled={busy || (info?.enabled === false && mode !== 'sandbox')}>
           {info?.enabled === false && mode !== 'sandbox' ? 'Em breve' : busy ? (mode === 'hosted' ? 'Abrindo o pagamento...' : waiting ? 'Confirmando o pagamento...' : 'Processando...') : cta}
         </button>
-        <p style={{ fontSize: 13, color: LIGHT, textAlign: 'center', lineHeight: 1.5, marginTop: 12 }}>{note}{plan === 'annual' && annualOff && couponValid ? ` Oferta ${couponValid}.` : ''}</p>
+        <p style={{ fontSize: 13, color: LIGHT, textAlign: 'center', lineHeight: 1.5, marginTop: 12 }}>{note}{plan === 'annual' && annualOff && couponValid ? ` Oferta válida até ${couponValid}.` : ''}</p>
         <p style={{ fontSize: 12, color: LIGHT, textAlign: 'center', lineHeight: 1.5, marginTop: 8 }}>
           Pagamento seguro. Ao assinar, você concorda com os <a href="/termos" style={{ color: MID }}>Termos de Uso</a> e
           a <a href="/privacidade" style={{ color: MID }}>Política de Privacidade</a>.
