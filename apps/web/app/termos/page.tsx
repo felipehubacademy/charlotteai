@@ -66,7 +66,7 @@ export default function TermosPage() {
 
         <Section title="4. Assinaturas e Pagamentos">
           <DataTable rows={[
-            ['Período de teste', 'O Queizy oferece 7 dias de acesso gratuito completo, sem necessidade de cartão de crédito. Não há cobrança automática nem conversão em assinatura sem a sua ação: ao término dos 7 dias, o acesso é interrompido e, para continuar, você escolhe um plano pago (Mensal ou Anual) dentro do app.'],
+            ['Período de teste', 'Quem nunca assinou tem 7 dias de acesso gratuito completo. O teste começa com o cadastro do cartão (na App Store, no Google Play ou no site) e, ao fim dos 7 dias, vira assinatura do plano escolhido, com a primeira cobrança automática. Se você cancelar durante os 7 dias, nada é cobrado.'],
             ['Cobrança', 'Automática no início de cada período (mensal ou anual) até o cancelamento.'],
             ['Preços', 'Sujeitos a alteração com aviso prévio razoável.'],
           ]} />
@@ -74,7 +74,8 @@ export default function TermosPage() {
           {/* REVISÃO JURÍDICA PENDENTE (26/11/2026): cancelamento, arrependimento (art. 49 do CDC) e reembolso
               escritos para cobrir a venda direta pelo site (Pix e cartão). O Felipe precisa revisar com o jurídico
               antes de considerar o texto final. Regras no código: lib/site-subscription.ts (cancelamento) e
-              app/api/checkout/asaas/route.ts (action 'refund', REFUND_WINDOW_DAYS = 7, contados do 1º pagamento). */}
+              app/api/checkout/asaas/route.ts (action 'refund', REFUND_WINDOW_DAYS = 7, contados do 1º pagamento).
+              Decisão do Felipe em 30/11/2026: o reembolso de 7 dias vale só para o 1º pagamento, não para renovações. */}
           <p style={{ marginTop: 22, marginBottom: 10, fontWeight: 700 }}>Cancelamento</p>
           <List items={[
             'Assinatura pela App Store ou pelo Google Play: cancele a qualquer momento nas configurações de assinaturas da loja (no app, Perfil > Assinatura > Gerenciar assinatura abre essa tela).',
@@ -84,7 +85,7 @@ export default function TermosPage() {
           <p style={{ marginTop: 22, marginBottom: 10, fontWeight: 700 }}>Direito de arrependimento e reembolso</p>
           <List items={[
             'Compras na App Store ou no Google Play: o reembolso segue as políticas da Apple ou do Google e é pedido diretamente na loja.',
-            'Compras pelo site (Pix ou cartão de crédito): você pode desistir da compra em até 7 (sete) dias, contados do pagamento ou, na assinatura que começa com dias grátis, da primeira cobrança, conforme o art. 49 do Código de Defesa do Consumidor. Devolvemos o valor integral pago, pelo mesmo meio de pagamento, e o acesso aos recursos da assinatura termina quando o reembolso é feito. Para pedir, use o app, em Perfil > Assinatura > Gerenciar assinatura > Pedir reembolso, ou escreva para suporte@queizy.com com o e-mail da sua conta. No cartão de crédito, o estorno é pedido à administradora do cartão em até 2 dias úteis e aparece na fatura conforme o prazo dela (em geral, em até duas faturas). No Pix, o valor volta para a mesma conta que fez o pagamento, em até 2 dias úteis (em geral, na hora).',
+            'Compras pelo site (Pix ou cartão de crédito): você pode desistir da compra em até 7 (sete) dias, contados do pagamento ou, na assinatura que começa com dias grátis, da primeira cobrança, conforme o art. 49 do Código de Defesa do Consumidor. Esse direito vale para a contratação, ou seja, para o primeiro pagamento da assinatura; as renovações seguintes não são reembolsáveis, mas você pode cancelar a qualquer momento para que não haja novas cobranças. Devolvemos o valor integral pago, pelo mesmo meio de pagamento, e o acesso aos recursos da assinatura termina quando o reembolso é feito. Para pedir, use o app, em Perfil > Assinatura > Gerenciar assinatura > Pedir reembolso, ou escreva para suporte@queizy.com com o e-mail da sua conta. No cartão de crédito, o estorno é pedido à administradora do cartão em até 2 dias úteis e aparece na fatura conforme o prazo dela (em geral, em até duas faturas). No Pix, o valor volta para a mesma conta que fez o pagamento, em até 2 dias úteis (em geral, na hora).',
           ]} />
         </Section>
 
