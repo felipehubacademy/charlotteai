@@ -24,7 +24,7 @@ type AnnualPay = 'card' | 'pix';
 type Mode = 'hosted' | 'direct' | 'sandbox';
 type Pix = { image: string; payload: string; expiresAt: string };
 type Info = { enabled: boolean; direct?: boolean; fullPrices?: { monthly: number; annual: number }; trialDays: number; renewPrices?: { monthly: number | null; annual: number | null }; renewCycles?: number | null; trialDaysByPlan?: { monthly: number; annual: number }; discountPct: number; prices: { monthly: number; annual: number };
-  coupon: { ok: true; code: string; pct: number; expiresAt?: string | null } | { ok: false; error: string } | null };
+  coupon: { ok: true; code: string; pct: number; expiresAt?: string | null; annualExpiresAt?: string | null } | { ok: false; error: string } | null };
 
 // Último minuto de validade do cupom no horário de Brasília: "23h59 de hoje", "23h59 de amanhã" ou "23h59 de 30/11".
 function couponUntil(expiresAt: string | null | undefined): string | null {
@@ -168,7 +168,7 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
   const annual = info?.prices.annual ?? 199.99;
   const fullAnnual = info?.fullPrices?.annual ?? 199.99;
   const annualOff = annual < fullAnnual - 0.005; // há desconto no Anual: mostra o preço cheio riscado
-  const couponValid = info?.coupon?.ok ? couponUntil(info.coupon.expiresAt) : null;
+  const couponValid = info?.coupon?.ok ? couponUntil(info.coupon.annualExpiresAt) : null; // só quando o cupom define o preço do Anual
   const trialFor = (p: 'monthly' | 'annual') => info?.trialDaysByPlan?.[p] ?? info?.trialDays ?? 7;
   const trial = trialFor(plan === 'monthly' ? 'monthly' : 'annual');
   const method = plan === 'monthly' ? 'monthly' : annualPay === 'card' ? 'annual' : 'annual_pix';

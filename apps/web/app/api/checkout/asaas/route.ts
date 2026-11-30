@@ -59,7 +59,9 @@ export async function GET(req: NextRequest) {
     },
     discountPct: Math.max(pctFor('monthly'), pctFor('annual')),
     coupon: tooMany ? { ok: false, error: 'Muitas tentativas de cupom. Espere alguns minutos e tente de novo.' }
-      : c ? (c.ok ? { ok: true, code: c.code, pct: c.pct, plans: c.plans, expiresAt: c.kind === 'coupon' ? c.expiresAt ?? null : null } : { ok: false, error: COUPON_ERROR_PT[c.error] }) : null,
+      : c ? (c.ok ? { ok: true, code: c.code, pct: c.pct, plans: c.plans, expiresAt: c.kind === 'coupon' ? c.expiresAt ?? null : null,
+          // Validade só no Anual quando é o cupom que define o preço dele (mesma precedência do pctFor).
+          annualExpiresAt: c.kind === 'coupon' && c.plans.includes('annual') && c.pct > 0 && c.pct >= (d?.pct ?? 0) ? c.expiresAt ?? null : null } : { ok: false, error: COUPON_ERROR_PT[c.error] }) : null,
     fullPrices: { monthly: priceFor('monthly', 0), annual: priceFor('annual', 0) }, // preço sem desconto, para mostrar riscado
     prices: {
       monthly: priceFor('monthly', pctFor('monthly')), annual: priceFor('annual', pctFor('annual')),
