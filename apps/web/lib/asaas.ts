@@ -22,7 +22,7 @@ export type WebPlan = keyof typeof ASAAS_PRICES;
 const SITE = 'https://queizy.com';
 
 export type CouponResult =
-  | { ok: true; code: string; pct: number; kind: 'coupon' | 'affiliate'; plans: WebPlan[]; affiliateCode?: string; cycles?: number | null; noTrial?: boolean }
+  | { ok: true; code: string; pct: number; kind: 'coupon' | 'affiliate'; plans: WebPlan[]; affiliateCode?: string; cycles?: number | null; noTrial?: boolean; expiresAt?: string | null }
   | { ok: false; error: 'not_found' | 'expired' | 'used_up' | 'inactive' | 'not_started' };
 
 /** Confere o cupom: primeiro cupom de campanha (tabela coupons), depois código de afiliado. */
@@ -46,7 +46,7 @@ export async function resolveCoupon(raw: unknown): Promise<CouponResult> {
       if (countErr || (count ?? 0) >= row.max_uses) return { ok: false, error: 'used_up' };
     }
     // duration_cycles: quantas cobranças levam o desconto (null = todas). Depois o webhook volta ao preço cheio.
-    return { ok: true, code, pct: row.discount_pct, kind: 'coupon', plans: (row.plans ?? ['monthly', 'annual']) as WebPlan[], cycles: row.duration_cycles ?? null, noTrial: !!row.no_trial };
+    return { ok: true, code, pct: row.discount_pct, kind: 'coupon', plans: (row.plans ?? ['monthly', 'annual']) as WebPlan[], cycles: row.duration_cycles ?? null, noTrial: !!row.no_trial, expiresAt: row.expires_at ?? null };
   }
   const { data: a } = await supabase.from('affiliates').select('code, status, user_discount_pct').eq('code', code).maybeSingle();
   const aff = a as { code: string; status: string; user_discount_pct: number } | null;

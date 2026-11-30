@@ -23,8 +23,21 @@ type Plan = 'monthly' | 'annual';
 type AnnualPay = 'card' | 'pix';
 type Mode = 'hosted' | 'direct' | 'sandbox';
 type Pix = { image: string; payload: string; expiresAt: string };
-type Info = { enabled: boolean; direct?: boolean; trialDays: number; renewPrices?: { monthly: number | null; annual: number | null }; renewCycles?: number | null; trialDaysByPlan?: { monthly: number; annual: number }; discountPct: number; prices: { monthly: number; annual: number };
-  coupon: { ok: true; code: string; pct: number } | { ok: false; error: string } | null };
+type Info = { enabled: boolean; direct?: boolean; fullPrices?: { monthly: number; annual: number }; trialDays: number; renewPrices?: { monthly: number | null; annual: number | null }; renewCycles?: number | null; trialDaysByPlan?: { monthly: number; annual: number }; discountPct: number; prices: { monthly: number; annual: number };
+  coupon: { ok: true; code: string; pct: number; expiresAt?: string | null } | { ok: false; error: string } | null };
+
+// Último minuto de validade do cupom no horário de Brasília: "23h59 de hoje" ou "23h59 de 30/11".
+function couponUntil(expiresAt: string | null | undefined): string | null {
+  if (!expiresAt) return null;
+  const last = new Date(new Date(expiresAt).getTime() - 60000);
+  if (Number.isNaN(last.getTime()) || last.getTime() < Date.now()) return null;
+  const tz = { timeZone: 'America/Sao_Paulo' } as const;
+  const hm = last.toLocaleTimeString('pt-BR', { ...tz, hour: '2-digit', minute: '2-digit' }).replace(':', 'h');
+  const day = (d: Date) => d.toLocaleDateString('pt-BR', { ...tz, day: '2-digit', month: '2-digit' });
+  const tomorrow = new Date(Date.now() + 86400000);
+  const when = day(last) === day(new Date()) ? 'hoje' : day(last) === day(tomorrow) ? 'amanhã' : day(last);
+  return `válido até ${hm} de ${when}`;
+}
 
 const brl = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const maskPhone = (v: string) => v.replace(/\D/g, '').slice(0, 11)
@@ -113,7 +126,7 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
       const j = await loadInfo(aff, code);
       if (j.coupon?.ok) {
         setCoupon(code); setCouponInput(code);
-        setCouponMsg({ ok: true, text: j.coupon.pct > 0 ? `Cupom ${code} aplicado: ${j.coupon.pct}% de desconto.` : `Cupom ${code} aplicado.` });
+        setCouponMsg({ ok: true, text: (j.coupon.pct > 0 ? `Cupom ${code} aplicado: ${j.coupon.pct}% de desconto` : `Cupom ${code} aplicado`) + (couponUntil(j.coupon.expiresAt) ? `, ${couponUntil(j.coupon.expiresAt)}.` : '.') });
       } else {
         setCoupon(null);
         setCouponMsg({ ok: false, text: (j.coupon && !j.coupon.ok ? j.coupon.error : null) ?? 'Cupom não encontrado.' });
@@ -147,12 +160,15 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
   async function applyCouponWith(affCode: string | null, raw: string) {
     const code = raw.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
     const j = await loadInfo(affCode, code);
-    if (j.coupon?.ok) { setCoupon(code); setCouponMsg({ ok: true, text: j.coupon.pct > 0 ? `Cupom ${code} aplicado: ${j.coupon.pct}% de desconto.` : `Cupom ${code} aplicado.` }); }
+    if (j.coupon?.ok) { setCoupon(code); setCouponMsg({ ok: true, text: (j.coupon.pct > 0 ? `Cupom ${code} aplicado: ${j.coupon.pct}% de desconto` : `Cupom ${code} aplicado`) + (couponUntil(j.coupon.expiresAt) ? `, ${couponUntil(j.coupon.expiresAt)}.` : '.') }); }
     else { setCouponMsg({ ok: false, text: (j.coupon && !j.coupon.ok ? j.coupon.error : null) ?? 'Cupom não encontrado.' }); await loadInfo(affCode, null); }
   }
 
   const monthly = info?.prices.monthly ?? 29.99;
   const annual = info?.prices.annual ?? 199.99;
+  const fullAnnual = info?.fullPrices?.annual ?? 199.99;
+  const annualOff = annual < fullAnnual - 0.005; // há desconto no Anual: mostra o preço cheio riscado
+  const couponValid = info?.coupon?.ok ? couponUntil(info.coupon.expiresAt) : null;
   const trialFor = (p: 'monthly' | 'annual') => info?.trialDaysByPlan?.[p] ?? info?.trialDays ?? 7;
   const trial = trialFor(plan === 'monthly' ? 'monthly' : 'annual');
   const method = plan === 'monthly' ? 'monthly' : annualPay === 'card' ? 'annual' : 'annual_pix';
@@ -300,12 +316,18 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
             {trialFor(p) > 0 && <span style={{ display: 'block', fontSize: 13, color: GREEN, fontWeight: 700, marginTop: 4 }}>{trialFor(p)} dias grátis</span>}
           </span>
           <span style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+            {p === 'annual' && annualOff && <span style={{ display: 'block', fontSize: 14, color: LIGHT, textDecoration: 'line-through' }}>{brl(fullAnnual)}</span>}
             <span style={{ display: 'block', fontWeight: 800, fontSize: 22 }}>{brl(p === 'annual' ? annual : monthly)}</span>
             <span style={{ display: 'block', fontSize: 12, color: LIGHT }}>{p === 'annual' ? '/ano' : '/mês'}</span>
           </span>
         </button>
         {annualSel && (
           <div className="wc-pays" role="radiogroup" aria-label="Como pagar o Anual">
+            {annualOff && (
+              <div className="wc-offer">
+                <s style={{ color: LIGHT }}>{brl(fullAnnual)}</s> <strong>{brl(annual)}</strong> no cartão ou no Pix{couponValid ? ` · ${couponValid}` : ''}
+              </div>
+            )}
             <div className="wc-pays-title">Como você quer pagar o Anual?</div>
             {payOption('card', 'Cartão de crédito à vista', trial > 0
               ? `${trial} dias grátis: a primeira cobrança é só no ${trial + 1}º dia. Depois ${annualRenewTxt}`
@@ -353,6 +375,7 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
         .wc-plan-head { display: flex; gap: 12px; align-items: flex-start; width: 100%; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; }
         .wc-pays { display: grid; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(22,19,31,0.12); }
         .wc-pays-title { font-size: 13px; font-weight: 800; color: ${INK}; }
+        .wc-offer { font-size: 14px; line-height: 1.45; color: ${INK}; background: #fff; border: 1px solid ${BORDER}; border-radius: 12px; padding: 9px 12px; margin-bottom: 10px; }
         .wc-tag { position: absolute; top: -11px; right: 16px; background: ${INK}; color: ${LIME}; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; letter-spacing: 0.5px; }
         .wc label { display: block; font-size: 13px; font-weight: 600; color: ${MID}; margin: 14px 0 6px; }
         .wc input { width: 100%; box-sizing: border-box; border: 1px solid ${BORDER}; border-radius: 12px; padding: 13px 14px; font-size: 16px; background: #fff; color: ${INK}; }
@@ -534,7 +557,7 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
         <button className="wc-btn" type="submit" disabled={busy || (info?.enabled === false && mode !== 'sandbox')}>
           {info?.enabled === false && mode !== 'sandbox' ? 'Em breve' : busy ? (mode === 'hosted' ? 'Abrindo o pagamento...' : waiting ? 'Confirmando o pagamento...' : 'Processando...') : cta}
         </button>
-        <p style={{ fontSize: 13, color: LIGHT, textAlign: 'center', lineHeight: 1.5, marginTop: 12 }}>{note}</p>
+        <p style={{ fontSize: 13, color: LIGHT, textAlign: 'center', lineHeight: 1.5, marginTop: 12 }}>{note}{plan === 'annual' && annualOff && couponValid ? ` Oferta ${couponValid}.` : ''}</p>
         <p style={{ fontSize: 12, color: LIGHT, textAlign: 'center', lineHeight: 1.5, marginTop: 8 }}>
           Pagamento seguro. Ao assinar, você concorda com os <a href="/termos" style={{ color: MID }}>Termos de Uso</a> e
           a <a href="/privacidade" style={{ color: MID }}>Política de Privacidade</a>.
