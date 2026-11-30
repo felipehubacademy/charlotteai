@@ -327,7 +327,9 @@ export async function POST(req: NextRequest) {
             .eq('notification_type', LOG_TYPE).eq('status', 'failed').eq('error_message', 'request_failed').gte('created_at', ago24h)
             .in('user_id', eligible.slice(i, i + 400))
             .select('user_id');
-          if (claimErr) throw new Error(claimErr.message);
+          // Falhou um lote depois de outros reservados: manda para os já reservados (os demais seguem
+          // como request_failed e entram numa próxima chamada); sem nenhum reservado, devolve o erro.
+          if (claimErr) { if (!failed.size) throw new Error(claimErr.message); console.warn('retryFailedPush claim warn:', claimErr.message); break; }
           for (const l of (claimed ?? []) as { user_id: string }[]) failed.add(String(l.user_id));
         }
       }
