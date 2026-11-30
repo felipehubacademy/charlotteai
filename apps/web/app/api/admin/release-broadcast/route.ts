@@ -27,7 +27,7 @@ import { randomUUID } from 'crypto';
 // Email do projeto vai por Microsoft Graph (Office 365), o MESMO caminho do
 // reset de senha / signup / welcome. Template no padrao usual do projeto.
 import { sendEmail as graphSendEmail } from '@/lib/microsoft-graph-email-service';
-import { releaseUpdateTemplate, familyGrowsTemplate, appUpdateTemplate, winbackTemplate, blackFridayTeaserTemplate, blackFridayOfferTemplate, blackFridaySatTemplate, blackFridayLastTemplate, blackFridayMidnightTemplate } from '@/lib/email-templates';
+import { releaseUpdateTemplate, familyGrowsTemplate, appUpdateTemplate, winbackTemplate, blackFridayTeaserTemplate, blackFridayOfferTemplate, blackFridaySatTemplate, blackFridayLastTemplate, blackFridayMidnightTemplate, cyberMondayTemplate } from '@/lib/email-templates';
 import { WINBACK_ANSWERS, winbackAnswerUrl } from '@/lib/winback';
 import { unsubscribeUrl } from '@/lib/unsubscribe';
 
@@ -114,8 +114,28 @@ const CAMPAIGNS = {
     pushBody: 'Último aviso: o BLACK40 vale só até 23h59 de hoje. Anual com 40% de desconto: o link está no seu e-mail.',
     template: blackFridayMidnightTemplate,
   },
+  // Cyber Monday (30/11): Black Friday estendida por um dia, BLACK40 até 23h59 de segunda.
+  // Meio-dia com push + e-mail; 19h e 22h só push.
+  cm_noon: {
+    logType: 'cm_noon',
+    pushTitle: 'Cyber Monday no Queizy',
+    pushBody: 'Estendemos a Black Friday só hoje: Anual com 40% de desconto, R$ 119,99 no primeiro ano. O link está no seu e-mail.',
+    template: cyberMondayTemplate,
+  },
+  cm_evening: {
+    logType: 'cm_evening',
+    pushTitle: 'Última chance de novembro',
+    pushBody: 'A Cyber Monday do Queizy vai até 23h59 de hoje. Anual com 40% de desconto: o link está no seu e-mail.',
+    template: cyberMondayTemplate,
+  },
+  cm_midnight: {
+    logType: 'cm_midnight',
+    pushTitle: 'Acaba à meia-noite',
+    pushBody: 'Último aviso: o BLACK40 vale só até 23h59 de hoje. Depois, o Anual volta para R$ 199,99. O link está no seu e-mail.',
+    template: cyberMondayTemplate,
+  },
 } as const;
-const BLACK_FRIDAY_CAMPAIGNS = ['bf_teaser', 'bf_offer', 'bf_sat', 'bf_sat_night', 'bf_last', 'bf_hours', 'bf_midnight'];
+const BLACK_FRIDAY_CAMPAIGNS = ['bf_teaser', 'bf_offer', 'bf_sat', 'bf_sat_night', 'bf_last', 'bf_hours', 'bf_midnight', 'cm_noon', 'cm_evening', 'cm_midnight'];
 // Janela da campanha de volta (dias do calendário de Brasília: 20/10 a 27/10).
 const WINBACK_FROM = '2026-10-20T03:00:00Z';
 const WINBACK_TO   = '2026-10-28T03:00:00Z';
@@ -163,7 +183,7 @@ export async function POST(req: NextRequest) {
     : ['push', 'email'];
   const campaignId: CampaignId = ['family', 'update', 'winback', ...BLACK_FRIDAY_CAMPAIGNS].includes(body?.campaign) ? body.campaign : 'release';
   const isBlackFriday = BLACK_FRIDAY_CAMPAIGNS.includes(campaignId);
-  if (campaignId === 'bf_hours' || campaignId === 'bf_sat_night') channels.splice(0, channels.length, 'push'); // lembretes da noite: só push
+  if (campaignId === 'bf_hours' || campaignId === 'bf_sat_night' || campaignId === 'cm_evening' || campaignId === 'cm_midnight') channels.splice(0, channels.length, 'push'); // lembretes da noite: só push
   const campaign = CAMPAIGNS[campaignId];
   const platform: Platform | null = body?.platform === 'ios' || body?.platform === 'android' ? body.platform : null;
   if (campaignId === 'update' && !platform) {
