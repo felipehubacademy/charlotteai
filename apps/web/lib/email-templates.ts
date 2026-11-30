@@ -235,7 +235,7 @@ export function winbackTemplate(opts: { name?: string | null; unsubscribeUrl?: s
   return { subject, html };
 }
 
-// ── 6b2. Black Friday do Anual (27 a 29/11/2026): teaser, oferta e último dia ──────────
+// ── 6b2. Black Friday do Anual (27 a 29/11/2026, estendida até 30/11 como Cyber Monday): teaser, oferta e último dia ──────────
 // Cupom BLACK40 (40% só no 1º ano, cobra na hora: Pix ou cartão à vista, reembolso em até 7 dias).
 export const BLACK_FRIDAY = { code: 'BLACK40', pct: 40, full: 'R$ 199,99', price: 'R$ 119,99', perMonth: 'cerca de R$ 10 por mês' } as const;
 const bfUrl = (stage: string) => `https://queizy.com/assinar?plano=anual&cupom=${BLACK_FRIDAY.code}&utm_source=email&utm_medium=campanha&utm_campaign=blackfriday_${stage}`;
@@ -247,7 +247,7 @@ const bfFeatures = () => features([
 ]);
 const bfTerms = () => note('Oferta só pelo site, de 27 a 29/11 (até 23h59 de domingo), para quem ainda não assina. Pagamento na hora: Pix ou cartão à vista. Não gostou? Reembolso em até 7 dias. No cartão, a renovação do 2º ano é de R$ 199,99 e você cancela quando quiser; no Pix não renova sozinho.');
 
-export function blackFridayTemplate(stage: 'teaser' | 'offer' | 'sat' | 'last' | 'midnight', opts: { name?: string | null; unsubscribeUrl?: string }) {
+export function blackFridayTemplate(stage: 'teaser' | 'offer' | 'sat' | 'last' | 'midnight' | 'cyber', opts: { name?: string | null; unsubscribeUrl?: string }) {
   const first = esc((opts.name ?? '').trim().split(/\s+/)[0]);
   const ola = first ? `Oi, ${first}!` : 'Oi!';
   const unsubscribe = opts.unsubscribeUrl
@@ -276,6 +276,14 @@ export function blackFridayTemplate(stage: 'teaser' | 'offer' | 'sat' | 'last' |
       ${bfPrice()}
       ${btn('Garantir meu desconto', bfUrl('sabado'))}
       ${bfTerms()}`;
+  } else if (stage === 'cyber') {
+    subject = 'Cyber Monday: Queizy Anual com 40% de desconto só hoje';
+    body = `${h1('Cyber Monday: só hoje.')}
+      ${p(`${ola}<br>Estendemos a Black Friday por mais um dia. Última chance de novembro: o Plano Anual do Queizy segue com <strong style="color:#16131F;">40% de desconto</strong> até 23h59 de hoje.`)}
+      ${bfPrice()}
+      ${bfFeatures()}
+      ${btn('Garantir meu desconto', bfUrl('cyber_monday'))}
+      ${note('Oferta só pelo site, até 23h59 de segunda, 30/11, para quem ainda não assina. Pagamento na hora: Pix ou cartão à vista. Não gostou? Reembolso em até 7 dias. No cartão, a renovação do 2º ano é de R$ 199,99 e você cancela quando quiser; no Pix não renova sozinho.')}`;
   } else if (stage === 'midnight') {
     subject = 'Acaba à meia-noite: Queizy Anual com 40% de desconto';
     body = `${h1('Acaba à meia-noite.')}
@@ -298,6 +306,7 @@ export const blackFridayOfferTemplate = (o: { name?: string | null; unsubscribeU
 export const blackFridaySatTemplate = (o: { name?: string | null; unsubscribeUrl?: string }) => blackFridayTemplate('sat', o);
 export const blackFridayLastTemplate = (o: { name?: string | null; unsubscribeUrl?: string }) => blackFridayTemplate('last', o);
 export const blackFridayMidnightTemplate = (o: { name?: string | null; unsubscribeUrl?: string }) => blackFridayTemplate('midnight', o);
+export const cyberMondayTemplate = (o: { name?: string | null; unsubscribeUrl?: string }) => blackFridayTemplate('cyber', o);
 
 // ── 6c. Carrinho abandonado (assinatura pelo site): 3 lembretes ──────────────────────
 
