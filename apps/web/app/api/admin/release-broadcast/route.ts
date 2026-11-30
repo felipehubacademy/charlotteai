@@ -177,13 +177,16 @@ export async function POST(req: NextRequest) {
   let body: any = {};
   try { body = await req.json(); } catch {}
   const dryRun: boolean = body?.dryRun === true;
-  const force: boolean = body?.force === true;
+  // retryFailedPush: reenvia o push só para quem ficou sem ele porque o pedido ao serviço de push falhou
+  // (request_failed) e ainda não tem registro 'sent' deste tipo nas últimas 24 h. Só push, sem e-mail.
+  const retryFailedPush: boolean = body?.retryFailedPush === true;
+  const force: boolean = body?.force === true || retryFailedPush;
   const channels: string[] = Array.isArray(body?.channels) && body.channels.length
     ? body.channels
     : ['push', 'email'];
   const campaignId: CampaignId = ['family', 'update', 'winback', ...BLACK_FRIDAY_CAMPAIGNS].includes(body?.campaign) ? body.campaign : 'release';
   const isBlackFriday = BLACK_FRIDAY_CAMPAIGNS.includes(campaignId);
-  if (campaignId === 'bf_hours' || campaignId === 'bf_sat_night' || campaignId === 'cm_evening' || campaignId === 'cm_midnight') channels.splice(0, channels.length, 'push'); // lembretes da noite: só push
+  if (retryFailedPush || campaignId === 'bf_hours' || campaignId === 'bf_sat_night' || campaignId === 'cm_evening' || campaignId === 'cm_midnight') channels.splice(0, channels.length, 'push'); // lembretes da noite: só push
   const campaign = CAMPAIGNS[campaignId];
   const platform: Platform | null = body?.platform === 'ios' || body?.platform === 'android' ? body.platform : null;
   if (campaignId === 'update' && !platform) {
@@ -299,7 +302,42 @@ export async function POST(req: NextRequest) {
       && r.created_at >= WINBACK_FROM && r.created_at < WINBACK_TO && !cameBack(r)))
     .filter(r => !isBlackFriday || (!r.is_institutional && !hasAccess(r)));
 
-  const pushRows = rows.filter(r => r.expo_push_token?.startsWith('ExponentPushToken['));
+  let pushRows = rows.filter(r => r.expo_push_token?.startsWith('ExponentPushToken['));
+  if (retryFailedPush) {
+    const ago24h = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+    let failed: Set<string>;
+    let gotIt: Set<string>;
+    try {
+      const logs = await readAll<{ user_id: string; status: string; error_message: string | null }>('registros do push', () => supabase.from('notification_logs')
+        .select('user_id, status, error_message').eq('notification_type', LOG_TYPE).gte('created_at', ago24h).order('id'));
+      gotIt = new Set(logs.filter(l => l.status === 'sent').map(l => String(l.user_id)));
+      const candidates = new Set(logs.filter(l => l.status === 'failed' && l.error_message === 'request_failed').map(l => String(l.user_id)));
+      // Só quem está na audiência desta chamada (ex.: filtro before) e ainda não recebeu.
+      const eligible = pushRows.map(r => String(r.id)).filter(id => candidates.has(id) && !gotIt.has(id));
+      if (dryRun) {
+        failed = new Set(eligible);
+      } else {
+        // Reserva atômica, em lotes de 400 ids (cada retorno fica bem abaixo do limite de 1.000 linhas):
+        // marca as falhas como "em reenvio" e só manda para quem ESTA chamada marcou. Uma chamada simultânea
+        // não acha mais nada para reservar (o UPDATE reavalia a condição por linha).
+        failed = new Set<string>();
+        for (let i = 0; i < eligible.length; i += 400) {
+          const { data: claimed, error: claimErr } = await supabase.from('notification_logs')
+            .update({ error_message: 'request_failed_retried' } as never)
+            .eq('notification_type', LOG_TYPE).eq('status', 'failed').eq('error_message', 'request_failed').gte('created_at', ago24h)
+            .in('user_id', eligible.slice(i, i + 400))
+            .select('user_id');
+          // Falhou um lote depois de outros reservados: manda para os já reservados (os demais seguem
+          // como request_failed e entram numa próxima chamada); sem nenhum reservado, devolve o erro.
+          if (claimErr) { if (!failed.size) throw new Error(claimErr.message); console.warn('retryFailedPush claim warn:', claimErr.message); break; }
+          for (const l of (claimed ?? []) as { user_id: string }[]) failed.add(String(l.user_id));
+        }
+      }
+    } catch (e) {
+      return NextResponse.json({ error: `Falha ao ler os registros: ${e instanceof Error ? e.message : String(e)}` }, { status: 500 });
+    }
+    pushRows = pushRows.filter(r => failed.has(String(r.id)) && !gotIt.has(String(r.id)));
+  }
   // Marketing: exclui descadastrados (LGPD) e emails que ja deram bounce. Push nao e afetado.
   // { part: 1 | 2 }: só a metade 1 ou 2 dos e-mails (ordem por id). Hoje é opcional: o envio para sozinho antes dos 5 min
   // e a próxima chamada continua de onde parou (ver EMAIL_LOG_TYPE).
@@ -367,12 +405,24 @@ export async function POST(req: NextRequest) {
         data: { type: LOG_TYPE },
       }));
       try {
-        const resp = await fetch(EXPO_PUSH_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(messages),
-        });
-        const json = await resp.json();
+        // O serviço de push às vezes devolve erro de gateway ("upstream connect error") em vez de JSON:
+        // tenta de novo até 3 vezes antes de dar o lote como falho (30/11: 800 de 1002 caíram assim).
+        let json: { data?: unknown } | null = null;
+        let lastErr: unknown = null;
+        for (let attempt = 0; attempt < 3 && !json; attempt++) {
+          if (attempt) await new Promise(res => setTimeout(res, attempt * 3000));
+          try {
+            const resp = await fetch(EXPO_PUSH_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify(messages),
+            });
+            const text = await resp.text();
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${text.slice(0, 120)}`);
+            json = JSON.parse(text);
+          } catch (e) { lastErr = e; }
+        }
+        if (!json) throw lastErr ?? new Error('push sem resposta');
         const data = (json.data ?? []) as { status?: string; id?: string; message?: string; details?: { error?: string } }[];
         batch.forEach((row, k) => {
           const t = data[k];
