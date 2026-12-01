@@ -250,3 +250,20 @@ how much is it? (quanto é?), números de 11 a 20 e as dezenas até 100. Fecha c
 - **Depois da aprovação:** gero vozes e imagens e mando os vídeos em 2 lotes: PN02 a PN05 (meta 08/12) e
   PN06 a PN10. Só publico depois que o Felipe aprovar cada lote.
 - **No app:** a sessão do Pré-Novice liga cada aula como 1ª atividade da unidade.
+
+## Ajustes depois da revisão do Felipe (01/12/2026)
+
+O texto final de cada aula está no `aula.json` da pasta dela; estes ajustes valem sobre o roteiro acima.
+
+- **Regra:** a pergunta na tela é a mesma frase que a Charlotte fala. Nas pausas de escuta, a tela mostra "…" no
+  lugar da palavra (para não entregar a resposta). A revisão final mostra exatamente o que ela diz, e toda aula
+  termina em "Agora vamos praticar!" (fala, rodapé e cartão final).
+- **Pausas de escuta** ficam numa cena com imagem, nunca numa tela de cartões (um cartão aceso entregava a resposta).
+- **PN03:** pausa 1 vira "Eu te dou um café. O que você diz?" (combina com a cena); som do dia **is** x **meet**.
+- **PN04:** "Sorry?" = "não entendi (voz subindo)"; a Charlotte não fala mais "é como?".
+- **PN05:** pausa 2 vira "Você levantou peso a manhã toda. Como você está?" (1ª pessoa); a conversa (pausa 3)
+  pede "I'm good! And you?" e a Charlotte responde "I'm great, thanks!" com balão próprio.
+- **PN07:** países como "I'm from Portugal / the USA / Canada".
+- **PN08:** a Charlotte soletra o próprio nome; J, W e Y com Juliana, Wesley e Yasmin.
+- **PN10:** termina em "Você terminou os Primeiros passos! Agora vamos praticar!".
+- A conferência automática tela x fala roda com `python3 scripts/aula-motion/motor/checar.py <id>`.
