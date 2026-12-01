@@ -1,0 +1,253 @@
+{
+  "id": "pre-novice-08",
+  "level": "Pré-Novice",
+  "module": "M01",
+  "unit": "PN08",
+  "title": "Como se escreve?",
+  "subtitle": "Primeiros passos · Aula 8",
+  "source": "docs/content/aula-motion/pre-novice-roteiros-pn02-pn10.md (aprovado pelo Felipe em 01/12/2026)",
+  "note": "Fonte única da aula. Texto entre chaves {assim} é inglês destacado na tela; a voz lê sem as chaves. Falas em inglês trazem a tradução em pt. Público: quem nunca estudou inglês. Esta aula CONTA como atividade da unidade.",
+  "readerNote": "This lesson is for absolute beginners: read every English word slowly and very clearly, with a short pause before and after it. Keep the Portuguese parts warm and unhurried. Every single capital letter in curly braces or in a list (A, E, I, G, J, H, R, W, Y, O) is an ENGLISH letter name: A = 'ay', E = 'ee', I = 'eye', G = 'jee', J = 'jay', H = 'aitch', R = 'ar', W = 'double-u', Y = 'why', O = 'oh'. Never read them as Portuguese letters.",
+  "speakers": {
+    "charlotte": {
+      "name": "Charlotte",
+      "engine": "charlotte-voice",
+      "voice": "coral"
+    },
+    "igor": {
+      "name": "Igorfina",
+      "engine": "character-voice",
+      "voice": "9QtRgQhaZY2Ge2ttjy5x",
+      "model": "eleven_multilingual_v2"
+    }
+  },
+  "keys": [
+    {
+      "id": "how-do-you-spell-it",
+      "en": "how do you spell it?",
+      "pt": "como se escreve?"
+    },
+    {
+      "id": "letra-a",
+      "en": "A",
+      "pt": "soa \"ei\""
+    },
+    {
+      "id": "letra-e",
+      "en": "E",
+      "pt": "soa \"i\""
+    },
+    {
+      "id": "letra-i",
+      "en": "I",
+      "pt": "soa \"ai\""
+    },
+    {
+      "id": "letra-g",
+      "en": "G",
+      "pt": "soa \"dji\""
+    },
+    {
+      "id": "letra-j",
+      "en": "J",
+      "pt": "soa \"djei\""
+    },
+    {
+      "id": "letra-h",
+      "en": "H",
+      "pt": "soa \"eitch\""
+    },
+    {
+      "id": "letra-r",
+      "en": "R",
+      "pt": "soa \"ar\""
+    },
+    {
+      "id": "letra-w",
+      "en": "W",
+      "pt": "soa \"dâbliu\""
+    },
+    {
+      "id": "letra-y",
+      "en": "Y",
+      "pt": "soa \"uai\""
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "speaker": "charlotte",
+      "text": "Oi! Hoje você aprende a soletrar. Algumas letras vão te enganar! Antes, uma revisão.",
+      "toCamera": true
+    },
+    {
+      "id": "l02",
+      "speaker": "charlotte",
+      "text": "Como se pergunta \"de onde você é?\"?",
+      "checkpoint": "cp1",
+      "toCamera": true
+    },
+    {
+      "id": "l03",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "What's your name?",
+      "pt": "Qual é o seu nome?"
+    },
+    {
+      "id": "l04",
+      "speaker": "igor",
+      "lang": "en",
+      "text": "Igor.",
+      "pt": "Igor."
+    },
+    {
+      "id": "l05",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "How do you spell it?",
+      "pt": "Como se escreve?"
+    },
+    {
+      "id": "l06",
+      "speaker": "igor",
+      "lang": "en",
+      "text": "I, G, O, R.",
+      "pt": "I, G, O, R."
+    },
+    {
+      "id": "l07",
+      "speaker": "charlotte",
+      "text": "{How do you spell it?} é \"como se escreve?\". Atenção às letras: {A} é \"ei\". {E} é \"i\". {I} é \"ai\". Igor começa com {I}."
+    },
+    {
+      "id": "l08",
+      "speaker": "charlotte",
+      "text": "Sua vez! Escute a letra: {E}. Que letra é?",
+      "checkpoint": "cp2"
+    },
+    {
+      "id": "l09",
+      "speaker": "charlotte",
+      "text": "Mais letras: {G} é \"dji\": a segunda letra de Igor. {J} é \"djei\". {H} é \"eitch\". {R} é \"ar\". E ainda: {W} é \"dâbliu\", e {Y} é \"uai\"."
+    },
+    {
+      "id": "l10",
+      "speaker": "charlotte",
+      "text": "Sua vez de novo! Escute: {G}. Que letra é?",
+      "checkpoint": "cp3"
+    },
+    {
+      "id": "l11",
+      "speaker": "charlotte",
+      "text": "Agora você ouviu um nome e não sabe escrever. Pergunte como se escreve!",
+      "checkpoint": "cp4",
+      "toCamera": true
+    },
+    {
+      "id": "l12",
+      "speaker": "charlotte",
+      "text": "Hoje você aprendeu: {how do you spell it?}, e as letras {A}, {E}, {I}, {G}, {J}, {H}, {R}, {W} e {Y}. No exercício, você vai soletrar o seu nome!",
+      "toCamera": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "mode": "tap",
+      "question": "Como se pergunta \"de onde você é?\"?",
+      "options": [
+        "Where are you from?",
+        "What's your name?",
+        "How are you?"
+      ],
+      "answer": "Where are you from?",
+      "speak": [
+        "where are you from"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f1ok",
+          "text": "Isso! {Where are you from?}"
+        },
+        "no": {
+          "id": "f1no",
+          "text": "Quase! É: {Where are you from?}"
+        }
+      }
+    },
+    {
+      "id": "cp2",
+      "mode": "tap",
+      "question": "Que letra a Charlotte disse?",
+      "options": [
+        "E",
+        "I",
+        "A"
+      ],
+      "answer": "E",
+      "speak": [
+        "letter e"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f2ok",
+          "text": "Isso! {E} soa \"i\"."
+        },
+        "no": {
+          "id": "f2no",
+          "text": "Quase! Foi o {E}, que soa \"i\"."
+        }
+      }
+    },
+    {
+      "id": "cp3",
+      "mode": "tap",
+      "question": "Que letra a Charlotte disse?",
+      "options": [
+        "G",
+        "J",
+        "H"
+      ],
+      "answer": "G",
+      "speak": [
+        "letter g"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f3ok",
+          "text": "Isso! {G} soa \"dji\"."
+        },
+        "no": {
+          "id": "f3no",
+          "text": "Quase! Foi o {G}, que soa \"dji\"."
+        }
+      }
+    },
+    {
+      "id": "cp4",
+      "mode": "speak",
+      "question": "Pergunte como se escreve. Toque no microfone e fale.",
+      "options": [
+        "How do you spell it?",
+        "Where are you from?",
+        "Thank you!"
+      ],
+      "answer": "How do you spell it?",
+      "speak": [
+        "how do you spell",
+        "spell it"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f4ok",
+          "text": "Isso! {How do you spell it?}"
+        },
+        "no": {
+          "id": "f4no",
+          "text": "Quase! Para perguntar: {How do you spell it?}"
+        }
+      }
+    }
+  ]
+}

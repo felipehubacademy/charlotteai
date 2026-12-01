@@ -58,7 +58,7 @@
         b.bubbles = [];
         for (const id of b.lines) {
           const l = A.lines.find((x) => x.id === id);
-          if (l.lang !== "en" || !im.heads[l.speaker]) continue;
+          if (l.lang !== "en" || !im.heads[l.speaker] || (b.hide || []).includes(id)) continue;
           const bb = document.createElement("div"); bb.className = "bubble" + (l.text.length > 30 ? " long" : ""); el.appendChild(bb);
           bb.innerHTML = bubbleHTML(label(l.speaker), l.text.split(/\s+/), l.pt);
           b.bubbles.push({ el: bb, id, speaker: l.speaker });
@@ -73,7 +73,7 @@
                 const size = n <= 2 ? (long > 10 ? 76 : 120) : n <= 3 ? (long > 12 ? 50 : long > 8 ? 64 : 84) : (long > 14 ? 40 : long > 9 ? 48 : 58);
         el.innerHTML = `<div class="blobs">${BLOBS[i % 3]}</div><canvas class="grain" width="640" height="360"></canvas>` +
           (b.heading ? `<div class="mh">${ESC(b.heading)}</div>` : "") +
-          `<div class="mc" style="width:${n <= 3 ? "max-content" : n === 4 ? "860px" : "1180px"};top:${b.heading ? 150 : 110}px">` +
+          `<div class="mc${n > 6 ? " dense" : ""}" style="width:${n <= 3 ? "max-content" : n === 4 ? "860px" : "1180px"};top:${b.heading ? 150 : 110}px">` +
           b.cards.map((c, j) => `<div class="mcard" id="mc-${i}-${j}"><div class="e" style="font-size:${c.size || size}px">${ESC(c.en)}</div>${c.pt ? `<div class="p">${ESC(c.pt)}</div>` : ""}</div>`).join("") + `</div>` +
           (b.tips || []).map((tp, j) => `<div class="mtip" id="mt-${i}-${j}" style="top:${tp.top || 560 + j * 60}px">${tp.html}</div>`).join("");
       } else if (b.type === "review") {
@@ -147,7 +147,10 @@
       const p = e.querySelector(".p"); if (p) p.style.opacity = out(prog(t, a + .35, a + .75));
     });
     (b.tips || []).forEach((tp, j) => {
-      const e = $(`mt-${i}-${j}`), a = wordAt(tp.at[0], tp.at[1]) - .1, k = out(prog(t, a, a + .4));
+      const e = $(`mt-${i}-${j}`), a = wordAt(tp.at[0], tp.at[1]) - .1;
+      // a dica sai antes de uma pausa nesta cena (para não ficar atrás da pergunta)
+      const cp = D.cps.find((c) => c.showAt > a && c.showAt < b.next);
+      const k = out(prog(t, a, a + .4)) * (cp ? 1 - prog(t, cp.showAt - .4, cp.showAt) : 1);
       e.style.opacity = k; e.style.transform = `translateX(-50%) translateY(${(1 - k) * 14}px)`;
     });
   };

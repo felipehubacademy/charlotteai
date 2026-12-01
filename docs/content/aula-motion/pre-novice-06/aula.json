@@ -1,0 +1,273 @@
+{
+  "id": "pre-novice-06",
+  "level": "Pré-Novice",
+  "module": "M01",
+  "unit": "PN06",
+  "title": "Números e telefone",
+  "subtitle": "Primeiros passos · Aula 6",
+  "source": "docs/content/aula-motion/pre-novice-roteiros-pn02-pn10.md (aprovado pelo Felipe em 01/12/2026)",
+  "note": "Fonte única da aula. Texto entre chaves {assim} é inglês destacado na tela; a voz lê sem as chaves. Falas em inglês trazem a tradução em pt. Público: quem nunca estudou inglês. Esta aula CONTA como atividade da unidade.",
+  "readerNote": "This lesson is for absolute beginners: read every English word slowly and very clearly, with a short pause before and after it. Keep the Portuguese parts warm and unhurried.",
+  "speakers": {
+    "charlotte": {
+      "name": "Charlotte",
+      "engine": "charlotte-voice",
+      "voice": "coral"
+    },
+    "astro": {
+      "name": "Astro do basquete",
+      "engine": "character-voice",
+      "voice": "eYL3phk0UMwkYIIT2vP7",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.6,
+        "style": 0.5,
+        "use_speaker_boost": true
+      }
+    }
+  },
+  "keys": [
+    {
+      "id": "zero",
+      "en": "zero / oh",
+      "pt": "zero"
+    },
+    {
+      "id": "one",
+      "en": "one",
+      "pt": "um"
+    },
+    {
+      "id": "two",
+      "en": "two",
+      "pt": "dois"
+    },
+    {
+      "id": "three",
+      "en": "three",
+      "pt": "três"
+    },
+    {
+      "id": "four",
+      "en": "four",
+      "pt": "quatro"
+    },
+    {
+      "id": "five",
+      "en": "five",
+      "pt": "cinco"
+    },
+    {
+      "id": "six",
+      "en": "six",
+      "pt": "seis"
+    },
+    {
+      "id": "seven",
+      "en": "seven",
+      "pt": "sete"
+    },
+    {
+      "id": "eight",
+      "en": "eight",
+      "pt": "oito"
+    },
+    {
+      "id": "nine",
+      "en": "nine",
+      "pt": "nove"
+    },
+    {
+      "id": "ten",
+      "en": "ten",
+      "pt": "dez"
+    },
+    {
+      "id": "whats-your-phone-number",
+      "en": "what's your phone number?",
+      "pt": "qual é o seu telefone?"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "speaker": "charlotte",
+      "text": "Oi! Hoje você aprende os números de zero a dez, e como dizer um telefone. Primeiro, uma revisão.",
+      "toCamera": true
+    },
+    {
+      "id": "l02",
+      "speaker": "charlotte",
+      "text": "Como se pergunta \"tudo bem?\" em inglês?",
+      "checkpoint": "cp1",
+      "toCamera": true
+    },
+    {
+      "id": "l03",
+      "speaker": "charlotte",
+      "text": "Vamos contar! {Zero}, {one}, {two}, {three}, {four}, {five}."
+    },
+    {
+      "id": "l04",
+      "speaker": "charlotte",
+      "text": "Em {three} e {four}, o r não é o r de \"rato\": a língua não encosta em nada. {Three}. {Four}."
+    },
+    {
+      "id": "l05",
+      "speaker": "charlotte",
+      "text": "Sua vez! Escute: four. Que número eu disse?",
+      "checkpoint": "cp2"
+    },
+    {
+      "id": "l06",
+      "speaker": "charlotte",
+      "text": "Agora: {six}, {seven}, {eight}, {nine}, {ten}."
+    },
+    {
+      "id": "l07",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "What's your phone number?",
+      "pt": "Qual é o seu telefone?"
+    },
+    {
+      "id": "l08",
+      "speaker": "astro",
+      "lang": "en",
+      "text": "It's five, five, five... two, oh, eight, one.",
+      "pt": "É 5, 5, 5... 2, 0, 8, 1."
+    },
+    {
+      "id": "l09",
+      "speaker": "charlotte",
+      "text": "Telefone se diz número por número. E o zero, no telefone, muitas vezes vira {oh}, como a letra o."
+    },
+    {
+      "id": "l10",
+      "speaker": "charlotte",
+      "text": "Sua vez! Escute o final do número do Astro."
+    },
+    {
+      "id": "l11",
+      "speaker": "astro",
+      "lang": "en",
+      "text": "Two, oh, eight, one.",
+      "pt": "2, 0, 8, 1.",
+      "checkpoint": "cp3"
+    },
+    {
+      "id": "l12",
+      "speaker": "charlotte",
+      "text": "Agora é você quem pergunta. Pergunte o telefone do Astro!",
+      "checkpoint": "cp4"
+    },
+    {
+      "id": "l13",
+      "speaker": "charlotte",
+      "text": "Hoje você aprendeu: {zero}, {one}, {two}, {three}, {four}, {five}, {six}, {seven}, {eight}, {nine}, {ten} e {what's your phone number?} Agora vamos praticar!",
+      "toCamera": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "mode": "tap",
+      "question": "Como se pergunta \"tudo bem?\"?",
+      "options": [
+        "How are you?",
+        "Thank you!",
+        "Excuse me!"
+      ],
+      "answer": "How are you?",
+      "speak": [
+        "how are you"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f1ok",
+          "text": "Isso! {How are you?}"
+        },
+        "no": {
+          "id": "f1no",
+          "text": "Quase! Tudo bem é: {How are you?}"
+        }
+      }
+    },
+    {
+      "id": "cp2",
+      "mode": "tap",
+      "question": "Que número a Charlotte disse?",
+      "options": [
+        "4",
+        "2",
+        "5"
+      ],
+      "answer": "4",
+      "speak": [
+        "four"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f2ok",
+          "text": "Isso! {Four}, quatro."
+        },
+        "no": {
+          "id": "f2no",
+          "text": "Quase! Foi {four}: quatro."
+        }
+      }
+    },
+    {
+      "id": "cp3",
+      "mode": "tap",
+      "question": "Qual foi o final do número do Astro?",
+      "options": [
+        "2-0-8-1",
+        "2-8-0-1",
+        "3-0-8-1"
+      ],
+      "answer": "2-0-8-1",
+      "speak": [
+        "two oh eight one",
+        "two zero eight one"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f3ok",
+          "text": "Isso! {Two, oh, eight, one}."
+        },
+        "no": {
+          "id": "f3no",
+          "text": "Quase! Foi {two, oh, eight, one}: 2, 0, 8, 1."
+        }
+      }
+    },
+    {
+      "id": "cp4",
+      "mode": "speak",
+      "question": "Pergunte o telefone do Astro. Toque no microfone e fale.",
+      "options": [
+        "What's your phone number?",
+        "How are you?",
+        "Nice to meet you!"
+      ],
+      "answer": "What's your phone number?",
+      "speak": [
+        "phone number",
+        "your number",
+        "what's your number"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f4ok",
+          "text": "Isso! {What's your phone number?}"
+        },
+        "no": {
+          "id": "f4no",
+          "text": "Quase! Para pedir o telefone: {What's your phone number?}"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "l01": {
+    "hash": "c262f4ded752",
+    "speaker": "charlotte",
+    "text": "Oi! Hoje você aprende a soletrar. Algumas letras vão te enganar! Antes, uma revisão.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00338,
+    "at": "2026-12-01T14:07:33.512Z"
+  },
+  "l02": {
+    "hash": "395ddfd2b325",
+    "speaker": "charlotte",
+    "text": "Como se pergunta \"de onde você é?\"?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00183,
+    "at": "2026-12-01T14:07:35.213Z"
+  },
+  "l03": {
+    "hash": "9cd1c30ba8c2",
+    "speaker": "charlotte",
+    "text": "What's your name?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini",
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00316,
+    "at": "2026-12-01T14:07:37.710Z"
+  },
+  "l04": {
+    "hash": "c033332309c6",
+    "speaker": "igor",
+    "text": "Igor.",
+    "model": "eleven_multilingual_v2",
+    "calls": [
+      "eleven_multilingual_v2"
+    ],
+    "credits": 5,
+    "usd": 0.0004,
+    "at": "2026-12-01T14:07:38.257Z"
+  },
+  "l05": {
+    "hash": "545248335da7",
+    "speaker": "charlotte",
+    "text": "How do you spell it?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini",
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00442,
+    "at": "2026-12-01T14:07:41.263Z"
+  },
+  "l06": {
+    "hash": "47b6fe69c1cd",
+    "speaker": "igor",
+    "text": "I, G, O, R.",
+    "model": "eleven_multilingual_v2",
+    "calls": [
+      "eleven_multilingual_v2"
+    ],
+    "credits": 11,
+    "usd": 0.00088,
+    "at": "2026-12-01T14:07:41.756Z"
+  },
+  "l07": {
+    "hash": "214cba70b453",
+    "speaker": "charlotte",
+    "text": "How do you spell it? é \"como se escreve?\". Atenção às letras: A é \"ei\". E é \"i\". I é \"ai\". Igor começa com I.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00489,
+    "at": "2026-12-01T14:07:44.472Z"
+  },
+  "l08": {
+    "hash": "b7f8f03fcdbe",
+    "speaker": "charlotte",
+    "text": "Sua vez! Escute a letra: E. Que letra é?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00229,
+    "at": "2026-12-01T14:07:45.837Z"
+  },
+  "l09": {
+    "hash": "59b3b7d86989",
+    "speaker": "charlotte",
+    "text": "Mais letras: G é \"dji\": a segunda letra de Igor. J é \"djei\". H é \"eitch\". R é \"ar\". E ainda: W é \"dâbliu\", e Y é \"uai\".",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00604,
+    "at": "2026-12-01T14:07:48.485Z"
+  },
+  "l10": {
+    "hash": "c1880ef4ee02",
+    "speaker": "charlotte",
+    "text": "Sua vez de novo! Escute: G. Que letra é?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00245,
+    "at": "2026-12-01T14:07:50.286Z"
+  },
+  "l11": {
+    "hash": "670381c113f1",
+    "speaker": "charlotte",
+    "text": "Agora você ouviu um nome e não sabe escrever. Pergunte como se escreve!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00254,
+    "at": "2026-12-01T14:07:52.163Z"
+  },
+  "l12": {
+    "hash": "aa76944e0e31",
+    "speaker": "charlotte",
+    "text": "Hoje você aprendeu: how do you spell it?, e as letras A, E, I, G, J, H, R, W e Y. No exercício, você vai soletrar o seu nome!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00583,
+    "at": "2026-12-01T14:07:54.837Z"
+  },
+  "f1ok": {
+    "hash": "e2cbe922648c",
+    "speaker": "charlotte",
+    "text": "Isso! Where are you from?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00167,
+    "at": "2026-12-01T14:07:56.005Z"
+  },
+  "f1no": {
+    "hash": "7d5016c29210",
+    "speaker": "charlotte",
+    "text": "Quase! É: Where are you from?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00163,
+    "at": "2026-12-01T14:07:57.536Z"
+  },
+  "f2ok": {
+    "hash": "4bd97ea8dcf0",
+    "speaker": "charlotte",
+    "text": "Isso! E soa \"i\".",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00155,
+    "at": "2026-12-01T14:07:58.772Z"
+  },
+  "f2no": {
+    "hash": "af367eba7d00",
+    "speaker": "charlotte",
+    "text": "Quase! Foi o E, que soa \"i\".",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00201,
+    "at": "2026-12-01T14:08:00.404Z"
+  },
+  "f3ok": {
+    "hash": "0fdbaf4fa805",
+    "speaker": "charlotte",
+    "text": "Isso! G soa \"dji\".",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini",
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00524,
+    "at": "2026-12-01T14:08:03.865Z"
+  },
+  "f3no": {
+    "hash": "839955e545d1",
+    "speaker": "charlotte",
+    "text": "Quase! Foi o G, que soa \"dji\".",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00205,
+    "at": "2026-12-01T14:08:05.391Z"
+  },
+  "f4ok": {
+    "hash": "2dd8ff480ca7",
+    "speaker": "charlotte",
+    "text": "Isso! How do you spell it?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00189,
+    "at": "2026-12-01T14:08:07.518Z"
+  },
+  "f4no": {
+    "hash": "fc9c08acc6b7",
+    "speaker": "charlotte",
+    "text": "Quase! Para perguntar: How do you spell it?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00211,
+    "at": "2026-12-01T14:08:09.081Z"
+  }
+}

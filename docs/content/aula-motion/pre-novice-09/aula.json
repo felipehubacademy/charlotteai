@@ -1,0 +1,270 @@
+{
+  "id": "pre-novice-09",
+  "level": "Pré-Novice",
+  "module": "M01",
+  "unit": "PN09",
+  "title": "Família e coisas",
+  "subtitle": "Primeiros passos · Aula 9",
+  "source": "docs/content/aula-motion/pre-novice-roteiros-pn02-pn10.md (aprovado pelo Felipe em 01/12/2026)",
+  "note": "Fonte única da aula. Texto entre chaves {assim} é inglês destacado na tela; a voz lê sem as chaves. Falas em inglês trazem a tradução em pt. Público: quem nunca estudou inglês. Esta aula CONTA como atividade da unidade.",
+  "readerNote": "This lesson is for absolute beginners: read every English word slowly and very clearly, with a short pause before and after it. Keep the Portuguese parts warm and unhurried.",
+  "speakers": {
+    "charlotte": {
+      "name": "Charlotte",
+      "engine": "charlotte-voice",
+      "voice": "coral"
+    },
+    "jalim": {
+      "name": "Jalim Rabei",
+      "engine": "character-voice",
+      "voice": "6LB3yNMM76tjDxvqOchq",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.4,
+        "use_speaker_boost": true
+      }
+    }
+  },
+  "keys": [
+    {
+      "id": "mom",
+      "en": "mom",
+      "pt": "mãe"
+    },
+    {
+      "id": "dad",
+      "en": "dad",
+      "pt": "pai"
+    },
+    {
+      "id": "brother",
+      "en": "brother",
+      "pt": "irmão"
+    },
+    {
+      "id": "sister",
+      "en": "sister",
+      "pt": "irmã"
+    },
+    {
+      "id": "friend",
+      "en": "friend",
+      "pt": "amigo, amiga"
+    },
+    {
+      "id": "this-is-my...",
+      "en": "this is my...",
+      "pt": "este é meu, esta é minha"
+    },
+    {
+      "id": "whats-this",
+      "en": "what's this?",
+      "pt": "o que é isso?"
+    },
+    {
+      "id": "its-a...",
+      "en": "it's a...",
+      "pt": "é um, é uma"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "speaker": "charlotte",
+      "text": "Oi! Hoje você aprende a apresentar a sua família e a dizer o nome das coisas. Antes, uma revisão.",
+      "toCamera": true
+    },
+    {
+      "id": "l02",
+      "speaker": "charlotte",
+      "text": "Como se pergunta \"como se escreve?\"?",
+      "checkpoint": "cp1",
+      "toCamera": true
+    },
+    {
+      "id": "l03",
+      "speaker": "charlotte",
+      "text": "Família: {mom}, mãe. {Dad}, pai. {Brother}, irmão. {Sister}, irmã. E {friend}: amigo ou amiga."
+    },
+    {
+      "id": "l04",
+      "speaker": "charlotte",
+      "text": "Para apresentar alguém: {This is my mom}. {This is my friend}."
+    },
+    {
+      "id": "l05",
+      "speaker": "charlotte",
+      "text": "Sua vez! Como se diz \"irmã\"?",
+      "checkpoint": "cp2"
+    },
+    {
+      "id": "l06",
+      "speaker": "jalim",
+      "lang": "en",
+      "text": "This is my friend, Charlotte!",
+      "pt": "Esta é minha amiga, Charlotte!"
+    },
+    {
+      "id": "l07",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "What's this?",
+      "pt": "O que é isso?"
+    },
+    {
+      "id": "l08",
+      "speaker": "jalim",
+      "lang": "en",
+      "text": "It's a phone! My phone!",
+      "pt": "É um celular! Meu celular!"
+    },
+    {
+      "id": "l09",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "And this?",
+      "pt": "E isso?"
+    },
+    {
+      "id": "l10",
+      "speaker": "jalim",
+      "lang": "en",
+      "text": "It's a bag.",
+      "pt": "É uma bolsa."
+    },
+    {
+      "id": "l11",
+      "speaker": "jalim",
+      "lang": "en",
+      "text": "And... it's a key!",
+      "pt": "E... é uma chave!"
+    },
+    {
+      "id": "l12",
+      "speaker": "charlotte",
+      "text": "{What's this?} é \"o que é isso?\". Responda {It's a} e a coisa: {It's a phone}. {It's a bag}. {It's a key}. Mais de uma? {Keys}, {bags}: termina no som de z, sem \"i\" no fim."
+    },
+    {
+      "id": "l13",
+      "speaker": "charlotte",
+      "text": "Sua vez! O Jalim mostra a chave. O que ele diz?",
+      "checkpoint": "cp3"
+    },
+    {
+      "id": "l14",
+      "speaker": "charlotte",
+      "text": "Agora é você quem pergunta. Aponte para uma coisa e pergunte o que é!",
+      "checkpoint": "cp4"
+    },
+    {
+      "id": "l15",
+      "speaker": "charlotte",
+      "text": "Hoje você aprendeu: {mom}, {dad}, {brother}, {sister}, {friend}, {this is my}, {what's this?} e {it's a}. Agora vamos praticar!",
+      "toCamera": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "mode": "tap",
+      "question": "Como se pergunta \"como se escreve?\"?",
+      "options": [
+        "How do you spell it?",
+        "Where are you from?",
+        "What's your name?"
+      ],
+      "answer": "How do you spell it?",
+      "speak": [
+        "how do you spell"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f1ok",
+          "text": "Isso! {How do you spell it?}"
+        },
+        "no": {
+          "id": "f1no",
+          "text": "Quase! É: {How do you spell it?}"
+        }
+      }
+    },
+    {
+      "id": "cp2",
+      "mode": "tap",
+      "question": "Como se diz \"irmã\"?",
+      "options": [
+        "sister",
+        "brother",
+        "mom"
+      ],
+      "answer": "sister",
+      "speak": [
+        "sister"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f2ok",
+          "text": "Isso! {Sister}, irmã."
+        },
+        "no": {
+          "id": "f2no",
+          "text": "Quase! Irmã é: {sister}."
+        }
+      }
+    },
+    {
+      "id": "cp3",
+      "mode": "tap",
+      "question": "O Jalim mostra a chave. O que ele diz?",
+      "options": [
+        "It's a key!",
+        "It's a bag!",
+        "It's a phone!"
+      ],
+      "answer": "It's a key!",
+      "speak": [
+        "it's a key",
+        "a key"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f3ok",
+          "text": "Isso! {It's a key!}"
+        },
+        "no": {
+          "id": "f3no",
+          "text": "Quase! Chave é: {It's a key!}"
+        }
+      }
+    },
+    {
+      "id": "cp4",
+      "mode": "speak",
+      "question": "Pergunte o que é isso. Toque no microfone e fale.",
+      "options": [
+        "What's this?",
+        "Thank you!",
+        "How are you?"
+      ],
+      "answer": "What's this?",
+      "speak": [
+        "what's this",
+        "what is this",
+        "what's that",
+        "what is that"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f4ok",
+          "text": "Isso! {What's this?}"
+        },
+        "no": {
+          "id": "f4no",
+          "text": "Quase! Para perguntar: {What's this?}"
+        }
+      }
+    }
+  ]
+}

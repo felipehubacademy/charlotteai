@@ -1,0 +1,144 @@
+{
+  "images": {
+    "rua": {
+      "src": "novice-01/cenas/rua.jpg",
+      "heads": {
+        "charlotte": [
+          462,
+          196
+        ],
+        "igor": [
+          811,
+          158
+        ]
+      }
+    },
+    "balcao": {
+      "src": "pre-novice-08/cenas/balcao.jpg",
+      "heads": {
+        "charlotte": [
+          360,
+          260
+        ],
+        "igor": [
+          870,
+          230
+        ]
+      }
+    }
+  },
+  "beats": [
+    {
+      "type": "image",
+      "img": "rua",
+      "title": true,
+      "lines": [
+        "l01",
+        "l02"
+      ],
+      "focus": "charlotte"
+    },
+    {
+      "type": "image",
+      "img": "balcao",
+      "lines": [
+        "l03",
+        "l04",
+        "l05",
+        "l06"
+      ]
+    },
+    {
+      "type": "cards",
+      "lines": [
+        "l07"
+      ],
+      "heading": "Letras que enganam",
+      "cards": [
+        {
+          "en": "How do you spell it?",
+          "pt": "como se escreve?"
+        },
+        {
+          "en": "A",
+          "pt": "soa \"ei\"",
+          "size": 100
+        },
+        {
+          "en": "E",
+          "pt": "soa \"i\"",
+          "size": 100
+        },
+        {
+          "en": "I",
+          "pt": "soa \"ai\"",
+          "size": 100
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "img": "balcao",
+      "lines": [
+        "l08"
+      ],
+      "focus": "charlotte"
+    },
+    {
+      "type": "cards",
+      "lines": [
+        "l09"
+      ],
+      "heading": "Mais letras",
+      "cards": [
+        {
+          "en": "G",
+          "pt": "soa \"dji\"",
+          "size": 100
+        },
+        {
+          "en": "J",
+          "pt": "soa \"djei\"",
+          "size": 100
+        },
+        {
+          "en": "H",
+          "pt": "soa \"eitch\"",
+          "size": 100
+        },
+        {
+          "en": "R",
+          "pt": "soa \"ar\"",
+          "size": 100
+        },
+        {
+          "en": "W",
+          "pt": "soa \"dâbliu\"",
+          "size": 100
+        },
+        {
+          "en": "Y",
+          "pt": "soa \"uai\"",
+          "size": 100
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "img": "balcao",
+      "lines": [
+        "l10",
+        "l11"
+      ],
+      "focus": "charlotte"
+    },
+    {
+      "type": "review",
+      "line": "l12",
+      "footer": "No exercício, você vai <span>soletrar o seu nome!</span>"
+    },
+    {
+      "type": "end"
+    }
+  ]
+}

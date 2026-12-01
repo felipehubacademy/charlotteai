@@ -1,0 +1,175 @@
+{
+  "images": {
+    "rua": {
+      "src": "novice-01/cenas/rua.jpg",
+      "heads": {
+        "charlotte": [
+          462,
+          196
+        ],
+        "igor": [
+          811,
+          158
+        ]
+      }
+    },
+    "quadra": {
+      "src": "pre-novice-06/cenas/quadra.jpg",
+      "heads": {
+        "charlotte": [
+          370,
+          210
+        ],
+        "astro": [
+          850,
+          180
+        ]
+      }
+    }
+  },
+  "beats": [
+    {
+      "type": "image",
+      "img": "rua",
+      "title": true,
+      "lines": [
+        "l01",
+        "l02"
+      ],
+      "focus": "charlotte"
+    },
+    {
+      "type": "cards",
+      "lines": [
+        "l03",
+        "l04",
+        "l05"
+      ],
+      "heading": "De zero a cinco",
+      "cards": [
+        {
+          "en": "zero",
+          "pt": "0"
+        },
+        {
+          "en": "one",
+          "pt": "1"
+        },
+        {
+          "en": "two",
+          "pt": "2"
+        },
+        {
+          "en": "three",
+          "pt": "3"
+        },
+        {
+          "en": "four",
+          "pt": "4"
+        },
+        {
+          "en": "five",
+          "pt": "5"
+        }
+      ],
+      "tips": [
+        {
+          "html": "em <b>three</b> e <b>four</b>, a língua não encosta em nada",
+          "at": [
+            "l04",
+            "língua"
+          ],
+          "top": 560
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "lines": [
+        "l06"
+      ],
+      "heading": "De seis a dez",
+      "cards": [
+        {
+          "en": "six",
+          "pt": "6"
+        },
+        {
+          "en": "seven",
+          "pt": "7"
+        },
+        {
+          "en": "eight",
+          "pt": "8"
+        },
+        {
+          "en": "nine",
+          "pt": "9"
+        },
+        {
+          "en": "ten",
+          "pt": "10"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "img": "quadra",
+      "lines": [
+        "l07",
+        "l08"
+      ]
+    },
+    {
+      "type": "cards",
+      "lines": [
+        "l09"
+      ],
+      "heading": "Telefone",
+      "cards": [
+        {
+          "en": "oh",
+          "pt": "zero, no telefone"
+        }
+      ],
+      "tips": [
+        {
+          "html": "telefone se diz <b>número por número</b>",
+          "at": [
+            "l09",
+            "número"
+          ],
+          "top": 470
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "img": "quadra",
+      "lines": [
+        "l10",
+        "l11"
+      ],
+      "focus": "astro",
+      "hide": [
+        "l11"
+      ]
+    },
+    {
+      "type": "image",
+      "img": "quadra",
+      "lines": [
+        "l12"
+      ],
+      "focus": "astro"
+    },
+    {
+      "type": "review",
+      "line": "l13",
+      "footer": "Agora vamos <span>praticar!</span>"
+    },
+    {
+      "type": "end"
+    }
+  ]
+}

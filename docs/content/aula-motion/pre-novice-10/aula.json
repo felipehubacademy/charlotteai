@@ -1,0 +1,267 @@
+{
+  "id": "pre-novice-10",
+  "level": "Pré-Novice",
+  "module": "M01",
+  "unit": "PN10",
+  "title": "Comer, beber e pagar",
+  "subtitle": "Primeiros passos · Aula 10",
+  "source": "docs/content/aula-motion/pre-novice-roteiros-pn02-pn10.md (aprovado pelo Felipe em 01/12/2026)",
+  "note": "Fonte única da aula. Texto entre chaves {assim} é inglês destacado na tela; a voz lê sem as chaves. Falas em inglês trazem a tradução em pt. Público: quem nunca estudou inglês. Esta aula CONTA como atividade da unidade.",
+  "readerNote": "This lesson is for absolute beginners: read every English word slowly and very clearly, with a short pause before and after it. Keep the Portuguese parts warm and unhurried.",
+  "speakers": {
+    "charlotte": {
+      "name": "Charlotte",
+      "engine": "charlotte-voice",
+      "voice": "coral"
+    },
+    "allday": {
+      "name": "Allday Negin",
+      "engine": "character-voice",
+      "voice": "PkLQErqx4L4jdvTCurly",
+      "model": "eleven_v3",
+      "settings": {
+        "stability": 1,
+        "similarity_boost": 0.8,
+        "style": 0,
+        "use_speaker_boost": true
+      }
+    }
+  },
+  "keys": [
+    {
+      "id": "water",
+      "en": "water",
+      "pt": "água"
+    },
+    {
+      "id": "coffee",
+      "en": "coffee",
+      "pt": "café"
+    },
+    {
+      "id": "bread",
+      "en": "bread",
+      "pt": "pão"
+    },
+    {
+      "id": "can-i-have...",
+      "en": "can I have...?",
+      "pt": "pode me dar...?"
+    },
+    {
+      "id": "how-much-is-it",
+      "en": "how much is it?",
+      "pt": "quanto é?"
+    },
+    {
+      "id": "one-hundred",
+      "en": "one hundred",
+      "pt": "cem"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "speaker": "charlotte",
+      "text": "Oi! Última aula dos Primeiros passos: pedir comida e pagar. Antes, uma revisão.",
+      "toCamera": true
+    },
+    {
+      "id": "l02",
+      "speaker": "charlotte",
+      "text": "Como se diz \"irmão\"?",
+      "checkpoint": "cp1",
+      "toCamera": true
+    },
+    {
+      "id": "l03",
+      "speaker": "allday",
+      "lang": "en",
+      "text": "Can I have water, please?",
+      "pt": "Pode me dar uma água, por favor?"
+    },
+    {
+      "id": "l04",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "OK!",
+      "pt": "Claro!"
+    },
+    {
+      "id": "l05",
+      "speaker": "allday",
+      "lang": "en",
+      "text": "And bread, please.",
+      "pt": "E pão, por favor."
+    },
+    {
+      "id": "l06",
+      "speaker": "allday",
+      "lang": "en",
+      "text": "How much is it?",
+      "pt": "Quanto é?"
+    },
+    {
+      "id": "l07",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "It's thirteen.",
+      "pt": "São treze."
+    },
+    {
+      "id": "l08",
+      "speaker": "allday",
+      "lang": "en",
+      "text": "Thirteen? Or thirty?",
+      "pt": "Treze? Ou trinta?"
+    },
+    {
+      "id": "l09",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "Thirteen!",
+      "pt": "Treze!"
+    },
+    {
+      "id": "l10",
+      "speaker": "charlotte",
+      "text": "Para pedir: {Can I have} e a coisa, e {please}: {Can I have water, please?} Para perguntar o preço: {How much is it?}"
+    },
+    {
+      "id": "l11",
+      "speaker": "charlotte",
+      "text": "Sua vez! O Allday quer um café. O que ele diz?",
+      "checkpoint": "cp2"
+    },
+    {
+      "id": "l12",
+      "speaker": "charlotte",
+      "text": "Números: {eleven}, {twelve}. Do treze ao dezenove, termina em {teen}: {thirteen}, {fourteen}, {fifteen}. As dezenas terminam em {ty}: {twenty}, {thirty}, {forty}, {fifty}. E cem é {one hundred}."
+    },
+    {
+      "id": "l13",
+      "speaker": "charlotte",
+      "text": "Em {thirteen}, a força fica no fim. Em {thirty}, no começo. {Thirteen}. {Thirty}."
+    },
+    {
+      "id": "l14",
+      "speaker": "charlotte",
+      "text": "Sua vez! Escute: {It's fifty.} Quanto é?",
+      "checkpoint": "cp3"
+    },
+    {
+      "id": "l15",
+      "speaker": "charlotte",
+      "text": "Agora é você quem pergunta. Pergunte o preço!",
+      "checkpoint": "cp4"
+    },
+    {
+      "id": "l16",
+      "speaker": "charlotte",
+      "text": "Hoje você aprendeu: {water}, {coffee}, {bread}, {can I have}, {how much is it?} e os números até {one hundred}. Você terminou os Primeiros passos! Agora você segue para o próximo nível, e muita coisa você já vai reconhecer.",
+      "toCamera": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "mode": "tap",
+      "question": "Como se diz \"irmão\"?",
+      "options": [
+        "brother",
+        "sister",
+        "dad"
+      ],
+      "answer": "brother",
+      "speak": [
+        "brother"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f1ok",
+          "text": "Isso! {Brother}, irmão."
+        },
+        "no": {
+          "id": "f1no",
+          "text": "Quase! Irmão é: {brother}."
+        }
+      }
+    },
+    {
+      "id": "cp2",
+      "mode": "tap",
+      "question": "O Allday quer um café. O que ele diz?",
+      "options": [
+        "Can I have coffee, please?",
+        "How much is it?",
+        "What's this?"
+      ],
+      "answer": "Can I have coffee, please?",
+      "speak": [
+        "can i have coffee",
+        "coffee please",
+        "can i have a coffee"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f2ok",
+          "text": "Isso! {Can I have coffee, please?}"
+        },
+        "no": {
+          "id": "f2no",
+          "text": "Quase! Para pedir: {Can I have coffee, please?}"
+        }
+      }
+    },
+    {
+      "id": "cp3",
+      "mode": "tap",
+      "question": "Quanto é?",
+      "options": [
+        "50",
+        "15",
+        "5"
+      ],
+      "answer": "50",
+      "speak": [
+        "fifty"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f3ok",
+          "text": "Isso! {Fifty}, cinquenta."
+        },
+        "no": {
+          "id": "f3no",
+          "text": "Quase! {Fifty} é cinquenta. Quinze é {fifteen}."
+        }
+      }
+    },
+    {
+      "id": "cp4",
+      "mode": "speak",
+      "question": "Pergunte o preço. Toque no microfone e fale.",
+      "options": [
+        "How much is it?",
+        "Can I have water?",
+        "Thank you!"
+      ],
+      "answer": "How much is it?",
+      "speak": [
+        "how much",
+        "how much is it",
+        "how much is this"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f4ok",
+          "text": "Isso! {How much is it?}"
+        },
+        "no": {
+          "id": "f4no",
+          "text": "Quase! Para perguntar o preço: {How much is it?}"
+        }
+      }
+    }
+  ]
+}

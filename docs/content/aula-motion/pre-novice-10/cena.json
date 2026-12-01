@@ -1,0 +1,179 @@
+{
+  "images": {
+    "rua": {
+      "src": "novice-01/cenas/rua.jpg",
+      "heads": {
+        "charlotte": [
+          462,
+          196
+        ],
+        "igor": [
+          811,
+          158
+        ]
+      }
+    },
+    "lanchonete": {
+      "src": "pre-novice-10/cenas/lanchonete.jpg",
+      "heads": {
+        "charlotte": [
+          400,
+          260
+        ],
+        "allday": [
+          930,
+          140
+        ]
+      }
+    }
+  },
+  "beats": [
+    {
+      "type": "image",
+      "img": "rua",
+      "title": true,
+      "lines": [
+        "l01",
+        "l02"
+      ],
+      "focus": "charlotte"
+    },
+    {
+      "type": "image",
+      "img": "lanchonete",
+      "lines": [
+        "l03",
+        "l04",
+        "l05",
+        "l06",
+        "l07",
+        "l08",
+        "l09"
+      ]
+    },
+    {
+      "type": "cards",
+      "lines": [
+        "l10"
+      ],
+      "heading": "Pedir e pagar",
+      "cards": [
+        {
+          "en": "Can I have...?",
+          "pt": "pode me dar...?",
+          "alias": [
+            "Can I have",
+            "Can I have water, please?"
+          ]
+        },
+        {
+          "en": "please",
+          "pt": "por favor"
+        },
+        {
+          "en": "How much is it?",
+          "pt": "quanto é?"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "img": "lanchonete",
+      "lines": [
+        "l11"
+      ],
+      "focus": "allday"
+    },
+    {
+      "type": "cards",
+      "lines": [
+        "l12"
+      ],
+      "heading": "Números",
+      "cards": [
+        {
+          "en": "eleven",
+          "pt": "11"
+        },
+        {
+          "en": "twelve",
+          "pt": "12"
+        },
+        {
+          "en": "thirteen",
+          "pt": "13"
+        },
+        {
+          "en": "fourteen",
+          "pt": "14"
+        },
+        {
+          "en": "fifteen",
+          "pt": "15"
+        },
+        {
+          "en": "twenty",
+          "pt": "20"
+        },
+        {
+          "en": "thirty",
+          "pt": "30"
+        },
+        {
+          "en": "forty",
+          "pt": "40"
+        },
+        {
+          "en": "fifty",
+          "pt": "50"
+        },
+        {
+          "en": "one hundred",
+          "pt": "100"
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "lines": [
+        "l13"
+      ],
+      "heading": "Onde fica a força",
+      "cards": [
+        {
+          "en": "thir-TEEN",
+          "pt": "13",
+          "alias": [
+            "thirteen"
+          ]
+        },
+        {
+          "en": "THIR-ty",
+          "pt": "30",
+          "alias": [
+            "thirty"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "img": "lanchonete",
+      "lines": [
+        "l14",
+        "l15"
+      ],
+      "focus": "charlotte"
+    },
+    {
+      "type": "review",
+      "line": "l16",
+      "footer": "Agora, o <span>próximo nível!</span>"
+    },
+    {
+      "type": "end",
+      "t": "Você terminou!",
+      "s": "Pratique as palavras da aula e siga para o próximo nível."
+    }
+  ]
+}

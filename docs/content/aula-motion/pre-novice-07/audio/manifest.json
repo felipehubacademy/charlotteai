@@ -1,0 +1,254 @@
+{
+  "l01": {
+    "hash": "d16b97dcc227",
+    "speaker": "charlotte",
+    "text": "Oi! Hoje você aprende a dizer de onde você é. Antes, uma revisão.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00256,
+    "at": "2026-12-01T14:06:58.009Z"
+  },
+  "l02": {
+    "hash": "364056576392",
+    "speaker": "charlotte",
+    "text": "Escute: seven. Que número é?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00185,
+    "at": "2026-12-01T14:11:48.296Z"
+  },
+  "l03": {
+    "hash": "4668ef8ec00f",
+    "speaker": "charlotte",
+    "text": "Where are you from?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00185,
+    "at": "2026-12-01T14:07:00.691Z"
+  },
+  "l04": {
+    "hash": "03f44cfe8d30",
+    "speaker": "cariri",
+    "text": "I'm from Brazil!",
+    "model": "eleven_multilingual_v2",
+    "calls": [
+      "eleven_multilingual_v2"
+    ],
+    "credits": 16,
+    "usd": 0.00128,
+    "at": "2026-12-01T14:07:01.322Z"
+  },
+  "l05": {
+    "hash": "3ab19731c165",
+    "speaker": "charlotte",
+    "text": "Nice!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00099,
+    "at": "2026-12-01T14:07:02.617Z"
+  },
+  "l06": {
+    "hash": "a0dc4b1d7747",
+    "speaker": "cariri",
+    "text": "I live in Juazeiro.",
+    "model": "eleven_multilingual_v2",
+    "calls": [
+      "eleven_multilingual_v2"
+    ],
+    "credits": 19,
+    "usd": 0.00152,
+    "at": "2026-12-01T14:07:03.097Z"
+  },
+  "l07": {
+    "hash": "b56b96f9b4c6",
+    "speaker": "charlotte",
+    "text": "Where are you from? é \"de onde você é?\". Responda I'm from e o país: I'm from Brazil. Para a cidade: I live in e o nome.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00467,
+    "at": "2026-12-01T14:07:05.282Z"
+  },
+  "l08": {
+    "hash": "3fa9bef25203",
+    "speaker": "charlotte",
+    "text": "Em inglês, Brazil é com z, e a força fica no fim: Brazil. Outros países: Portugal, the USA, Canada.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00448,
+    "at": "2026-12-01T14:07:07.677Z"
+  },
+  "l09": {
+    "hash": "7426bd767e49",
+    "speaker": "charlotte",
+    "text": "Cuidado com dois sons. Live, curtinho, é \"morar\". Leave, mais longo, é \"ir embora\".",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00376,
+    "at": "2026-12-01T14:07:09.961Z"
+  },
+  "l10": {
+    "hash": "07ad08a0d626",
+    "speaker": "charlotte",
+    "text": "Sua vez! Escute: I live in Brazil. Morar ou ir embora?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00278,
+    "at": "2026-12-01T14:07:12.206Z"
+  },
+  "l11": {
+    "hash": "ea17e5b9f652",
+    "speaker": "charlotte",
+    "text": "Agora eu pergunto para você: Where are you from?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00205,
+    "at": "2026-12-01T14:07:13.770Z"
+  },
+  "l12": {
+    "hash": "cdfe9b5ac880",
+    "speaker": "charlotte",
+    "text": "Agora é você quem pergunta. Pergunte ao Cariri de onde ele é!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00256,
+    "at": "2026-12-01T14:07:15.309Z"
+  },
+  "l13": {
+    "hash": "9e9d02a24a7f",
+    "speaker": "charlotte",
+    "text": "Hoje você aprendeu: where are you from?, I'm from Brazil, I live in, e os países Brazil, Portugal, the USA e Canada. Agora vamos praticar!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00517,
+    "at": "2026-12-01T14:07:17.630Z"
+  },
+  "f1ok": {
+    "hash": "b423372e90a7",
+    "speaker": "charlotte",
+    "text": "Isso! Seven, sete.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00159,
+    "at": "2026-12-01T14:07:19.231Z"
+  },
+  "f1no": {
+    "hash": "736eac7729e6",
+    "speaker": "charlotte",
+    "text": "Quase! Seven é sete.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00173,
+    "at": "2026-12-01T14:07:20.734Z"
+  },
+  "f2ok": {
+    "hash": "3add63bc717e",
+    "speaker": "charlotte",
+    "text": "Isso! Live, curtinho: morar.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00195,
+    "at": "2026-12-01T14:07:22.077Z"
+  },
+  "f2no": {
+    "hash": "178a340e7aa1",
+    "speaker": "charlotte",
+    "text": "Quase! Foi live, curtinho: morar.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00207,
+    "at": "2026-12-01T14:07:24.165Z"
+  },
+  "f3ok": {
+    "hash": "4e43598de47d",
+    "speaker": "charlotte",
+    "text": "Que legal! Respondeu certinho.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00163,
+    "at": "2026-12-01T14:07:25.537Z"
+  },
+  "f3no": {
+    "hash": "6f6047c9ad51",
+    "speaker": "charlotte",
+    "text": "Quase! Responda assim: I'm from Brazil!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00185,
+    "at": "2026-12-01T14:07:27.164Z"
+  },
+  "f4ok": {
+    "hash": "e2cbe922648c",
+    "speaker": "charlotte",
+    "text": "Isso! Where are you from?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00167,
+    "at": "2026-12-01T14:07:28.574Z"
+  },
+  "f4no": {
+    "hash": "20f2785dfe37",
+    "speaker": "charlotte",
+    "text": "Quase! Para perguntar: Where are you from?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00187,
+    "at": "2026-12-01T14:07:31.054Z"
+  }
+}

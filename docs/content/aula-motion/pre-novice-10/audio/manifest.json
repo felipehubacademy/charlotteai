@@ -1,0 +1,290 @@
+{
+  "l01": {
+    "hash": "90b3e20c8a90",
+    "speaker": "charlotte",
+    "text": "Oi! Última aula dos Primeiros passos: pedir comida e pagar. Antes, uma revisão.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00322,
+    "at": "2026-12-01T14:09:05.343Z"
+  },
+  "l02": {
+    "hash": "a2db325976e9",
+    "speaker": "charlotte",
+    "text": "Como se diz \"irmão\"?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00121,
+    "at": "2026-12-01T14:09:06.811Z"
+  },
+  "l03": {
+    "hash": "cfc1b1222ef8",
+    "speaker": "allday",
+    "text": "Can I have water, please?",
+    "model": "eleven_v3",
+    "calls": [
+      "eleven_v3"
+    ],
+    "credits": 25,
+    "usd": 0.002,
+    "at": "2026-12-01T14:09:08.603Z"
+  },
+  "l04": {
+    "hash": "2773c6ae207f",
+    "speaker": "charlotte",
+    "text": "OK!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00075,
+    "at": "2026-12-01T14:09:10.052Z"
+  },
+  "l05": {
+    "hash": "6630f7665eb5",
+    "speaker": "allday",
+    "text": "And bread, please.",
+    "model": "eleven_v3",
+    "calls": [
+      "eleven_v3"
+    ],
+    "credits": 18,
+    "usd": 0.00144,
+    "at": "2026-12-01T14:09:11.173Z"
+  },
+  "l06": {
+    "hash": "b32dd58cd7ac",
+    "speaker": "allday",
+    "text": "How much is it?",
+    "model": "eleven_v3",
+    "calls": [
+      "eleven_v3"
+    ],
+    "credits": 15,
+    "usd": 0.0012,
+    "at": "2026-12-01T14:09:11.989Z"
+  },
+  "l07": {
+    "hash": "fabda9ff61db",
+    "speaker": "charlotte",
+    "text": "It's thirteen.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00125,
+    "at": "2026-12-01T14:09:13.299Z"
+  },
+  "l08": {
+    "hash": "9097543854da",
+    "speaker": "allday",
+    "text": "Thirteen? Or thirty?",
+    "model": "eleven_v3",
+    "calls": [
+      "eleven_v3"
+    ],
+    "credits": 20,
+    "usd": 0.0016,
+    "at": "2026-12-01T14:09:14.547Z"
+  },
+  "l09": {
+    "hash": "d068d51b9bf7",
+    "speaker": "charlotte",
+    "text": "Thirteen!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00091,
+    "at": "2026-12-01T14:09:16.083Z"
+  },
+  "l10": {
+    "hash": "c6ced5828c84",
+    "speaker": "charlotte",
+    "text": "Para pedir: Can I have e a coisa, e please: Can I have water, please? Para perguntar o preço: How much is it?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00427,
+    "at": "2026-12-01T14:09:18.261Z"
+  },
+  "l11": {
+    "hash": "2ae01f22ed1c",
+    "speaker": "charlotte",
+    "text": "Sua vez! O Allday quer um café. O que ele diz?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00266,
+    "at": "2026-12-01T14:09:20.001Z"
+  },
+  "l12": {
+    "hash": "a1c459371622",
+    "speaker": "charlotte",
+    "text": "Números: eleven, twelve. Do treze ao dezenove, termina em teen: thirteen, fourteen, fifteen. As dezenas terminam em ty: twenty, thirty, forty, fifty. E cem é one hundred.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00766,
+    "at": "2026-12-01T14:09:22.943Z"
+  },
+  "l13": {
+    "hash": "84335a1f9d77",
+    "speaker": "charlotte",
+    "text": "Em thirteen, a força fica no fim. Em thirty, no começo. Thirteen. Thirty.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00354,
+    "at": "2026-12-01T14:09:24.607Z"
+  },
+  "l14": {
+    "hash": "539465a8d3bf",
+    "speaker": "charlotte",
+    "text": "Sua vez! Escute: It's fifty. Quanto é?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00239,
+    "at": "2026-12-01T14:09:26.420Z"
+  },
+  "l15": {
+    "hash": "b4bafe4e934a",
+    "speaker": "charlotte",
+    "text": "Agora é você quem pergunta. Pergunte o preço!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00193,
+    "at": "2026-12-01T14:09:27.948Z"
+  },
+  "l16": {
+    "hash": "ec6947c619a1",
+    "speaker": "charlotte",
+    "text": "Hoje você aprendeu: water, coffee, bread, can I have, how much is it? e os números até one hundred. Você terminou os Primeiros passos! Agora você segue para o próximo nível, e muita coisa você já vai reconhecer.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00702,
+    "at": "2026-12-01T14:12:16.266Z"
+  },
+  "f1ok": {
+    "hash": "18fbf796eb0f",
+    "speaker": "charlotte",
+    "text": "Isso! Brother, irmão.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00143,
+    "at": "2026-12-01T14:09:32.127Z"
+  },
+  "f1no": {
+    "hash": "4d6c44ad9fb7",
+    "speaker": "charlotte",
+    "text": "Quase! Irmão é: brother.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00165,
+    "at": "2026-12-01T14:09:33.759Z"
+  },
+  "f2ok": {
+    "hash": "083a0f842b75",
+    "speaker": "charlotte",
+    "text": "Isso! Can I have coffee, please?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00157,
+    "at": "2026-12-01T14:09:35.059Z"
+  },
+  "f2no": {
+    "hash": "794e56f2e5c4",
+    "speaker": "charlotte",
+    "text": "Quase! Para pedir: Can I have coffee, please?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00218,
+    "at": "2026-12-01T14:09:36.508Z"
+  },
+  "f3ok": {
+    "hash": "1343ba1f4e20",
+    "speaker": "charlotte",
+    "text": "Isso! Fifty, cinquenta.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00169,
+    "at": "2026-12-01T14:09:38.824Z"
+  },
+  "f3no": {
+    "hash": "a6b2f04c8699",
+    "speaker": "charlotte",
+    "text": "Quase! Fifty é cinquenta. Quinze é fifteen.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00246,
+    "at": "2026-12-01T14:09:40.389Z"
+  },
+  "f4ok": {
+    "hash": "3625ca8a8abd",
+    "speaker": "charlotte",
+    "text": "Isso! How much is it?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00145,
+    "at": "2026-12-01T14:09:41.775Z"
+  },
+  "f4no": {
+    "hash": "07b02e58fd3c",
+    "speaker": "charlotte",
+    "text": "Quase! Para perguntar o preço: How much is it?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00214,
+    "at": "2026-12-01T14:09:43.274Z"
+  }
+}

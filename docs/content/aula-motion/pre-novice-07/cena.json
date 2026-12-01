@@ -1,0 +1,163 @@
+{
+  "images": {
+    "rua": {
+      "src": "novice-01/cenas/rua.jpg",
+      "heads": {
+        "charlotte": [
+          462,
+          196
+        ],
+        "igor": [
+          811,
+          158
+        ]
+      }
+    },
+    "praca": {
+      "src": "pre-novice-07/cenas/praca.jpg",
+      "heads": {
+        "charlotte": [
+          400,
+          250
+        ],
+        "cariri": [
+          920,
+          150
+        ]
+      }
+    }
+  },
+  "beats": [
+    {
+      "type": "image",
+      "img": "rua",
+      "title": true,
+      "lines": [
+        "l01",
+        "l02"
+      ],
+      "focus": "charlotte"
+    },
+    {
+      "type": "image",
+      "img": "praca",
+      "lines": [
+        "l03",
+        "l04",
+        "l05",
+        "l06"
+      ]
+    },
+    {
+      "type": "cards",
+      "lines": [
+        "l07"
+      ],
+      "heading": "De onde você é?",
+      "cards": [
+        {
+          "en": "Where are you from?",
+          "pt": "de onde você é?"
+        },
+        {
+          "en": "I'm from Brazil",
+          "pt": "sou do Brasil",
+          "alias": [
+            "I'm from"
+          ]
+        },
+        {
+          "en": "I live in...",
+          "pt": "eu moro em...",
+          "alias": [
+            "I live in"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "lines": [
+        "l08"
+      ],
+      "heading": "Países",
+      "cards": [
+        {
+          "en": "Brazil",
+          "pt": "Brasil"
+        },
+        {
+          "en": "Portugal",
+          "pt": "Portugal"
+        },
+        {
+          "en": "the USA",
+          "pt": "Estados Unidos"
+        },
+        {
+          "en": "Canada",
+          "pt": "Canadá"
+        }
+      ],
+      "tips": [
+        {
+          "html": "<b>Brazil</b>: com z, e a força fica no fim",
+          "at": [
+            "l08",
+            "força"
+          ],
+          "top": 560
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "lines": [
+        "l09",
+        "l10"
+      ],
+      "heading": "Escute a diferença",
+      "cards": [
+        {
+          "en": "live",
+          "pt": "morar (curtinho)"
+        },
+        {
+          "en": "leave",
+          "pt": "ir embora (mais longo)"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "img": "praca",
+      "lines": [
+        "l11"
+      ],
+      "focus": "charlotte",
+      "ask": {
+        "speaker": "charlotte",
+        "text": "Where are you from?",
+        "pt": "De onde você é?",
+        "line": "l11",
+        "from": "where"
+      }
+    },
+    {
+      "type": "image",
+      "img": "praca",
+      "lines": [
+        "l12"
+      ],
+      "focus": "cariri"
+    },
+    {
+      "type": "review",
+      "line": "l13",
+      "footer": "Agora vamos <span>praticar!</span>"
+    },
+    {
+      "type": "end"
+    }
+  ]
+}

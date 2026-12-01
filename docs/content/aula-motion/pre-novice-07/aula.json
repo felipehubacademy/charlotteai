@@ -1,0 +1,251 @@
+{
+  "id": "pre-novice-07",
+  "level": "Pré-Novice",
+  "module": "M01",
+  "unit": "PN07",
+  "title": "De onde você é?",
+  "subtitle": "Primeiros passos · Aula 7",
+  "source": "docs/content/aula-motion/pre-novice-roteiros-pn02-pn10.md (aprovado pelo Felipe em 01/12/2026)",
+  "note": "Fonte única da aula. Texto entre chaves {assim} é inglês destacado na tela; a voz lê sem as chaves. Falas em inglês trazem a tradução em pt. Público: quem nunca estudou inglês. Esta aula CONTA como atividade da unidade.",
+  "readerNote": "This lesson is for absolute beginners: read every English word slowly and very clearly, with a short pause before and after it. Keep the Portuguese parts warm and unhurried.",
+  "speakers": {
+    "charlotte": {
+      "name": "Charlotte",
+      "engine": "charlotte-voice",
+      "voice": "coral"
+    },
+    "cariri": {
+      "name": "Cariri",
+      "engine": "character-voice",
+      "voice": "1Bz4Ay7a8dEtLviNhQZu",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.4,
+        "use_speaker_boost": true
+      }
+    }
+  },
+  "keys": [
+    {
+      "id": "where-are-you-from",
+      "en": "where are you from?",
+      "pt": "de onde você é?"
+    },
+    {
+      "id": "im-from-brazil",
+      "en": "I'm from Brazil",
+      "pt": "sou do Brasil"
+    },
+    {
+      "id": "i-live-in...",
+      "en": "I live in...",
+      "pt": "eu moro em..."
+    },
+    {
+      "id": "brazil",
+      "en": "Brazil",
+      "pt": "Brasil"
+    },
+    {
+      "id": "portugal",
+      "en": "Portugal",
+      "pt": "Portugal"
+    },
+    {
+      "id": "the-usa",
+      "en": "the USA",
+      "pt": "Estados Unidos"
+    },
+    {
+      "id": "canada",
+      "en": "Canada",
+      "pt": "Canadá"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "speaker": "charlotte",
+      "text": "Oi! Hoje você aprende a dizer de onde você é. Antes, uma revisão.",
+      "toCamera": true
+    },
+    {
+      "id": "l02",
+      "speaker": "charlotte",
+      "text": "Escute: {seven}. Que número é?",
+      "checkpoint": "cp1",
+      "toCamera": true
+    },
+    {
+      "id": "l03",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "Where are you from?",
+      "pt": "De onde você é?"
+    },
+    {
+      "id": "l04",
+      "speaker": "cariri",
+      "lang": "en",
+      "text": "I'm from Brazil!",
+      "pt": "Sou do Brasil!"
+    },
+    {
+      "id": "l05",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "Nice!",
+      "pt": "Que legal!"
+    },
+    {
+      "id": "l06",
+      "speaker": "cariri",
+      "lang": "en",
+      "text": "I live in Juazeiro.",
+      "pt": "Eu moro em Juazeiro."
+    },
+    {
+      "id": "l07",
+      "speaker": "charlotte",
+      "text": "{Where are you from?} é \"de onde você é?\". Responda {I'm from} e o país: {I'm from Brazil}. Para a cidade: {I live in} e o nome."
+    },
+    {
+      "id": "l08",
+      "speaker": "charlotte",
+      "text": "Em inglês, {Brazil} é com z, e a força fica no fim: {Brazil}. Outros países: {Portugal}, {the USA}, {Canada}."
+    },
+    {
+      "id": "l09",
+      "speaker": "charlotte",
+      "text": "Cuidado com dois sons. {Live}, curtinho, é \"morar\". {Leave}, mais longo, é \"ir embora\"."
+    },
+    {
+      "id": "l10",
+      "speaker": "charlotte",
+      "text": "Sua vez! Escute: {I live in Brazil.} Morar ou ir embora?",
+      "checkpoint": "cp2"
+    },
+    {
+      "id": "l11",
+      "speaker": "charlotte",
+      "text": "Agora eu pergunto para você: {Where are you from?}",
+      "checkpoint": "cp3",
+      "toCamera": true
+    },
+    {
+      "id": "l12",
+      "speaker": "charlotte",
+      "text": "Agora é você quem pergunta. Pergunte ao Cariri de onde ele é!",
+      "checkpoint": "cp4"
+    },
+    {
+      "id": "l13",
+      "speaker": "charlotte",
+      "text": "Hoje você aprendeu: {where are you from?}, {I'm from Brazil}, {I live in}, e os países {Brazil}, {Portugal}, {the USA} e {Canada}. Agora vamos praticar!",
+      "toCamera": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "mode": "tap",
+      "question": "Que número a Charlotte disse?",
+      "options": [
+        "7",
+        "2",
+        "9"
+      ],
+      "answer": "7",
+      "speak": [
+        "seven"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f1ok",
+          "text": "Isso! {Seven}, sete."
+        },
+        "no": {
+          "id": "f1no",
+          "text": "Quase! {Seven} é sete."
+        }
+      }
+    },
+    {
+      "id": "cp2",
+      "mode": "tap",
+      "question": "A Charlotte disse \"morar\" ou \"ir embora\"?",
+      "options": [
+        "live (morar)",
+        "leave (ir embora)"
+      ],
+      "answer": "live (morar)",
+      "speak": [
+        "live"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f2ok",
+          "text": "Isso! {Live}, curtinho: morar."
+        },
+        "no": {
+          "id": "f2no",
+          "text": "Quase! Foi {live}, curtinho: morar."
+        }
+      }
+    },
+    {
+      "id": "cp3",
+      "mode": "speak",
+      "question": "A Charlotte pergunta de onde você é. Responda. Toque no microfone e fale.",
+      "options": [
+        "I'm from Brazil!",
+        "I'm tired!",
+        "Thank you!"
+      ],
+      "answer": "I'm from Brazil!",
+      "speak": [
+        "i'm from",
+        "from brazil",
+        "brazil",
+        "i am from"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f3ok",
+          "text": "Que legal! Respondeu certinho."
+        },
+        "no": {
+          "id": "f3no",
+          "text": "Quase! Responda assim: {I'm from Brazil!}"
+        }
+      }
+    },
+    {
+      "id": "cp4",
+      "mode": "speak",
+      "question": "Pergunte ao Cariri de onde ele é. Toque no microfone e fale.",
+      "options": [
+        "Where are you from?",
+        "What's your name?",
+        "How are you?"
+      ],
+      "answer": "Where are you from?",
+      "speak": [
+        "where are you from",
+        "where you from"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f4ok",
+          "text": "Isso! {Where are you from?}"
+        },
+        "no": {
+          "id": "f4no",
+          "text": "Quase! Para perguntar: {Where are you from?}"
+        }
+      }
+    }
+  ]
+}

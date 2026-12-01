@@ -1,0 +1,152 @@
+{
+  "images": {
+    "rua": {
+      "src": "novice-01/cenas/rua.jpg",
+      "heads": {
+        "charlotte": [
+          462,
+          196
+        ],
+        "igor": [
+          811,
+          158
+        ]
+      }
+    },
+    "selfie": {
+      "src": "pre-novice-09/cenas/selfie.jpg",
+      "heads": {
+        "charlotte": [
+          370,
+          250
+        ],
+        "jalim": [
+          780,
+          170
+        ]
+      }
+    }
+  },
+  "beats": [
+    {
+      "type": "image",
+      "img": "rua",
+      "title": true,
+      "lines": [
+        "l01",
+        "l02"
+      ],
+      "focus": "charlotte"
+    },
+    {
+      "type": "cards",
+      "lines": [
+        "l03",
+        "l04"
+      ],
+      "heading": "Família",
+      "cards": [
+        {
+          "en": "mom",
+          "pt": "mãe"
+        },
+        {
+          "en": "dad",
+          "pt": "pai"
+        },
+        {
+          "en": "brother",
+          "pt": "irmão"
+        },
+        {
+          "en": "sister",
+          "pt": "irmã"
+        },
+        {
+          "en": "friend",
+          "pt": "amigo, amiga"
+        },
+        {
+          "en": "This is my...",
+          "pt": "este é meu, esta é minha",
+          "alias": [
+            "This is my mom",
+            "This is my friend"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "img": "selfie",
+      "lines": [
+        "l05"
+      ],
+      "focus": "charlotte"
+    },
+    {
+      "type": "image",
+      "img": "selfie",
+      "lines": [
+        "l06",
+        "l07",
+        "l08",
+        "l09",
+        "l10",
+        "l11"
+      ]
+    },
+    {
+      "type": "cards",
+      "lines": [
+        "l12"
+      ],
+      "heading": "O que é isso?",
+      "cards": [
+        {
+          "en": "What's this?",
+          "pt": "o que é isso?"
+        },
+        {
+          "en": "It's a phone",
+          "pt": "é um celular"
+        },
+        {
+          "en": "It's a bag",
+          "pt": "é uma bolsa"
+        },
+        {
+          "en": "It's a key",
+          "pt": "é uma chave"
+        }
+      ],
+      "tips": [
+        {
+          "html": "<b>keys</b>, <b>bags</b>: som de z no fim, <s>béguis</s>",
+          "at": [
+            "l12",
+            "mais"
+          ],
+          "top": 580
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "img": "selfie",
+      "lines": [
+        "l13",
+        "l14"
+      ],
+      "focus": "jalim"
+    },
+    {
+      "type": "review",
+      "line": "l15",
+      "footer": "Agora vamos <span>praticar!</span>"
+    },
+    {
+      "type": "end"
+    }
+  ]
+}
