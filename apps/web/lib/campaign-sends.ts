@@ -148,6 +148,17 @@ async function finishStep(r: CampaignSend, out: Record<string, any>, result: Rec
     await notifyAdmins({ title: 'Erro no envio da campanha', body: `${r.label}: ${String(out.error ?? out.logError ?? out.httpStatus)}. Parei para não mandar em dobro.`, url: '/admin/notifications', tag: `camp_err_${r.id}`, category: 'pushes' }).catch(() => 0);
     return;
   }
+  // Push que falhou no pedido ao serviço (request_failed): uma nova tentativa só para esses (retryFailedPush reserva
+  // cada falha uma vez e pula quem já recebeu). O que continuar falhando vira aviso para a gestão; nada é reenviado a mais.
+  const push = out.push as { sent?: number; errors?: number; targeted?: number; errorCodes?: Record<string, number> } | undefined;
+  if (push?.errorCodes?.request_failed) {
+    const retry = await callAdmin('/api/admin/release-broadcast', { campaign: r.id, confirm: true, retryFailedPush: true });
+    result.pushRetry = retry.push ?? retry;
+    const left = Math.max(0, (push.errorCodes.request_failed ?? 0) - Number((retry.push as { sent?: number } | undefined)?.sent ?? 0));
+    if (left > 0) await notifyAdmins({ title: 'Push da campanha com falhas', body: `${r.label}: ${left} pushes não saíram depois da nova tentativa. Dá para tentar de novo pelo release-broadcast (retryFailedPush).`, url: '/admin/notifications', tag: `camp_push_${r.id}`, category: 'pushes' }).catch(() => 0);
+  } else if (push && push.targeted && !push.sent) {
+    await notifyAdmins({ title: 'Push da campanha não saiu', body: `${r.label}: nenhum push aceito (${JSON.stringify(push.errorCodes ?? {})}).`, url: '/admin/notifications', tag: `camp_push_${r.id}`, category: 'pushes' }).catch(() => 0);
+  }
   const done = !r.channels.includes('email') || (email?.remaining ?? 0) <= 0;
   await save(r.id, done ? { status: 'sent', finished_at: new Date().toISOString(), result } : { status: 'sending', result });
 }
