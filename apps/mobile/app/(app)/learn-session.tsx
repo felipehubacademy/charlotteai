@@ -1723,10 +1723,22 @@ export default function LearnSessionScreen() {
     && !profile?.start_from_zero && profile?.prenovice_group !== 'control' && prenoviceOnboardingEnabled(profile);
   const acceptRouteOffer = async () => {
     track('route_offer_accepted', { to: 'prenovice' });
+    let ok = false;
     try {
-      if (userId) await supabase.from('charlotte_users').update({ start_from_zero: true }).eq('id', userId);
-      await refreshProfile();
-    } catch { /* segue mesmo assim */ }
+      if (userId) {
+        const { error } = await supabase.from('charlotte_users').update({ start_from_zero: true }).eq('id', userId);
+        ok = !error;
+      }
+      if (ok) await refreshProfile();
+    } catch { ok = false; }
+    // Sem gravar, a trilha não mostraria os Primeiros passos: fica aqui e deixa tentar de novo.
+    if (!ok) {
+      appAlert(
+        systemIsPt ? 'Não foi possível salvar' : "Couldn't save",
+        systemIsPt ? 'Confira a internet e toque de novo em "Começar pelos Primeiros passos".' : 'Check your connection and tap "Start with First Steps" again.',
+      );
+      return;
+    }
     router.replace({ pathname: '/(app)/aula', params: { id: 'pre-novice-01' } } as any);
   };
   useEffect(() => { if (routeOffer) track('route_offer_shown', { to: 'prenovice' }); }, [routeOffer]); // eslint-disable-line react-hooks/exhaustive-deps
