@@ -54,7 +54,12 @@ export function StreakProvider({ children }: { children: React.ReactNode }) {
       // Sem esperar: quem chamou recebe a sequência na hora.
       const lvl = profile?.charlotte_level;
       (userId && lvl ? currentTopicTitle(userId, lvl as never).catch(() => null) : Promise.resolve(null))
-        .then(topic => syncStreakWidget(s, topic));
+        .then(async topic => {
+          // Saiu da conta (ou trocou) enquanto buscava o tópico: não grava o widget da conta anterior.
+          const { data } = await supabase.auth.getSession().catch(() => ({ data: { session: null } }));
+          if (!userId || data.session?.user?.id !== userId) return;
+          syncStreakWidget(s, topic);
+        });
     }
     return s;
   }, [userId, profile?.charlotte_level]);
