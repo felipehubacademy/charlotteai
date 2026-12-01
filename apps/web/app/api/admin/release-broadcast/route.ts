@@ -142,7 +142,7 @@ const CAMPAIGNS = {
   ny_teaser: {
     logType: 'ny_teaser',
     pushTitle: 'Qual é a sua meta de 2027?',
-    pushBody: 'Se o inglês está na lista de novo, ele cabe em poucos minutos por dia. Amanhã a gente te conta como começar.',
+    pushBody: 'Se o inglês está na lista de novo, ele cabe em poucos minutos por dia. Toque e escolha seu plano.',
     template: (o: NyOpts) => newYearTemplate('ny_teaser', o),
   },
   ny_open: {
@@ -166,7 +166,7 @@ const CAMPAIGNS = {
   ny_newyear: {
     logType: 'ny_newyear',
     pushTitle: 'Feliz 2027! Ano novo, vida nova',
-    pushBody: 'Hoje é o melhor dia para começar a meta do inglês. Poucos minutos por dia, com a Charlotte do seu lado.',
+    pushBody: 'Hoje é o melhor dia para começar a meta do inglês: poucos minutos por dia. Toque e escolha seu plano.',
     template: (o: NyOpts) => newYearTemplate('ny_newyear', o),
   },
   ny_monday: {
