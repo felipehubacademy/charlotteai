@@ -108,16 +108,16 @@
     "at": "2026-12-01T13:48:19.431Z"
   },
   "l10": {
-    "hash": "202aa772302c",
+    "hash": "b24541a802c8",
     "speaker": "charlotte",
-    "text": "Agora escute a diferença. It, curtinho. Eat, mais longo, como num sorriso. It. Eat.",
+    "text": "Agora escute a diferença. Em is, de my name is, o i é curtinho. Em meet, de nice to meet you, o som é mais longo, como num sorriso. Is. Meet.",
     "model": "gpt-audio-mini",
     "calls": [
       "gpt-audio-mini"
     ],
     "credits": 0,
-    "usd": 0.004,
-    "at": "2026-12-01T13:48:21.709Z"
+    "usd": 0.00621,
+    "at": "2026-12-01T15:23:54.371Z"
   },
   "l11": {
     "hash": "28bb7923d408",

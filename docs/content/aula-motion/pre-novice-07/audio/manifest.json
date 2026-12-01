@@ -84,16 +84,16 @@
     "at": "2026-12-01T14:07:05.282Z"
   },
   "l08": {
-    "hash": "3fa9bef25203",
+    "hash": "4a43020c720f",
     "speaker": "charlotte",
-    "text": "Em inglês, Brazil é com z, e a força fica no fim: Brazil. Outros países: Portugal, the USA, Canada.",
+    "text": "Em inglês, Brazil é com z, e a força fica no fim: Brazil. Se você é de outro país, troque só o nome: I'm from Portugal. I'm from the USA. I'm from Canada.",
     "model": "gpt-audio-mini",
     "calls": [
       "gpt-audio-mini"
     ],
     "credits": 0,
-    "usd": 0.00448,
-    "at": "2026-12-01T14:07:07.677Z"
+    "usd": 0.00619,
+    "at": "2026-12-01T15:25:01.238Z"
   },
   "l09": {
     "hash": "7426bd767e49",

@@ -7,7 +7,7 @@
   "subtitle": "Primeiros passos · Aula 8",
   "source": "docs/content/aula-motion/pre-novice-roteiros-pn02-pn10.md (aprovado pelo Felipe em 01/12/2026)",
   "note": "Fonte única da aula. Texto entre chaves {assim} é inglês destacado na tela; a voz lê sem as chaves. Falas em inglês trazem a tradução em pt. Público: quem nunca estudou inglês. Esta aula CONTA como atividade da unidade.",
-  "readerNote": "This lesson is for absolute beginners: read every English word slowly and very clearly, with a short pause before and after it. Keep the Portuguese parts warm and unhurried. Every single capital letter in curly braces or in a list (A, E, I, G, J, H, R, W, Y, O) is an ENGLISH letter name: A = 'ay', E = 'ee', I = 'eye', G = 'jee', J = 'jay', H = 'aitch', R = 'ar', W = 'double-u', Y = 'why', O = 'oh'. Never read them as Portuguese letters.",
+  "readerNote": "This lesson is for absolute beginners: read every English word slowly and very clearly, with a short pause before and after it. Keep the Portuguese parts warm and unhurried. Every single capital letter in curly braces or in a list (A, E, I, G, J, H, R, W, Y, O) is an ENGLISH letter name: A = 'ay', E = 'ee', I = 'eye', G = 'jee', J = 'jay', H = 'aitch', R = 'ar', W = 'double-u', Y = 'why', O = 'oh', C = 'see', L = 'el', T = 'tee'. Never read them as Portuguese letters.",
   "speakers": {
     "charlotte": {
       "name": "Charlotte",
@@ -116,9 +116,16 @@
       "pt": "I, G, O, R."
     },
     {
+      "id": "l06b",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "And my name is Charlotte: C, H, A, R, L, O, T, T, E.",
+      "pt": "E o meu nome é Charlotte: C, H, A, R, L, O, T, T, E."
+    },
+    {
       "id": "l07",
       "speaker": "charlotte",
-      "text": "{How do you spell it?} é \"como se escreve?\". Atenção às letras: {A} é \"ei\". {E} é \"i\". {I} é \"ai\". Igor começa com {I}."
+      "text": "{How do you spell it?} é \"como se escreve?\". Repare nas letras dos nossos nomes: {A} é \"ei\". {E} é \"i\". {I} é \"ai\": Igor começa com {I}."
     },
     {
       "id": "l08",
@@ -129,7 +136,7 @@
     {
       "id": "l09",
       "speaker": "charlotte",
-      "text": "Mais letras: {G} é \"dji\": a segunda letra de Igor. {J} é \"djei\". {H} é \"eitch\". {R} é \"ar\". E ainda: {W} é \"dâbliu\", e {Y} é \"uai\"."
+      "text": "Mais letras: {G} é \"dji\", a segunda letra de Igor. {H} é \"eitch\" e {R} é \"ar\", as duas estão em Charlotte. {J} é \"djei\", como em Juliana. {W} é \"dâbliu\", como em Wesley. E {Y} é \"uai\", como em Yasmin."
     },
     {
       "id": "l10",

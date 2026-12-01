@@ -59,7 +59,7 @@ sorry (desculpa), excuse me (com licença).
 **Palavras:** I'm... (eu sou), my name is... (meu nome é), what's your name? (qual é o seu nome?),
 nice to meet you (prazer), and you? (e você?).
 **Imitação:** Presidente (terno, gestos solenes, sem bandeira nem brasão).
-**Som do dia (ouvir):** i curto x i longo: **it** (curtinho) x **eat** (mais longo, com sorriso).
+**Som do dia (ouvir):** i curto x i longo, com palavras da aula: **is** (de my name is, curtinho) x **meet** (de nice to meet you, mais longo).
 
 1. **Abertura.** C: "Hoje você vai aprender a dizer seu nome."
 2. **Pausa 1 · revisão (toque).** "Alguém te dá um presente. O que você diz?" **Thank you!** / Sorry! / Bye!
@@ -71,7 +71,7 @@ nice to meet you (prazer), and you? (e você?).
    pergunta: 'e você?'."
 5. **Pausa 2 (toque).** "O Presidente diz 'Nice to meet you!'. O que você responde?" **Nice to meet you!** /
    What's your name? / Excuse me!
-6. **Som do dia.** C: "Escute: **it**, curtinho. **Eat**, mais longo. **It. Eat.**" (só ouvir)
+6. **Som do dia.** C: "Em **is**, de my name is, o i é curtinho. Em **meet**, de nice to meet you, o som é mais longo. **Is. Meet.**" (só ouvir)
 7. **Pausa 3 (fala, o aluno pergunta).** "Agora pergunte o nome do Presidente." **What's your name?** /
    Nice to meet you! / Thank you! (aceita "what's your name", "what is your name", "your name")
 8. **Revisão** e cartão final: "Diga seu nome: I'm... e o seu nome!"
@@ -108,7 +108,7 @@ happy (feliz), and you? (e você?).
 de boca fechada.
 
 1. **Abertura.** C: "Hoje é a sua primeira conversa completa."
-2. **Pausa 1 · revisão (toque).** "A Charlotte falou rápido. O que você pede?" **Slowly, please!** / Bye! / Yes!
+2. **Pausa 1 · revisão (toque).** "Se a Charlotte falar rápido demais, o que você pede?" **Slowly, please!** / Bye! / Yes!
 3. **Na academia** (imagem nova: a Charlotte e o Mister Olimpia, sem marca de aparelho).
    C: "**Hi! How are you?**" I (mostrando o bíceps): "**I'm great!** **And you?**" C: "**I'm good, thanks!**"
 4. **Tipografia.** C: "**How are you?** é 'tudo bem?'. Para responder: **I'm good** ou **I'm fine**. Ótimo?
@@ -153,7 +153,7 @@ em...), alguns países: Brazil, Portugal, the USA, Canada.
 3. **Na praça** (imagem nova: a Charlotte e o Cariri numa praça do interior, sol forte).
    C: "**Where are you from?**" I: "**I'm from Brazil!**" C: "**Nice!**" I: "**I live in Juazeiro.**"
 4. **Tipografia.** C: "**Where are you from?** é 'de onde você é?'. Responda **I'm from** e o país: **I'm from
-   Brazil.** Em inglês, Brazil é com z e a força fica no fim: bra-**ZIL**. Para a cidade: **I live in** e o nome."
+   Brazil.** Em inglês, Brazil é com z e a força fica no fim: bra-**ZIL**. Para a cidade: **I live in** e o nome. De outro país? Troque só o nome: **I'm from Portugal.**"
    Bandeiras desenhadas sem texto: Brasil, Portugal, Estados Unidos, Canadá.
 5. **Pausa 2 (toque, ouvir).** C: "**I live in Brazil.**" "A Charlotte disse **live** (morar) ou **leave** (ir
    embora)?" **live** / leave
@@ -175,10 +175,11 @@ em...), alguns países: Brazil, Portugal, the USA, Canada.
    What's your name? / How are you?
 3. **No balcão** (imagem nova: o Igor pede um café; a Charlotte vai escrever o nome no copo).
    C: "**What's your name?**" I: "**Igor.**" C: "**How do you spell it?**" I: "**I... G... O... R.**"
-4. **Tipografia, 1º grupo.** C: "Atenção: **A** é 'ei'. **E** é 'i'. **I** é 'ai'. Igor começa com **I**: 'ai'."
+   C: "**And my name is Charlotte: C, H, A, R, L, O, T, T, E.**"
+4. **Tipografia, 1º grupo.** C: "Repare nas letras dos nossos nomes: **A** é 'ei'. **E** é 'i'. **I** é 'ai': Igor começa com **I**."
 5. **Pausa 2 (toque, ouvir).** C diz "**E**". "Que letra é?" **E** / I / A
-6. **Tipografia, 2º grupo.** C: "**G** é 'dji', como no nome Igor. **J** é 'djei'. **H** é 'eitch'. **R** é 'ar'."
-   E ainda, rápido: **W** é 'dâbliu', **Y** é 'uai'.
+6. **Tipografia, 2º grupo.** C: "**G** é 'dji', a segunda letra de Igor. **H** é 'eitch' e **R** é 'ar', as duas em Charlotte.
+   **J** é 'djei', como em Juliana. **W** é 'dâbliu', como em Wesley. **Y** é 'uai', como em Yasmin."
 7. **Pausa 3 (toque, ouvir).** C diz "**G**". "Que letra é?" **G** / J / H
 8. **Pausa 4 (fala, o aluno pergunta).** "Você ouviu um nome e não sabe escrever. Pergunte." **How do you spell
    it?** / Where are you from? / Thank you! (aceita "how do you spell it", "spell it please", "how do you spell")

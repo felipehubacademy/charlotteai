@@ -74,7 +74,7 @@
     {
       "id": "l02",
       "speaker": "charlotte",
-      "text": "Eu falei rápido demais. O que você me pede?",
+      "text": "Se eu falar rápido demais, o que você me pede?",
       "checkpoint": "cp1",
       "toCamera": true
     },
@@ -139,7 +139,7 @@
     {
       "id": "cp1",
       "mode": "tap",
-      "question": "A Charlotte falou rápido. O que você pede?",
+      "question": "Se a Charlotte falar rápido demais, o que você pede?",
       "options": [
         "Slowly, please!",
         "Bye!",

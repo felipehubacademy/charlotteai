@@ -12,16 +12,16 @@
     "at": "2026-12-01T13:49:20.036Z"
   },
   "l02": {
-    "hash": "08c609435f76",
+    "hash": "08070e2fb322",
     "speaker": "charlotte",
-    "text": "Eu falei rápido demais. O que você me pede?",
+    "text": "Se eu falar rápido demais, o que você me pede?",
     "model": "gpt-audio-mini",
     "calls": [
       "gpt-audio-mini"
     ],
     "credits": 0,
-    "usd": 0.00235,
-    "at": "2026-12-01T13:49:21.643Z"
+    "usd": 0.00183,
+    "at": "2026-12-01T15:24:55.697Z"
   },
   "l03": {
     "hash": "0c3344c238dd",

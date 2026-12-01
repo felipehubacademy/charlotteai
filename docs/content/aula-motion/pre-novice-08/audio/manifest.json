@@ -74,16 +74,16 @@
     "at": "2026-12-01T14:07:41.756Z"
   },
   "l07": {
-    "hash": "214cba70b453",
+    "hash": "0d97c4489d82",
     "speaker": "charlotte",
-    "text": "How do you spell it? é \"como se escreve?\". Atenção às letras: A é \"ei\". E é \"i\". I é \"ai\". Igor começa com I.",
+    "text": "How do you spell it? é \"como se escreve?\". Repare nas letras dos nossos nomes: A é \"ei\". E é \"i\". I é \"ai\": Igor começa com I.",
     "model": "gpt-audio-mini",
     "calls": [
       "gpt-audio-mini"
     ],
     "credits": 0,
-    "usd": 0.00489,
-    "at": "2026-12-01T14:07:44.472Z"
+    "usd": 0.00488,
+    "at": "2026-12-01T15:25:06.332Z"
   },
   "l08": {
     "hash": "b7f8f03fcdbe",
@@ -98,16 +98,16 @@
     "at": "2026-12-01T14:07:45.837Z"
   },
   "l09": {
-    "hash": "59b3b7d86989",
+    "hash": "921e88043a72",
     "speaker": "charlotte",
-    "text": "Mais letras: G é \"dji\": a segunda letra de Igor. J é \"djei\". H é \"eitch\". R é \"ar\". E ainda: W é \"dâbliu\", e Y é \"uai\".",
+    "text": "Mais letras: G é \"dji\", a segunda letra de Igor. H é \"eitch\" e R é \"ar\", as duas estão em Charlotte. J é \"djei\", como em Juliana. W é \"dâbliu\", como em Wesley. E Y é \"uai\", como em Yasmin.",
     "model": "gpt-audio-mini",
     "calls": [
       "gpt-audio-mini"
     ],
     "credits": 0,
-    "usd": 0.00604,
-    "at": "2026-12-01T14:07:48.485Z"
+    "usd": 0.00798,
+    "at": "2026-12-01T15:25:09.747Z"
   },
   "l10": {
     "hash": "c1880ef4ee02",
@@ -241,5 +241,17 @@
     "credits": 0,
     "usd": 0.00211,
     "at": "2026-12-01T14:08:09.081Z"
+  },
+  "l06b": {
+    "hash": "b5562393b29d",
+    "speaker": "charlotte",
+    "text": "And my name is Charlotte: C, H, A, R, L, O, T, T, E.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00363,
+    "at": "2026-12-01T15:25:03.778Z"
   }
 }

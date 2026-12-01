@@ -88,15 +88,24 @@
         },
         {
           "en": "Portugal",
-          "pt": "Portugal"
+          "pt": "Portugal",
+          "alias": [
+            "I'm from Portugal"
+          ]
         },
         {
           "en": "the USA",
-          "pt": "Estados Unidos"
+          "pt": "Estados Unidos",
+          "alias": [
+            "I'm from the USA"
+          ]
         },
         {
           "en": "Canada",
-          "pt": "Canadá"
+          "pt": "Canadá",
+          "alias": [
+            "I'm from Canada"
+          ]
         }
       ],
       "tips": [
