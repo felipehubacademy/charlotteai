@@ -138,6 +138,13 @@ export async function sendOrQueue(userId: string, op: QueuedOp): Promise<'sent' 
   return 'failed';
 }
 
+async function sameUser(id: string): Promise<boolean> {
+  try {
+    const { data } = await supabase.auth.getSession();
+    return data.session?.user?.id === id;
+  } catch { return false; }
+}
+
 /** Envia a fila em ordem. Para no primeiro erro de rede; erro do servidor descarta o item. */
 export function flushOfflineQueue(): Promise<void> {
   if (flushing) return flushing;
@@ -154,8 +161,12 @@ export function flushOfflineQueue(): Promise<void> {
       while (i < list.length) {
         const s = list[i];
         if (s.userId !== me) { i++; continue; }
+        // Saiu da conta ou trocou no meio do envio: para e guarda o resto (com outra sessão daria
+        // erro de permissão e o item seria descartado).
+        if (!(await sameUser(me))) break;
         const { error } = await exec(s.op);
         if (error && isNetworkError(error)) break;
+        if (error && !(await sameUser(me))) break;
         if (error) console.warn('[offlineQueue] descartado', s.op.table, (error as { message?: string }).message);
         list.splice(i, 1);
         await save();
