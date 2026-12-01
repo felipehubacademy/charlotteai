@@ -4,86 +4,44 @@
     {
       "name": "Charlotte PWA (Next.js dev)",
       "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "run",
-        "dev"
-      ],
+      "runtimeArgs": ["run", "dev"],
       "cwd": "/Users/felipexavier/charlotte-pwa-02-final",
       "port": 3000
     },
     {
       "name": "Charlotte Web",
       "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "run",
-        "dev"
-      ],
+      "runtimeArgs": ["run", "dev"],
       "cwd": "/Users/felipexavier/charlotteai/apps/web",
       "port": 3001
     },
     {
       "name": "Charlotte RN (Expo iOS)",
       "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "run",
-        "ios"
-      ],
+      "runtimeArgs": ["run", "ios"],
       "cwd": "/Users/felipexavier/charlotte-pwa-02-final/charlotte-rn",
       "port": 8081
     },
     {
       "name": "Charlotte RN (Expo Android)",
       "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "run",
-        "android"
-      ],
+      "runtimeArgs": ["run", "android"],
       "cwd": "/Users/felipexavier/charlotte-pwa-02-final/charlotte-rn",
       "port": 8081
     },
     {
-      "name": "Charlotte RN (Expo \u2014 QR scan)",
+      "name": "Charlotte RN (Expo — QR scan)",
       "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "run",
-        "start"
-      ],
+      "runtimeArgs": ["run", "start"],
       "cwd": "/Users/felipexavier/charlotte-pwa-02-final/charlotte-rn",
       "port": 8081
     },
     {
       "name": "Audio Spike (Expo iOS)",
       "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "run",
-        "ios"
-      ],
+      "runtimeArgs": ["run", "ios"],
       "cwd": "/Users/felipexavier/charlotte-pwa-02-final/charlotte-audio-spike",
       "port": 8082
-    },
-    {
-      "name": "Ano novo web (worktree)",
-      "runtimeExecutable": "npx",
-      "runtimeArgs": [
-        "next",
-        "dev",
-        "-p",
-        "3002"
-      ],
-      "cwd": "/Users/felipexavier/charlotteai-anonovo/apps/web",
-      "port": 3002
-    },
-    {
-      "name": "Ano novo e-mails",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": [
-        "-m",
-        "http.server",
-        "3005",
-        "-d",
-        "/private/tmp/claude-501/-Users-felipexavier-charlotteai/1ca3650e-f349-4828-9752-725488a4d619/scratchpad/ny"
-      ],
-      "port": 3005
     }
   ]
 }
