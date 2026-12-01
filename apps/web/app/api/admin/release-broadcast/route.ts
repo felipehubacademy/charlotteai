@@ -27,7 +27,7 @@ import { randomUUID } from 'crypto';
 // Email do projeto vai por Microsoft Graph (Office 365), o MESMO caminho do
 // reset de senha / signup / welcome. Template no padrao usual do projeto.
 import { sendEmail as graphSendEmail } from '@/lib/microsoft-graph-email-service';
-import { releaseUpdateTemplate, familyGrowsTemplate, appUpdateTemplate, winbackTemplate, blackFridayTeaserTemplate, blackFridayOfferTemplate, blackFridaySatTemplate, blackFridayLastTemplate, blackFridayMidnightTemplate, cyberMondayTemplate, cyberMondayMidnightTemplate } from '@/lib/email-templates';
+import { releaseUpdateTemplate, familyGrowsTemplate, appUpdateTemplate, winbackTemplate, blackFridayTeaserTemplate, blackFridayOfferTemplate, blackFridaySatTemplate, blackFridayLastTemplate, blackFridayMidnightTemplate, cyberMondayTemplate, cyberMondayMidnightTemplate, newYearTemplate } from '@/lib/email-templates';
 import { WINBACK_ANSWERS, winbackAnswerUrl } from '@/lib/winback';
 import { unsubscribeUrl } from '@/lib/unsubscribe';
 
@@ -37,6 +37,7 @@ const EXPO_PUSH_URL = 'https://exp.host/--/api/v2/push/send';
 // ("A Família Queizy está crescendo": chegada do Igorfina e do Manual do F#did@) ou { campaign: 'update' }
 // ("Atualize o Queizy": só quem está numa versão de loja antiga). Cada uma tem o
 // próprio tipo de log, então a guarda de 24h de uma não bloqueia a outra.
+type NyOpts = { name?: string | null; unsubscribeUrl?: string; userId?: string | null };
 const CAMPAIGNS = {
   release: {
     logType: 'release_update',
@@ -134,7 +135,52 @@ const CAMPAIGNS = {
     pushBody: 'Último aviso: o BLACK40 vale só até 23h59 de hoje. Depois, o Anual volta para R$ 199,99. O link está no seu e-mail.',
     template: cyberMondayMidnightTemplate,
   },
+  // "Ano novo, vida nova" (26/12/2026 a 04/01/2027): sem desconto, planos no preço normal; mesmo público da Black Friday.
+  // Sai sozinho pelo cron /api/cron/campaigns (tabela campaign_sends), só depois da aprovação no /admin.
+  // O toque no push abre a oferta no app (tipos ny_*); o link do site vai só no e-mail.
+  ny_teaser: {
+    logType: 'ny_teaser',
+    pushTitle: 'Qual é a sua meta de 2027?',
+    pushBody: 'Se o inglês está na lista de novo, ele cabe em poucos minutos por dia. Amanhã a gente te conta como começar.',
+    template: (o: NyOpts) => newYearTemplate('ny_teaser', o),
+  },
+  ny_open: {
+    logType: 'ny_open',
+    pushTitle: 'Ano novo, vida nova',
+    pushBody: 'Comece 2027 estudando inglês: poucos minutos por dia, no seu ritmo. Toque e escolha seu plano.',
+    template: (o: NyOpts) => newYearTemplate('ny_open', o),
+  },
+  ny_remind: {
+    logType: 'ny_remind',
+    pushTitle: 'Sua meta de 2027 começa agora',
+    pushBody: 'Faltam poucos dias para o ano novo. Que tal chegar nele já com o hábito do inglês? Toque e comece.',
+    template: (o: NyOpts) => newYearTemplate('ny_remind', o),
+  },
+  ny_lastday: {
+    logType: 'ny_lastday',
+    pushTitle: 'Último do ano',
+    pushBody: 'Amanhã todo mundo escreve a lista de metas. Você pode começar a sua já no primeiro dia. Toque e assine.',
+    template: (o: NyOpts) => newYearTemplate('ny_lastday', o),
+  },
+  ny_newyear: {
+    logType: 'ny_newyear',
+    pushTitle: 'Feliz 2027! Ano novo, vida nova',
+    pushBody: 'Hoje é o melhor dia para começar a meta do inglês. Poucos minutos por dia, com a Charlotte do seu lado.',
+    template: (o: NyOpts) => newYearTemplate('ny_newyear', o),
+  },
+  ny_monday: {
+    logType: 'ny_monday',
+    pushTitle: 'Primeira segunda do ano',
+    pushBody: 'É nesta semana que a meta vira rotina. Separe poucos minutos hoje e comece. Toque e escolha seu plano.',
+    template: (o: NyOpts) => newYearTemplate('ny_monday', o),
+  },
 } as const;
+const NEW_YEAR_CAMPAIGNS = ['ny_teaser', 'ny_open', 'ny_remind', 'ny_lastday', 'ny_newyear', 'ny_monday'];
+// UTM de cada envio (o e-mail leva a do botão, em lib/email-tracking; o push leva no dado do toque).
+const NY_UTM: Record<string, string> = {
+  ny_teaser: 'anonovo_teaser', ny_open: 'anonovo_abertura', ny_remind: 'anonovo_lembrete',
+  ny_lastday: 'anonovo_ultimo_do_ano', ny_newyear: 'anonovo_ano_novo', ny_monday: 'anonovo_primeira_segunda',
+};
 const BLACK_FRIDAY_CAMPAIGNS = ['bf_teaser', 'bf_offer', 'bf_sat', 'bf_sat_night', 'bf_last', 'bf_hours', 'bf_midnight', 'cm_noon', 'cm_evening', 'cm_midnight'];
 // Janela da campanha de volta (dias do calendário de Brasília: 20/10 a 27/10).
 const WINBACK_FROM = '2026-10-20T03:00:00Z';
@@ -184,9 +230,10 @@ export async function POST(req: NextRequest) {
   const channels: string[] = Array.isArray(body?.channels) && body.channels.length
     ? body.channels
     : ['push', 'email'];
-  const campaignId: CampaignId = ['family', 'update', 'winback', ...BLACK_FRIDAY_CAMPAIGNS].includes(body?.campaign) ? body.campaign : 'release';
+  const campaignId: CampaignId = ['family', 'update', 'winback', ...BLACK_FRIDAY_CAMPAIGNS, ...NEW_YEAR_CAMPAIGNS].includes(body?.campaign) ? body.campaign : 'release';
   const isBlackFriday = BLACK_FRIDAY_CAMPAIGNS.includes(campaignId);
-  if (retryFailedPush || campaignId === 'bf_hours' || campaignId === 'bf_sat_night' || campaignId === 'cm_evening') channels.splice(0, channels.length, 'push'); // lembretes da noite: só push
+  const isNewYear = NEW_YEAR_CAMPAIGNS.includes(campaignId);
+  if (retryFailedPush || campaignId === 'bf_hours' || campaignId === 'bf_sat_night' || campaignId === 'cm_evening' || campaignId === 'ny_remind') channels.splice(0, channels.length, 'push'); // lembretes da noite: só push
   const campaign = CAMPAIGNS[campaignId];
   const platform: Platform | null = body?.platform === 'ios' || body?.platform === 'android' ? body.platform : null;
   if (campaignId === 'update' && !platform) {
@@ -195,7 +242,7 @@ export async function POST(req: NextRequest) {
   const LOG_TYPE = campaignId === 'update' ? `${campaign.logType}_${platform}` : campaign.logType;
   const PUSH_TITLE = campaignId === 'update' ? UPDATE_PUSH[platform!].title : campaign.pushTitle;
   const PUSH_BODY = campaignId === 'update' ? UPDATE_PUSH[platform!].body : campaign.pushBody;
-  const renderTemplate = (o: { name?: string | null; unsubscribeUrl?: string; answerUrls?: { label: string; url: string }[] }) =>
+  const renderTemplate = (o: { name?: string | null; unsubscribeUrl?: string; answerUrls?: { label: string; url: string }[]; userId?: string | null }) =>
     (campaign.template as (x: typeof o & { platform?: Platform | null }) => { subject: string; html: string })({ ...o, platform });
 
   // ── Diagnostico de email (nao envia em massa) ──────────────────────────────
@@ -212,7 +259,7 @@ export async function POST(req: NextRequest) {
         .from('charlotte_users').select('id, name').eq('email', body.to).maybeSingle();
       const u = res.data as { id: string; name: string | null } | null;
       const tpl = renderTemplate({
-        name: u?.name ?? 'Teste',
+        name: u?.name ?? 'Teste', userId: u?.id ?? null,
         unsubscribeUrl: u?.id ? unsubscribeUrl(u.id) : undefined,
         answerUrls: u?.id ? WINBACK_ANSWERS.map(o => ({ label: o.label, url: winbackAnswerUrl(u.id, o.id) })) : undefined,
       });
@@ -220,6 +267,42 @@ export async function POST(req: NextRequest) {
       test = { ok, unsubUserId: u?.id ?? null };
     }
     return NextResponse.json({ diag: true, campaign: campaignId, provider, hasCreds, test });
+  }
+
+  // ── Teste para uma pessoa só: { test:true, userId } ─────────────────────────
+  // Manda o push e o e-mail desta campanha só para essa conta (o Felipe, antes de cada envio), com os mesmos
+  // textos e links. Não grava em notification_logs: a trava de 24 h e o "já recebeu" da campanha não mudam.
+  if (body?.test === true) {
+    if (typeof body?.userId !== 'string') return NextResponse.json({ error: 'test exige userId' }, { status: 400 });
+    const { data: tu } = await getSupabaseAdmin().from('charlotte_users')
+      .select('id, name, email, expo_push_token').eq('id', body.userId).maybeSingle();
+    const t = tu as { id: string; name: string | null; email: string | null; expo_push_token: string | null } | null;
+    if (!t) return NextResponse.json({ error: 'conta de teste não encontrada' }, { status: 404 });
+    const out: Record<string, unknown> = { test: true, campaign: campaignId, channels };
+    if (channels.includes('push')) {
+      if (!t.expo_push_token?.startsWith('ExponentPushToken[')) out.push = { ok: false, error: 'conta sem push ativo' };
+      else {
+        try {
+          const resp = await fetch(EXPO_PUSH_URL, {
+            method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify([{ to: t.expo_push_token, title: `[Teste] ${PUSH_TITLE}`, body: PUSH_BODY, sound: 'default', priority: 'high', channelId: 'charlotte',
+              data: { type: LOG_TYPE, ...(isNewYear ? { campaign: NY_UTM[campaignId] } : {}) } }]),
+          });
+          const j = await resp.json().catch(() => null) as { data?: { status?: string; details?: { error?: string } }[] } | null;
+          const tk = j?.data?.[0];
+          out.push = { ok: tk?.status === 'ok', ...(tk?.status === 'ok' ? {} : { error: tk?.details?.error ?? `HTTP ${resp.status}` }) };
+        } catch (e) { out.push = { ok: false, error: e instanceof Error ? e.message : String(e) }; }
+      }
+    }
+    if (channels.includes('email')) {
+      if (!t.email) out.email = { ok: false, error: 'conta sem e-mail' };
+      else {
+        const tpl = renderTemplate({ name: t.name, userId: t.id, unsubscribeUrl: unsubscribeUrl(t.id) });
+        const ok = await graphSendEmail({ to: t.email, subject: `[Teste] ${tpl.subject}`, html: tpl.html });
+        out.email = { ok, subject: tpl.subject };
+      }
+    }
+    return NextResponse.json(out);
   }
 
   // ── TRAVA DURA: qualquer ENVIO real exige { confirm:true } explicito. ───────
@@ -311,7 +394,9 @@ export async function POST(req: NextRequest) {
     .filter(r => campaignId !== 'winback' || (
       (!r.subscription_status || r.subscription_status === 'none') && !r.is_institutional
       && r.created_at >= WINBACK_FROM && r.created_at < WINBACK_TO && !cameBack(r)))
-    .filter(r => !isBlackFriday || (!r.is_institutional && !hasAccess(r) && !bfBuyers.has(r.id)));
+    .filter(r => !isBlackFriday || (!r.is_institutional && !hasAccess(r) && !bfBuyers.has(r.id)))
+    // Ano novo: o mesmo público da Black Friday (sem institucional e sem quem tem acesso pago hoje).
+    .filter(r => !isNewYear || (!r.is_institutional && !hasAccess(r)));
 
   let pushRows = rows.filter(r => r.expo_push_token?.startsWith('ExponentPushToken['));
   if (retryFailedPush) {
@@ -413,7 +498,7 @@ export async function POST(req: NextRequest) {
       const messages = batch.map(r => ({
         to: r.expo_push_token!, title: PUSH_TITLE, body: PUSH_BODY,
         sound: 'default' as const, priority: 'high' as const, channelId: 'charlotte',
-        data: { type: LOG_TYPE },
+        data: { type: LOG_TYPE, ...(isNewYear ? { campaign: NY_UTM[campaignId] } : {}) },
       }));
       try {
         // O serviço de push às vezes devolve erro de gateway ("upstream connect error") em vez de JSON:
@@ -495,7 +580,7 @@ export async function POST(req: NextRequest) {
       if (Date.now() > deadline) break;
       attempted++;
       const tpl = renderTemplate({
-        name: r.name, unsubscribeUrl: unsubscribeUrl(r.id),
+        name: r.name, userId: r.id, unsubscribeUrl: unsubscribeUrl(r.id),
         answerUrls: campaignId === 'winback' ? WINBACK_ANSWERS.map(o => ({ label: o.label, url: winbackAnswerUrl(r.id, o.id) })) : undefined,
       });
       const ok = await graphSendEmail({ to: r.email!, subject: tpl.subject, html: tpl.html });
