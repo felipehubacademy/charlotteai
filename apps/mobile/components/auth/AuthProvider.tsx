@@ -16,6 +16,7 @@ import { prefetchGreeting } from '@/lib/greetingCache';
 import Constants from 'expo-constants';
 import { signInWithApple, signInWithGoogle, signOutSocial, type SocialProvider, type SocialResult } from '@/lib/socialAuth';
 import { prefetchWelcomeVoice } from '@/lib/welcome';
+import { syncStreakWidget } from '@/lib/streakWidget';
 
 const API_BASE_URL_AUTH = (Constants.expoConfig?.extra?.apiBaseUrl as string) ?? 'https://charlotte.hubacademybr.com';
 
@@ -406,6 +407,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signOut = async () => {
     signOutSocial();
+    syncStreakWidget(null); // o widget da tela inicial não mostra a sequência de quem saiu
     const { error } = await supabase.auth.signOut();
     if (error) throw error;
     // Navigate immediately after sign-out so the user never sees the blank screen
