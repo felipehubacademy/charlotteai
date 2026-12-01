@@ -249,11 +249,21 @@ function LevelStep({ value, onPick, onBack, onNext }: { value: LevelAnswer | nul
 }
 
 // "Não sei dizer": 3 perguntas com áudio. Acertou 2 ou mais = N01; menos = Primeiros passos.
+// As alternativas seguem o idioma do aparelho (o áudio é sempre em inglês). A 1ª alternativa é a certa.
 const CHECK_QUESTIONS = [
-  { audio: 'Thank you!',         options: ['Obrigado!', 'Por favor!', 'Desculpa!'],                         answer: 'Obrigado!' },
-  { audio: "What's your name?",  options: ['Qual é o seu nome?', 'Onde você mora?', 'Quantos anos você tem?'], answer: 'Qual é o seu nome?' },
-  { audio: 'How are you?',       options: ['Tudo bem?', 'De onde você é?', 'Que horas são?'],                 answer: 'Tudo bem?' },
-];
+  { audio: 'Thank you!',
+    pt: ['Obrigado!', 'Por favor!', 'Desculpa!'],
+    en: ['Thanks!', 'Please!', 'Sorry!'] },
+  { audio: "What's your name?",
+    pt: ['Qual é o seu nome?', 'Onde você mora?', 'Quantos anos você tem?'],
+    en: ['Asking for your name', 'Asking where you live', 'Asking your age'] },
+  { audio: 'How are you?',
+    pt: ['Tudo bem?', 'De onde você é?', 'Que horas são?'],
+    en: ['Asking how you are', 'Asking where you are from', 'Asking the time'] },
+].map(q => {
+  const options = isPt ? q.pt : q.en;
+  return { audio: q.audio, options, answer: options[0] };
+});
 function CheckStep({ onBack, onDone }: { onBack: () => void; onDone: (correct: number) => void }) {
   const insets = useSafeAreaInsets();
   const [i, setI] = useState(0);

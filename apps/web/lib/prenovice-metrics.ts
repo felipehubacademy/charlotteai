@@ -24,7 +24,7 @@ export interface GroupStats {
   users: number;
   /** % com prática no dia 1, 3 e 7 depois do cadastro (só contas com idade suficiente). */
   retention: { d1: number | null; d3: number | null; d7: number | null; base: { d1: number; d3: number; d7: number } };
-  /** % com plano (teste da loja, assinatura) hoje. */
+  /** % com plano ativo hoje (teste da loja ou assinatura). */
   withPlan: number | null;
   /** Erro na 1ª tentativa no N01 (Gramática), para comparar quem fez os Primeiros passos com o controle. */
   n01FirstTryError: number | null;
@@ -113,7 +113,8 @@ export async function prenoviceReport(days: number): Promise<PrenoviceReport> {
       group: g,
       users: us.length,
       retention: { d1: pct(r1.hit, r1.base), d3: pct(r3.hit, r3.base), d7: pct(r7.hit, r7.base), base: { d1: r1.base, d3: r3.base, d7: r7.base } },
-      withPlan: pct(us.filter(u => u.subscription_status && u.subscription_status !== 'none').length, us.length),
+      // Com plano = teste da loja ou assinatura ativos hoje (expired, cancelled e none não contam).
+      withPlan: pct(us.filter(u => u.subscription_status === 'active' || u.subscription_status === 'trial').length, us.length),
       n01FirstTryError: pct(n01.filter(a => !a.passed).length, n01.length),
       n01Answers: n01.length,
     };
