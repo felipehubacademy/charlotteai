@@ -150,6 +150,15 @@ export function flushOfflineQueue(): Promise<void> {
   return flushing;
 }
 
+/** Cartões de vocabulário com revisão ainda na fila (não podem voltar para a revisão offline). */
+export async function pendingVocabIds(userId: string): Promise<Set<string>> {
+  const ids = new Set<string>();
+  for (const s of await load()) {
+    if (s.userId === userId && s.op.kind === 'update' && s.op.table === 'user_vocabulary') ids.add(String(s.op.match.id));
+  }
+  return ids;
+}
+
 export async function pendingCount(): Promise<number> {
   return (await load()).length;
 }

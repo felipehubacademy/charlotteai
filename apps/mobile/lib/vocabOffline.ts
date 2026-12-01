@@ -4,7 +4,7 @@
 // revisado sai da cópia e a nota vai para a fila (lib/offlineQueue).
 import { supabase } from '@/lib/supabase';
 import { cacheGet, cacheSet } from '@/lib/offlineCache';
-import { isNetworkError } from '@/lib/offlineQueue';
+import { flushOfflineQueue, isNetworkError, pendingVocabIds } from '@/lib/offlineQueue';
 
 export const VOCAB_REVIEW_SELECT =
   'id, term, definition, example, example_translation, phonetic, category, ease_factor, interval_days, repetitions';
@@ -21,12 +21,15 @@ export async function fetchDueCards<T extends { id: string }>(userId: string, li
       .order('next_review_at', { ascending: true })
       .limit(limit);
     if (error) throw error;
-    const cards = (data ?? []) as unknown as T[];
+    // Revisão feita offline e ainda na fila: o servidor ainda não sabe; o cartão não volta.
+    const pending = await pendingVocabIds(userId);
+    const cards = ((data ?? []) as unknown as T[]).filter(c => !pending.has(c.id));
     cacheSet(key(userId), cards);
     return { cards, offline: false };
   } catch (e) {
     if (!isNetworkError(e)) return { cards: [], offline: false };
-    return { cards: (await cacheGet<T[]>(key(userId))) ?? [], offline: true };
+    const pending = await pendingVocabIds(userId);
+    return { cards: ((await cacheGet<T[]>(key(userId))) ?? []).filter(c => !pending.has(c.id)), offline: true };
   }
 }
 
@@ -38,7 +41,8 @@ export async function dropCachedCard(userId: string, cardId: string): Promise<vo
 
 /** Guarda os cartões do dia na abertura do app, para revisar mesmo se a internet cair depois. */
 export function prefetchVocabDue(userId: string): void {
-  fetchDueCards(userId).catch(() => {});
+  // Primeiro envia as revisões pendentes, depois guarda os cartões (senão voltariam os já revisados).
+  flushOfflineQueue().then(() => fetchDueCards(userId)).catch(() => {});
 }
 
 /** Quantos cartões do dia estão guardados no aparelho (entrada da revisão quando a contagem online falha). */
