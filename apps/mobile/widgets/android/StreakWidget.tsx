@@ -26,28 +26,28 @@ export function StreakWidgetView() {
       clickAction="OPEN_APP"
       style={{
         height: 'match_parent', width: 'match_parent', backgroundColor: TINTA, borderRadius: 24,
-        padding: 14, flexDirection: 'column', justifyContent: 'space-between',
+        padding: 16, flexDirection: 'column', justifyContent: 'space-between',
       }}
     >
       <FlexWidget style={{ flexDirection: 'row', alignItems: 'center' }}>
-        <SvgWidget svg={lit ? FLAME : FLAME_OFF} style={{ width: 34, height: 41 }} />
+        <SvgWidget svg={lit ? FLAME : FLAME_OFF} style={{ width: 58, height: 70 }} />
         {t.number !== '' && (
-          <FlexWidget style={{ flexDirection: 'column', marginLeft: 8 }}>
-            <TextWidget text={t.number} style={{ fontSize: 34, fontWeight: '800', color: PAPEL }} />
-            <TextWidget text={t.unit} style={{ fontSize: 13, color: '#B8B4C2' }} />
+          <FlexWidget style={{ flexDirection: 'column', marginLeft: 12 }}>
+            <TextWidget text={t.number} style={{ fontSize: 62, fontWeight: '800', color: PAPEL }} />
+            <TextWidget text={t.unit} style={{ fontSize: 17, color: '#B8B4C2' }} />
           </FlexWidget>
         )}
       </FlexWidget>
       <FlexWidget
         style={{
-          width: 'match_parent', borderRadius: 14, paddingVertical: 7, paddingHorizontal: 8,
+          width: 'match_parent', borderRadius: 16, paddingVertical: 10, paddingHorizontal: 8,
           backgroundColor: lit ? VOLT : '#2A2633', alignItems: 'center',
         }}
       >
         <TextWidget
           text={(lit ? '✓ ' : '') + t.status}
           maxLines={2}
-          style={{ fontSize: 13, fontWeight: '700', color: lit ? TINTA : VOLT, textAlign: 'center' }}
+          style={{ fontSize: 15, fontWeight: '700', color: lit ? TINTA : VOLT, textAlign: 'center' }}
         />
       </FlexWidget>
     </FlexWidget>

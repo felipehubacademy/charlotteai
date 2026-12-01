@@ -20,8 +20,9 @@ const C = {
 };
 
 interface HeaderPillsProps {
-  streak:         number;
-  totalXP:        number;
+  /** null = ainda não conhecido: o número fica invisível em vez de mostrar 0 por um instante. */
+  streak:         number | null;
+  totalXP:        number | null;
   rank:           number | null;
   statsParams:    Record<string, string>;
   trialDaysLeft?: number | null;
@@ -48,11 +49,11 @@ export function HeaderPills({
         >
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: streak ? 'rgba(251,146,60,0.12)' : 'rgba(22,19,31,0.05)', borderRadius: 20, paddingHorizontal: 8, paddingVertical: 5 }}>
             <Fire size={15} color={streak ? C.orange : C.navyLight} weight="fill" />
-            <AppText style={{ fontSize: 13, fontWeight: '800', color: streak ? C.orange : C.navyLight }}>{streak}</AppText>
+            <AppText style={{ fontSize: 13, fontWeight: '800', color: streak ? C.orange : C.navyLight, opacity: streak === null ? 0 : 1 }}>{streak ?? 0}</AppText>
           </View>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: totalXP > 0 ? 'rgba(8,128,74,0.10)' : 'rgba(22,19,31,0.05)', borderRadius: 20, paddingHorizontal: 8, paddingVertical: 5 }}>
-            <Lightning size={15} color={totalXP > 0 ? C.greenDark : C.navyLight} weight="fill" />
-            <AppText style={{ fontSize: 13, fontWeight: '800', color: totalXP > 0 ? C.greenDark : C.navyLight }}>{totalXP.toLocaleString()}</AppText>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: (totalXP ?? 0) > 0 ? 'rgba(8,128,74,0.10)' : 'rgba(22,19,31,0.05)', borderRadius: 20, paddingHorizontal: 8, paddingVertical: 5 }}>
+            <Lightning size={15} color={(totalXP ?? 0) > 0 ? C.greenDark : C.navyLight} weight="fill" />
+            <AppText style={{ fontSize: 13, fontWeight: '800', color: (totalXP ?? 0) > 0 ? C.greenDark : C.navyLight, opacity: totalXP === null ? 0 : 1 }}>{(totalXP ?? 0).toLocaleString()}</AppText>
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: rank ? 'rgba(234,179,8,0.12)' : 'rgba(22,19,31,0.05)', borderRadius: 20, paddingHorizontal: 8, paddingVertical: 5 }}>
             <Trophy size={15} color={rank ? C.gold : C.navyLight} weight="fill" />
