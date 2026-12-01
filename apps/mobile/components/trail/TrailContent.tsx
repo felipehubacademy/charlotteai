@@ -11,7 +11,7 @@ import {
 import { router, useFocusEffect } from 'expo-router';
 import { useIsFocused } from '@react-navigation/native';
 import {
-  BookOpen, Microphone, Play, ChatCircle, CaretRight, CaretDown, Lock,
+  BookOpen, Microphone, Play, ChatCircle, CaretRight, CaretDown, Lock, CheckCircle,
 } from 'phosphor-react-native';
 import { AppText } from '@/components/ui/Text';
 import type { TrailLevel } from '@/data/trailTypes';
@@ -27,7 +27,8 @@ import { LEVEL_ACCENT } from '@/lib/levelColors';
 import { extraTrack, unitImpression } from '@/lib/tracks';
 import { TASTE_DAYS, tasteDayNumber, tasteFreeUnits } from '@/lib/tasteDays';
 import { ImpressionTag } from '@/components/trail/ImpressionTag';
-import { aulaForUnit, aulaLength, getAula, AULA_BETA_KEY } from '@/lib/aulas';
+import { aulaForUnit, aulaForPreNovice, aulaLength, AULA_BETA_KEY } from '@/lib/aulas';
+import { PRE_NOVICE_BLOCK1, PRE_NOVICE_MODULE, isBlock1, preNoviceActivities, preNoviceUnits } from '@/lib/prenovice';
 import { LEVEL_ACCENT_BG } from '@/lib/levelColors';
 import type { CharacterId, ImpressionId } from '@/lib/characters';
 
@@ -100,7 +101,7 @@ interface ModuleData {
   paywall?:       boolean;       // travado só pela degustação: o toque abre a oferta
   /** Aula em vídeo do tópico (só com a chave beta aula_motion). No Novice fica fora das 4 atividades e da
    *  contagem; nos Primeiros passos (aulaCounts) é a 1ª atividade da unidade. */
-  aula?:          { id: string; length: string; done?: boolean };
+  aula?:          { id: string; length: string; done?: boolean; counts?: boolean };
   aulaCounts?:    boolean;
   /** Selo do cartão no lugar do número (Primeiros passos). */
   chipLabel?:     string;
@@ -283,11 +284,12 @@ function LessonRow({
 }
 
 // ── Aula em vídeo (beta aula_motion) ─────────────────────────────────────────
-function AulaRow({ aula, isPt }: { aula: { id: string; length: string; done?: boolean }; isPt: boolean }) {
+function AulaRow({ aula, isPt, locked }: { aula: { id: string; length: string; done?: boolean; counts?: boolean }; isPt: boolean; locked?: boolean }) {
   return (
     <TouchableOpacity
       onPress={() => router.push({ pathname: '/(app)/aula' as any, params: { id: aula.id } })}
       activeOpacity={0.7}
+      disabled={locked}
       style={{
         flexDirection: 'row', alignItems: 'center', gap: 12,
         paddingVertical: 12,
@@ -306,7 +308,7 @@ function AulaRow({ aula, isPt }: { aula: { id: string; length: string; done?: bo
           {isPt ? 'Aula em vídeo' : 'Video lesson'}
         </AppText>
         <AppText style={{ fontSize: 10, fontWeight: '700', color: C.navyLight, letterSpacing: 0.8, marginTop: 2, textTransform: 'uppercase' }}>
-          {`${aula.length} · beta`}
+          {aula.counts ? aula.length : `${aula.length} · beta`}
         </AppText>
       </View>
       <View style={{
@@ -548,43 +550,77 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
     v2Progress.refetch();
   }, [v2Progress.refetch])); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Primeiros passos (Pré-Novice), fase de teste: só na trilha do Novice e só com a chave beta aula_motion.
-  // Fica num cartão acima do M01, com a aula em motion e Palavras, sem travar nem mexer no resto do Novice.
-  const showPreNovice = level === 'Novice' && !isPreview && (profile?.beta_features ?? []).includes(AULA_BETA_KEY);
+  // Primeiros passos (Pré-Novice): no topo da trilha do Novice para quem começa do zero (onboarding ou teste
+  // de nível) e para a equipe com a chave beta aula_motion. Cada unidade é um cartão com a aula em motion,
+  // Palavras e, no bloco 2, Listening & Speaking (lib/prenovice). As unidades abrem em ordem. Quem começa do
+  // zero só abre o N01 depois do bloco 1 (PN01 a PN05), que são os 5 dias da degustação.
+  const startFromZero = !!profile?.start_from_zero;
+  const showPreNovice = level === 'Novice' && !isPreview
+    && (startFromZero || (profile?.beta_features ?? []).includes(AULA_BETA_KEY));
   const preProgress = useLearnProgressV2(showPreNovice ? userId : undefined, 'PreNovice');
   useFocusEffect(useCallback(() => {
     if (showPreNovice) preProgress.refetch();
   }, [showPreNovice, preProgress.refetch])); // eslint-disable-line react-hooks/exhaustive-deps
-  const [preExpanded, setPreExpanded] = useState(true);
-  const preNovice: ModuleData | null = useMemo(() => {
-    if (!showPreNovice) return null;
-    const mod = listV2Modules('PreNovice')[0];
-    const unit = mod?.units[0];
-    const aulaDef = getAula('pre-novice-01');
-    if (!mod || !unit || !aulaDef) return null;
-    const aulaDone = !!preProgress.get(mod.id, unit.id, 'aula')?.completed;
-    const row = preProgress.get(mod.id, unit.id, 'grammar');
-    const words: Lesson = {
-      key: 'pre_words', label: isPt ? 'Palavras' : 'Words', type: 'grammar',
-      state: row?.completed ? 'done' : 'next', hasContent: true, moduleIdx: -1, topicIdx: 0,
-      score: typeof row?.score === 'number' ? row.score : null,
-      v2ModuleId: mod.id, v2UnitId: unit.id, v2Activity: 'grammar',
-    };
-    const completedCount = (aulaDone ? 1 : 0) + (words.state === 'done' ? 1 : 0);
-    return {
-      idx: -1, title: unit.title, lessons: [words], completedCount, totalCount: 2,
-      pct: Math.round((completedCount / 2) * 100), state: completedCount === 2 ? 'done' : 'active',
-      avgScore: null, aula: { id: aulaDef.id, length: aulaLength(aulaDef), done: aulaDone }, aulaCounts: true,
-      chipLabel: unit.id,
-    };
-  }, [showPreNovice, preProgress.rows, isPt]); // eslint-disable-line react-hooks/exhaustive-deps
+  const preUnits = useMemo(() => (showPreNovice ? preNoviceUnits() : []), [showPreNovice]);
+  const preTaste = isTaster && startFromZero; // degustação de quem começa do zero: dia N = PN0N
+  const preBlock1Done = !preProgress.loading
+    && PRE_NOVICE_BLOCK1.every(u => preProgress.isUnitComplete(PRE_NOVICE_MODULE, u));
+  // Quem começa do zero: o Novice fica travado até o fim do bloco 1.
+  const noviceGated = showPreNovice && startFromZero && !preBlock1Done;
+  const preNovice: ModuleData[] = useMemo(() => {
+    if (!showPreNovice) return [];
+    return preUnits.map((unit, i) => {
+      const prev = i > 0 ? preUnits[i - 1].id : undefined;
+      const unitOpen = !prev || preProgress.isUnitComplete(PRE_NOVICE_MODULE, prev);
+      const tasteLocked = preTaste && i >= freeUnits;
+      const aulaDef = aulaForPreNovice(unit.id);
+      const aulaDone = !!preProgress.get(PRE_NOVICE_MODULE, unit.id, 'aula')?.completed;
+      const acts = preNoviceActivities(unit.id).filter(a => a !== 'aula') as ('grammar' | 'speaking')[];
+      const lessons: Lesson[] = acts.map((act, k) => {
+        const row = preProgress.get(PRE_NOVICE_MODULE, unit.id, act);
+        const done = !!row?.completed;
+        const open = unitOpen && !tasteLocked
+          && preProgress.isActivityUnlocked(PRE_NOVICE_MODULE, unit.id, act, prev);
+        return {
+          key: `pre_${unit.id}_${act}`,
+          label: act === 'grammar' ? (isPt ? 'Palavras' : 'Words') : 'Listening & Speaking',
+          type: act, state: done ? 'done' : open ? 'next' : 'locked', hasContent: true,
+          moduleIdx: -1, topicIdx: k,
+          score: typeof row?.score === 'number' ? row.score : null,
+          v2ModuleId: PRE_NOVICE_MODULE, v2UnitId: unit.id, v2Activity: act,
+          paywall: tasteLocked && !done,
+        };
+      });
+      const total = lessons.length + (aulaDef ? 1 : 0);
+      const completedCount = lessons.filter(l => l.state === 'done').length + (aulaDef && aulaDone ? 1 : 0);
+      const anyOpen = lessons.some(l => l.state === 'next') || (!!aulaDef && unitOpen && !tasteLocked && !aulaDone);
+      const state: ModuleData['state'] = completedCount === total ? 'done' : anyOpen ? 'active' : 'locked';
+      return {
+        idx: -1 - i, title: unit.title, lessons, completedCount, totalCount: total,
+        pct: total > 0 ? Math.round((completedCount / total) * 100) : 0, state, avgScore: null,
+        paywall: state === 'locked' && tasteLocked,
+        aula: aulaDef ? { id: aulaDef.id, length: aulaLength(aulaDef), done: aulaDone, counts: true } : undefined,
+        aulaCounts: true,
+        chipLabel: unit.id,
+      };
+    });
+  }, [showPreNovice, preUnits, preProgress.rows, preProgress.loading, isPt, preTaste, freeUnits]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Cartão aberto: o da unidade em andamento (o aluno pode abrir e fechar os outros).
+  const preActiveId = preNovice.find(m => m.state === 'active')?.chipLabel ?? null;
+  const [preOpen, setPreOpen] = useState<Record<string, boolean>>({});
+  const preExpanded = (id: string) => preOpen[id] ?? id === preActiveId;
+  // Bloco 1 concluído: os 5 cartões ficam recolhidos numa linha ("ver"), e o bloco 2 aparece como recomendado.
+  const [showDoneBlock1, setShowDoneBlock1] = useState(false);
   const startPreNovice = useCallback((lesson: Lesson) => {
-    if (!lesson.v2ModuleId || !lesson.v2UnitId) return;
+    if (lesson.paywall) { openPaywall('taste_today', null); return; }
+    if (lesson.state === 'locked' || !lesson.v2ModuleId || !lesson.v2UnitId) return;
+    // Bloco 1: Palavras termina com a fala curta (grammar + a frase do L&S). Bloco 2: cada atividade à parte.
+    const activity = lesson.type === 'speaking' ? 'ls' : isBlock1(lesson.v2UnitId) ? 'both' : 'grammar';
     router.push({
       pathname: '/(app)/learn-session',
-      params: { v: 'v2', level: 'PreNovice', moduleId: lesson.v2ModuleId, unitId: lesson.v2UnitId, activity: 'both' },
+      params: { v: 'v2', level: 'PreNovice', moduleId: lesson.v2ModuleId, unitId: lesson.v2UnitId, activity },
     });
-  }, []);
+  }, [openPaywall]);
 
   // Build module data — cada unidade vira um card com as 4 atividades (Gramática, L&S, Role-play, Guided Chat).
   // Estado (locked/next/done) e nota vêm do useLearnProgressV2.
@@ -599,9 +635,10 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
           && track.tasteUnit.moduleId === topic._v2ModuleId && track.tasteUnit.unitId === topic._v2UnitId;
         // Degustação: libera 1 tópico por dia (posição < tópicos liberados hoje). O resto aparece com
         // cadeado, e o toque abre a oferta (com X para seguir).
-        const tasterLocked = isTaster && tasteRank(topic._v2ModuleId, topic._v2UnitId) >= freeUnits;
+        // Quem começa do zero e ainda não terminou o bloco 1 dos Primeiros passos: o Novice espera.
+        const tasterLocked = !noviceGated && isTaster && tasteRank(topic._v2ModuleId, topic._v2UnitId) >= freeUnits;
         // Tópico grátis da trilha extra: as 4 atividades abertas desde o início, em qualquer ordem.
-        const locked = isPreview || tasterLocked || (!isTasteUnit && !v2Progress.isActivityUnlocked(
+        const locked = isPreview || noviceGated || tasterLocked || (!isTasteUnit && !v2Progress.isActivityUnlocked(
           topic._v2ModuleId, topic._v2UnitId, v2Activity,
           isTasteUnit ? undefined : mod._v2PrevUnitId, isTasteUnit ? undefined : mod._v2PrevModuleId,
         ));
@@ -646,7 +683,7 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
         completedCount, totalCount, pct, state, avgScore, paywall, aula,
       };
     });
-  }, [modules, v2Progress.rows, isPreview, track, isTaster, freeUnits, tasteRank, profile?.beta_features, level]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [modules, v2Progress.rows, isPreview, track, isTaster, freeUnits, tasteRank, profile?.beta_features, level, noviceGated]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const activeIdx = useMemo(
     () => moduleData.findIndex(m => m.state === 'active'),
@@ -672,17 +709,22 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
   // Só com a Home em foco: a trilha fica montada por baixo do exercício e não pode abrir o
   // paywall por cima da tela "Missão concluída"; abre quando o aluno toca em Continuar.
   const isFocused = useIsFocused();
-  const tasteDone = isTaster && tasteOrder.length > 0 && tasteOrder.slice(0, freeUnits).every(k => {
-    const [m, u] = k.split('/');
-    return v2Progress.isUnitComplete(m, u);
-  });
+  // Quem começa do zero: a degustação são os Primeiros passos (dia N = PN0N).
+  const tasteDone = preTaste
+    ? !preProgress.loading && preUnits.length > 0
+      && preUnits.slice(0, freeUnits).every(u => preProgress.isUnitComplete(PRE_NOVICE_MODULE, u.id))
+    : isTaster && tasteOrder.length > 0 && tasteOrder.slice(0, freeUnits).every(k => {
+      const [m, u] = k.split('/');
+      return v2Progress.isUnitComplete(m, u);
+    });
   const lastTasteDay = tasteDay >= TASTE_DAYS;
   // Próximo tópico (o que libera amanhã): vira a "atividade extra" da oferta do fim do tópico (lib/tasteExtra).
   const tasteNext = useMemo(() => {
-    if (!isTaster || lastTasteDay || freeUnits >= tasteOrder.length) return null;
+    // Primeiros passos: sem atividade extra (a aula do dia seguinte ensina antes de cobrar).
+    if (!isTaster || preTaste || lastTasteDay || freeUnits >= tasteOrder.length) return null;
     const [moduleId, unitId] = tasteOrder[freeUnits].split('/');
     return moduleId && unitId ? { level: String(level), moduleId, unitId } : null;
-  }, [isTaster, lastTasteDay, freeUnits, tasteOrder, level]);
+  }, [isTaster, preTaste, lastTasteDay, freeUnits, tasteOrder, level]);
   const onTasteTopicDoneRef = useRef(onTasteTopicDone);
   onTasteTopicDoneRef.current = onTasteTopicDone;
   useEffect(() => {
@@ -703,7 +745,7 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
   const handleStartLesson = useCallback((lesson: Lesson) => {
     // Trilha extra na degustação: só a unidade grátis; o resto (até com cadeado) abre o paywall.
     // Degustação: tópico ainda não liberado. Se libera num dos próximos dias, a oferta diz isso.
-    if (isTaster && lesson.v2ModuleId && lesson.v2UnitId) {
+    if (isTaster && !noviceGated && lesson.v2ModuleId && lesson.v2UnitId) {
       const rank = tasteRank(lesson.v2ModuleId, lesson.v2UnitId);
       if (rank >= freeUnits) {
         // Tocou no tópico de amanhã depois de terminar o de hoje: a oferta traz a atividade extra.
@@ -782,26 +824,63 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
           </AppText>
         </View>
       )}
-      {preNovice && (
-        <>
+      {preNovice.length > 0 && (() => {
+        const card = (m: ModuleData) => (
+          <ModuleCard
+            key={`pre_${m.chipLabel}`}
+            data={m}
+            accent={accent}
+            expanded={preExpanded(m.chipLabel!)}
+            onToggle={() => setPreOpen(o => ({ ...o, [m.chipLabel!]: !preExpanded(m.chipLabel!) }))}
+            onStartLesson={startPreNovice}
+            isPt={isPt}
+            isCurrentModule={m.chipLabel === preActiveId}
+          />
+        );
+        const block1 = preNovice.filter(m => isBlock1(m.chipLabel!));
+        const block2 = preNovice.filter(m => !isBlock1(m.chipLabel!));
+        return (
+          <>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4, marginBottom: 10, paddingHorizontal: 4 }}>
             <View style={{ flex: 1, height: 1, backgroundColor: C.borderMid }} />
             <AppText style={{ fontSize: 11, fontWeight: '700', color: C.navyLight, letterSpacing: 1.2, textTransform: 'uppercase' }}>
-              {isPt ? 'Primeiros passos · beta' : 'First steps · beta'}
+              {isPt ? 'Primeiros passos' : 'First steps'}
             </AppText>
             <View style={{ flex: 1, height: 1, backgroundColor: C.borderMid }} />
           </View>
-          <ModuleCard
-            data={preNovice}
-            accent={accent}
-            expanded={preExpanded}
-            onToggle={() => setPreExpanded(v => !v)}
-            onStartLesson={startPreNovice}
-            isPt={isPt}
-            isCurrentModule={false}
-          />
-        </>
-      )}
+            {preBlock1Done && !showDoneBlock1 ? (
+              <TouchableOpacity
+                onPress={() => setShowDoneBlock1(true)}
+                activeOpacity={0.8}
+                style={{ marginHorizontal: 20, marginBottom: 14, padding: 14, borderRadius: 16, borderWidth: 1, borderColor: C.border, backgroundColor: C.card, flexDirection: 'row', alignItems: 'center', gap: 10 }}
+              >
+                <CheckCircle size={20} color={accent} weight="fill" />
+                <AppText style={{ flex: 1, fontSize: 14, fontWeight: '700', color: C.navy }}>
+                  {isPt ? 'PN01 a PN05 concluídos' : 'PN01 to PN05 completed'}
+                </AppText>
+                <AppText style={{ fontSize: 13, fontWeight: '700', color: accent }}>{isPt ? 'Ver' : 'Show'}</AppText>
+              </TouchableOpacity>
+            ) : block1.map(card)}
+            {noviceGated && (
+              <AppText style={{ marginHorizontal: 24, marginBottom: 14, fontSize: 13, color: C.navyMid, lineHeight: 19, textAlign: 'center' }}>
+                {isPt ? 'Conclua o PN05 para abrir o Novice.' : 'Finish PN05 to unlock Novice.'}
+              </AppText>
+            )}
+            {block2.length > 0 && (
+              <>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4, marginBottom: 10, paddingHorizontal: 4 }}>
+            <View style={{ flex: 1, height: 1, backgroundColor: C.borderMid }} />
+            <AppText style={{ fontSize: 11, fontWeight: '700', color: C.navyLight, letterSpacing: 1.2, textTransform: 'uppercase' }}>
+              {isPt ? 'Primeiros passos 2 · recomendado' : 'First steps 2 · recommended'}
+            </AppText>
+            <View style={{ flex: 1, height: 1, backgroundColor: C.borderMid }} />
+          </View>
+                {block2.map(card)}
+              </>
+            )}
+          </>
+        );
+      })()}
       {moduleData.map((m, i) => {
         const prevModId = i > 0 ? modules[i - 1]?._v2ModuleId : undefined;
         const currModId = modules[i]?._v2ModuleId;

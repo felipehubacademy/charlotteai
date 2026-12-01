@@ -248,7 +248,7 @@ function validate(mod, relPath) {
       if (!u.guided_chat.objectives?.length) throw new Error(`Unit ${u.id} guided-chat: 0 objectives`);
     }
     for (const ex of u.grammar) {
-      if (ex.type !== 'short_write' && !ex.answer) {
+      if (ex.type !== 'short_write' && ex.type !== 'learn_card' && !ex.answer) {
         throw new Error(`Unit ${u.id}: grammar exercise missing answer (type=${ex.type})`);
       }
     }
@@ -365,6 +365,8 @@ function parseGrammarExercise(raw) {
   const example_answer = field(raw, 'Example answer') || field(raw, 'Example');
   const listen         = field(raw, 'Listen');   // texto que o botão "Ouvir" toca
   const tap            = field(raw, 'Tap');      // palavra do enunciado que o aluno toca (treino do toque)
+  const review         = field(raw, 'Review');   // passo de revisão: unidade de onde vem o item (ex.: PN01)
+  const cards          = field(raw, 'Cards');    // learn_card: "inglês = português | ..."
 
   if (passage)        ex.passage = stripQuotes(passage);
   if (question)       ex.question = question;
@@ -380,6 +382,16 @@ function parseGrammarExercise(raw) {
   if (example_answer) ex.example_answer = example_answer;
   if (listen)         ex.listen = listen;
   if (tap)            ex.tap = tap;
+  if (review)         ex.review = review;
+  if (type === 'learn_card') {
+    if (!cards) throw new Error(`learn_card sem **Cards**: ${firstLine.slice(0, 80)}`);
+    ex.cards = cards.split('|').map(c => {
+      const i = c.indexOf(' = ');
+      if (i < 0) throw new Error(`Cartão sem " = ": ${c}`);
+      return { en: c.slice(0, i).trim(), pt: c.slice(i + 3).trim() };
+    });
+    ex.answer = '';
+  }
 
   return ex;
 }

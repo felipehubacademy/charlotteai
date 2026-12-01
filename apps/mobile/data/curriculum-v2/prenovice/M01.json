@@ -3,7 +3,7 @@
   "title": "Primeiros passos",
   "level": "PreNovice",
   "block": "A1",
-  "units_range": "PN01",
+  "units_range": "PN01–PN10",
   "theme": "Primeiras palavras para quem está começando do zero",
   "goal": "Aluno sai sabendo dizer oi e tchau, responder sim, não e tá bom, e usar a lição (tocar na palavra, ouvir, falar).",
   "connects_to": "M01 do Novice (Olá, mundo), que retoma as mesmas palavras em frases maiores.",
@@ -103,6 +103,606 @@
         {
           "text": "Hi, Charlotte!",
           "context": "A Charlotte disse: Hi! I'm Charlotte. Responda com um oi: Oi, Charlotte!"
+        }
+      ],
+      "roleplay": null,
+      "guided_chat": null
+    },
+    {
+      "id": "PN02",
+      "title": "Por favor e obrigado",
+      "sub_cefr": "A1",
+      "grammar_focus": "Palavras de educação",
+      "tense": "PRIMEIROS PASSOS",
+      "markers": [],
+      "real_life_context": "Você pede um café, agradece e pede licença em inglês.",
+      "grammar": [
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual palavra você ouviu?",
+          "options": [
+            "bye",
+            "hi",
+            "yes"
+          ],
+          "answer": "bye",
+          "explanation": "Você ouviu bye: tchau.",
+          "listen": "bye",
+          "review": "PN01"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Como se diz sim em inglês?",
+          "options": [
+            "yes",
+            "no",
+            "OK"
+          ],
+          "answer": "yes",
+          "explanation": "Yes é sim. No é não.",
+          "review": "PN01"
+        },
+        {
+          "type": "learn_card",
+          "sentence": "Palavras de hoje",
+          "explanation": "Toque em cada palavra para ouvir. Depois, vamos praticar.",
+          "cards": [
+            {
+              "en": "please",
+              "pt": "por favor"
+            },
+            {
+              "en": "thank you",
+              "pt": "obrigado, obrigada"
+            },
+            {
+              "en": "you're welcome",
+              "pt": "de nada"
+            },
+            {
+              "en": "sorry",
+              "pt": "desculpa"
+            },
+            {
+              "en": "excuse me",
+              "pt": "com licença"
+            }
+          ],
+          "answer": ""
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "O que quer dizer thank you?",
+          "options": [
+            "obrigado",
+            "por favor"
+          ],
+          "answer": "obrigado",
+          "explanation": "Thank you é obrigado ou obrigada. Serve para homem e para mulher."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual palavra você ouviu?",
+          "options": [
+            "please",
+            "thank you"
+          ],
+          "answer": "please",
+          "explanation": "Você ouviu please: por favor.",
+          "listen": "please"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Alguém diz Thank you! para você. O que você responde?",
+          "options": [
+            "You're welcome!",
+            "Please!"
+          ],
+          "answer": "You're welcome!",
+          "explanation": "You're welcome é de nada. É a resposta para thank you."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Você esbarrou em alguém. O que você diz?",
+          "options": [
+            "Sorry!",
+            "Thank you!"
+          ],
+          "answer": "Sorry!",
+          "explanation": "Sorry é desculpa. Thank you é obrigado."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Você quer passar no meio das pessoas. O que você diz?",
+          "options": [
+            "Excuse me!",
+            "You're welcome!",
+            "Bye!"
+          ],
+          "answer": "Excuse me!",
+          "explanation": "Excuse me é com licença. Você usa para passar ou para chamar alguém."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Como se diz por favor em inglês?",
+          "options": [
+            "please",
+            "sorry",
+            "thank you"
+          ],
+          "answer": "please",
+          "explanation": "Please é por favor. Sorry é desculpa."
+        },
+        {
+          "type": "word_order",
+          "sentence": "Um café, por favor.",
+          "answer": "Coffee, please.",
+          "explanation": "Em inglês, o please pode vir no fim do pedido: Coffee, please.",
+          "words": [
+            "please.",
+            "Coffee,"
+          ]
+        }
+      ],
+      "listening_speaking": [
+        {
+          "text": "Thank you!",
+          "context": "A Charlotte disse: Here's your coffee. Agradeça: Obrigado!"
+        }
+      ],
+      "roleplay": null,
+      "guided_chat": null
+    },
+    {
+      "id": "PN03",
+      "title": "Meu nome é...",
+      "sub_cefr": "A1",
+      "grammar_focus": "Dizer e perguntar o nome",
+      "tense": "PRIMEIROS PASSOS",
+      "markers": [],
+      "real_life_context": "Você conhece alguém, diz o seu nome e pergunta o nome da pessoa.",
+      "grammar": [
+        {
+          "type": "multiple_choice",
+          "sentence": "Alguém te ajudou. O que você diz?",
+          "options": [
+            "Thank you!",
+            "Sorry!",
+            "Excuse me!"
+          ],
+          "answer": "Thank you!",
+          "explanation": "Thank you é obrigado. Sorry é desculpa.",
+          "review": "PN02"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual palavra você ouviu?",
+          "options": [
+            "hello",
+            "bye",
+            "no"
+          ],
+          "answer": "hello",
+          "explanation": "Você ouviu hello: olá.",
+          "listen": "hello",
+          "review": "PN01"
+        },
+        {
+          "type": "learn_card",
+          "sentence": "Palavras de hoje",
+          "explanation": "Toque em cada frase para ouvir. Depois, vamos praticar.",
+          "cards": [
+            {
+              "en": "I'm Ana.",
+              "pt": "Eu sou a Ana."
+            },
+            {
+              "en": "My name is Ana.",
+              "pt": "Meu nome é Ana."
+            },
+            {
+              "en": "What's your name?",
+              "pt": "Qual é o seu nome?"
+            },
+            {
+              "en": "Nice to meet you.",
+              "pt": "Prazer em te conhecer."
+            },
+            {
+              "en": "And you?",
+              "pt": "E você?"
+            }
+          ],
+          "answer": ""
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "O que quer dizer What's your name?",
+          "options": [
+            "Qual é o seu nome?",
+            "De onde você é?"
+          ],
+          "answer": "Qual é o seu nome?",
+          "explanation": "What's your name? é qual é o seu nome?"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual frase você ouviu?",
+          "options": [
+            "Nice to meet you.",
+            "Thank you."
+          ],
+          "answer": "Nice to meet you.",
+          "explanation": "Você ouviu nice to meet you: prazer em te conhecer.",
+          "listen": "Nice to meet you."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "A Charlotte pergunta: What's your name? Você se chama Ana. O que você responde?",
+          "options": [
+            "My name is Ana.",
+            "Nice to meet you."
+          ],
+          "answer": "My name is Ana.",
+          "explanation": "My name is Ana é meu nome é Ana. É a resposta para what's your name?"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "O que quer dizer I'm Igor?",
+          "options": [
+            "Eu sou o Igor.",
+            "Tchau, Igor.",
+            "Obrigado, Igor."
+          ],
+          "answer": "Eu sou o Igor.",
+          "explanation": "I'm é eu sou. I'm Igor é eu sou o Igor."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Como se diz prazer em te conhecer?",
+          "options": [
+            "Nice to meet you.",
+            "What's your name?",
+            "You're welcome."
+          ],
+          "answer": "Nice to meet you.",
+          "explanation": "Nice to meet you é prazer em te conhecer."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Você disse o seu nome. Agora quer devolver a pergunta. O que você diz?",
+          "options": [
+            "And you?",
+            "Thank you.",
+            "Bye!"
+          ],
+          "answer": "And you?",
+          "explanation": "And you? é e você? Serve para devolver qualquer pergunta."
+        },
+        {
+          "type": "word_order",
+          "sentence": "Meu nome é Ana.",
+          "answer": "My name is Ana.",
+          "explanation": "My name is é meu nome é, na mesma ordem do português.",
+          "words": [
+            "name",
+            "Ana.",
+            "My",
+            "is"
+          ]
+        }
+      ],
+      "listening_speaking": [
+        {
+          "text": "What's your name?",
+          "context": "Você quer saber o nome do Igor. Pergunte: Qual é o seu nome?"
+        }
+      ],
+      "roleplay": null,
+      "guided_chat": null
+    },
+    {
+      "id": "PN04",
+      "title": "Não entendi!",
+      "sub_cefr": "A1",
+      "grammar_focus": "Pedir para repetir",
+      "tense": "PRIMEIROS PASSOS",
+      "markers": [],
+      "real_life_context": "Alguém fala com você em inglês e você não entende. Você pede para repetir ou falar devagar.",
+      "grammar": [
+        {
+          "type": "multiple_choice",
+          "sentence": "O que quer dizer What's your name?",
+          "options": [
+            "Qual é o seu nome?",
+            "Prazer em te conhecer.",
+            "E você?"
+          ],
+          "answer": "Qual é o seu nome?",
+          "explanation": "What's your name? é qual é o seu nome?",
+          "review": "PN03"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual frase você ouviu?",
+          "options": [
+            "Excuse me!",
+            "Sorry!",
+            "Please!"
+          ],
+          "answer": "Excuse me!",
+          "explanation": "Você ouviu excuse me: com licença.",
+          "listen": "Excuse me!",
+          "review": "PN02"
+        },
+        {
+          "type": "learn_card",
+          "sentence": "Frases de hoje",
+          "explanation": "Toque em cada frase para ouvir. Com elas, você nunca fica perdido numa conversa.",
+          "cards": [
+            {
+              "en": "Sorry?",
+              "pt": "Como? (quando você não ouviu)"
+            },
+            {
+              "en": "Again, please.",
+              "pt": "De novo, por favor."
+            },
+            {
+              "en": "Slowly, please.",
+              "pt": "Devagar, por favor."
+            },
+            {
+              "en": "I don't understand.",
+              "pt": "Não entendi."
+            },
+            {
+              "en": "I don't know.",
+              "pt": "Não sei."
+            }
+          ],
+          "answer": ""
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "O que quer dizer I don't understand?",
+          "options": [
+            "Não entendi.",
+            "Obrigado."
+          ],
+          "answer": "Não entendi.",
+          "explanation": "I don't understand é não entendi."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual frase você ouviu?",
+          "options": [
+            "Slowly, please.",
+            "Again, please."
+          ],
+          "answer": "Slowly, please.",
+          "explanation": "Você ouviu slowly, please: devagar, por favor.",
+          "listen": "Slowly, please."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "A Charlotte fala rápido demais. O que você pede?",
+          "options": [
+            "Slowly, please.",
+            "Thank you."
+          ],
+          "answer": "Slowly, please.",
+          "explanation": "Slowly, please é devagar, por favor."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Você não ouviu o que a pessoa disse. O que você diz?",
+          "options": [
+            "Sorry?",
+            "Bye!",
+            "Nice to meet you."
+          ],
+          "answer": "Sorry?",
+          "explanation": "Sorry? com a voz subindo no fim é como? Sem a pergunta, sorry é desculpa."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "A Charlotte faz uma pergunta e você não sabe a resposta. O que você diz?",
+          "options": [
+            "I don't know.",
+            "I don't understand.",
+            "And you?"
+          ],
+          "answer": "I don't know.",
+          "explanation": "I don't know é não sei. I don't understand é não entendi."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Como se diz de novo, por favor?",
+          "options": [
+            "Again, please.",
+            "Slowly, please.",
+            "Excuse me."
+          ],
+          "answer": "Again, please.",
+          "explanation": "Again é de novo. Slowly é devagar."
+        },
+        {
+          "type": "word_order",
+          "sentence": "Não entendi.",
+          "answer": "I don't understand.",
+          "explanation": "O don't vem antes da palavra, como o não no português: I don't understand.",
+          "words": [
+            "understand.",
+            "I",
+            "don't"
+          ]
+        }
+      ],
+      "listening_speaking": [
+        {
+          "text": "Again, please!",
+          "context": "A Charlotte falou rápido e você não entendeu. Peça para ela repetir: De novo, por favor!"
+        }
+      ],
+      "roleplay": null,
+      "guided_chat": null
+    },
+    {
+      "id": "PN05",
+      "title": "Tudo bem?",
+      "sub_cefr": "A1",
+      "grammar_focus": "Perguntar e dizer como está",
+      "tense": "PRIMEIROS PASSOS",
+      "markers": [],
+      "real_life_context": "Alguém pergunta como você está. Você responde e pergunta de volta.",
+      "grammar": [
+        {
+          "type": "multiple_choice",
+          "sentence": "O que quer dizer I don't understand?",
+          "options": [
+            "Não entendi.",
+            "Não sei.",
+            "Devagar, por favor."
+          ],
+          "answer": "Não entendi.",
+          "explanation": "I don't understand é não entendi. I don't know é não sei.",
+          "review": "PN04"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual frase você ouviu?",
+          "options": [
+            "Nice to meet you.",
+            "What's your name?",
+            "Thank you."
+          ],
+          "answer": "Nice to meet you.",
+          "explanation": "Você ouviu nice to meet you: prazer em te conhecer.",
+          "listen": "Nice to meet you.",
+          "review": "PN03"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Alguém diz Thank you! O que você responde?",
+          "options": [
+            "You're welcome!",
+            "Sorry!",
+            "Please!"
+          ],
+          "answer": "You're welcome!",
+          "explanation": "You're welcome é de nada.",
+          "review": "PN02"
+        },
+        {
+          "type": "learn_card",
+          "sentence": "Frases de hoje",
+          "explanation": "Toque em cada frase para ouvir. I'm serve para eu sou e para eu estou.",
+          "cards": [
+            {
+              "en": "How are you?",
+              "pt": "Tudo bem? Como vai?"
+            },
+            {
+              "en": "I'm good. / I'm fine.",
+              "pt": "Estou bem."
+            },
+            {
+              "en": "I'm great!",
+              "pt": "Estou ótimo!"
+            },
+            {
+              "en": "I'm tired.",
+              "pt": "Estou cansado."
+            },
+            {
+              "en": "I'm happy.",
+              "pt": "Estou feliz."
+            }
+          ],
+          "answer": ""
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "O que quer dizer How are you?",
+          "options": [
+            "Tudo bem?",
+            "Qual é o seu nome?"
+          ],
+          "answer": "Tudo bem?",
+          "explanation": "How are you? é tudo bem? ou como vai?"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual frase você ouviu?",
+          "options": [
+            "I'm tired.",
+            "I'm great!"
+          ],
+          "answer": "I'm tired.",
+          "explanation": "Você ouviu I'm tired: estou cansado.",
+          "listen": "I'm tired."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Você dormiu pouco. A Charlotte pergunta: How are you? O que você responde?",
+          "options": [
+            "I'm tired.",
+            "I'm happy."
+          ],
+          "answer": "I'm tired.",
+          "explanation": "I'm tired é estou cansado. I'm happy é estou feliz."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "O que quer dizer I'm great?",
+          "options": [
+            "Estou ótimo!",
+            "Estou cansado.",
+            "Não sei."
+          ],
+          "answer": "Estou ótimo!",
+          "explanation": "Great é ótimo. I'm great é estou ótimo."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Como se diz estou feliz?",
+          "options": [
+            "I'm happy.",
+            "I'm tired.",
+            "I'm fine."
+          ],
+          "answer": "I'm happy.",
+          "explanation": "Happy é feliz. I'm happy é estou feliz."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "A Charlotte pergunta: How are you? Qual resposta também pergunta de volta?",
+          "options": [
+            "I'm good. And you?",
+            "I'm good. Bye!",
+            "Again, please."
+          ],
+          "answer": "I'm good. And you?",
+          "explanation": "Depois de responder, devolva a pergunta com and you?"
+        },
+        {
+          "type": "word_order",
+          "sentence": "Estou bem. E você?",
+          "answer": "I'm good. And you?",
+          "explanation": "Good termina no d, sem vogal no fim: good, e não gudi.",
+          "words": [
+            "good.",
+            "you?",
+            "I'm",
+            "And"
+          ]
+        }
+      ],
+      "listening_speaking": [
+        {
+          "text": "I'm good. And you?",
+          "context": "A Charlotte perguntou: How are you? Responda que está bem e pergunte de volta: Estou bem. E você?"
         }
       ],
       "roleplay": null,

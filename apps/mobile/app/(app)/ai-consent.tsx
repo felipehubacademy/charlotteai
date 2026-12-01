@@ -91,7 +91,9 @@ export default function AIConsentScreen() {
     setLoading(true);
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     if (profile?.id) await saveAiConsent(profile.id);
-    const lesson = firstLesson ? firstLessonRoute(profile?.charlotte_level) : null;
+    const lesson = firstLesson
+      ? firstLessonRoute(profile?.charlotte_level, { startFromZero: profile?.start_from_zero, answer: profile?.onboarding_level_answer })
+      : null;
     if (lesson) { track('welcome_first_lesson_open', {}); router.replace(lesson as any); }
     else router.replace('/(app)');
   };

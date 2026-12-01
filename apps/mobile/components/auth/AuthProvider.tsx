@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 import * as Linking from 'expo-linking';
 import * as Sentry from '@sentry/react-native';
 import { supabase, UserProfile } from '@/lib/supabase';
+import { prenoviceOnboardingEnabled } from '@/lib/welcome';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
 import Purchases from 'react-native-purchases';
 import {
@@ -62,7 +63,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isPasswordRecovery, setIsPasswordRecovery] = useState(false);
   const sessionRef = useRef<Session | null>(null);
 
-  usePushNotifications(session?.user?.id);
+  // Conta nova (até 7 dias, com os Primeiros passos no ar): a permissão de notificação é pedida depois da
+  // 1ª vitória (askPushAfterFirstWin), não no cadastro.
+  usePushNotifications(session?.user?.id, {
+    ready: !!profile && profile.id === session?.user?.id,
+    deferAsk: !!profile && prenoviceOnboardingEnabled(profile)
+      && !!profile.created_at && Date.now() - new Date(profile.created_at).getTime() < 7 * 86400000,
+  });
 
   // Manter ref sincronizada para uso no AppState handler
   useEffect(() => { sessionRef.current = session; }, [session]);
@@ -199,7 +206,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     console.log('[AuthProvider] fetchProfile start for:', userId);
     const queryPromise = supabase
       .from('charlotte_users')
-      .select('id, email, name, charlotte_level, placement_test_done, first_welcome_done, is_institutional, is_active, subscription_status, trial_ends_at, must_change_password, avatar_url, subscription_product, subscription_expires_at, beta_features, is_admin, active_character, family_picked_at, created_at')
+      .select('id, email, name, charlotte_level, placement_test_done, first_welcome_done, is_institutional, is_active, subscription_status, trial_ends_at, must_change_password, avatar_url, subscription_product, subscription_expires_at, beta_features, is_admin, active_character, family_picked_at, created_at, start_from_zero, onboarding_level_answer, prenovice_group')
       .eq('id', userId)
       .single();
 

@@ -30,6 +30,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { systemIsPt } from '@/lib/systemLang';
 import { useMessageAudioPlayer } from '@/hooks/useMessageAudioPlayer';
 import { soundEngine } from '@/lib/soundEngine';
+import { prenoviceOnboardingEnabled } from '@/lib/welcome';
 import * as Haptics from '@/lib/hapticsGated';
 
 const SCREEN_W     = Dimensions.get('window').width;
@@ -337,6 +338,10 @@ export default function PlacementTestScreen() {
   const { direct } = useLocalSearchParams<{ direct?: string }>();
   const startDirect = direct === '1';
 
+  // Primeiros passos (docs/pre-novice-proposta.md, seção 4): "Começar do zero" e 0 a 2 acertos no 1º bloco
+  // levam aos Primeiros passos (start_from_zero), e o 1º bloco ganha a opção "Não sei".
+  const preNovice = prenoviceOnboardingEnabled(profile) || !!profile?.start_from_zero;
+  const [startFromZero, setStartFromZero] = useState(false);
   const [phase, setPhase]         = useState<Phase>(startDirect ? 'test' : 'intro');
   const [block, setBlock]         = useState<BlockNum>(1);
   const [blockQuestions, setBlockQuestions] = useState<AnyQuestion[]>(BLOCK1);
@@ -363,8 +368,9 @@ export default function PlacementTestScreen() {
 
   const handleSkipToNovice = () => {
     setLevel('Novice');
+    setStartFromZero(preNovice);
     setPhase('saving');
-    saveResult('Novice');
+    saveResult('Novice', preNovice);
   };
 
   const handleStart = () => {
@@ -461,8 +467,8 @@ export default function PlacementTestScreen() {
 
       if (currentBlock === 1) {
         if (blockCorrect < 4) {
-          // Early exit — Novice
-          finalize(newAnswers, 'Novice');
+          // Early exit — Novice (com 0 a 2 acertos, pelos Primeiros passos)
+          finalize(newAnswers, 'Novice', preNovice && blockCorrect <= 2);
         } else {
           // Advance to Block 2
           setAnswers(newAnswers);
@@ -504,14 +510,16 @@ export default function PlacementTestScreen() {
   const finalize = (
     finalAnswers: { block: BlockNum; idx: number; correct: boolean }[],
     finalLevel: Level,
+    zero = false,
   ) => {
     setLevel(finalLevel);
+    setStartFromZero(zero);
     setAnswers(finalAnswers);
     setPhase('saving');
-    saveResult(finalLevel);
+    saveResult(finalLevel, zero);
   };
 
-  const saveResult = async (assignedLevel: Level) => {
+  const saveResult = async (assignedLevel: Level, zero = false) => {
     setSaveError(null);
     try {
       const userId = session?.user?.id;
@@ -524,6 +532,8 @@ export default function PlacementTestScreen() {
         .update({
           charlotte_level:     assignedLevel,
           placement_test_done: true,
+          // Correção de rota: o teste decide se a pessoa começa pelos Primeiros passos.
+          ...(preNovice ? { start_from_zero: zero } : {}),
         })
         .eq('id', userId);
       if (error) throw error;
@@ -563,6 +573,7 @@ export default function PlacementTestScreen() {
   if (phase === 'result') return (
     <ResultScreen
       level={level}
+      startFromZero={startFromZero}
       firstName={firstName}
       saveError={saveError}
       offer={isTaster}
@@ -575,7 +586,9 @@ export default function PlacementTestScreen() {
         // Fase 1: vindo do pop da Home ou do "Refazer teste" (direct=1), o
         // usuário JÁ passou pelas boas-vindas → volta direto pra Home (não
         // replay do charlotte-intro). Fallback legado: charlotte-intro.
-        router.replace(startDirect ? '/(app)/(tabs)' : '/(app)/charlotte-intro');
+        // Primeiros passos: segue direto para a aula do PN01.
+        if (startFromZero) router.replace({ pathname: '/(app)/aula', params: { id: 'pre-novice-01' } } as any);
+        else router.replace(startDirect ? '/(app)/(tabs)' : '/(app)/charlotte-intro');
         refreshProfile().catch(() => {});
       }}
     />
@@ -699,6 +712,14 @@ export default function PlacementTestScreen() {
             correctIndex={currentQ.correctIndex}
             onSelect={handleSelect}
           />
+          {/* Primeiros passos: no 1º bloco, quem não sabe não precisa chutar. */}
+          {preNovice && block === 1 && (
+            <TouchableOpacity onPress={() => handleSelect(-1)} disabled={locked} activeOpacity={0.75}
+              style={{ marginTop: 10, paddingVertical: 14, alignItems: 'center', borderRadius: 14, borderWidth: 2,
+                borderColor: selected === -1 ? C.navy : 'transparent', backgroundColor: selected === -1 && !locked ? '#F1FFB8' : 'transparent' }}>
+              <AppText style={{ fontSize: 15, fontWeight: '700', color: C.navyMid }}>{systemIsPt ? 'Não sei' : "I don't know"}</AppText>
+            </TouchableOpacity>
+          )}
 
         </ScrollView>
       </Animated.View>
@@ -984,9 +1005,11 @@ function SavingScreen() {
 // ── Result screen ──────────────────────────────────────────────────────────────
 
 function ResultScreen({
-  level, firstName, saveError, onFinish, offer, onOffer,
+  level, firstName, saveError, onFinish, offer, onOffer, startFromZero,
 }: {
   level: Level; firstName: string; saveError: string | null; onFinish: () => void;
+  /** Vai começar pelos Primeiros passos (as palavras do primeiro dia antes do Novice). */
+  startFromZero?: boolean;
   /** Degustação: o botão principal leva à oferta dos 7 dias grátis; "Agora não" segue na degustação. */
   offer?: boolean; onOffer?: () => void;
 }) {
@@ -1024,11 +1047,13 @@ function ResultScreen({
             borderWidth: 1, borderColor: 'rgba(220,255,74,0.3)',
           }}>
             <AppText style={{ fontSize: 10, fontWeight: '900', color: C.green, letterSpacing: 2 }}>
-              {LEVEL_TAG[level]}
+              {startFromZero ? (L === 'pt' ? 'PRIMEIROS PASSOS' : 'FIRST STEPS') : LEVEL_TAG[level]}
             </AppText>
           </View>
           <AppText display style={{ fontSize: 20, fontWeight: '800', color: '#FFFFFF', textAlign: 'center', lineHeight: 28, marginTop: 12 }}>
-            {meta.tagline[L]}
+            {startFromZero
+              ? (L === 'pt' ? 'Vamos começar do começo!' : "Let's start from the very beginning!")
+              : meta.tagline[L]}
           </AppText>
         </View>
 
@@ -1043,7 +1068,11 @@ function ResultScreen({
             }}
           >
             <AppText style={{ fontSize: 15, color: C.navyMid, lineHeight: 24, marginBottom: 24 }}>
-              {meta.description[L]}
+              {startFromZero
+                ? (L === 'pt'
+                  ? 'Você vai começar pelos Primeiros passos: aulas curtas em vídeo com as palavras do dia a dia, sem pressa. Depois do PN05, o Novice abre.'
+                  : "You'll start with First Steps: short video lessons with everyday words, at your own pace. After PN05, Novice opens.")
+                : meta.description[L]}
             </AppText>
 
             {/* Charlotte quote */}

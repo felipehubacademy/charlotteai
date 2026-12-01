@@ -68,6 +68,11 @@ export function getAula(id: string | undefined | null): Aula | null {
   return (id && AULAS[id]) || null;
 }
 
+/** Aula da unidade dos Primeiros passos (fora da chave beta: no Pré-Novice a aula é a 1ª atividade). */
+export function aulaForPreNovice(unitId: string): Aula | null {
+  return Object.values(AULAS).find(a => a.level === 'PreNovice' && a.unitId === unitId) ?? null;
+}
+
 /** Aula do tópico (nível + módulo + unidade), se houver e se o aluno tem a chave beta. */
 export function aulaForUnit(
   betaFeatures: string[] | null | undefined, level: string, moduleId: string, unitId: string,

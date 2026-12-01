@@ -2,7 +2,7 @@
 // O conteúdo vem da trilha nova (lib/curriculum-v2); o adapter monta os tópicos nestes formatos.
 // Antes viviam em data/curriculum.ts, junto com a trilha antiga (v1), removida em 2026-10-21.
 
-export type GrammarExType = 'multiple_choice' | 'word_bank' | 'fill_gap' | 'fix_error' | 'read_answer' | 'word_order' | 'short_write';
+export type GrammarExType = 'multiple_choice' | 'word_bank' | 'fill_gap' | 'fix_error' | 'read_answer' | 'word_order' | 'short_write' | 'learn_card';
 export type PronExType    = 'repeat' | 'listen_write' | 'minimal_pairs' | 'sentence_stress';
 
 export interface GrammarEx {
@@ -26,6 +26,8 @@ export interface GrammarEx {
   example_answer?: string;  // model answer shown after submission
   listen?: string;          // texto que o botão "Ouvir" toca (exercícios sobre som)
   tap?: string;             // palavra do enunciado que o aluno toca para ver a tradução (treino do toque)
+  review?: string;          // passo de revisão (Primeiros passos): unidade de origem, ex. "PN01"
+  cards?: { en: string; pt: string }[]; // learn_card: palavras novas (inglês e português)
 }
 
 export interface PronStep {

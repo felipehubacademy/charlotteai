@@ -24,6 +24,9 @@ import { goBack } from '@/lib/goBack';
 import { systemIsPt } from '@/lib/systemLang';
 import { expandContractions } from '@/lib/grammarAnswer';
 import { getAula, aulaUrl, aulaCounts, AULA_XP_PER_CHECKPOINT, type AulaCheckpoint } from '@/lib/aulas';
+import { aulaSource } from '@/lib/aulaCache';
+import { askPushAfterFirstWin } from '@/hooks/usePushNotifications';
+import { isBlock1 } from '@/lib/prenovice';
 import { useAuth } from '@/hooks/useAuth';
 import { useLearnProgressV2 } from '@/hooks/useLearnProgressV2';
 import { supabase } from '@/lib/supabase';
@@ -96,7 +99,8 @@ type Result = { ok: boolean; heard?: string; chosen?: string };
 export default function AulaScreen() {
   const insets = useSafeAreaInsets();
   const t = (pt: string, en: string) => (systemIsPt ? pt : en);
-  const { id } = useLocalSearchParams<{ id?: string }>();
+  // first = 1ª lição da conta (quem começa do zero, vindo da abertura): passa para Palavras, que comemora.
+  const { id, first } = useLocalSearchParams<{ id?: string; first?: string }>();
   const aula = getAula(id ?? 'novice-01');
   // Primeiros passos: a aula conta como atividade e dá XP.
   const counts = aulaCounts(aula);
@@ -111,6 +115,9 @@ export default function AulaScreen() {
   const finish = useRef<() => void>(() => {});
   finish.current = () => {
     if (!counts || !aula || !userId) return;
+    // 1ª vitória: a pessoa acabou de falar inglês na aula. Bom momento para pedir a permissão de notificação
+    // (conta nova; uma vez só). Depois do cartão de fim aparecer.
+    setTimeout(() => { askPushAfterFirstWin(userId).catch(() => {}); }, 1500);
     const total = aula.checkpoints.length;
     const ok = aula.checkpoints.filter(c => resultsRef.current[c.id]?.ok).length;
     progressRef.current.saveAttempt(aula.moduleId, aula.unitId, 'aula', total ? Math.round((ok / total) * 100) : 100, true)
@@ -149,10 +156,41 @@ export default function AulaScreen() {
   const pulse = useRef(new Animated.Value(1)).current;
   const kick = useRef<ReturnType<typeof setTimeout>[]>([]);
 
-  const player = useVideoPlayer(aula ? aulaUrl(aula, 'aula.mp4') : null, (p) => {
+  const player = useVideoPlayer(null, (p) => {
     p.loop = false;
     p.timeUpdateEventInterval = 0.1;
   });
+  // Vídeo do aparelho (baixado no onboarding, lib/aulaCache) ou do Storage.
+  const [poster, setPoster] = useState<string | null>(aula ? aulaUrl(aula, 'poster.jpg') : null);
+  useEffect(() => {
+    if (!aula) return;
+    let alive = true;
+    aulaSource(aula).then(src => {
+      if (!alive) return;
+      setPoster(src.poster);
+      player.replaceAsync(src.video).catch(() => setFailed(true));
+    });
+    return () => { alive = false; };
+  }, [aula?.id, player]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Sem internet (ou vídeo que não carrega em 20 s): nos Primeiros passos o aluno segue para Palavras.
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (ready) return;
+    const tm = setTimeout(() => setSlow(true), 20000);
+    return () => clearTimeout(tm);
+  }, [ready]);
+  // Palavras da unidade (bloco 1: termina com a fala curta; bloco 2: só Palavras).
+  const goToWords = () => {
+    if (!aula) return;
+    router.replace({ pathname: '/(app)/learn-session', params: { v: 'v2', level: 'PreNovice', moduleId: aula.moduleId, unitId: aula.unitId, activity: isBlock1(aula.unitId) ? 'both' : 'grammar', ...(first === '1' ? { first: '1' } : {}) } } as any);
+  };
+  // Plano B: a aula conta como concluída, sem XP, e o aluno segue para Palavras.
+  const skipToWords = () => {
+    if (counts && aula && userId && !aulaDone()) {
+      progressRef.current.saveAttempt(aula.moduleId, aula.unitId, 'aula', 0, true).catch(() => {});
+    }
+    goToWords();
+  };
 
   // Para no ponto exato de cada pausa (uma vez por pergunta).
   useEffect(() => {
@@ -433,9 +471,11 @@ export default function AulaScreen() {
           </AppText>
           <AppText display numberOfLines={1} style={{ fontSize: 20, fontWeight: '800', color: K.text }}>{aula.title}</AppText>
         </View>
-        <View style={{ paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, backgroundColor: K.card }}>
-          <AppText style={{ fontSize: 10.5, fontWeight: '800', color: K.muted, letterSpacing: 0.6 }}>BETA</AppText>
-        </View>
+        {!counts && (
+          <View style={{ paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, backgroundColor: K.card }}>
+            <AppText style={{ fontSize: 10.5, fontWeight: '800', color: K.muted, letterSpacing: 0.6 }}>BETA</AppText>
+          </View>
+        )}
       </View>
 
       {/* Vídeo */}
@@ -446,9 +486,19 @@ export default function AulaScreen() {
           allowsVideoFrameAnalysis={false} />
         {!started && (
           <View style={[StyleSheet.absoluteFillObject, { alignItems: 'center', justifyContent: 'center' }]}>
-            <Image source={{ uri: aulaUrl(aula, 'poster.jpg') }} style={{ position: 'absolute', width: W, height: videoH }} contentFit="cover" />
+            {!!poster && <Image source={{ uri: poster }} style={{ position: 'absolute', width: W, height: videoH }} contentFit="cover" />}
             <View style={{ position: 'absolute', width: W, height: videoH, backgroundColor: 'rgba(22,19,31,0.35)' }} />
-            {failed ? (
+            {(failed || (slow && !ready)) && counts ? (
+              <View style={{ alignItems: 'center', gap: 12, paddingHorizontal: 24 }}>
+                <AppText style={{ color: K.text, fontSize: 14, textAlign: 'center' }}>
+                  {t('Não deu para carregar a aula agora. Você pode praticar as palavras e ver a aula depois.', "Couldn't load the lesson right now. You can practice the words and watch it later.")}
+                </AppText>
+                <TouchableOpacity onPress={skipToWords} activeOpacity={0.85} accessibilityRole="button"
+                  style={{ paddingHorizontal: 22, paddingVertical: 12, borderRadius: 999, backgroundColor: K.volt }}>
+                  <AppText display style={{ fontSize: 15, fontWeight: '800', color: K.bg }}>{t('Praticar as palavras', 'Practice the words')}</AppText>
+                </TouchableOpacity>
+              </View>
+            ) : failed ? (
               <AppText style={{ color: K.text, fontSize: 14, textAlign: 'center', paddingHorizontal: 24 }}>
                 {t('Não deu para carregar a aula. Confira a internet e tente de novo.', "Couldn't load the lesson. Check your connection and try again.")}
               </AppText>
@@ -597,10 +647,7 @@ export default function AulaScreen() {
               <TouchableOpacity activeOpacity={0.85}
                 onPress={() => {
                   // Primeiros passos: segue direto para Palavras (a 2ª atividade da unidade).
-                  if (counts) {
-                    router.replace({ pathname: '/(app)/learn-session', params: { v: 'v2', level: 'PreNovice', moduleId: aula.moduleId, unitId: aula.unitId, activity: 'both' } } as any);
-                    return;
-                  }
+                  if (counts) { goToWords(); return; }
                   goBack();
                 }}
                 style={{ flex: 1, paddingVertical: 13, borderRadius: 14, backgroundColor: K.bg, alignItems: 'center' }}>

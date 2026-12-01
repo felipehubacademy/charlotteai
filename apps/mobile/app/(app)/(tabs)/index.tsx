@@ -57,6 +57,7 @@ import { usePromotion } from '@/lib/curriculum-v2/usePromotion';
 import { usePromotionVideoPrefetch } from '@/hooks/usePromotionVideoPrefetch';
 import { usePromotionPending } from '@/lib/promotionState';
 import { PlacementPromptSheet } from '@/components/onboarding/PlacementPromptSheet';
+import { prenoviceOnboardingEnabled } from '@/lib/welcome';
 import { maybeRequestReview } from '@/lib/storeReview';
 import { AcquisitionSheet } from '@/components/onboarding/AcquisitionSheet';
 
@@ -234,6 +235,10 @@ export default function HomeTab() {
 
   // Uma coisa de cada vez (todos): 1ª abertura = só a Família; o convite do teste de nível vem depois da 1ª atividade.
   const [tasterDone, setTasterDone] = useState<number | null>(null);
+  // Primeiros passos: quem começa do zero não recebe convite ao teste de nível, e o tópico do dia tem 2
+  // atividades (aula e Palavras), não 4.
+  const startFromZero = !!profile?.start_from_zero;
+  const activitiesPerTasteUnit = startFromZero ? 2 : 4;
   // "Como você conheceu" (conta nova): na volta da 1ª atividade, depois da Família e antes do convite do teste de nível.
   const askAcquisition = (profile?.created_at ?? '') >= '2026-10-27T00:00:00Z';
   const [acquisitionDone, setAcquisitionDone] = useState(false);
@@ -250,6 +255,7 @@ export default function HomeTab() {
     // Mesma experiência para todos (degustação ou assinante): o convite vem depois da 1ª atividade concluída,
     // nunca empilhado com o aceite e a Família na primeira entrada. Na degustação, some ao fechar o tópico grátis
     // (aí a oferta da degustação já abre sozinha).
+    if (startFromZero) return;
     if (tasterDone === null || tasterDone < 1 || (isTaster && tasterDone >= 4)) return;
     if (askAcquisition && !acquisitionDone) return; // a pergunta de origem vem antes
     if (!placementKey) return;
@@ -265,7 +271,7 @@ export default function HomeTab() {
         return () => clearTimeout(t);
       }
     }).catch(() => {});
-  }, [loading, placementDone, familyPickDone, isTaster, tasterDone, placementKey, profile?.created_at, askAcquisition, acquisitionDone]);
+  }, [loading, placementDone, familyPickDone, isTaster, tasterDone, placementKey, profile?.created_at, askAcquisition, acquisitionDone, startFromZero]);
 
   const dismissPlacementPrompt = useCallback(() => {
     setShowPlacementPrompt(false);
@@ -273,23 +279,35 @@ export default function HomeTab() {
   }, [placementKey, placementMoment]);
 
   // "Agora não": no fim do tópico, segue para a oferta da degustação que estava esperando.
+  // "Começar do zero" (convite depois da 1ª atividade): leva aos Primeiros passos.
   const declinePlacementPrompt = useCallback(() => {
     track('placement_prompt_declined', { moment: placementMoment });
     dismissPlacementPrompt();
+    if (placementMoment === 'start' && profile?.id && prenoviceOnboardingEnabled(profile)) {
+      const uid = profile.id;
+      (async () => {
+        try {
+          await supabase.from('charlotte_users').update({ start_from_zero: true }).eq('id', uid);
+          await refreshProfile();
+          router.push({ pathname: '/(app)/aula', params: { id: 'pre-novice-01' } } as any);
+        } catch { /* segue na trilha como está */ }
+      })();
+      return;
+    }
     const offer = pendingOfferRef.current;
     pendingOfferRef.current = null;
     if (offer) setTimeout(offer, 350);
-  }, [dismissPlacementPrompt, placementMoment]);
+  }, [dismissPlacementPrompt, placementMoment, profile, refreshProfile]);
 
   // Degustação, tópico do dia concluído: quem ainda não fez o teste de nível é convidado antes da oferta.
   const handleTasteTopicDone = useCallback((openOffer: () => void) => {
-    if (!isTaster || placementDone) return false;
+    if (!isTaster || placementDone || startFromZero) return false;
     pendingOfferRef.current = openOffer;
     setPlacementMoment('topic_done');
     setShowPlacementPrompt(true);
     track('placement_prompt_shown', { moment: 'topic_done' });
     return true;
-  }, [isTaster, placementDone]);
+  }, [isTaster, placementDone, startFromZero]);
 
   const handleTakePlacement = useCallback(() => {
     track('placement_prompt_accepted', { moment: placementMoment });
@@ -793,7 +811,7 @@ export default function HomeTab() {
         {/* Palavras do Vocabulário vencidas (3 ou mais): revisão rápida direto daqui. */}
         {!isTaster && <VocabReviewCard userId={userId} />}
         {/* Degustação com o tópico grátis de hoje feito (4 atividades por tópico) e mais dias pela frente: volte amanhã. */}
-        {isTaster && tasterDone !== null && !!profile?.created_at && tasterDone >= 4 * tasteFreeUnits(profile.created_at)
+        {isTaster && tasterDone !== null && !!profile?.created_at && tasterDone >= activitiesPerTasteUnit * tasteFreeUnits(profile.created_at)
           && tasteDayNumber(profile.created_at) < TASTE_DAYS && <TasteTomorrowCard />}
         <TrailContent
           userId={userId}
