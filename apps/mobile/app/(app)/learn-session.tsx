@@ -52,6 +52,7 @@ import { QueizyWave } from '@/components/ui/QueizyWave';
 import { useMessageAudioPlayer } from '@/hooks/useMessageAudioPlayer';
 import type { TrailLevel, GrammarEx, PronStep } from '@/data/trailTypes';
 import { askPushAfterFirstWin } from '@/hooks/usePushNotifications';
+import { prenoviceOnboardingEnabled } from '@/lib/welcome';
 import { getV2TopicForUnit } from '@/lib/curriculum-v2/adapter';
 import type { Level as V2Level } from '@/lib/curriculum-v2/types';
 import { useLearnProgressV2 } from '@/hooks/useLearnProgressV2';
@@ -1717,6 +1718,18 @@ export default function LearnSessionScreen() {
   const tenseTag   = (topic && (topic as any).tense) ? String((topic as any).tense) : '';
 
   // ── Completion screen ──────────────────────────────────────
+  // Correção de rota (Primeiros passos): N01 com 2 ou mais erros nos 5 primeiros exercícios.
+  const routeOffer = isComplete && level === 'Novice' && isFirstActivity && sessionErrors >= 2
+    && !profile?.start_from_zero && profile?.prenovice_group !== 'control' && prenoviceOnboardingEnabled(profile);
+  const acceptRouteOffer = async () => {
+    track('route_offer_accepted', { to: 'prenovice' });
+    try {
+      if (userId) await supabase.from('charlotte_users').update({ start_from_zero: true }).eq('id', userId);
+      await refreshProfile();
+    } catch { /* segue mesmo assim */ }
+    router.replace({ pathname: '/(app)/aula', params: { id: 'pre-novice-01' } } as any);
+  };
+  useEffect(() => { if (routeOffer) track('route_offer_shown', { to: 'prenovice' }); }, [routeOffer]); // eslint-disable-line react-hooks/exhaustive-deps
   if (isComplete) {
     const done = completedActivityScore;
     const passedNow = !!done && done.score >= done.threshold;
@@ -1756,6 +1769,21 @@ export default function LearnSessionScreen() {
               ? (isPortuguese ? 'Seu inglês começou hoje. Amanhã tem mais.' : 'Your English started today. More tomorrow.')
               : topicTitle}
           </AppText>
+          {/* Correção de rota (Primeiros passos): errou 2 ou mais dos 5 primeiros exercícios do N01. Não vale para
+              o grupo de controle do teste, nem para quem já começou do zero. */}
+          {routeOffer && (
+            <View style={{ width: '100%', maxWidth: 360, backgroundColor: C.navy, borderRadius: 18, padding: 16, marginBottom: 14, gap: 12 }}>
+              <AppText style={{ fontSize: 15, lineHeight: 21, color: '#FFF' }}>
+                {isPortuguese
+                  ? 'Quer começar pelos Primeiros passos? São aulas curtas em vídeo com as palavras do dia a dia, para chegar aqui com mais segurança.'
+                  : 'Want to start with First Steps? Short video lessons with everyday words, so you come back here more confident.'}
+              </AppText>
+              <TouchableOpacity onPress={acceptRouteOffer} activeOpacity={0.85}
+                style={{ backgroundColor: '#DCFF4A', borderRadius: 14, paddingVertical: 12, alignItems: 'center' }}>
+                <AppText style={{ fontSize: 15, fontWeight: '800', color: C.navy }}>{isPortuguese ? 'Começar pelos Primeiros passos' : 'Start with First Steps'}</AppText>
+              </TouchableOpacity>
+            </View>
+          )}
           {/* Desafio dos 7 dias aceito na abertura: o 1º dia já conta. */}
           {firstLesson && streakStatus?.challenge?.status === 'active' && (
             <View style={{ width: '100%', maxWidth: 360, backgroundColor: C.navy, borderRadius: 18, padding: 14, marginBottom: 14, gap: 10 }}>
