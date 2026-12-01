@@ -838,6 +838,24 @@ export default function LearnSessionScreen() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stepIdx, params.moduleId, params.unitId, params.activity]);
 
+  // Primeiros passos: a instrução de cada tipo de passo é lida em voz alta na 1ª vez que aparece na sessão
+  // (o aluno do zero pode ainda não estar à vontade com a tela). Áudio gerado uma vez e guardado no aparelho.
+  const spokenInstr = useRef<Set<string>>(new Set());
+  useEffect(() => {
+    if (!isPreNovice || !isPortuguese || !currentStep || currentStep.kind !== 'grammar' || !celebrationClear) return;
+    const ex = currentStep.exercise;
+    const text = ex.type === 'learn_card' ? 'Toque em cada uma para ouvir.'
+      : ex.type === 'word_order' ? 'Toque nas palavras abaixo para montar a frase na ordem correta.'
+      : ex.type === 'multiple_choice' && ex.tap ? `Toque em ${ex.tap} para ver a tradução. Depois, escolha a opção correta.`
+      : ex.type === 'multiple_choice' && ex.listen ? 'Ouça e escolha a opção correta.'
+      : ex.type === 'multiple_choice' ? 'Escolha a opção correta.'
+      : null;
+    if (!text || spokenInstr.current.has(text)) return;
+    spokenInstr.current.add(text);
+    const at = stepIdx;
+    fetchTTS(text).then(uri => { if (uri && stepIdxRef.current === at) toggleAudio(`instr-${at}`, uri); }).catch(() => {});
+  }, [stepIdx, celebrationClear]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // ── Grammar: botão "Ouvir" (exercícios sobre som) ──────────
   const [grammarListenLoading, setGrammarListenLoading] = useState(false);
   const playGrammarListen = useCallback(async (text: string, key?: string) => {
