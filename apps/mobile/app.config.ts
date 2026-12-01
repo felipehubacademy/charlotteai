@@ -199,6 +199,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
             minHeight: '110dp',
             targetCellWidth: 2,
             targetCellHeight: 2,
+            // Imagem no seletor de widgets do Android (o mesmo desenho do widget, em português).
+            previewImage: './assets/widget/streak-preview.png',
             resizeMode: 'horizontal|vertical',
             // Recalcula a cada 30 min (o mínimo do Android) para virar o dia sem abrir o app.
             updatePeriodMillis: 1800000,

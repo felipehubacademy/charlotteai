@@ -36,6 +36,7 @@ import { Achievement } from '@/lib/types/achievement';
 import { UserLevel } from '@/lib/levelConfig';
 import { supabase } from '@/lib/supabase';
 import { fetchStreakStatus } from '@/lib/streak';
+import { lastHeaderStats, loadHeaderStats, saveHeaderStats } from '@/lib/headerStats';
 import { fetchMyRank } from '@/lib/myRank';
 import { localTodayStr } from '@/lib/dateUtils';
 import { getLevelAccent } from '@/lib/levelColors';
@@ -143,11 +144,11 @@ export default function PracticeTab() {
     chat: -1, grammar: -1, pronunciation: -1,
   });
   // Streak + rank pra HeaderPills (mesmo padrão das outras tabs)
-  const [streak, setStreak] = useState(0);
+  const [streak, setStreak] = useState<number | null>(() => lastHeaderStats(userId)?.streak ?? null);
   const [rank,   setRank]   = useState<number | null>(null);
   // XP do header lido junto com streak/rank (o do useChat pode chegar 0 se a
   // primeira leitura falhar); mostra o maior dos dois.
-  const [headerXP, setHeaderXP] = useState(0);
+  const [headerXP, setHeaderXP] = useState<number | null>(() => lastHeaderStats(userId)?.totalXP ?? null);
   const trialDaysLeft = useMemo(() => {
     if (!profile || profile.is_institutional) return null;
     if (profile.subscription_status !== 'trial') return null;
@@ -208,6 +209,12 @@ export default function PracticeTab() {
       setTimeout(() => { void fetchHeaderStats(attempt + 1); }, 1500);
       return;
     }
+    if (prog.error) {
+      // Sem internet: mantém o último valor conhecido em vez de 0 (modo offline).
+      const last = await loadHeaderStats(userId);
+      if (last) { setStreak(last.streak); setHeaderXP(last.totalXP); }
+      return;
+    }
     const userTotalXP = Math.max(prog.data?.total_xp ?? 0, totalXP);
     const myRank = await fetchMyRank(userId, userLevel, userTotalXP);
     setHeaderXP(userTotalXP);
@@ -218,8 +225,10 @@ export default function PracticeTab() {
     })();
     const lastPractice = prog.data?.last_practice_date ?? null;
     const alive = lastPractice === todayStr || lastPractice === yesterdayStr;
-    setStreak(alive ? (prog.data?.streak_days ?? 0) : 0);
-    fetchStreakStatus().then(s => { if (s) setStreak(s.streak); }); // conta a proteção da semana
+    const streakNow = alive ? (prog.data?.streak_days ?? 0) : 0;
+    setStreak(streakNow);
+    saveHeaderStats(userId, { streak: streakNow, totalXP: userTotalXP });
+    fetchStreakStatus().then(s => { if (s) { setStreak(s.streak); saveHeaderStats(userId, { streak: s.streak }); } }); // conta a proteção da semana
     setRank(myRank.rank);
   }, [userId, userLevel, totalXP]);
 
@@ -431,7 +440,7 @@ export default function PracticeTab() {
 
       <HeaderPills
         streak={streak}
-        totalXP={Math.max(totalXP, headerXP)}
+        totalXP={headerXP === null ? null : Math.max(totalXP, headerXP)}
         rank={rank}
         statsParams={statsParams}
         trialDaysLeft={trialDaysLeft}

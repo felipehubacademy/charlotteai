@@ -22,6 +22,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { usePaywallContext } from '@/lib/paywallContext';
 import { supabase } from '@/lib/supabase';
 import { fetchStreakStatus } from '@/lib/streak';
+import { lastHeaderStats, loadHeaderStats, saveHeaderStats } from '@/lib/headerStats';
 import { fetchMyRank } from '@/lib/myRank';
 import { UserLevel } from '@/lib/levelConfig';
 import { getLiveVoiceStatus, POOL_TRIAL_SECONDS } from '@/lib/liveVoiceUsage';
@@ -475,8 +476,8 @@ export default function LiveVoiceTab() {
   const isSubscriber = !!profile?.is_institutional || profile?.subscription_status === 'active';
   const accent  = getLevelAccent(level);
 
-  const [streak,  setStreak]  = useState(0);
-  const [totalXP, setTotalXP] = useState(0);
+  const [streak,  setStreak]  = useState<number | null>(() => lastHeaderStats(userId)?.streak ?? null);
+  const [totalXP, setTotalXP] = useState<number | null>(() => lastHeaderStats(userId)?.totalXP ?? null);
   const [todayXP, setTodayXP] = useState(0);
   const [rank,    setRank]    = useState<number | null>(null);
 
@@ -582,9 +583,16 @@ export default function LiveVoiceTab() {
       const streakAlive = lastPracticeDate === todayStr || lastPracticeDate === yesterdayStr;
       const streakDays  = streakAlive ? (prog.data?.streak_days ?? 0) : 0;
 
-      setStreak(streakDays);
-      fetchStreakStatus().then(s => { if (s) setStreak(s.streak); }); // conta a proteção da semana
-      setTotalXP(userTotalXP);
+      if (prog.error) {
+        // Sem internet: mantém o último valor conhecido em vez de 0 (modo offline).
+        const last = await loadHeaderStats(userId);
+        if (last) { setStreak(last.streak); setTotalXP(last.totalXP); }
+      } else {
+        setStreak(streakDays);
+        setTotalXP(userTotalXP);
+        saveHeaderStats(userId, { streak: streakDays, totalXP: userTotalXP });
+      }
+      fetchStreakStatus().then(s => { if (s) { setStreak(s.streak); saveHeaderStats(userId, { streak: s.streak }); } }); // conta a proteção da semana
       setTodayXP(todayXPVal);
       setRank(myRank.rank);
 
@@ -694,7 +702,7 @@ export default function LiveVoiceTab() {
       ? (isSubscriber ? () => { setLimitExhausted(true); setShowLimitSheet(true); } : () => openPaywall())
       : startCall;
 
-  const statsParams = { sessionXP: String(todayXP), totalXP: String(totalXP), userId, userLevel: level, userName: profile?.name ?? 'Student' };
+  const statsParams = { sessionXP: String(todayXP), totalXP: String(totalXP ?? 0), userId, userLevel: level, userName: profile?.name ?? 'Student' };
 
   // Charlotte responsiva — calculada do espaço REAL disponível na tela.
   // Antes (multiplicador fixo 0.55 do screenH) overflowava em telas menores

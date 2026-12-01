@@ -19,6 +19,7 @@ import { systemIsPt } from '@/lib/systemLang';
 import { HeaderPills } from '@/components/ui/HeaderPills';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/lib/supabase';
+import { lastHeaderStats, loadHeaderStats, saveHeaderStats } from '@/lib/headerStats';
 import { fetchMyRank } from '@/lib/myRank';
 import { UserLevel } from '@/lib/levelConfig';
 import type { TrailLevel } from '@/data/trailTypes';
@@ -172,8 +173,9 @@ export default function HomeTab() {
     return days > 0 ? days : 0;
   }, [profile]);
 
-  const [streak,          setStreak]          = useState(0);
-  const [totalXP,         setTotalXP]         = useState(0);
+  // null = ainda não conhecido (pílula invisível); começa com o último valor conhecido (lib/headerStats).
+  const [streak,          setStreak]          = useState<number | null>(() => lastHeaderStats(userId)?.streak ?? null);
+  const [totalXP,         setTotalXP]         = useState<number | null>(() => lastHeaderStats(userId)?.totalXP ?? null);
   const [todayXP,         setTodayXP]         = useState(0);
   const [rank,            setRank]            = useState<number | null>(null);
   const [rankLeader,      setRankLeader]      = useState<RankLeaderEvent | null>(null);
@@ -325,10 +327,17 @@ export default function HomeTab() {
       const streakAlive = lastPracticeDate === todayStr || lastPracticeDate === yesterdayStr;
       const streakDays  = streakAlive ? (prog.data?.streak_days ?? 0) : 0;
 
-      setStreak(streakDays);
+      if (prog.error) {
+        // Sem internet: mantém o último valor conhecido em vez de 0 (modo offline).
+        const last = await loadHeaderStats(userId);
+        if (last) { setStreak(last.streak); setTotalXP(last.totalXP); }
+      } else {
+        setStreak(streakDays);
+        setTotalXP(userTotalXP);
+        saveHeaderStats(userId, { streak: streakDays, totalXP: userTotalXP });
+      }
       // Regra do servidor (conta a proteção da semana): corrige o número se a falta de ontem foi protegida.
-      refreshStreak().then(s => { if (s) setStreak(s.streak); });
-      setTotalXP(userTotalXP);
+      refreshStreak().then(s => { if (s) { setStreak(s.streak); saveHeaderStats(userId, { streak: s.streak }); } });
       setTodayXP(todayXPVal);
       setRank(myRank);
 
@@ -647,7 +656,7 @@ export default function HomeTab() {
     );
   }
 
-  const statsParams = { sessionXP: String(todayXP), totalXP: String(totalXP), userId: userId ?? '', userLevel: level, userName: name };
+  const statsParams = { sessionXP: String(todayXP), totalXP: String(totalXP ?? 0), userId: userId ?? '', userLevel: level, userName: name };
 
   const heroBlock = (
     <>
