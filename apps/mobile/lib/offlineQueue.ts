@@ -50,10 +50,16 @@ function load(): Promise<Stored[]> {
   return loading;
 }
 
-async function save(): Promise<void> {
-  await cacheSet(KEY, items ?? []);
-  const n = items?.length ?? 0;
-  listeners.forEach(l => { try { l(n); } catch { /* nada */ } });
+// Gravações no arquivo uma de cada vez, sempre com a fila como está NA HORA de gravar: uma gravação
+// antiga nunca termina depois de uma nova e apaga um item.
+let saveTail: Promise<void> = Promise.resolve();
+function save(): Promise<void> {
+  saveTail = saveTail.then(async () => {
+    await cacheSet(KEY, (items ?? []).slice());
+    const n = items?.length ?? 0;
+    listeners.forEach(l => { try { l(n); } catch { /* nada */ } });
+  }).catch(() => undefined);
+  return saveTail;
 }
 
 /** Erro de rede (sem internet, tempo esgotado). Erro com código do banco é do servidor, não de rede. */
