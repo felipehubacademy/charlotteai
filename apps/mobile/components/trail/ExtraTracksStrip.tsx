@@ -26,11 +26,13 @@ function TrackCard({ track, width }: { track: ExtraTrack; width: number }) {
   const { profile, isTaster } = useAuth();
   const { colors: T } = useTheme();
   const isPt = systemIsPt;
-  const { isUnitComplete } = useLearnProgressV2(profile?.id, track.id);
+  const { isUnitComplete, loading } = useLearnProgressV2(profile?.id, track.id);
   const units = listModules(track.id).flatMap(m => m.units.map(u => ({ moduleId: m.id, unitId: u.id })));
   const done = units.filter(u => isUnitComplete(u.moduleId, u.unitId)).length;
   const pct = units.length ? Math.round((done / units.length) * 100) : 0;
   const accent = LEVEL_ACCENT[track.id];
+  // Progresso ainda não conhecido: barra e % invisíveis em vez de 0 por um instante.
+  const hide = loading ? { opacity: 0 } : null;
 
   return (
     <TouchableOpacity
@@ -58,7 +60,7 @@ function TrackCard({ track, width }: { track: ExtraTrack; width: number }) {
             </AppText>
           </View>
         ) : (
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 }}>
+          <View style={[{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 }, hide]}>
             <View style={{ flex: 1, height: 6, borderRadius: 3, backgroundColor: LEVEL_ACCENT_BG[track.id], overflow: 'hidden' }}>
               <View style={{ width: `${Math.max(pct, 3)}%`, height: 6, borderRadius: 3, backgroundColor: LEVEL_VIVID[track.id] }} />
             </View>
@@ -210,9 +212,10 @@ function FamilyInviteRow() {
 
 function TrackPct({ track }: { track: ExtraTrack }) {
   const { profile } = useAuth();
-  const { isUnitComplete } = useLearnProgressV2(profile?.id, track.id);
+  const { isUnitComplete, loading } = useLearnProgressV2(profile?.id, track.id);
   const units = listModules(track.id).flatMap(m => m.units.map(u => ({ moduleId: m.id, unitId: u.id })));
   const done = units.filter(u => isUnitComplete(u.moduleId, u.unitId)).length;
   const pct = units.length ? Math.round((done / units.length) * 100) : 0;
-  return <AppText style={{ fontSize: 13, fontWeight: '800', color: LEVEL_ACCENT[track.id] }}>{pct}%</AppText>;
+  // Progresso ainda não conhecido: % invisível em vez de 0 por um instante.
+  return <AppText style={[{ fontSize: 13, fontWeight: '800', color: LEVEL_ACCENT[track.id] }, loading ? { opacity: 0 } : null]}>{pct}%</AppText>;
 }
