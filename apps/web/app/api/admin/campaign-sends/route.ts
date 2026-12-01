@@ -7,7 +7,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAdmin, can } from '@/lib/admin-auth';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
-import { sendCampaignTest } from '@/lib/campaign-sends';
+import { sendCampaignTest, callAdmin } from '@/lib/campaign-sends';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 120;
@@ -47,12 +47,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, test: t });
   }
   if (body?.action === 'audience') {
-    const secret = process.env.ADMIN_SECRET;
-    const resp = await fetch('https://queizy.com/api/admin/release-broadcast', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-secret': secret ?? '' },
-      body: JSON.stringify({ campaign: r.id, dryRun: true, channels: r.channels }),
-    });
-    return NextResponse.json(await resp.json().catch(() => ({ error: `HTTP ${resp.status}` })));
+    return NextResponse.json(await callAdmin('/api/admin/release-broadcast', { campaign: r.id, dryRun: true, channels: r.channels }));
   }
   return NextResponse.json({ error: 'ação inválida' }, { status: 400 });
 }

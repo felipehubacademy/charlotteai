@@ -10,6 +10,7 @@
 // Toda chamada usa o mesmo endpoint e as mesmas travas do disparo manual.
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { notifyAdmins } from '@/lib/admin-push';
+import { internalAuthHeader } from '@/lib/internal-auth';
 
 export const TEST_USER_ID = 'd672eeaa-3eb6-4b69-a4b7-14ffab5846cf'; // conta do Felipe (felipe.xavier1987@gmail.com)
 const SITE = 'https://queizy.com';
@@ -23,11 +24,9 @@ export type CampaignSend = {
   status: 'scheduled' | 'sending' | 'sent' | 'expired' | 'cancelled' | 'failed'; result: unknown;
 };
 
-async function callAdmin(path: string, body: unknown): Promise<Record<string, any>> {
-  const secret = process.env.ADMIN_SECRET;
-  if (!secret) throw new Error('ADMIN_SECRET ausente');
+export async function callAdmin(path: string, body: unknown): Promise<Record<string, any>> {
   const resp = await fetch(`${SITE}${path}`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-secret': secret }, body: JSON.stringify(body),
+    method: 'POST', headers: { 'Content-Type': 'application/json', ...internalAuthHeader() }, body: JSON.stringify(body),
   });
   const text = await resp.text();
   try { return { httpStatus: resp.status, ...JSON.parse(text) }; } catch { return { httpStatus: resp.status, error: text.slice(0, 200) }; }

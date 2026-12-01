@@ -21,6 +21,7 @@ export const maxDuration = 300;
 
 import { NextRequest, NextResponse } from 'next/server';
 import { getAdmin, can } from '@/lib/admin-auth';
+import { isInternalCron } from '@/lib/internal-auth';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { readAll } from '@/lib/db-batch';
 import { randomUUID } from 'crypto';
@@ -201,6 +202,8 @@ type CampaignId = keyof typeof CAMPAIGNS;
 
 // Login próprio (Bearer) com papel que acessa 'notifications', ou a senha mestra antiga.
 async function checkAuth(req: NextRequest) {
+  // Agendador de campanhas (cron): chamada servidor a servidor. O envio real segue exigindo confirm:true.
+  if (isInternalCron(req)) return true;
   const admin = await getAdmin(req);
   return !!admin && can(admin.role, 'notifications');
 }

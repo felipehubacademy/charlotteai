@@ -87,10 +87,11 @@ export function PaywallModal() {
   const isPt = systemIsPt;
 
   const forcedOpen = paywallOpen && !!profile && hasAccess;
-  // Push de campanha tocado por quem já assina (assinou depois do envio): não mostra a oferta.
+  // Push de campanha tocado por quem já tem acesso pago (assinou depois do envio, em teste da loja ou com a renovação
+  // desligada e o período ainda valendo): não mostra a oferta. Na degustação, abre normalmente.
   useEffect(() => {
-    if (forcedOpen && paywallReason === 'campaign' && profile?.subscription_status === 'active') closePaywall();
-  }, [forcedOpen, paywallReason, profile?.subscription_status]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (forcedOpen && paywallReason === 'campaign' && !isTaster) closePaywall();
+  }, [forcedOpen, paywallReason, isTaster]); // eslint-disable-line react-hooks/exhaustive-deps
   const visible    = (!!profile && !hasAccess) || forcedOpen;
 
   // Funil do paywall (charlotte_analytics_events): viu -> tocou em assinar -> comprou/cancelou/erro, ou fechou.
