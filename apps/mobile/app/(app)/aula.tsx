@@ -25,6 +25,7 @@ import { systemIsPt } from '@/lib/systemLang';
 import { expandContractions } from '@/lib/grammarAnswer';
 import { getAula, aulaUrl, aulaCounts, AULA_XP_PER_CHECKPOINT, type AulaCheckpoint } from '@/lib/aulas';
 import { aulaSource } from '@/lib/aulaCache';
+import { askPushAfterFirstWin } from '@/hooks/usePushNotifications';
 import { isBlock1 } from '@/lib/prenovice';
 import { useAuth } from '@/hooks/useAuth';
 import { useLearnProgressV2 } from '@/hooks/useLearnProgressV2';
@@ -98,7 +99,8 @@ type Result = { ok: boolean; heard?: string; chosen?: string };
 export default function AulaScreen() {
   const insets = useSafeAreaInsets();
   const t = (pt: string, en: string) => (systemIsPt ? pt : en);
-  const { id } = useLocalSearchParams<{ id?: string }>();
+  // first = 1ª lição da conta (quem começa do zero, vindo da abertura): passa para Palavras, que comemora.
+  const { id, first } = useLocalSearchParams<{ id?: string; first?: string }>();
   const aula = getAula(id ?? 'novice-01');
   // Primeiros passos: a aula conta como atividade e dá XP.
   const counts = aulaCounts(aula);
@@ -113,6 +115,9 @@ export default function AulaScreen() {
   const finish = useRef<() => void>(() => {});
   finish.current = () => {
     if (!counts || !aula || !userId) return;
+    // 1ª vitória: a pessoa acabou de falar inglês na aula. Bom momento para pedir a permissão de notificação
+    // (conta nova; uma vez só). Depois do cartão de fim aparecer.
+    setTimeout(() => { askPushAfterFirstWin(userId).catch(() => {}); }, 1500);
     const total = aula.checkpoints.length;
     const ok = aula.checkpoints.filter(c => resultsRef.current[c.id]?.ok).length;
     progressRef.current.saveAttempt(aula.moduleId, aula.unitId, 'aula', total ? Math.round((ok / total) * 100) : 100, true)
@@ -177,7 +182,7 @@ export default function AulaScreen() {
   // Palavras da unidade (bloco 1: termina com a fala curta; bloco 2: só Palavras).
   const goToWords = () => {
     if (!aula) return;
-    router.replace({ pathname: '/(app)/learn-session', params: { v: 'v2', level: 'PreNovice', moduleId: aula.moduleId, unitId: aula.unitId, activity: isBlock1(aula.unitId) ? 'both' : 'grammar' } } as any);
+    router.replace({ pathname: '/(app)/learn-session', params: { v: 'v2', level: 'PreNovice', moduleId: aula.moduleId, unitId: aula.unitId, activity: isBlock1(aula.unitId) ? 'both' : 'grammar', ...(first === '1' ? { first: '1' } : {}) } } as any);
   };
   // Plano B: a aula conta como concluída, sem XP, e o aluno segue para Palavras.
   const skipToWords = () => {

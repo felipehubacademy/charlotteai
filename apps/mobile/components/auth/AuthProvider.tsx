@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 import * as Linking from 'expo-linking';
 import * as Sentry from '@sentry/react-native';
 import { supabase, UserProfile } from '@/lib/supabase';
+import { prenoviceOnboardingEnabled } from '@/lib/welcome';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
 import Purchases from 'react-native-purchases';
 import {
@@ -62,7 +63,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isPasswordRecovery, setIsPasswordRecovery] = useState(false);
   const sessionRef = useRef<Session | null>(null);
 
-  usePushNotifications(session?.user?.id);
+  // Conta nova (até 7 dias, com os Primeiros passos no ar): a permissão de notificação é pedida depois da
+  // 1ª vitória (askPushAfterFirstWin), não no cadastro.
+  usePushNotifications(session?.user?.id, {
+    ready: !!profile && profile.id === session?.user?.id,
+    deferAsk: !!profile && prenoviceOnboardingEnabled(profile)
+      && !!profile.created_at && Date.now() - new Date(profile.created_at).getTime() < 7 * 86400000,
+  });
 
   // Manter ref sincronizada para uso no AppState handler
   useEffect(() => { sessionRef.current = session; }, [session]);

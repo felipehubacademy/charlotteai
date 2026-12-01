@@ -6,6 +6,7 @@ import { requestPaywallOpen } from '@/lib/paywallContext';
 import React from 'react';
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
+import * as SecureStore from 'expo-secure-store';
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { supabase } from '@/lib/supabase';
@@ -47,8 +48,39 @@ export async function sendXPMilestoneNotification(milestone: number) {
   });
 }
 
+// ── Pedido de permissão depois da 1ª vitória (Primeiros passos, docs/pre-novice-proposta.md) ─────
+// Conta nova: o app não pede a permissão logo no cadastro. Pede no fim da 1ª aula ou da 1ª lição, quando a
+// pessoa já viu que consegue. Contas antigas seguem como antes (pede ao abrir).
+const askedKey = (uid: string) => `push_asked_after_win_${uid}`;
+async function setupChannel() {
+  if (Platform.OS !== 'android') return;
+  try {
+    await Notifications.setNotificationChannelAsync('charlotte', {
+      name: 'Queizy',
+      importance: Notifications.AndroidImportance.MAX,
+      vibrationPattern: [0, 250, 250, 250],
+      lightColor: '#DCFF4A',
+    });
+  } catch (e) {
+    console.warn('Android notification channel failed:', e);
+  }
+}
+/** Pede a permissão de notificação (uma vez por conta neste aparelho) e grava o token. */
+export async function askPushAfterFirstWin(userId: string | undefined | null): Promise<void> {
+  if (!userId) return;
+  try {
+    if (await SecureStore.getItemAsync(askedKey(userId))) return;
+    await SecureStore.setItemAsync(askedKey(userId), '1');
+    await setupChannel();
+    const token = await registerForPushNotifications();
+    if (token) await saveTokenToSupabase(userId, token);
+  } catch { /* sem permissão: segue sem push */ }
+}
+
 // ── Main hook ────────────────────────────────────────────────────────────────
-export function usePushNotifications(userId?: string) {
+// deferAsk: conta nova (a abertura ainda não terminou, ou terminou há pouco): só registra se a permissão já
+// existe; o pedido fica para askPushAfterFirstWin. ready = o perfil já carregou (para saber se é conta nova).
+export function usePushNotifications(userId?: string, opts?: { ready: boolean; deferAsk: boolean }) {
   const notificationListener = React.useRef<Notifications.Subscription | undefined>(undefined);
   const responseListener = React.useRef<Notifications.Subscription | undefined>(undefined);
 
@@ -71,6 +103,8 @@ export function usePushNotifications(userId?: string) {
     }
 
     if (!userId) return;
+    if (opts && !opts.ready) return;
+    const deferAsk = !!opts?.deferAsk;
 
     let mounted = true;
 
@@ -91,6 +125,10 @@ export function usePushNotifications(userId?: string) {
         }
       }
 
+      if (deferAsk && !(await SecureStore.getItemAsync(askedKey(userId)).catch(() => null))) {
+        const { status } = await Notifications.getPermissionsAsync().catch(() => ({ status: 'undetermined' } as any));
+        if (status !== 'granted') return; // pede depois da 1ª vitória
+      }
       const token = await registerForPushNotifications();
       if (token && mounted) {
         await saveTokenToSupabase(userId, token);
@@ -183,7 +221,7 @@ export function usePushNotifications(userId?: string) {
       notificationListener.current?.remove?.();
       responseListener.current?.remove?.();
     };
-  }, [userId]);
+  }, [userId, opts?.ready]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 // ── Registration ─────────────────────────────────────────────────────────────

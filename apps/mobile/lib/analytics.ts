@@ -39,6 +39,7 @@ export type AnalyticsEvent =
   | 'welcome_voice'
   | 'welcome_skip'
   | 'welcome_done'
+  | 'welcome_level' | 'welcome_check' | 'welcome_level_result' // Primeiros passos: "Quanto inglês você já sabe?"
   | 'welcome_first_lesson_open'
   // Tela antes do Listening & Speaking que vem depois da Gramática (learn-session)
   | 'ls_intro_go'

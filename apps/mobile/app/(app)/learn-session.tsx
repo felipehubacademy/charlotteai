@@ -51,6 +51,7 @@ import CharlotteAvatar from '@/components/ui/CharlotteAvatar';
 import { QueizyWave } from '@/components/ui/QueizyWave';
 import { useMessageAudioPlayer } from '@/hooks/useMessageAudioPlayer';
 import type { TrailLevel, GrammarEx, PronStep } from '@/data/trailTypes';
+import { askPushAfterFirstWin } from '@/hooks/usePushNotifications';
 import { getV2TopicForUnit } from '@/lib/curriculum-v2/adapter';
 import type { Level as V2Level } from '@/lib/curriculum-v2/types';
 import { useLearnProgressV2 } from '@/hooks/useLearnProgressV2';
@@ -286,6 +287,8 @@ export default function LearnSessionScreen() {
   // Atividade concluída: a tela da sequência do dia (1x por dia, depois das conquistas).
   useEffect(() => { if (isComplete) celebrateStreak(); }, [isComplete]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (isComplete && firstLesson && userId) clearFirstLessonPending(userId); }, [isComplete, firstLesson, userId]);
+  // Conta nova: a permissão de notificação é pedida aqui, depois da 1ª lição concluída (uma vez só).
+  useEffect(() => { if (isComplete && userId) setTimeout(() => { askPushAfterFirstWin(userId).catch(() => {}); }, 1500); }, [isComplete, userId]);
   // Começou e largou: lesson_started ao abrir, lesson_abandoned ao sair sem terminar (em que passo parou).
   const isCompleteRef = useRef(false);
   isCompleteRef.current = isComplete;

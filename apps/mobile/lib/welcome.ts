@@ -99,8 +99,31 @@ export async function getRhythm(uid: string): Promise<number> {
   return RHYTHM_OPTIONS.some(o => o.minutes === v) ? v : DEFAULT_RHYTHM;
 }
 
-/** A 1ª lição: a Gramática do primeiro tópico da trilha do nível. */
-export function firstLessonRoute(level: string | null | undefined) {
+// ── Primeiros passos (Pré-Novice) no onboarding ─────────────────────────────────────
+// A pergunta "Quanto inglês você já sabe?" entra na abertura a partir de PRENOVICE_FROM (antes disso, só para
+// a equipe com a chave beta 'prenovice'). Ver docs/pre-novice-proposta.md, seção 4.
+const PRENOVICE_FROM: string | null = null; // data de lançamento (ISO); null = só a chave beta
+export const PRENOVICE_BETA_KEY = 'prenovice';
+export function prenoviceOnboardingEnabled(profile: { beta_features?: string[] | null } | null | undefined): boolean {
+  if (!profile) return false;
+  if ((profile.beta_features ?? []).includes(PRENOVICE_BETA_KEY)) return true;
+  return !!PRENOVICE_FROM && Date.now() >= Date.parse(PRENOVICE_FROM);
+}
+/** Grupo de controle: 15% de quem responde "Nada" segue para o N01, como antes. */
+export const PRENOVICE_CONTROL_SHARE = 0.15;
+
+/** A 1ª lição: quem começa do zero vai para a aula do PN01; quem já conversa, para o teste de nível;
+ *  os outros, para a Gramática do primeiro tópico da trilha do nível. */
+export function firstLessonRoute(
+  level: string | null | undefined,
+  opts?: { startFromZero?: boolean | null; answer?: string | null },
+) {
+  if (opts?.startFromZero) {
+    return { pathname: '/(app)/aula' as const, params: { id: 'pre-novice-01', first: '1' } };
+  }
+  if (opts?.answer === 'conversa') {
+    return { pathname: '/(app)/placement-test' as const, params: { direct: '1', from: 'onboarding' } };
+  }
   const lvl = (level ?? 'Novice') as V2Level;
   const mod = listModules(lvl)[0] ?? listModules('Novice')[0];
   const unit = mod?.units[0];
