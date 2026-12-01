@@ -73,7 +73,7 @@
       "cards": [
         {
           "en": "Sorry?",
-          "pt": "como?"
+          "pt": "não entendi (voz subindo)"
         },
         {
           "en": "Again, please.",
@@ -86,7 +86,7 @@
       ],
       "tips": [
         {
-          "html": "<b>Sorry.</b> voz descendo = desculpa &nbsp;·&nbsp; <b>Sorry?</b> voz subindo = como?",
+          "html": "<b>Sorry.</b> voz descendo = desculpa &nbsp;·&nbsp; <b>Sorry?</b> voz subindo = não entendi",
           "at": [
             "l10",
             "escute"
@@ -139,7 +139,7 @@
     {
       "type": "review",
       "line": "l16",
-      "footer": "Eu repito <span>quantas vezes precisar!</span>"
+      "footer": "Agora vamos <span>praticar!</span>"
     },
     {
       "type": "end"

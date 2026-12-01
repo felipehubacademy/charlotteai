@@ -64,7 +64,7 @@
     {
       "id": "l02",
       "speaker": "charlotte",
-      "text": "Alguém te dá um presente. O que você diz?",
+      "text": "Eu te dou um café. O que você diz?",
       "checkpoint": "cp1"
     },
     {
@@ -133,7 +133,7 @@
     {
       "id": "cp1",
       "mode": "tap",
-      "question": "Alguém te dá um presente. O que você diz?",
+      "question": "Eu te dou um café. O que você diz?",
       "options": [
         "Thank you!",
         "Sorry!",
@@ -158,7 +158,7 @@
     {
       "id": "cp2",
       "mode": "tap",
-      "question": "O Presidente diz \"Nice to meet you!\". O que você responde?",
+      "question": "O Presidente diz: \"Nice to meet you!\" O que você responde?",
       "options": [
         "Nice to meet you!",
         "What's your name?",
@@ -183,7 +183,7 @@
     {
       "id": "cp3",
       "mode": "speak",
-      "question": "Pergunte o nome do Presidente. Toque no microfone e fale.",
+      "question": "Agora é você quem pergunta. Pergunte o nome do Presidente! Toque no microfone e fale.",
       "options": [
         "What's your name?",
         "Nice to meet you!",

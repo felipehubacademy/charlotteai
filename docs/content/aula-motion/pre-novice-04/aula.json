@@ -25,7 +25,7 @@
     {
       "id": "sorry",
       "en": "Sorry?",
-      "pt": "como?"
+      "pt": "não entendi (voz subindo)"
     },
     {
       "id": "again-please",
@@ -76,7 +76,7 @@
       "speaker": "charlotte",
       "lang": "en",
       "text": "Sorry?",
-      "pt": "Como?"
+      "pt": "Não entendi."
     },
     {
       "id": "l05",
@@ -115,12 +115,12 @@
     {
       "id": "l09",
       "speaker": "charlotte",
-      "text": "Não entendeu? Tudo bem. Diga {Sorry?}, com a voz subindo no fim: é \"como?\". Para ouvir de novo: {Again, please}. Mais devagar: {Slowly, please}."
+      "text": "Não entendeu? Tudo bem. Diga {Sorry?}, com a voz subindo no fim, para mostrar que não entendeu. Para ouvir de novo: {Again, please}. Mais devagar: {Slowly, please}."
     },
     {
       "id": "l10",
       "speaker": "charlotte",
-      "text": "Escute a diferença. {Sorry.}, com a voz descendo, é \"desculpa\". {Sorry?}, com a voz subindo, é \"como?\"."
+      "text": "Escute a diferença. Com a voz descendo, {Sorry.} quer dizer \"desculpa\". Com a voz subindo, {Sorry?} quer dizer que você não entendeu."
     },
     {
       "id": "l11",
@@ -157,7 +157,7 @@
     {
       "id": "l16",
       "speaker": "charlotte",
-      "text": "Hoje você aprendeu: {Sorry?}, {again, please}, {slowly, please}, {I don't understand} e {I don't know}. Quando não entender, use essas frases. Eu repito quantas vezes precisar!",
+      "text": "Hoje você aprendeu: {Sorry?}, {again, please}, {slowly, please}, {I don't understand} e {I don't know}. Quando não entender, use essas frases. Agora vamos praticar!",
       "toCamera": true
     }
   ],
@@ -216,7 +216,7 @@
     {
       "id": "cp3",
       "mode": "speak",
-      "question": "Peça para a Charlotte repetir. Toque no microfone e fale.",
+      "question": "Você não entendeu o que eu disse. Peça para eu repetir! Toque no microfone e fale.",
       "options": [
         "Again, please!",
         "Bye!",

@@ -154,7 +154,7 @@
     {
       "id": "l12",
       "speaker": "charlotte",
-      "text": "Hoje você aprendeu: {how do you spell it?}, e as letras {A}, {E}, {I}, {G}, {J}, {H}, {R}, {W} e {Y}. No exercício, você vai soletrar o seu nome!",
+      "text": "Hoje você aprendeu: {how do you spell it?}, e as letras {A}, {E}, {I}, {G}, {J}, {H}, {R}, {W} e {Y}. No exercício, você vai soletrar o seu nome. Agora vamos praticar!",
       "toCamera": true
     }
   ],
@@ -186,7 +186,7 @@
     {
       "id": "cp2",
       "mode": "tap",
-      "question": "Que letra a Charlotte disse?",
+      "question": "Escute a letra: … Que letra é?",
       "options": [
         "E",
         "I",
@@ -210,7 +210,7 @@
     {
       "id": "cp3",
       "mode": "tap",
-      "question": "Que letra a Charlotte disse?",
+      "question": "Escute: … Que letra é?",
       "options": [
         "G",
         "J",
@@ -234,7 +234,7 @@
     {
       "id": "cp4",
       "mode": "speak",
-      "question": "Pergunte como se escreve. Toque no microfone e fale.",
+      "question": "Agora você ouviu um nome e não sabe escrever. Pergunte como se escreve! Toque no microfone e fale.",
       "options": [
         "How do you spell it?",
         "Where are you from?",

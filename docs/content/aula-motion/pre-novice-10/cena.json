@@ -168,12 +168,12 @@
     {
       "type": "review",
       "line": "l16",
-      "footer": "Agora, o <span>próximo nível!</span>"
+      "footer": "Agora vamos <span>praticar!</span>"
     },
     {
       "type": "end",
-      "t": "Você terminou!",
-      "s": "Pratique as palavras da aula e siga para o próximo nível."
+      "t": "Agora vamos praticar!",
+      "s": "Pratique as palavras da aula. Depois, o próximo nível."
     }
   ]
 }

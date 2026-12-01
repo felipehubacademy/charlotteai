@@ -42,8 +42,7 @@
       "type": "cards",
       "lines": [
         "l03",
-        "l04",
-        "l05"
+        "l04"
       ],
       "heading": "De zero a cinco",
       "cards": [
@@ -82,6 +81,14 @@
           "top": 560
         }
       ]
+    },
+    {
+      "type": "image",
+      "img": "rua",
+      "lines": [
+        "l05"
+      ],
+      "focus": "charlotte"
     },
     {
       "type": "cards",

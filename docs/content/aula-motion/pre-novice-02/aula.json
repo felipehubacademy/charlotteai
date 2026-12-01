@@ -147,7 +147,7 @@
     {
       "id": "cp1",
       "mode": "tap",
-      "question": "Como se diz \"tchau\" em inglês?",
+      "question": "O Igor está indo embora. Como se diz \"tchau\" em inglês?",
       "options": [
         "Bye!",
         "Yes!",
@@ -174,7 +174,7 @@
     {
       "id": "cp2",
       "mode": "tap",
-      "question": "A Charlotte te dá um café. O que você diz?",
+      "question": "Eu te dou um café. O que você diz?",
       "options": [
         "Thank you!",
         "Please!",
@@ -201,7 +201,7 @@
     {
       "id": "cp3",
       "mode": "speak",
-      "question": "Você quer passar. Diga em inglês. Toque no microfone e fale.",
+      "question": "Tem gente na sua frente e você quer passar. Diga em inglês! Toque no microfone e fale.",
       "options": [
         "Excuse me!",
         "Thank you!",

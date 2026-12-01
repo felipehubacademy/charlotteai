@@ -117,7 +117,7 @@
       "lines": [
         "l08"
       ],
-      "focus": "olimpia"
+      "focus": "charlotte"
     },
     {
       "type": "image",
@@ -127,18 +127,27 @@
         "l10"
       ],
       "focus": "charlotte",
-      "ask": {
-        "speaker": "charlotte",
-        "text": "Hi! How are you?",
-        "pt": "Oi! Tudo bem?",
-        "line": "l09",
-        "from": "hi"
-      }
+      "asks": [
+        {
+          "speaker": "charlotte",
+          "text": "Hi! How are you?",
+          "pt": "Oi! Tudo bem?",
+          "line": "l09",
+          "from": "hi"
+        },
+        {
+          "speaker": "charlotte",
+          "text": "I'm great, thanks!",
+          "pt": "Estou ótima, obrigada!",
+          "line": "l10",
+          "from": "i'm"
+        }
+      ]
     },
     {
       "type": "review",
       "line": "l11",
-      "footer": "Você terminou os <span>5 primeiros passos!</span>"
+      "footer": "Agora vamos <span>praticar!</span>"
     },
     {
       "type": "end"

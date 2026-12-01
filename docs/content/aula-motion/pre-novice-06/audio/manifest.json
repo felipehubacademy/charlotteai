@@ -112,16 +112,16 @@
     "at": "2026-12-01T14:06:33.064Z"
   },
   "l10": {
-    "hash": "0b85e670f86f",
+    "hash": "4e8668f3b989",
     "speaker": "charlotte",
-    "text": "Sua vez! Escute o final do número do Astro.",
+    "text": "Sua vez! Escute o final do número do Astro. Qual é?",
     "model": "gpt-audio-mini",
     "calls": [
       "gpt-audio-mini"
     ],
     "credits": 0,
-    "usd": 0.00201,
-    "at": "2026-12-01T14:06:34.958Z"
+    "usd": 0.00244,
+    "at": "2026-12-01T15:54:33.565Z"
   },
   "l11": {
     "hash": "207c2f33c590",

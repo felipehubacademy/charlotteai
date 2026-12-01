@@ -136,7 +136,7 @@
     {
       "type": "review",
       "line": "l12",
-      "footer": "No exercício, você vai <span>soletrar o seu nome!</span>"
+      "footer": "Agora vamos <span>praticar!</span>"
     },
     {
       "type": "end"

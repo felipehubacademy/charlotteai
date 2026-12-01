@@ -99,30 +99,28 @@
     "at": "2026-12-01T13:48:46.807Z"
   },
   "l09": {
-    "hash": "bba29b094529",
+    "hash": "c73e7385052c",
     "speaker": "charlotte",
-    "text": "Não entendeu? Tudo bem. Diga Sorry?, com a voz subindo no fim: é \"como?\". Para ouvir de novo: Again, please. Mais devagar: Slowly, please.",
+    "text": "Não entendeu? Tudo bem. Diga Sorry?, com a voz subindo no fim, para mostrar que não entendeu. Para ouvir de novo: Again, please. Mais devagar: Slowly, please.",
     "model": "gpt-audio-mini",
     "calls": [
-      "gpt-audio-mini",
       "gpt-audio-mini"
     ],
     "credits": 0,
-    "usd": 0.0126,
-    "at": "2026-12-01T13:48:51.851Z"
+    "usd": 0.00557,
+    "at": "2026-12-01T16:07:27.988Z"
   },
   "l10": {
-    "hash": "37662ca09fb5",
+    "hash": "dca548b6f71c",
     "speaker": "charlotte",
-    "text": "Escute a diferença. Sorry., com a voz descendo, é \"desculpa\". Sorry?, com a voz subindo, é \"como?\".",
+    "text": "Escute a diferença. Com a voz descendo, Sorry. quer dizer \"desculpa\". Com a voz subindo, Sorry? quer dizer que você não entendeu.",
     "model": "gpt-audio-mini",
     "calls": [
-      "gpt-audio-mini",
       "gpt-audio-mini"
     ],
     "credits": 0,
-    "usd": 0.00855,
-    "at": "2026-12-01T13:48:55.999Z"
+    "usd": 0.00501,
+    "at": "2026-12-01T15:54:16.992Z"
   },
   "l11": {
     "hash": "1af5ac2b69a2",
@@ -185,16 +183,16 @@
     "at": "2026-12-01T13:49:03.870Z"
   },
   "l16": {
-    "hash": "4dc5f15db431",
+    "hash": "cc44c45f4cd3",
     "speaker": "charlotte",
-    "text": "Hoje você aprendeu: Sorry?, again, please, slowly, please, I don't understand e I don't know. Quando não entender, use essas frases. Eu repito quantas vezes precisar!",
+    "text": "Hoje você aprendeu: Sorry?, again, please, slowly, please, I don't understand e I don't know. Quando não entender, use essas frases. Agora vamos praticar!",
     "model": "gpt-audio-mini",
     "calls": [
       "gpt-audio-mini"
     ],
     "credits": 0,
-    "usd": 0.00661,
-    "at": "2026-12-01T13:49:06.651Z"
+    "usd": 0.00561,
+    "at": "2026-12-01T15:54:19.786Z"
   },
   "f1ok": {
     "hash": "85f043187442",

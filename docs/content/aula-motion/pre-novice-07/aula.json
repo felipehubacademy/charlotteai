@@ -151,7 +151,7 @@
     {
       "id": "cp1",
       "mode": "tap",
-      "question": "Que número a Charlotte disse?",
+      "question": "Escute: … Que número é?",
       "options": [
         "7",
         "2",
@@ -175,7 +175,7 @@
     {
       "id": "cp2",
       "mode": "tap",
-      "question": "A Charlotte disse \"morar\" ou \"ir embora\"?",
+      "question": "Escute: … Morar ou ir embora?",
       "options": [
         "live (morar)",
         "leave (ir embora)"
@@ -198,7 +198,7 @@
     {
       "id": "cp3",
       "mode": "speak",
-      "question": "A Charlotte pergunta de onde você é. Responda. Toque no microfone e fale.",
+      "question": "Agora eu pergunto para você: \"Where are you from?\" Toque no microfone e fale.",
       "options": [
         "I'm from Brazil!",
         "I'm tired!",
@@ -225,7 +225,7 @@
     {
       "id": "cp4",
       "mode": "speak",
-      "question": "Pergunte ao Cariri de onde ele é. Toque no microfone e fale.",
+      "question": "Agora é você quem pergunta. Pergunte ao Cariri de onde ele é! Toque no microfone e fale.",
       "options": [
         "Where are you from?",
         "What's your name?",

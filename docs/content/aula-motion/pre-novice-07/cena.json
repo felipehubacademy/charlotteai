@@ -80,32 +80,23 @@
       "lines": [
         "l08"
       ],
-      "heading": "Países",
+      "heading": "Outros países",
       "cards": [
         {
           "en": "Brazil",
           "pt": "Brasil"
         },
         {
-          "en": "Portugal",
-          "pt": "Portugal",
-          "alias": [
-            "I'm from Portugal"
-          ]
+          "en": "I'm from Portugal",
+          "pt": "sou de Portugal"
         },
         {
-          "en": "the USA",
-          "pt": "Estados Unidos",
-          "alias": [
-            "I'm from the USA"
-          ]
+          "en": "I'm from the USA",
+          "pt": "sou dos Estados Unidos"
         },
         {
-          "en": "Canada",
-          "pt": "Canadá",
-          "alias": [
-            "I'm from Canada"
-          ]
+          "en": "I'm from Canada",
+          "pt": "sou do Canadá"
         }
       ],
       "tips": [
@@ -122,8 +113,7 @@
     {
       "type": "cards",
       "lines": [
-        "l09",
-        "l10"
+        "l09"
       ],
       "heading": "Escute a diferença",
       "cards": [
@@ -136,6 +126,14 @@
           "pt": "ir embora (mais longo)"
         }
       ]
+    },
+    {
+      "type": "image",
+      "img": "praca",
+      "lines": [
+        "l10"
+      ],
+      "focus": "charlotte"
     },
     {
       "type": "image",

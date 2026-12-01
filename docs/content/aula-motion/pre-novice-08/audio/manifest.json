@@ -134,16 +134,16 @@
     "at": "2026-12-01T14:07:52.163Z"
   },
   "l12": {
-    "hash": "aa76944e0e31",
+    "hash": "98de19b676fa",
     "speaker": "charlotte",
-    "text": "Hoje você aprendeu: how do you spell it?, e as letras A, E, I, G, J, H, R, W e Y. No exercício, você vai soletrar o seu nome!",
+    "text": "Hoje você aprendeu: how do you spell it?, e as letras A, E, I, G, J, H, R, W e Y. No exercício, você vai soletrar o seu nome. Agora vamos praticar!",
     "model": "gpt-audio-mini",
     "calls": [
       "gpt-audio-mini"
     ],
     "credits": 0,
-    "usd": 0.00583,
-    "at": "2026-12-01T14:07:54.837Z"
+    "usd": 0.00672,
+    "at": "2026-12-01T15:54:36.215Z"
   },
   "f1ok": {
     "hash": "e2cbe922648c",

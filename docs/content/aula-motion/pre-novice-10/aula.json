@@ -45,7 +45,7 @@
     },
     {
       "id": "can-i-have...",
-      "en": "can I have...?",
+      "en": "can I have",
       "pt": "pode me dar...?"
     },
     {
@@ -158,7 +158,7 @@
     {
       "id": "l16",
       "speaker": "charlotte",
-      "text": "Hoje você aprendeu: {water}, {coffee}, {bread}, {can I have}, {how much is it?} e os números até {one hundred}. Você terminou os Primeiros passos! Agora você segue para o próximo nível, e muita coisa você já vai reconhecer.",
+      "text": "Hoje você aprendeu: {water}, {coffee}, {bread}, {can I have}, {how much is it?} e os números até {one hundred}. Você terminou os Primeiros passos! Agora vamos praticar!",
       "toCamera": true
     }
   ],
@@ -216,7 +216,7 @@
     {
       "id": "cp3",
       "mode": "tap",
-      "question": "Quanto é?",
+      "question": "Escute: … Quanto é?",
       "options": [
         "50",
         "15",
@@ -240,7 +240,7 @@
     {
       "id": "cp4",
       "mode": "speak",
-      "question": "Pergunte o preço. Toque no microfone e fale.",
+      "question": "Agora é você quem pergunta. Pergunte o preço! Toque no microfone e fale.",
       "options": [
         "How much is it?",
         "Can I have water?",

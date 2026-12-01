@@ -145,19 +145,19 @@ const AULA = {
       "pt": "estou bem"
     },
     {
-      "id": "great",
-      "en": "great",
-      "pt": "ótimo"
+      "id": "im-great",
+      "en": "I'm great",
+      "pt": "estou ótimo"
     },
     {
-      "id": "tired",
-      "en": "tired",
-      "pt": "cansado"
+      "id": "im-tired",
+      "en": "I'm tired",
+      "pt": "estou cansado"
     },
     {
-      "id": "happy",
-      "en": "happy",
-      "pt": "feliz"
+      "id": "im-happy",
+      "en": "I'm happy",
+      "pt": "estou feliz"
     },
     {
       "id": "and-you",
@@ -213,13 +213,13 @@ const AULA = {
     {
       "id": "l08",
       "speaker": "charlotte",
-      "text": "Sua vez! O Mister Olimpia levantou peso a manhã toda. Como ele está?",
+      "text": "Sua vez! Você levantou peso a manhã toda. Como você está?",
       "checkpoint": "cp2"
     },
     {
       "id": "l09",
       "speaker": "charlotte",
-      "text": "Agora, a nossa conversa. {Hi! How are you?}",
+      "text": "Agora, a nossa conversa. Eu pergunto: {Hi! How are you?} Responda e pergunte de volta!",
       "checkpoint": "cp3",
       "toCamera": true
     },
@@ -232,7 +232,7 @@ const AULA = {
     {
       "id": "l11",
       "speaker": "charlotte",
-      "text": "Hoje você aprendeu: {how are you?}, {good}, {fine}, {great}, {tired}, {happy} e {and you?}. Você terminou os cinco primeiros passos!",
+      "text": "Hoje você aprendeu: {how are you?}, {I'm good}, {I'm fine}, {I'm great}, {I'm tired}, {I'm happy} e {and you?}. Você terminou os cinco primeiros passos! Agora vamos praticar!",
       "toCamera": true
     }
   ],
@@ -240,7 +240,7 @@ const AULA = {
     {
       "id": "cp1",
       "mode": "tap",
-      "question": "Se a Charlotte falar rápido demais, o que você pede?",
+      "question": "Se eu falar rápido demais, o que você me pede?",
       "options": [
         "Slowly, please!",
         "Bye!",
@@ -266,7 +266,7 @@ const AULA = {
     {
       "id": "cp2",
       "mode": "tap",
-      "question": "O Mister Olimpia levantou peso a manhã toda. Como ele está?",
+      "question": "Você levantou peso a manhã toda. Como você está?",
       "options": [
         "I'm tired!",
         "I'm happy!",
@@ -292,31 +292,30 @@ const AULA = {
     {
       "id": "cp3",
       "mode": "speak",
-      "question": "A Charlotte pergunta \"How are you?\". Responda. Toque no microfone e fale.",
+      "question": "Eu pergunto: \"Hi! How are you?\" Responda e pergunte de volta! Toque no microfone e fale.",
       "options": [
-        "I'm good!",
+        "I'm good! And you?",
         "Excuse me!",
         "Bye!"
       ],
-      "answer": "I'm good!",
+      "answer": "I'm good! And you?",
       "speak": [
-        "good",
-        "fine",
-        "great",
+        "and you",
         "i'm good",
         "i'm fine",
         "i'm great",
-        "happy",
-        "ok"
+        "good",
+        "fine",
+        "great"
       ],
       "feedback": {
         "ok": {
           "id": "f3ok",
-          "text": "Que bom! Respondeu certinho."
+          "text": "Perfeito! Você respondeu e perguntou de volta."
         },
         "no": {
           "id": "f3no",
-          "text": "Quase! Responda assim: {I'm good!}"
+          "text": "Quase! Responda assim: {I'm good! And you?}"
         }
       }
     }
@@ -325,7 +324,7 @@ const AULA = {
 const TIMES = {
   "id": "pre-novice-05",
   "format": "1280x720",
-  "duration": 81.097,
+  "duration": 85.697,
   "checkpoints": [
     {
       "id": "cp1",
@@ -336,14 +335,14 @@ const TIMES = {
     {
       "id": "cp2",
       "showAt": 46.747,
-      "at": 51.897,
-      "revealEnd": 53.497
+      "at": 51.497,
+      "revealEnd": 53.097
     },
     {
       "id": "cp3",
-      "showAt": 55.297,
-      "at": 59.547,
-      "revealEnd": 61.147
+      "showAt": 54.897,
+      "at": 61.247,
+      "revealEnd": 62.847
     }
   ],
   "cues": [
@@ -385,22 +384,22 @@ const TIMES = {
     {
       "id": "l08",
       "start": 46.447,
-      "end": 51.897
+      "end": 51.497
     },
     {
       "id": "l09",
-      "start": 54.997,
-      "end": 59.547
+      "start": 54.597,
+      "end": 61.247
     },
     {
       "id": "l10",
-      "start": 61.747,
-      "end": 67.397
+      "start": 63.447,
+      "end": 69.097
     },
     {
       "id": "l11",
-      "start": 68.047,
-      "end": 77.897
+      "start": 69.747,
+      "end": 82.497
     }
   ]
 };

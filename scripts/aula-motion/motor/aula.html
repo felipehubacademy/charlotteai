@@ -261,7 +261,7 @@
       chars += line.text.slice(last, m.index).replace(/[{}]/g, "").length; last = m.index + m[0].length;
       const first = nrm(m[1]).split(" ")[0];
       let at = null;
-      for (let j = ptr; j < Math.min(toks.length, ptr + 14); j++) if (toks[j] === first || (first && toks[j].startsWith(first))) { at = j; break; }
+      for (let j = ptr; j < Math.min(toks.length, ptr + 14); j++) if (toks[j] === first || (first.length > 2 && toks[j].startsWith(first))) { at = j; break; }
       const t = at !== null ? L[id].start + ws[at].start : L[id].start + dur * (chars / plainLen);
       if (at !== null) ptr = at + 1;
       res.push({ text: m[1], key: nrm(m[1]), t });
@@ -278,7 +278,7 @@
   // primeiro momento em que uma palavra (texto) é dita numa fala
   function wordAt(id, txt) {
     const ws = D.words[id] || [], k = nrm(txt);
-    const j = ws.findIndex((w) => nrm(w.word).startsWith(k));
+    const j = ws.findIndex((w) => (k.length > 2 ? nrm(w.word).startsWith(k) : nrm(w.word) === k));
     return j >= 0 ? L[id].start + ws[j].start : L[id].start;
   }
 
@@ -301,11 +301,12 @@
           bb.innerHTML = bubbleHTML(label(l.speaker), l.text.split(/\s+/), l.pt);
           b.bubbles.push({ el: bb, id, speaker: l.speaker });
         }
-        if (b.ask) {
-          const bb = document.createElement("div"); bb.className = "bubble" + (b.ask.side ? " side" : ""); el.appendChild(bb);
-          bb.innerHTML = bubbleHTML(label(b.ask.speaker), b.ask.text.split(/\s+/), b.ask.pt || "");
-          b.askEl = bb;
-        }
+        // balões extras (fala em inglês dentro de uma fala em português); um some quando o próximo entra
+        b.asks = (b.asks || (b.ask ? [b.ask] : [])).map((a) => {
+          const bb = document.createElement("div"); bb.className = "bubble" + (a.side ? " side" : ""); el.appendChild(bb);
+          bb.innerHTML = bubbleHTML(label(a.speaker), a.text.split(/\s+/), a.pt || "");
+          return { ...a, el: bb };
+        });
       } else if (b.type === "cards") {
         const n = b.cards.length, long = Math.max(...b.cards.map((c) => c.en.length));
                 const size = n <= 2 ? (long > 10 ? 76 : 120) : n <= 3 ? (long > 12 ? 50 : long > 8 ? 64 : 84) : (long > 14 ? 40 : long > 9 ? 48 : 58);
@@ -319,7 +320,7 @@
           A.keys.map((k, j) => `<div class="rv" id="rv-${j}"><div class="e">${ESC(k.en)}</div><div class="p">${ESC(k.pt)}</div></div>`).join("") +
           `</div>${b.footer ? `<div id="rv-go">${b.footer}</div>` : ""}`;
       } else if (b.type === "end") {
-        el.innerHTML = `<div id="end" style="position:absolute;inset:0"><div class="t">${ESC(b.t || "Agora é a sua vez!")}</div><div class="s">${ESC(b.s || "Pratique as palavras da aula na trilha.")}</div><div class="b">${ESC(b.b || "Praticar as palavras")}</div><img src="../../../branding/logo/queizy-logo-preto.svg"></div>`;
+        el.innerHTML = `<div id="end" style="position:absolute;inset:0"><div class="t">${ESC(b.t || "Agora vamos praticar!")}</div><div class="s">${ESC(b.s || "Pratique as palavras da aula na trilha.")}</div><div class="b">${ESC(b.b || "Praticar as palavras")}</div><img src="../../../branding/logo/queizy-logo-preto.svg"></div>`;
       }
       root.appendChild(el);
     });
@@ -358,11 +359,12 @@
       const until = nx ? L[nx.id].start - .12 : b.next;
       bubble(bb.el, t, L[bb.id].start, until, lineWords(bb.id), H[bb.speaker], c);
     });
-    if (b.askEl) {
-      const from = wordAt(b.ask.line, b.ask.from || b.ask.text.split(/\s+/)[0]);
-      const ws = b.ask.text.split(/\s+/).map((_, j) => from + j * .28);
-      bubble(b.askEl, t, from, b.next, ws, H[b.ask.speaker], c, b.ask.side ? "side" : "below");
-    }
+    const askFrom = (a) => wordAt(a.line, a.from || a.text.split(/\s+/)[0]);
+    b.asks.forEach((a, j) => {
+      const from = askFrom(a), until = b.asks[j + 1] ? askFrom(b.asks[j + 1]) - .12 : b.next;
+      const ws = a.text.split(/\s+/).map((_, k) => from + k * .28);
+      bubble(a.el, t, from, until, ws, H[a.speaker], c, a.side ? "side" : "below");
+    });
   };
 
   // ---------- tipografia: cartões que entram quando a Charlotte diz a palavra ----------
@@ -398,7 +400,7 @@
     const el = $("L-" + i); blobT(el, t);
     const id = b.line, ms = mentions(id);
     $("rv-h").style.opacity = out(prog(t, L[id].start - .1, L[id].start + .4));
-    const tt = A.keys.map((k) => ms.find((m) => m.key === nrm(k.en) || m.key.startsWith(nrm(k.en)) || nrm(k.en).startsWith(m.key))?.t ?? L[id].start);
+    const tt = A.keys.map((k) => ms.find((m) => m.key === nrm(k.en) || (nrm(k.en).length > 2 && m.key.length > 2 && (m.key.startsWith(nrm(k.en)) || nrm(k.en).startsWith(m.key))))?.t ?? L[id].start);
     A.keys.forEach((k, j) => {
       const e = $("rv-" + j), a = tt[j], kk = out(prog(t, a - .2, a + .2));
       e.style.opacity = kk; e.style.transform = `translateY(${(1 - kk) * 30}px) scale(${lerp(.92, 1, kk)})`;

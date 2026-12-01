@@ -30,8 +30,8 @@
   "keys": [
     {
       "id": "zero",
-      "en": "zero / oh",
-      "pt": "zero"
+      "en": "zero",
+      "pt": "zero (no telefone: oh)"
     },
     {
       "id": "one",
@@ -146,7 +146,7 @@
     {
       "id": "l10",
       "speaker": "charlotte",
-      "text": "Sua vez! Escute o final do número do Astro."
+      "text": "Sua vez! Escute o final do número do Astro. Qual é?"
     },
     {
       "id": "l11",
@@ -173,7 +173,7 @@
     {
       "id": "cp1",
       "mode": "tap",
-      "question": "Como se pergunta \"tudo bem?\"?",
+      "question": "Como se pergunta \"tudo bem?\" em inglês?",
       "options": [
         "How are you?",
         "Thank you!",
@@ -197,7 +197,7 @@
     {
       "id": "cp2",
       "mode": "tap",
-      "question": "Que número a Charlotte disse?",
+      "question": "Escute: … Que número eu disse?",
       "options": [
         "4",
         "2",
@@ -221,7 +221,7 @@
     {
       "id": "cp3",
       "mode": "tap",
-      "question": "Qual foi o final do número do Astro?",
+      "question": "Escute o final do número do Astro. Qual é?",
       "options": [
         "2-0-8-1",
         "2-8-0-1",
@@ -246,7 +246,7 @@
     {
       "id": "cp4",
       "mode": "speak",
-      "question": "Pergunte o telefone do Astro. Toque no microfone e fale.",
+      "question": "Agora é você quem pergunta. Pergunte o telefone do Astro! Toque no microfone e fale.",
       "options": [
         "What's your phone number?",
         "How are you?",

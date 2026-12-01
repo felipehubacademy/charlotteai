@@ -84,28 +84,29 @@
     "at": "2026-12-01T13:49:30.136Z"
   },
   "l08": {
-    "hash": "aa0dd8bed7cf",
+    "hash": "f5bbb43058a7",
     "speaker": "charlotte",
-    "text": "Sua vez! O Mister Olimpia levantou peso a manhã toda. Como ele está?",
+    "text": "Sua vez! Você levantou peso a manhã toda. Como você está?",
     "model": "gpt-audio-mini",
     "calls": [
       "gpt-audio-mini"
     ],
     "credits": 0,
-    "usd": 0.0027,
-    "at": "2026-12-01T13:49:31.764Z"
+    "usd": 0.00244,
+    "at": "2026-12-01T15:54:21.614Z"
   },
   "l09": {
-    "hash": "67ce950db411",
+    "hash": "81efdb061295",
     "speaker": "charlotte",
-    "text": "Agora, a nossa conversa. Hi! How are you?",
+    "text": "Agora, a nossa conversa. Eu pergunto: Hi! How are you? Responda e pergunte de volta!",
     "model": "gpt-audio-mini",
     "calls": [
+      "gpt-audio-mini",
       "gpt-audio-mini"
     ],
     "credits": 0,
-    "usd": 0.00219,
-    "at": "2026-12-01T13:49:33.340Z"
+    "usd": 0.00651,
+    "at": "2026-12-01T15:54:26.098Z"
   },
   "l10": {
     "hash": "ad8173fae9f1",
@@ -120,16 +121,16 @@
     "at": "2026-12-01T13:49:35.348Z"
   },
   "l11": {
-    "hash": "7d313fca4592",
+    "hash": "e9aeb0e9587d",
     "speaker": "charlotte",
-    "text": "Hoje você aprendeu: how are you?, good, fine, great, tired, happy e and you?. Você terminou os cinco primeiros passos!",
+    "text": "Hoje você aprendeu: how are you?, I'm good, I'm fine, I'm great, I'm tired, I'm happy e and you?. Você terminou os cinco primeiros passos! Agora vamos praticar!",
     "model": "gpt-audio-mini",
     "calls": [
       "gpt-audio-mini"
     ],
     "credits": 0,
-    "usd": 0.00477,
-    "at": "2026-12-01T13:49:37.684Z"
+    "usd": 0.00617,
+    "at": "2026-12-01T15:54:28.707Z"
   },
   "f1ok": {
     "hash": "97b5e0d1531f",
@@ -181,28 +182,27 @@
     "at": "2026-12-01T13:49:45.584Z"
   },
   "f3ok": {
-    "hash": "6cb5d4ddff7c",
+    "hash": "779b19281e73",
     "speaker": "charlotte",
-    "text": "Que bom! Respondeu certinho.",
+    "text": "Perfeito! Você respondeu e perguntou de volta.",
     "model": "gpt-audio-mini",
     "calls": [
       "gpt-audio-mini"
     ],
     "credits": 0,
-    "usd": 0.00157,
-    "at": "2026-12-01T13:49:47.365Z"
+    "usd": 0.00181,
+    "at": "2026-12-01T15:54:30.162Z"
   },
   "f3no": {
-    "hash": "b434bd4cb920",
+    "hash": "8455b817c3dc",
     "speaker": "charlotte",
-    "text": "Quase! Responda assim: I'm good!",
+    "text": "Quase! Responda assim: I'm good! And you?",
     "model": "gpt-audio-mini",
     "calls": [
-      "gpt-audio-mini",
       "gpt-audio-mini"
     ],
     "credits": 0,
-    "usd": 0.00267,
-    "at": "2026-12-01T13:49:50.225Z"
+    "usd": 0.00242,
+    "at": "2026-12-01T15:54:31.935Z"
   }
 }
