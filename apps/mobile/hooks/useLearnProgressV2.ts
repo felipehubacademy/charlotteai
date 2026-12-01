@@ -20,7 +20,7 @@ import { soundEngine } from '@/lib/soundEngine';
 import { getModule } from '@/lib/curriculum-v2/loader';
 import { noteTopicCompleted } from '@/lib/storeReview';
 import { cacheGet, cacheSet } from '@/lib/offlineCache';
-import { enqueue, isNetworkError, pendingLearnRows } from '@/lib/offlineQueue';
+import { enqueue, isNetworkError, pendingLearnRows, withQueueLock } from '@/lib/offlineQueue';
 
 export type V2Activity = 'grammar' | 'speaking' | 'roleplay' | 'chat';
 export type V2Level    = 'Novice' | 'Inter' | 'Advanced' | 'Igorfina';
@@ -180,11 +180,12 @@ export function useLearnProgressV2(
     const onConflict = 'user_id,level,module_id,unit_id,activity_type';
     let next: V2Row;
     try {
-      const { data, error } = await supabase
+      // Na mesma trava do envio da fila do modo offline: os dois nunca se cruzam.
+      const { data, error } = await withQueueLock(async () => supabase
         .from('learn_history_v2')
         .upsert(payload, { onConflict })
         .select('module_id, unit_id, activity_type, score, completed, attempts')
-        .single();
+        .single());
       if (error && !isNetworkError(error)) return null;
       if (error || !data) throw error ?? new Error('network');
       next = data as V2Row;

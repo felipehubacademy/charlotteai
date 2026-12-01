@@ -29,6 +29,15 @@ const listeners = new Set<(pending: number) => void>();
 
 let loading: Promise<Stored[]> | null = null;
 
+// Trava única para o envio da fila e as gravações diretas de progresso: uma leitura-junta-grava da fila
+// não pode se cruzar com um resultado novo gravado online (senão o antigo apagaria o novo).
+let lockTail: Promise<unknown> = Promise.resolve();
+export function withQueueLock<T>(fn: () => Promise<T>): Promise<T> {
+  const run = lockTail.then(fn, fn);
+  lockTail = run.catch(() => undefined);
+  return run;
+}
+
 /** Uma única leitura do arquivo, compartilhada por chamadas simultâneas (senão uma apagaria a outra). */
 function load(): Promise<Stored[]> {
   if (items) return Promise.resolve(items);
@@ -132,7 +141,7 @@ export async function sendOrQueue(userId: string, op: QueuedOp): Promise<'sent' 
 /** Envia a fila em ordem. Para no primeiro erro de rede; erro do servidor descarta o item. */
 export function flushOfflineQueue(): Promise<void> {
   if (flushing) return flushing;
-  flushing = (async () => {
+  flushing = withQueueLock(async () => {
     try {
       const { data } = await supabase.auth.getSession();
       const me = data.session?.user?.id;
@@ -155,7 +164,7 @@ export function flushOfflineQueue(): Promise<void> {
     } catch { /* tenta de novo no próximo gatilho */ } finally {
       flushing = null;
     }
-  })();
+  });
   return flushing;
 }
 
