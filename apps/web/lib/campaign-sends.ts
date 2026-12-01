@@ -61,7 +61,14 @@ export async function runCampaignSends(now = Date.now()): Promise<Record<string,
     if (r.status === 'sent') {
       if (!r.bounces_at && r.finished_at && r.channels.includes('email') && now > Date.parse(r.finished_at) + 3600_000 && await lock(r.id)) {
         const b = await callAdmin('/api/admin/bounces', { apply: true, since: r.started_at ?? r.send_at });
-        await save(r.id, { bounces_at: new Date().toISOString(), result: { ...(r.result as object ?? {}), bounces: b } });
+        // Só marca como feito se deu certo; falhou, tenta de novo na próxima rodada (até 3 vezes).
+        const prev = (r.result ?? {}) as Record<string, any>;
+        const ok = b.httpStatus === 200 && !b.error;
+        const tries = Number(prev.bouncesTries ?? 0) + 1;
+        await save(r.id, {
+          ...(ok || tries >= 3 ? { bounces_at: new Date().toISOString() } : {}),
+          result: { ...prev, bounces: b, bouncesTries: tries },
+        });
         log.push({ id: r.id, action: 'bounces', b });
         return log; // uma chamada pesada por rodada
       }
