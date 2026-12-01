@@ -108,12 +108,21 @@ export function useLearnProgressV2(
   const refetch = useCallback(async () => {
     if (!userId) { setRows([]); setLoading(false); return; }
     // Abertura a frio: o que está guardado no aparelho aparece já, enquanto o servidor responde.
-    if (!memory.has(progressCacheKey(userId, level))) {
-      const saved = await cacheGet<V2Row[]>(progressCacheKey(userId, level));
-      if (saved && !memory.has(progressCacheKey(userId, level))) {
+    const key = progressCacheKey(userId, level);
+    if (!memory.has(key)) {
+      const saved = await cacheGet<V2Row[]>(key);
+      const known = memory.get(key); // outra tela pode ter preenchido enquanto lia o arquivo
+      if (known) {
+        setRowsState(known);
+        setLoading(false);
+      } else if (saved) {
         setRows(mergePending(saved, await pendingLearnRows(userId, level)));
         setLoading(false);
       }
+    } else {
+      // Esta tela ainda pode estar no estado inicial (montou antes de outra preencher a memória).
+      setRowsState(memory.get(key) as V2Row[]);
+      setLoading(false);
     }
     const { data, error } = await supabase
       .from('learn_history_v2')
