@@ -201,30 +201,31 @@ export default function LearnSessionScreen() {
   const { height: winH } = useWindowDimensions();
   // Progresso da atividade vai para learn_history_v2 (v2Progress); aqui cada resposta grava
   // o XP em charlotte_practices (pill da home, ranking, progresso global).
-  const saveExercise = useCallback(async (params: any) => {
+  const saveExercise = useCallback(async (ex: any) => {
     if (!isV2) return;
     // Gramática: cada resposta vai para learn_attempts (a fala é registrada em finishPronAttempt,
     // com as leituras do reconhecimento).
-    if (params?.exerciseType && params.exerciseType !== 'repeat') {
+    if (ex?.exerciseType && ex.exerciseType !== 'repeat') {
       logAttempt(userId, {
+        // A unidade vem da rota (o argumento só traz a resposta): antes, module_id e unit_id iam nulos.
         level, moduleId: params.moduleId ?? null, unitId: params.unitId ?? null, activityType: 'grammar',
-        stepIdx: stepIdxRef.current, expected: params.exerciseData?.correctAnswer ?? params.exerciseData?.question ?? null,
+        stepIdx: stepIdxRef.current, expected: ex.exerciseData?.correctAnswer ?? ex.exerciseData?.question ?? null,
         // Primeiros passos: passo de revisão (item de unidade anterior) sai como 'review', para o /admin medir
         // o que o aluno lembra no dia 3 e no dia 5.
-        answer: params.exerciseData?.userAnswer ?? null, passed: !!params.isCorrect,
-        source: params.review ? 'review' : 'typed',
+        answer: ex.exerciseData?.userAnswer ?? null, passed: !!ex.isCorrect,
+        source: ex.review ? 'review' : 'typed',
       });
     }
     // v2 path: só XP via charlotte_practices (sem learn_history v1)
-    if (!userId || typeof params?.xpEarned !== 'number') return;
+    if (!userId || typeof ex?.xpEarned !== 'number') return;
     try {
       await supabase.from('charlotte_practices').insert({
         user_id:       userId,
         practice_type: 'learn_exercise',
-        xp_earned:     params.xpEarned,
+        xp_earned:     ex.xpEarned,
       });
     } catch (e) { console.warn('[v2] charlotte_practices insert failed', e); }
-  }, [isV2, userId, level]);
+  }, [isV2, userId, level, params.moduleId, params.unitId]);
   const v2Progress        = useLearnProgressV2(userId, level as V2Level);
 
   // v2 score trackers — populated during the session, persisted on completion
