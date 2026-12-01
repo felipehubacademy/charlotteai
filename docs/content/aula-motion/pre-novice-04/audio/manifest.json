@@ -1,0 +1,272 @@
+{
+  "l01": {
+    "hash": "990f7064e510",
+    "speaker": "charlotte",
+    "text": "Oi! Hoje você aprende o que dizer quando não entender. Comigo, isso vale sempre. Primeiro, uma revisão.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00352,
+    "at": "2026-12-01T13:48:37.631Z"
+  },
+  "l02": {
+    "hash": "b7701e56adeb",
+    "speaker": "charlotte",
+    "text": "Você conheceu alguém. Como se diz \"prazer\"?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00201,
+    "at": "2026-12-01T13:48:39.128Z"
+  },
+  "l03": {
+    "hash": "d4c260611572",
+    "speaker": "igor",
+    "text": "Hey Charlotte, do you wanna grab a coffee later at that new place downtown?",
+    "model": "eleven_multilingual_v2",
+    "calls": [
+      "eleven_multilingual_v2"
+    ],
+    "credits": 75,
+    "usd": 0.006,
+    "at": "2026-12-01T13:48:39.903Z"
+  },
+  "l04": {
+    "hash": "e5365968edd8",
+    "speaker": "charlotte",
+    "text": "Sorry?",
+    "model": "gpt-audio-1.5",
+    "calls": [
+      "gpt-audio-mini",
+      "gpt-audio-mini",
+      "gpt-audio-1.5"
+    ],
+    "credits": 0,
+    "usd": 0.00773,
+    "at": "2026-12-01T13:51:41.411Z"
+  },
+  "l05": {
+    "hash": "41871fb10016",
+    "speaker": "igor",
+    "text": "Do you wanna grab a coffee later at that new place downtown?",
+    "model": "eleven_multilingual_v2",
+    "calls": [
+      "eleven_multilingual_v2"
+    ],
+    "credits": 60,
+    "usd": 0.0048,
+    "at": "2026-12-01T13:48:42.075Z"
+  },
+  "l06": {
+    "hash": "399f9b8b479e",
+    "speaker": "charlotte",
+    "text": "Slowly, please.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini",
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.0044,
+    "at": "2026-12-01T13:48:45.166Z"
+  },
+  "l07": {
+    "hash": "ad846e7fa69a",
+    "speaker": "igor",
+    "text": "Coffee... later?",
+    "model": "eleven_multilingual_v2",
+    "calls": [
+      "eleven_multilingual_v2"
+    ],
+    "credits": 16,
+    "usd": 0.00128,
+    "at": "2026-12-01T13:48:45.703Z"
+  },
+  "l08": {
+    "hash": "ec0d8c8e4bab",
+    "speaker": "charlotte",
+    "text": "Yes!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00063,
+    "at": "2026-12-01T13:48:46.807Z"
+  },
+  "l09": {
+    "hash": "bba29b094529",
+    "speaker": "charlotte",
+    "text": "Não entendeu? Tudo bem. Diga Sorry?, com a voz subindo no fim: é \"como?\". Para ouvir de novo: Again, please. Mais devagar: Slowly, please.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini",
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.0126,
+    "at": "2026-12-01T13:48:51.851Z"
+  },
+  "l10": {
+    "hash": "37662ca09fb5",
+    "speaker": "charlotte",
+    "text": "Escute a diferença. Sorry., com a voz descendo, é \"desculpa\". Sorry?, com a voz subindo, é \"como?\".",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini",
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00855,
+    "at": "2026-12-01T13:48:55.999Z"
+  },
+  "l11": {
+    "hash": "1af5ac2b69a2",
+    "speaker": "charlotte",
+    "text": "Sua vez! O Igor falou rápido demais. O que você pede?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00258,
+    "at": "2026-12-01T13:48:57.911Z"
+  },
+  "l12": {
+    "hash": "80290a07aac8",
+    "speaker": "igor",
+    "text": "Charlotte, what's the capital of Australia?",
+    "model": "eleven_multilingual_v2",
+    "calls": [
+      "eleven_multilingual_v2"
+    ],
+    "credits": 43,
+    "usd": 0.00344,
+    "at": "2026-12-01T13:48:58.675Z"
+  },
+  "l13": {
+    "hash": "81a60a54abec",
+    "speaker": "charlotte",
+    "text": "I don't know!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00137,
+    "at": "2026-12-01T13:49:00.271Z"
+  },
+  "l14": {
+    "hash": "74389cb836fa",
+    "speaker": "charlotte",
+    "text": "I don't understand: \"não entendi\". I don't know: \"não sei\". Um é sobre ouvir. O outro é sobre saber.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00418,
+    "at": "2026-12-01T13:49:02.152Z"
+  },
+  "l15": {
+    "hash": "814e72b427d5",
+    "speaker": "charlotte",
+    "text": "Agora é com você! Você não entendeu o que eu disse. Peça para eu repetir!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00266,
+    "at": "2026-12-01T13:49:03.870Z"
+  },
+  "l16": {
+    "hash": "4dc5f15db431",
+    "speaker": "charlotte",
+    "text": "Hoje você aprendeu: Sorry?, again, please, slowly, please, I don't understand e I don't know. Quando não entender, use essas frases. Eu repito quantas vezes precisar!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00661,
+    "at": "2026-12-01T13:49:06.651Z"
+  },
+  "f1ok": {
+    "hash": "85f043187442",
+    "speaker": "charlotte",
+    "text": "Isso! Nice to meet you!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00139,
+    "at": "2026-12-01T13:49:07.804Z"
+  },
+  "f1no": {
+    "hash": "a680d15a8d32",
+    "speaker": "charlotte",
+    "text": "Quase! Prazer é: Nice to meet you!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini",
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00467,
+    "at": "2026-12-01T13:49:11.179Z"
+  },
+  "f2ok": {
+    "hash": "97b5e0d1531f",
+    "speaker": "charlotte",
+    "text": "Isso! Slowly, please!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00183,
+    "at": "2026-12-01T13:49:12.765Z"
+  },
+  "f2no": {
+    "hash": "c1841e0bd571",
+    "speaker": "charlotte",
+    "text": "Quase! Para pedir devagar: Slowly, please!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00233,
+    "at": "2026-12-01T13:49:14.425Z"
+  },
+  "f3ok": {
+    "hash": "e07bbbda510b",
+    "speaker": "charlotte",
+    "text": "Isso! Again, please! Eu repito, sem problema.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00256,
+    "at": "2026-12-01T13:49:16.233Z"
+  },
+  "f3no": {
+    "hash": "d38f66660bc2",
+    "speaker": "charlotte",
+    "text": "Quase! Para pedir de novo: Again, please!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00201,
+    "at": "2026-12-01T13:49:17.691Z"
+  }
+}

@@ -1,0 +1,15 @@
+{
+ "text": "Coffee, please.",
+ "words": [
+  {
+   "word": "Coffee",
+   "start": 0,
+   "end": 0.3799999952316284
+  },
+  {
+   "word": "please",
+   "start": 0.7200000286102295,
+   "end": 0.7400000095367432
+  }
+ ]
+}

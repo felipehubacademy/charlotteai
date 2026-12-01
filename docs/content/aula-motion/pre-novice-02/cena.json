@@ -1,0 +1,190 @@
+{
+  "images": {
+    "rua": {
+      "src": "novice-01/cenas/rua.jpg",
+      "heads": {
+        "charlotte": [
+          462,
+          196
+        ],
+        "igor": [
+          811,
+          158
+        ]
+      }
+    },
+    "despedida": {
+      "src": "novice-01/cenas/despedida.jpg",
+      "heads": {
+        "charlotte": [
+          384,
+          206
+        ],
+        "igor": [
+          960,
+          238
+        ]
+      }
+    },
+    "cafe": {
+      "src": "pre-novice-01/cenas/cafe.jpg",
+      "heads": {
+        "charlotte": [
+          306,
+          209
+        ],
+        "igor": [
+          800,
+          163
+        ]
+      }
+    },
+    "calcada": {
+      "src": "pre-novice-02/cenas/calcada.jpg",
+      "heads": {
+        "charlotte": [
+          330,
+          190
+        ],
+        "igor": [
+          790,
+          215
+        ]
+      }
+    }
+  },
+  "show": {
+    "l02": 6,
+    "l08": 7,
+    "l13": 4
+  },
+  "beats": [
+    {
+      "type": "image",
+      "img": "rua",
+      "title": true,
+      "lines": [
+        "l01"
+      ],
+      "focus": "charlotte"
+    },
+    {
+      "type": "image",
+      "img": "despedida",
+      "lines": [
+        "l02"
+      ],
+      "focus": "igor"
+    },
+    {
+      "type": "image",
+      "img": "cafe",
+      "lines": [
+        "l03",
+        "l04",
+        "l05"
+      ]
+    },
+    {
+      "type": "cards",
+      "lines": [
+        "l06",
+        "l07"
+      ],
+      "heading": "Pedir e agradecer",
+      "cards": [
+        {
+          "en": "please",
+          "pt": "por favor"
+        },
+        {
+          "en": "thank you",
+          "pt": "obrigado, obrigada"
+        },
+        {
+          "en": "thanks",
+          "pt": "jeito curto"
+        },
+        {
+          "en": "you're welcome",
+          "pt": "de nada"
+        }
+      ],
+      "tips": [
+        {
+          "html": "em <b>thank you</b>, a língua encosta de leve nos dentes",
+          "at": [
+            "l07",
+            "ponta"
+          ],
+          "top": 560
+        },
+        {
+          "html": "se sair um <b>t</b>, todo mundo entende",
+          "at": [
+            "l07",
+            "se"
+          ],
+          "top": 626
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "img": "cafe",
+      "lines": [
+        "l08"
+      ],
+      "focus": "charlotte",
+      "ask": {
+        "speaker": "charlotte",
+        "text": "Coffee?",
+        "pt": "Café?",
+        "line": "l08",
+        "from": "café"
+      }
+    },
+    {
+      "type": "image",
+      "img": "calcada",
+      "lines": [
+        "l09",
+        "l10",
+        "l11"
+      ]
+    },
+    {
+      "type": "cards",
+      "lines": [
+        "l12"
+      ],
+      "heading": "Desculpa e com licença",
+      "cards": [
+        {
+          "en": "sorry",
+          "pt": "desculpa (depois)"
+        },
+        {
+          "en": "excuse me",
+          "pt": "com licença (antes)"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "img": "calcada",
+      "lines": [
+        "l13"
+      ],
+      "focus": "charlotte"
+    },
+    {
+      "type": "review",
+      "line": "l14",
+      "footer": "Agora vamos <span>praticar!</span>"
+    },
+    {
+      "type": "end"
+    }
+  ]
+}

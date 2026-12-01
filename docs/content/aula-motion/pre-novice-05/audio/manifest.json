@@ -1,0 +1,208 @@
+{
+  "l01": {
+    "hash": "905ff152cf80",
+    "speaker": "charlotte",
+    "text": "Oi! Hoje é a sua primeira conversa completa em inglês. Antes, uma revisão rápida.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00326,
+    "at": "2026-12-01T13:49:20.036Z"
+  },
+  "l02": {
+    "hash": "08c609435f76",
+    "speaker": "charlotte",
+    "text": "Eu falei rápido demais. O que você me pede?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00235,
+    "at": "2026-12-01T13:49:21.643Z"
+  },
+  "l03": {
+    "hash": "0c3344c238dd",
+    "speaker": "charlotte",
+    "text": "Hi! How are you?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00129,
+    "at": "2026-12-01T13:49:23.028Z"
+  },
+  "l04": {
+    "hash": "19e763ae061e",
+    "speaker": "olimpia",
+    "text": "I'm great! And you?",
+    "model": "eleven_multilingual_v2",
+    "calls": [
+      "eleven_multilingual_v2"
+    ],
+    "credits": 19,
+    "usd": 0.00152,
+    "at": "2026-12-01T13:51:42.104Z"
+  },
+  "l05": {
+    "hash": "9c1ee768f91a",
+    "speaker": "charlotte",
+    "text": "I'm good, thanks!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00121,
+    "at": "2026-12-01T13:49:25.176Z"
+  },
+  "l06": {
+    "hash": "574c8161c682",
+    "speaker": "charlotte",
+    "text": "How are you? é \"tudo bem?\". Para responder: I'm good ou I'm fine. Ótimo? I'm great. Cansado? I'm tired. Feliz? I'm happy. E devolva a pergunta: And you?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00666,
+    "at": "2026-12-01T13:49:28.012Z"
+  },
+  "l07": {
+    "hash": "c7936a345fbc",
+    "speaker": "charlotte",
+    "text": "Repare no fim: good termina no d, sem \"gudi\". E I'm termina de boca fechada: I'm.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00358,
+    "at": "2026-12-01T13:49:30.136Z"
+  },
+  "l08": {
+    "hash": "aa0dd8bed7cf",
+    "speaker": "charlotte",
+    "text": "Sua vez! O Mister Olimpia levantou peso a manhã toda. Como ele está?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.0027,
+    "at": "2026-12-01T13:49:31.764Z"
+  },
+  "l09": {
+    "hash": "67ce950db411",
+    "speaker": "charlotte",
+    "text": "Agora, a nossa conversa. Hi! How are you?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00219,
+    "at": "2026-12-01T13:49:33.340Z"
+  },
+  "l10": {
+    "hash": "ad8173fae9f1",
+    "speaker": "charlotte",
+    "text": "I'm great, thanks! Você acabou de ter a sua primeira conversa em inglês!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00274,
+    "at": "2026-12-01T13:49:35.348Z"
+  },
+  "l11": {
+    "hash": "7d313fca4592",
+    "speaker": "charlotte",
+    "text": "Hoje você aprendeu: how are you?, good, fine, great, tired, happy e and you?. Você terminou os cinco primeiros passos!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00477,
+    "at": "2026-12-01T13:49:37.684Z"
+  },
+  "f1ok": {
+    "hash": "97b5e0d1531f",
+    "speaker": "charlotte",
+    "text": "Isso! Slowly, please!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini",
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00526,
+    "at": "2026-12-01T13:49:41.009Z"
+  },
+  "f1no": {
+    "hash": "c1841e0bd571",
+    "speaker": "charlotte",
+    "text": "Quase! Para pedir devagar: Slowly, please!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00249,
+    "at": "2026-12-01T13:49:42.537Z"
+  },
+  "f2ok": {
+    "hash": "e5ba7d39c680",
+    "speaker": "charlotte",
+    "text": "Isso! I'm tired!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00131,
+    "at": "2026-12-01T13:49:43.832Z"
+  },
+  "f2no": {
+    "hash": "2012ce7cfba0",
+    "speaker": "charlotte",
+    "text": "Quase! Cansado é: I'm tired!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00193,
+    "at": "2026-12-01T13:49:45.584Z"
+  },
+  "f3ok": {
+    "hash": "6cb5d4ddff7c",
+    "speaker": "charlotte",
+    "text": "Que bom! Respondeu certinho.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00157,
+    "at": "2026-12-01T13:49:47.365Z"
+  },
+  "f3no": {
+    "hash": "b434bd4cb920",
+    "speaker": "charlotte",
+    "text": "Quase! Responda assim: I'm good!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini",
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00267,
+    "at": "2026-12-01T13:49:50.225Z"
+  }
+}

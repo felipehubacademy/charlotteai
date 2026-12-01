@@ -1,0 +1,210 @@
+{
+  "id": "pre-novice-03",
+  "level": "Pré-Novice",
+  "module": "M01",
+  "unit": "PN03",
+  "title": "Meu nome é...",
+  "subtitle": "Primeiros passos · Aula 3",
+  "source": "docs/content/aula-motion/pre-novice-roteiros-pn02-pn10.md (aprovado pelo Felipe em 01/12/2026)",
+  "note": "Fonte única da aula. Texto entre chaves {assim} é inglês destacado na tela; a voz lê sem as chaves. Falas em inglês trazem a tradução em pt. Público: quem nunca estudou inglês. Esta aula CONTA como atividade da unidade.",
+  "readerNote": "This lesson is for absolute beginners: read every English word slowly and very clearly, with a short pause before and after it. Keep the Portuguese parts warm and unhurried.",
+  "speakers": {
+    "charlotte": {
+      "name": "Charlotte",
+      "engine": "charlotte-voice",
+      "voice": "coral"
+    },
+    "presidente": {
+      "name": "Presidente",
+      "engine": "character-voice",
+      "voice": "lTvauX7usZGgPtVjHUai",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 1,
+        "style": 0.5,
+        "use_speaker_boost": true
+      }
+    }
+  },
+  "keys": [
+    {
+      "id": "im",
+      "en": "I'm",
+      "pt": "eu sou"
+    },
+    {
+      "id": "my-name-is",
+      "en": "my name is",
+      "pt": "meu nome é"
+    },
+    {
+      "id": "whats-your-name",
+      "en": "what's your name?",
+      "pt": "qual é o seu nome?"
+    },
+    {
+      "id": "nice-to-meet-you",
+      "en": "nice to meet you",
+      "pt": "prazer"
+    },
+    {
+      "id": "and-you",
+      "en": "and you?",
+      "pt": "e você?"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "speaker": "charlotte",
+      "text": "Oi! Hoje você vai aprender a dizer o seu nome. Antes, uma revisão rápida.",
+      "toCamera": true
+    },
+    {
+      "id": "l02",
+      "speaker": "charlotte",
+      "text": "Alguém te dá um presente. O que você diz?",
+      "checkpoint": "cp1"
+    },
+    {
+      "id": "l03",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "Hi! I'm Charlotte. And you?",
+      "pt": "Oi! Eu sou a Charlotte. E você?"
+    },
+    {
+      "id": "l04",
+      "speaker": "presidente",
+      "lang": "en",
+      "text": "My name is Igor. President Igor!",
+      "pt": "Meu nome é Igor. Presidente Igor!"
+    },
+    {
+      "id": "l05",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "Nice to meet you!",
+      "pt": "Prazer!"
+    },
+    {
+      "id": "l06",
+      "speaker": "presidente",
+      "lang": "en",
+      "text": "Nice to meet you!",
+      "pt": "Prazer!"
+    },
+    {
+      "id": "l07",
+      "speaker": "charlotte",
+      "text": "Para dizer o seu nome: {I'm} e o nome, ou {my name is} e o nome. Para perguntar o nome de alguém: {What's your name?}"
+    },
+    {
+      "id": "l08",
+      "speaker": "charlotte",
+      "text": "Quando conhece alguém, diga {nice to meet you}: \"prazer\". E {and you?} devolve a pergunta: \"e você?\"."
+    },
+    {
+      "id": "l09",
+      "speaker": "charlotte",
+      "text": "Sua vez! O Presidente diz: {Nice to meet you!} O que você responde?",
+      "checkpoint": "cp2"
+    },
+    {
+      "id": "l10",
+      "speaker": "charlotte",
+      "text": "Agora escute a diferença. {It}, curtinho. {Eat}, mais longo, como num sorriso. {It}. {Eat}."
+    },
+    {
+      "id": "l11",
+      "speaker": "charlotte",
+      "text": "Agora é você quem pergunta. Pergunte o nome do Presidente!",
+      "checkpoint": "cp3"
+    },
+    {
+      "id": "l12",
+      "speaker": "charlotte",
+      "text": "Hoje você aprendeu: {I'm}, {my name is}, {what's your name?}, {nice to meet you} e {and you?}. Agora vamos praticar!",
+      "toCamera": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "mode": "tap",
+      "question": "Alguém te dá um presente. O que você diz?",
+      "options": [
+        "Thank you!",
+        "Sorry!",
+        "Bye!"
+      ],
+      "answer": "Thank you!",
+      "speak": [
+        "thank you",
+        "thanks"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f1ok",
+          "text": "Isso! {Thank you!}"
+        },
+        "no": {
+          "id": "f1no",
+          "text": "Quase! Para agradecer: {Thank you!}"
+        }
+      }
+    },
+    {
+      "id": "cp2",
+      "mode": "tap",
+      "question": "O Presidente diz \"Nice to meet you!\". O que você responde?",
+      "options": [
+        "Nice to meet you!",
+        "What's your name?",
+        "Excuse me!"
+      ],
+      "answer": "Nice to meet you!",
+      "speak": [
+        "nice to meet you",
+        "you too"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f2ok",
+          "text": "Isso! {Nice to meet you!}"
+        },
+        "no": {
+          "id": "f2no",
+          "text": "Quase! Responda igual: {Nice to meet you!}"
+        }
+      }
+    },
+    {
+      "id": "cp3",
+      "mode": "speak",
+      "question": "Pergunte o nome do Presidente. Toque no microfone e fale.",
+      "options": [
+        "What's your name?",
+        "Nice to meet you!",
+        "Thank you!"
+      ],
+      "answer": "What's your name?",
+      "speak": [
+        "what's your name",
+        "what is your name",
+        "your name"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f3ok",
+          "text": "Isso! {What's your name?}"
+        },
+        "no": {
+          "id": "f3no",
+          "text": "Quase! Para perguntar o nome: {What's your name?}"
+        }
+      }
+    }
+  ]
+}

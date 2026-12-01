@@ -1,0 +1,153 @@
+{
+  "images": {
+    "rua": {
+      "src": "novice-01/cenas/rua.jpg",
+      "heads": {
+        "charlotte": [
+          462,
+          196
+        ],
+        "igor": [
+          811,
+          158
+        ]
+      }
+    },
+    "cafe": {
+      "src": "pre-novice-01/cenas/cafe.jpg",
+      "heads": {
+        "charlotte": [
+          306,
+          209
+        ],
+        "igor": [
+          800,
+          163
+        ]
+      }
+    },
+    "evento": {
+      "src": "pre-novice-03/cenas/evento.jpg",
+      "heads": {
+        "charlotte": [
+          330,
+          240
+        ],
+        "presidente": [
+          870,
+          170
+        ]
+      }
+    }
+  },
+  "show": {
+    "l09": 7
+  },
+  "beats": [
+    {
+      "type": "image",
+      "img": "rua",
+      "title": true,
+      "lines": [
+        "l01"
+      ],
+      "focus": "charlotte"
+    },
+    {
+      "type": "image",
+      "img": "cafe",
+      "lines": [
+        "l02"
+      ],
+      "focus": "charlotte"
+    },
+    {
+      "type": "image",
+      "img": "evento",
+      "lines": [
+        "l03",
+        "l04",
+        "l05",
+        "l06"
+      ]
+    },
+    {
+      "type": "cards",
+      "lines": [
+        "l07",
+        "l08"
+      ],
+      "heading": "Dizer e perguntar o nome",
+      "cards": [
+        {
+          "en": "I'm",
+          "pt": "eu sou"
+        },
+        {
+          "en": "my name is",
+          "pt": "meu nome é"
+        },
+        {
+          "en": "What's your name?",
+          "pt": "qual é o seu nome?"
+        },
+        {
+          "en": "nice to meet you",
+          "pt": "prazer"
+        },
+        {
+          "en": "and you?",
+          "pt": "e você?"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "img": "evento",
+      "lines": [
+        "l09"
+      ],
+      "focus": "presidente",
+      "ask": {
+        "speaker": "presidente",
+        "text": "Nice to meet you!",
+        "pt": "Prazer!",
+        "line": "l09",
+        "from": "nice"
+      }
+    },
+    {
+      "type": "cards",
+      "lines": [
+        "l10"
+      ],
+      "heading": "Escute a diferença",
+      "cards": [
+        {
+          "en": "it",
+          "pt": "curtinho"
+        },
+        {
+          "en": "eat",
+          "pt": "mais longo"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "img": "evento",
+      "lines": [
+        "l11"
+      ],
+      "focus": "presidente"
+    },
+    {
+      "type": "review",
+      "line": "l12",
+      "footer": "Agora vamos <span>praticar!</span>"
+    },
+    {
+      "type": "end"
+    }
+  ]
+}

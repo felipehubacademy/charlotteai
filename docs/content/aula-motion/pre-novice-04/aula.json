@@ -1,0 +1,246 @@
+{
+  "id": "pre-novice-04",
+  "level": "Pré-Novice",
+  "module": "M01",
+  "unit": "PN04",
+  "title": "Não entendi!",
+  "subtitle": "Primeiros passos · Aula 4",
+  "source": "docs/content/aula-motion/pre-novice-roteiros-pn02-pn10.md (aprovado pelo Felipe em 01/12/2026)",
+  "note": "Fonte única da aula. Texto entre chaves {assim} é inglês destacado na tela; a voz lê sem as chaves. Falas em inglês trazem a tradução em pt. Público: quem nunca estudou inglês. Esta aula CONTA como atividade da unidade.",
+  "readerNote": "This lesson is for absolute beginners: read every English word slowly and very clearly, with a short pause before and after it. Keep the Portuguese parts warm and unhurried.",
+  "speakers": {
+    "charlotte": {
+      "name": "Charlotte",
+      "engine": "charlotte-voice",
+      "voice": "coral"
+    },
+    "igor": {
+      "name": "Igorfina",
+      "engine": "character-voice",
+      "voice": "9QtRgQhaZY2Ge2ttjy5x",
+      "model": "eleven_multilingual_v2"
+    }
+  },
+  "keys": [
+    {
+      "id": "sorry",
+      "en": "Sorry?",
+      "pt": "como?"
+    },
+    {
+      "id": "again-please",
+      "en": "again, please",
+      "pt": "de novo, por favor"
+    },
+    {
+      "id": "slowly-please",
+      "en": "slowly, please",
+      "pt": "devagar, por favor"
+    },
+    {
+      "id": "i-dont-understand",
+      "en": "I don't understand",
+      "pt": "não entendi"
+    },
+    {
+      "id": "i-dont-know",
+      "en": "I don't know",
+      "pt": "não sei"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "speaker": "charlotte",
+      "text": "Oi! Hoje você aprende o que dizer quando não entender. Comigo, isso vale sempre. Primeiro, uma revisão.",
+      "toCamera": true
+    },
+    {
+      "id": "l02",
+      "speaker": "charlotte",
+      "text": "Você conheceu alguém. Como se diz \"prazer\"?",
+      "checkpoint": "cp1"
+    },
+    {
+      "id": "l03",
+      "speaker": "igor",
+      "lang": "en",
+      "text": "Hey Charlotte, do you wanna grab a coffee later at that new place downtown?",
+      "pt": "Ei, Charlotte, quer tomar um café mais tarde naquele lugar novo do centro?",
+      "voiceSettings": {
+        "speed": 1.2
+      }
+    },
+    {
+      "id": "l04",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "Sorry?",
+      "pt": "Como?"
+    },
+    {
+      "id": "l05",
+      "speaker": "igor",
+      "lang": "en",
+      "text": "Do you wanna grab a coffee later at that new place downtown?",
+      "pt": "Quer tomar um café mais tarde naquele lugar novo do centro?",
+      "voiceSettings": {
+        "speed": 1.2
+      }
+    },
+    {
+      "id": "l06",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "Slowly, please.",
+      "pt": "Devagar, por favor."
+    },
+    {
+      "id": "l07",
+      "speaker": "igor",
+      "lang": "en",
+      "text": "Coffee... later?",
+      "pt": "Café... mais tarde?",
+      "voiceSettings": {
+        "speed": 0.8
+      }
+    },
+    {
+      "id": "l08",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "Yes!",
+      "pt": "Sim!"
+    },
+    {
+      "id": "l09",
+      "speaker": "charlotte",
+      "text": "Não entendeu? Tudo bem. Diga {Sorry?}, com a voz subindo no fim: é \"como?\". Para ouvir de novo: {Again, please}. Mais devagar: {Slowly, please}."
+    },
+    {
+      "id": "l10",
+      "speaker": "charlotte",
+      "text": "Escute a diferença. {Sorry.}, com a voz descendo, é \"desculpa\". {Sorry?}, com a voz subindo, é \"como?\"."
+    },
+    {
+      "id": "l11",
+      "speaker": "charlotte",
+      "text": "Sua vez! O Igor falou rápido demais. O que você pede?",
+      "checkpoint": "cp2"
+    },
+    {
+      "id": "l12",
+      "speaker": "igor",
+      "lang": "en",
+      "text": "Charlotte, what's the capital of Australia?",
+      "pt": "Charlotte, qual é a capital da Austrália?"
+    },
+    {
+      "id": "l13",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "I don't know!",
+      "pt": "Não sei!"
+    },
+    {
+      "id": "l14",
+      "speaker": "charlotte",
+      "text": "{I don't understand}: \"não entendi\". {I don't know}: \"não sei\". Um é sobre ouvir. O outro é sobre saber."
+    },
+    {
+      "id": "l15",
+      "speaker": "charlotte",
+      "text": "Agora é com você! Você não entendeu o que eu disse. Peça para eu repetir!",
+      "checkpoint": "cp3",
+      "toCamera": true
+    },
+    {
+      "id": "l16",
+      "speaker": "charlotte",
+      "text": "Hoje você aprendeu: {Sorry?}, {again, please}, {slowly, please}, {I don't understand} e {I don't know}. Quando não entender, use essas frases. Eu repito quantas vezes precisar!",
+      "toCamera": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "mode": "tap",
+      "question": "Você conheceu alguém. Como se diz \"prazer\"?",
+      "options": [
+        "Nice to meet you!",
+        "Thank you!",
+        "Excuse me!"
+      ],
+      "answer": "Nice to meet you!",
+      "speak": [
+        "nice to meet you"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f1ok",
+          "text": "Isso! {Nice to meet you!}"
+        },
+        "no": {
+          "id": "f1no",
+          "text": "Quase! Prazer é: {Nice to meet you!}"
+        }
+      }
+    },
+    {
+      "id": "cp2",
+      "mode": "tap",
+      "question": "O Igor falou rápido demais. O que você pede?",
+      "options": [
+        "Slowly, please!",
+        "Thank you!",
+        "Nice to meet you!"
+      ],
+      "answer": "Slowly, please!",
+      "speak": [
+        "slowly please",
+        "slowly",
+        "slow please",
+        "slower please"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f2ok",
+          "text": "Isso! {Slowly, please!}"
+        },
+        "no": {
+          "id": "f2no",
+          "text": "Quase! Para pedir devagar: {Slowly, please!}"
+        }
+      }
+    },
+    {
+      "id": "cp3",
+      "mode": "speak",
+      "question": "Peça para a Charlotte repetir. Toque no microfone e fale.",
+      "options": [
+        "Again, please!",
+        "Bye!",
+        "Yes!"
+      ],
+      "answer": "Again, please!",
+      "speak": [
+        "again please",
+        "again",
+        "sorry",
+        "slowly please",
+        "one more time",
+        "repeat please"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f3ok",
+          "text": "Isso! {Again, please!} Eu repito, sem problema."
+        },
+        "no": {
+          "id": "f3no",
+          "text": "Quase! Para pedir de novo: {Again, please!}"
+        }
+      }
+    }
+  ]
+}

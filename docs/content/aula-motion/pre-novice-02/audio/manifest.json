@@ -1,0 +1,247 @@
+{
+  "l01": {
+    "hash": "cd322e17c024",
+    "speaker": "charlotte",
+    "text": "Oi de novo! Hoje você vai aprender a pedir e a agradecer. Primeiro, uma revisão rápida.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini",
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00652,
+    "at": "2026-12-01T13:47:27.843Z"
+  },
+  "l02": {
+    "hash": "3db93c6fc497",
+    "speaker": "charlotte",
+    "text": "O Igor está indo embora. Como se diz \"tchau\" em inglês?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini",
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00577,
+    "at": "2026-12-01T13:47:31.763Z"
+  },
+  "l03": {
+    "hash": "8ed91725b026",
+    "speaker": "igor",
+    "text": "Coffee, please.",
+    "model": "eleven_multilingual_v2",
+    "calls": [
+      "eleven_multilingual_v2"
+    ],
+    "credits": 15,
+    "usd": 0.0012,
+    "at": "2026-12-01T13:47:32.389Z"
+  },
+  "l04": {
+    "hash": "1b55b3006579",
+    "speaker": "igor",
+    "text": "Thank you!",
+    "model": "eleven_multilingual_v2",
+    "calls": [
+      "eleven_multilingual_v2"
+    ],
+    "credits": 10,
+    "usd": 0.0008,
+    "at": "2026-12-01T13:47:32.969Z"
+  },
+  "l05": {
+    "hash": "b0b2920796f6",
+    "speaker": "charlotte",
+    "text": "You're welcome!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00087,
+    "at": "2026-12-01T13:47:34.487Z"
+  },
+  "l06": {
+    "hash": "f17f8bfbff54",
+    "speaker": "charlotte",
+    "text": "Please é \"por favor\". Thank you é \"obrigado\" ou \"obrigada\", igual para todo mundo. Thanks é o jeito curto. E para responder: you're welcome, \"de nada\".",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00573,
+    "at": "2026-12-01T13:47:37.252Z"
+  },
+  "l07": {
+    "hash": "713f2c5af2da",
+    "speaker": "charlotte",
+    "text": "Em thank you, a ponta da língua encosta de leve nos dentes. Se sair um t, todo mundo entende. Thank you.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00388,
+    "at": "2026-12-01T13:47:39.698Z"
+  },
+  "l08": {
+    "hash": "c6bcc7fe4481",
+    "speaker": "charlotte",
+    "text": "Sua vez! Eu te dou um café. O que você diz?",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.0023,
+    "at": "2026-12-01T13:47:41.617Z"
+  },
+  "l09": {
+    "hash": "44e4fbeae316",
+    "speaker": "igor",
+    "text": "Sorry!",
+    "model": "eleven_multilingual_v2",
+    "calls": [
+      "eleven_multilingual_v2"
+    ],
+    "credits": 6,
+    "usd": 0.00048,
+    "at": "2026-12-01T13:47:42.254Z"
+  },
+  "l10": {
+    "hash": "c2b84b200aba",
+    "speaker": "charlotte",
+    "text": "It's OK.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00093,
+    "at": "2026-12-01T13:47:43.464Z"
+  },
+  "l11": {
+    "hash": "cf6ca33d4dc3",
+    "speaker": "igor",
+    "text": "Excuse me.",
+    "model": "eleven_multilingual_v2",
+    "calls": [
+      "eleven_multilingual_v2"
+    ],
+    "credits": 10,
+    "usd": 0.0008,
+    "at": "2026-12-01T13:47:43.918Z"
+  },
+  "l12": {
+    "hash": "ff73a3bd9849",
+    "speaker": "charlotte",
+    "text": "Sorry é \"desculpa\", depois que algo aconteceu. Excuse me é \"com licença\", antes: para passar ou chamar alguém. Excuse me.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00473,
+    "at": "2026-12-01T13:47:46.128Z"
+  },
+  "l13": {
+    "hash": "0c44275eb54c",
+    "speaker": "charlotte",
+    "text": "Agora é com você! Tem gente na sua frente e você quer passar. Diga em inglês!",
+    "model": "gpt-audio-1.5",
+    "calls": [
+      "gpt-audio-mini",
+      "gpt-audio-mini",
+      "gpt-audio-1.5"
+    ],
+    "credits": 0,
+    "usd": 0.01984,
+    "at": "2026-12-01T13:47:53.563Z"
+  },
+  "l14": {
+    "hash": "948b29f26440",
+    "speaker": "charlotte",
+    "text": "Hoje você aprendeu: please, thank you, thanks, you're welcome, sorry e excuse me. Agora vamos praticar!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00416,
+    "at": "2026-12-01T13:47:56.024Z"
+  },
+  "f1ok": {
+    "hash": "5f3712efc9f0",
+    "speaker": "charlotte",
+    "text": "Isso! Bye!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00097,
+    "at": "2026-12-01T13:47:57.578Z"
+  },
+  "f1no": {
+    "hash": "7523145f6f8a",
+    "speaker": "charlotte",
+    "text": "Quase! Tchau é: Bye!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00177,
+    "at": "2026-12-01T13:47:59.006Z"
+  },
+  "f2ok": {
+    "hash": "552232b0f79d",
+    "speaker": "charlotte",
+    "text": "Isso! Thank you!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini",
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.0026,
+    "at": "2026-12-01T13:48:01.792Z"
+  },
+  "f2no": {
+    "hash": "b98a3893d8d7",
+    "speaker": "charlotte",
+    "text": "Quase! Para agradecer: Thank you!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00175,
+    "at": "2026-12-01T13:48:03.404Z"
+  },
+  "f3ok": {
+    "hash": "b9608020f261",
+    "speaker": "charlotte",
+    "text": "Isso! Excuse me, com licença.",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00197,
+    "at": "2026-12-01T13:48:04.868Z"
+  },
+  "f3no": {
+    "hash": "7b9c5958ed58",
+    "speaker": "charlotte",
+    "text": "Quase! Para pedir passagem: Excuse me!",
+    "model": "gpt-audio-mini",
+    "calls": [
+      "gpt-audio-mini"
+    ],
+    "credits": 0,
+    "usd": 0.00203,
+    "at": "2026-12-01T13:48:06.328Z"
+  }
+}

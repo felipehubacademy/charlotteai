@@ -1,0 +1,229 @@
+{
+  "id": "pre-novice-02",
+  "level": "Pré-Novice",
+  "module": "M01",
+  "unit": "PN02",
+  "title": "Por favor e obrigado",
+  "subtitle": "Primeiros passos · Aula 2",
+  "source": "docs/content/aula-motion/pre-novice-roteiros-pn02-pn10.md (aprovado pelo Felipe em 01/12/2026)",
+  "note": "Fonte única da aula. Texto entre chaves {assim} é inglês destacado na tela; a voz lê sem as chaves. Falas em inglês trazem a tradução em pt. Público: quem nunca estudou inglês. Esta aula CONTA como atividade da unidade.",
+  "readerNote": "This lesson is for absolute beginners: read every English word slowly and very clearly, with a short pause before and after it. Keep the Portuguese parts warm and unhurried.",
+  "speakers": {
+    "charlotte": {
+      "name": "Charlotte",
+      "engine": "charlotte-voice",
+      "voice": "coral"
+    },
+    "igor": {
+      "name": "Igorfina",
+      "engine": "character-voice",
+      "voice": "9QtRgQhaZY2Ge2ttjy5x",
+      "model": "eleven_multilingual_v2"
+    }
+  },
+  "keys": [
+    {
+      "id": "please",
+      "en": "please",
+      "pt": "por favor"
+    },
+    {
+      "id": "thank-you",
+      "en": "thank you",
+      "pt": "obrigado, obrigada"
+    },
+    {
+      "id": "thanks",
+      "en": "thanks",
+      "pt": "obrigado (curto)"
+    },
+    {
+      "id": "youre-welcome",
+      "en": "you're welcome",
+      "pt": "de nada"
+    },
+    {
+      "id": "sorry",
+      "en": "sorry",
+      "pt": "desculpa"
+    },
+    {
+      "id": "excuse-me",
+      "en": "excuse me",
+      "pt": "com licença"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "speaker": "charlotte",
+      "text": "Oi de novo! Hoje você vai aprender a pedir e a agradecer. Primeiro, uma revisão rápida.",
+      "toCamera": true
+    },
+    {
+      "id": "l02",
+      "speaker": "charlotte",
+      "text": "O Igor está indo embora. Como se diz \"tchau\" em inglês?",
+      "checkpoint": "cp1"
+    },
+    {
+      "id": "l03",
+      "speaker": "igor",
+      "lang": "en",
+      "text": "Coffee, please.",
+      "pt": "Um café, por favor."
+    },
+    {
+      "id": "l04",
+      "speaker": "igor",
+      "lang": "en",
+      "text": "Thank you!",
+      "pt": "Obrigado!"
+    },
+    {
+      "id": "l05",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "You're welcome!",
+      "pt": "De nada!"
+    },
+    {
+      "id": "l06",
+      "speaker": "charlotte",
+      "text": "{Please} é \"por favor\". {Thank you} é \"obrigado\" ou \"obrigada\", igual para todo mundo. {Thanks} é o jeito curto. E para responder: {you're welcome}, \"de nada\"."
+    },
+    {
+      "id": "l07",
+      "speaker": "charlotte",
+      "text": "Em {thank you}, a ponta da língua encosta de leve nos dentes. Se sair um t, todo mundo entende. {Thank you}."
+    },
+    {
+      "id": "l08",
+      "speaker": "charlotte",
+      "text": "Sua vez! Eu te dou um café. O que você diz?",
+      "checkpoint": "cp2"
+    },
+    {
+      "id": "l09",
+      "speaker": "igor",
+      "lang": "en",
+      "text": "Sorry!",
+      "pt": "Desculpa!"
+    },
+    {
+      "id": "l10",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "It's OK.",
+      "pt": "Tudo bem."
+    },
+    {
+      "id": "l11",
+      "speaker": "igor",
+      "lang": "en",
+      "text": "Excuse me.",
+      "pt": "Com licença."
+    },
+    {
+      "id": "l12",
+      "speaker": "charlotte",
+      "text": "{Sorry} é \"desculpa\", depois que algo aconteceu. {Excuse me} é \"com licença\", antes: para passar ou chamar alguém. {Excuse me}."
+    },
+    {
+      "id": "l13",
+      "speaker": "charlotte",
+      "text": "Agora é com você! Tem gente na sua frente e você quer passar. Diga em inglês!",
+      "checkpoint": "cp3",
+      "toCamera": true
+    },
+    {
+      "id": "l14",
+      "speaker": "charlotte",
+      "text": "Hoje você aprendeu: {please}, {thank you}, {thanks}, {you're welcome}, {sorry} e {excuse me}. Agora vamos praticar!",
+      "toCamera": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "mode": "tap",
+      "question": "Como se diz \"tchau\" em inglês?",
+      "options": [
+        "Bye!",
+        "Yes!",
+        "Hello!"
+      ],
+      "answer": "Bye!",
+      "speak": [
+        "bye",
+        "bye bye",
+        "goodbye",
+        "bye igor"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f1ok",
+          "text": "Isso! {Bye!}"
+        },
+        "no": {
+          "id": "f1no",
+          "text": "Quase! Tchau é: {Bye!}"
+        }
+      }
+    },
+    {
+      "id": "cp2",
+      "mode": "tap",
+      "question": "A Charlotte te dá um café. O que você diz?",
+      "options": [
+        "Thank you!",
+        "Please!",
+        "Sorry!"
+      ],
+      "answer": "Thank you!",
+      "speak": [
+        "thank you",
+        "thanks",
+        "thank you charlotte",
+        "thanks charlotte"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f2ok",
+          "text": "Isso! {Thank you!}"
+        },
+        "no": {
+          "id": "f2no",
+          "text": "Quase! Para agradecer: {Thank you!}"
+        }
+      }
+    },
+    {
+      "id": "cp3",
+      "mode": "speak",
+      "question": "Você quer passar. Diga em inglês. Toque no microfone e fale.",
+      "options": [
+        "Excuse me!",
+        "Thank you!",
+        "You're welcome!"
+      ],
+      "answer": "Excuse me!",
+      "speak": [
+        "excuse me",
+        "excuse me please",
+        "sorry",
+        "sorry excuse me"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f3ok",
+          "text": "Isso! {Excuse me}, com licença."
+        },
+        "no": {
+          "id": "f3no",
+          "text": "Quase! Para pedir passagem: {Excuse me!}"
+        }
+      }
+    }
+  ]
+}

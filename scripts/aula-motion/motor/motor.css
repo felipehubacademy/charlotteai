@@ -1,0 +1,15 @@
+  /* ---------- motor genérico: tipografia em cartões ---------- */
+  .mh { position: absolute; left: 640px; top: 74px; font: 800 26px Bricolage, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--volt); white-space: nowrap; opacity: 0; }
+  .mc { position: absolute; left: 50%; transform: translateX(-50%); display: flex; flex-wrap: wrap; gap: 26px 30px; justify-content: center; }
+  .mcard { min-width: 250px; padding: 26px 34px 28px; border-radius: 34px; background: rgba(250,247,240,.07); border: 3px solid rgba(250,247,240,.16); text-align: center; opacity: 0; }
+  .mcard .e { font: 800 84px/1.05 Bricolage, sans-serif; color: var(--papel); letter-spacing: -.02em; white-space: nowrap; }
+  .mcard .p { font: 700 30px Bricolage, sans-serif; color: rgba(250,247,240,.75); margin-top: 12px; white-space: nowrap; opacity: 0; }
+  .mcard .p::before { content: "= "; color: rgba(250,247,240,.4); }
+  .mcard.on { background: var(--volt); border-color: var(--volt); }
+  .mcard.on .e { color: var(--tinta); } .mcard.on .p { color: rgba(22,19,31,.72); } .mcard.on .p::before { color: rgba(22,19,31,.4); }
+  .mtip { position: absolute; left: 640px; padding: 14px 28px 16px; border-radius: 24px; background: rgba(250,247,240,.08); border: 2px solid rgba(220,255,74,.5);
+          font: 600 28px system-ui, sans-serif; color: var(--papel); white-space: nowrap; opacity: 0; }
+  .mtip b { font: 800 32px Bricolage, sans-serif; color: var(--volt); }
+  .mtip s { text-decoration-thickness: 4px; text-decoration-color: var(--pink); color: rgba(250,247,240,.6); }
+  #rv-go { transform: translateX(-50%); }
+  .bubble.long .en { font-size: 32px; white-space: normal; width: 600px; }

@@ -57,11 +57,12 @@ const PRICE = {
   "gpt-audio-mini": { input: 0.6e-6, output: 20e-6 },
   "gpt-audio-1.5": { input: 2.5e-6, output: 64e-6 },
   eleven_multilingual_v2: { perChar: 0.00008 },
+  eleven_v3: { perChar: 0.00008 },
 };
 
 // Falas do vídeo + correções das pausas (as correções são da Charlotte).
 const items = [
-  ...aula.lines.map((l) => ({ id: l.id, speaker: l.speaker, text: spoken(l.text) })),
+  ...aula.lines.map((l) => ({ id: l.id, speaker: l.speaker, text: spoken(l.text), tune: l.voiceSettings })),
   ...aula.checkpoints.flatMap((c) => Object.values(c.feedback).map((f) => ({ id: f.id, speaker: "charlotte", text: spoken(f.text) }))),
 ];
 
@@ -108,11 +109,14 @@ async function charlotte(text) {
 }
 
 // ---------- character-voice ----------
-async function character(text, sp) {
+// Voz e ajustes vêm do speaker (as imitações usam a voz e os ajustes de apps/web/lib/characters.ts);
+// uma fala pode mudar algo só para ela com "voiceSettings" (ex.: { "speed": 1.2 } para falar rápido).
+async function character(text, sp, tune) {
+  const settings = { stability: 0.45, similarity_boost: 0.8, style: 0.3, ...(sp.settings || {}), ...(tune || {}) };
   const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${sp.voice}?output_format=mp3_44100_96`, {
     method: "POST",
     headers: { "xi-api-key": process.env.ELEVENLABS_API_KEY, "Content-Type": "application/json" },
-    body: JSON.stringify({ text, model_id: sp.model, voice_settings: { stability: 0.45, similarity_boost: 0.8, style: 0.3 } }),
+    body: JSON.stringify({ text, model_id: sp.model, voice_settings: settings }),
   });
   if (!res.ok) throw new Error(`voz do personagem: ${res.status} ${await res.text()}`);
   const chars = Number(res.headers.get("x-character-count")) || text.length;
@@ -123,7 +127,8 @@ let spent = { usd: 0, credits: 0, made: 0, reused: 0 };
 for (const it of items) {
   const sp = aula.speakers[it.speaker];
   const file = join(audioDir, `${it.id}.mp3`);
-  const key = hash(`${sp.engine}|${sp.voice}|${it.text}`);
+  const extra = sp.settings || it.tune || sp.model === "eleven_v3" ? `|${JSON.stringify([sp.settings, it.tune, sp.model])}` : "";
+  const key = hash(`${sp.engine}|${sp.voice}|${it.text}${extra}`);
   if (existsSync(file) && manifest[it.id]?.hash === key) {
     spent.reused++;
     continue;
@@ -133,7 +138,7 @@ for (const it of items) {
     if (sp.engine === "character-voice") spent.credits += it.text.length;
     continue;
   }
-  const r = sp.engine === "character-voice" ? await character(it.text, sp) : await charlotte(it.text);
+  const r = sp.engine === "character-voice" ? await character(it.text, sp, it.tune) : await charlotte(it.text);
   // Normaliza para mp3 mono 64 kbps (leve para o app e o protótipo).
   const raw = join(audioDir, `${it.id}.raw.mp3`);
   writeFileSync(raw, r.audio);

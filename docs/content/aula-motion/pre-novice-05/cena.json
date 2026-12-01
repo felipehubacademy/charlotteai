@@ -1,0 +1,147 @@
+{
+  "images": {
+    "rua": {
+      "src": "novice-01/cenas/rua.jpg",
+      "heads": {
+        "charlotte": [
+          462,
+          196
+        ],
+        "igor": [
+          811,
+          158
+        ]
+      }
+    },
+    "academia": {
+      "src": "pre-novice-05/cenas/academia.jpg",
+      "heads": {
+        "charlotte": [
+          330,
+          230
+        ],
+        "olimpia": [
+          850,
+          220
+        ]
+      }
+    }
+  },
+  "beats": [
+    {
+      "type": "image",
+      "img": "rua",
+      "title": true,
+      "lines": [
+        "l01",
+        "l02"
+      ],
+      "focus": "charlotte"
+    },
+    {
+      "type": "image",
+      "img": "academia",
+      "lines": [
+        "l03",
+        "l04",
+        "l05"
+      ]
+    },
+    {
+      "type": "cards",
+      "lines": [
+        "l06"
+      ],
+      "heading": "Tudo bem?",
+      "cards": [
+        {
+          "en": "How are you?",
+          "pt": "tudo bem?"
+        },
+        {
+          "en": "I'm good",
+          "pt": "estou bem"
+        },
+        {
+          "en": "I'm fine",
+          "pt": "estou bem"
+        },
+        {
+          "en": "I'm great",
+          "pt": "estou ótimo"
+        },
+        {
+          "en": "I'm tired",
+          "pt": "estou cansado"
+        },
+        {
+          "en": "I'm happy",
+          "pt": "estou feliz"
+        },
+        {
+          "en": "And you?",
+          "pt": "e você?"
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "lines": [
+        "l07"
+      ],
+      "heading": "Repare no fim",
+      "cards": [
+        {
+          "en": "good",
+          "pt": "termina no d"
+        },
+        {
+          "en": "I'm",
+          "pt": "boca fechada no fim"
+        }
+      ],
+      "tips": [
+        {
+          "html": "<b>good</b>, <s>gudi</s>",
+          "at": [
+            "l07",
+            "sem"
+          ],
+          "top": 520
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "img": "academia",
+      "lines": [
+        "l08"
+      ],
+      "focus": "olimpia"
+    },
+    {
+      "type": "image",
+      "img": "rua",
+      "lines": [
+        "l09",
+        "l10"
+      ],
+      "focus": "charlotte",
+      "ask": {
+        "speaker": "charlotte",
+        "text": "Hi! How are you?",
+        "pt": "Oi! Tudo bem?",
+        "line": "l09",
+        "from": "hi"
+      }
+    },
+    {
+      "type": "review",
+      "line": "l11",
+      "footer": "Você terminou os <span>5 primeiros passos!</span>"
+    },
+    {
+      "type": "end"
+    }
+  ]
+}

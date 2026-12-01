@@ -1,0 +1,148 @@
+{
+  "images": {
+    "rua": {
+      "src": "novice-01/cenas/rua.jpg",
+      "heads": {
+        "charlotte": [
+          462,
+          196
+        ],
+        "igor": [
+          811,
+          158
+        ]
+      }
+    },
+    "cafe": {
+      "src": "pre-novice-01/cenas/cafe.jpg",
+      "heads": {
+        "charlotte": [
+          306,
+          209
+        ],
+        "igor": [
+          800,
+          163
+        ]
+      }
+    },
+    "pergunta": {
+      "src": "pre-novice-04/cenas/pergunta.jpg",
+      "heads": {
+        "charlotte": [
+          380,
+          310
+        ],
+        "igor": [
+          810,
+          320
+        ]
+      }
+    }
+  },
+  "beats": [
+    {
+      "type": "image",
+      "img": "rua",
+      "title": true,
+      "lines": [
+        "l01",
+        "l02"
+      ],
+      "focus": "charlotte"
+    },
+    {
+      "type": "image",
+      "img": "cafe",
+      "lines": [
+        "l03",
+        "l04",
+        "l05",
+        "l06",
+        "l07",
+        "l08"
+      ]
+    },
+    {
+      "type": "cards",
+      "lines": [
+        "l09",
+        "l10"
+      ],
+      "heading": "Quando não entender",
+      "cards": [
+        {
+          "en": "Sorry?",
+          "pt": "como?"
+        },
+        {
+          "en": "Again, please.",
+          "pt": "de novo, por favor"
+        },
+        {
+          "en": "Slowly, please.",
+          "pt": "devagar, por favor"
+        }
+      ],
+      "tips": [
+        {
+          "html": "<b>Sorry.</b> voz descendo = desculpa &nbsp;·&nbsp; <b>Sorry?</b> voz subindo = como?",
+          "at": [
+            "l10",
+            "escute"
+          ],
+          "top": 560
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "img": "cafe",
+      "lines": [
+        "l11"
+      ],
+      "focus": "igor"
+    },
+    {
+      "type": "image",
+      "img": "pergunta",
+      "lines": [
+        "l12",
+        "l13"
+      ]
+    },
+    {
+      "type": "cards",
+      "lines": [
+        "l14"
+      ],
+      "heading": "Não entendi ou não sei?",
+      "cards": [
+        {
+          "en": "I don't understand",
+          "pt": "não entendi (ouvir)"
+        },
+        {
+          "en": "I don't know",
+          "pt": "não sei (saber)"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "img": "pergunta",
+      "lines": [
+        "l15"
+      ],
+      "focus": "charlotte"
+    },
+    {
+      "type": "review",
+      "line": "l16",
+      "footer": "Eu repito <span>quantas vezes precisar!</span>"
+    },
+    {
+      "type": "end"
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "id": "pre-novice-05",
+  "level": "Pré-Novice",
+  "module": "M01",
+  "unit": "PN05",
+  "title": "Tudo bem?",
+  "subtitle": "Primeiros passos · Aula 5",
+  "source": "docs/content/aula-motion/pre-novice-roteiros-pn02-pn10.md (aprovado pelo Felipe em 01/12/2026)",
+  "note": "Fonte única da aula. Texto entre chaves {assim} é inglês destacado na tela; a voz lê sem as chaves. Falas em inglês trazem a tradução em pt. Público: quem nunca estudou inglês. Esta aula CONTA como atividade da unidade.",
+  "readerNote": "This lesson is for absolute beginners: read every English word slowly and very clearly, with a short pause before and after it. Keep the Portuguese parts warm and unhurried.",
+  "speakers": {
+    "charlotte": {
+      "name": "Charlotte",
+      "engine": "charlotte-voice",
+      "voice": "coral"
+    },
+    "olimpia": {
+      "name": "Mister Olimpia",
+      "engine": "character-voice",
+      "voice": "lEyyZBSXiQBbDcfQ7YY6",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.4,
+        "use_speaker_boost": true
+      }
+    }
+  },
+  "keys": [
+    {
+      "id": "how-are-you",
+      "en": "how are you?",
+      "pt": "tudo bem?"
+    },
+    {
+      "id": "im-good",
+      "en": "I'm good",
+      "pt": "estou bem"
+    },
+    {
+      "id": "im-fine",
+      "en": "I'm fine",
+      "pt": "estou bem"
+    },
+    {
+      "id": "great",
+      "en": "great",
+      "pt": "ótimo"
+    },
+    {
+      "id": "tired",
+      "en": "tired",
+      "pt": "cansado"
+    },
+    {
+      "id": "happy",
+      "en": "happy",
+      "pt": "feliz"
+    },
+    {
+      "id": "and-you",
+      "en": "and you?",
+      "pt": "e você?"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "speaker": "charlotte",
+      "text": "Oi! Hoje é a sua primeira conversa completa em inglês. Antes, uma revisão rápida.",
+      "toCamera": true
+    },
+    {
+      "id": "l02",
+      "speaker": "charlotte",
+      "text": "Eu falei rápido demais. O que você me pede?",
+      "checkpoint": "cp1",
+      "toCamera": true
+    },
+    {
+      "id": "l03",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "Hi! How are you?",
+      "pt": "Oi! Tudo bem?"
+    },
+    {
+      "id": "l04",
+      "speaker": "olimpia",
+      "lang": "en",
+      "text": "I'm great! And you?",
+      "pt": "Estou ótimo! E você?"
+    },
+    {
+      "id": "l05",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "I'm good, thanks!",
+      "pt": "Estou bem, obrigada!"
+    },
+    {
+      "id": "l06",
+      "speaker": "charlotte",
+      "text": "{How are you?} é \"tudo bem?\". Para responder: {I'm good} ou {I'm fine}. Ótimo? {I'm great}. Cansado? {I'm tired}. Feliz? {I'm happy}. E devolva a pergunta: {And you?}"
+    },
+    {
+      "id": "l07",
+      "speaker": "charlotte",
+      "text": "Repare no fim: {good} termina no d, sem \"gudi\". E {I'm} termina de boca fechada: {I'm}."
+    },
+    {
+      "id": "l08",
+      "speaker": "charlotte",
+      "text": "Sua vez! O Mister Olimpia levantou peso a manhã toda. Como ele está?",
+      "checkpoint": "cp2"
+    },
+    {
+      "id": "l09",
+      "speaker": "charlotte",
+      "text": "Agora, a nossa conversa. {Hi! How are you?}",
+      "checkpoint": "cp3",
+      "toCamera": true
+    },
+    {
+      "id": "l10",
+      "speaker": "charlotte",
+      "text": "{I'm great, thanks!} Você acabou de ter a sua primeira conversa em inglês!",
+      "toCamera": true
+    },
+    {
+      "id": "l11",
+      "speaker": "charlotte",
+      "text": "Hoje você aprendeu: {how are you?}, {good}, {fine}, {great}, {tired}, {happy} e {and you?}. Você terminou os cinco primeiros passos!",
+      "toCamera": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "mode": "tap",
+      "question": "A Charlotte falou rápido. O que você pede?",
+      "options": [
+        "Slowly, please!",
+        "Bye!",
+        "Yes!"
+      ],
+      "answer": "Slowly, please!",
+      "speak": [
+        "slowly please",
+        "slowly",
+        "again please"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f1ok",
+          "text": "Isso! {Slowly, please!}"
+        },
+        "no": {
+          "id": "f1no",
+          "text": "Quase! Para pedir devagar: {Slowly, please!}"
+        }
+      }
+    },
+    {
+      "id": "cp2",
+      "mode": "tap",
+      "question": "O Mister Olimpia levantou peso a manhã toda. Como ele está?",
+      "options": [
+        "I'm tired!",
+        "I'm happy!",
+        "Thank you!"
+      ],
+      "answer": "I'm tired!",
+      "speak": [
+        "i'm tired",
+        "tired",
+        "i am tired"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f2ok",
+          "text": "Isso! {I'm tired!}"
+        },
+        "no": {
+          "id": "f2no",
+          "text": "Quase! Cansado é: {I'm tired!}"
+        }
+      }
+    },
+    {
+      "id": "cp3",
+      "mode": "speak",
+      "question": "A Charlotte pergunta \"How are you?\". Responda. Toque no microfone e fale.",
+      "options": [
+        "I'm good!",
+        "Excuse me!",
+        "Bye!"
+      ],
+      "answer": "I'm good!",
+      "speak": [
+        "good",
+        "fine",
+        "great",
+        "i'm good",
+        "i'm fine",
+        "i'm great",
+        "happy",
+        "ok"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f3ok",
+          "text": "Que bom! Respondeu certinho."
+        },
+        "no": {
+          "id": "f3no",
+          "text": "Quase! Responda assim: {I'm good!}"
+        }
+      }
+    }
+  ]
+}
