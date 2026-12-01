@@ -13,7 +13,7 @@
  * Lock cascade: within a unit, activities unlock left→right by completion.
  * Between units: N02 unlocks only when all 4 of N01 are completed.
  */
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useAchievementsContext } from '@/components/achievements/AchievementsProvider';
 import { soundEngine } from '@/lib/soundEngine';
@@ -57,6 +57,10 @@ export type CascadeMode = 'linear' | 'unlocked';
 
 const progressCacheKey = (userId: string, level: string) => `learn_v2_${userId}_${level}`;
 
+// Último progresso conhecido, em memória e compartilhado por todas as telas que usam o hook. Uma tela que
+// remonta (ex.: o widget abre o app de novo) começa com os números certos em vez de 0 por um instante.
+const memory = new Map<string, V2Row[]>();
+
 /** Junta os resultados ainda na fila do modo offline: maior nota, concluída não volta atrás. */
 function mergePending(base: V2Row[], pending: Record<string, unknown>[]): V2Row[] {
   const out = base.slice();
@@ -79,12 +83,47 @@ export function useLearnProgressV2(
   level: V2Level,
   cascadeMode: CascadeMode = 'linear',
 ) {
-  const [rows,    setRows]    = useState<V2Row[]>([]);
-  const [loading, setLoading] = useState(true);
+  const memKey = userId ? progressCacheKey(userId, level) : '';
+  const [rows,    setRowsState] = useState<V2Row[]>(() => (memKey && memory.get(memKey)) || []);
+  // loading = ainda não há nenhum progresso conhecido (nem em memória): as telas mostram carregando, não 0.
+  const [loading, setLoading] = useState(() => !(memKey && memory.has(memKey)));
+  const setRows = useCallback((next: V2Row[] | ((prev: V2Row[]) => V2Row[])) => {
+    setRowsState(prev => {
+      const value = typeof next === 'function' ? (next as (p: V2Row[]) => V2Row[])(prev) : next;
+      if (memKey) memory.set(memKey, value);
+      return value;
+    });
+  }, [memKey]);
+  // Trocou de aluno ou de nível: mostra o que já se sabe desse par (ou carregando), nunca o do anterior.
+  const lastKey = useRef(memKey);
+  useEffect(() => {
+    if (lastKey.current === memKey) return;
+    lastKey.current = memKey;
+    const known = memKey ? memory.get(memKey) : undefined;
+    setRowsState(known ?? []);
+    setLoading(!!memKey && !known);
+  }, [memKey]);
   const { checkForNewAchievements } = useAchievementsContext();
 
   const refetch = useCallback(async () => {
     if (!userId) { setRows([]); setLoading(false); return; }
+    // Abertura a frio: o que está guardado no aparelho aparece já, enquanto o servidor responde.
+    const key = progressCacheKey(userId, level);
+    if (!memory.has(key)) {
+      const saved = await cacheGet<V2Row[]>(key);
+      const known = memory.get(key); // outra tela pode ter preenchido enquanto lia o arquivo
+      if (known) {
+        setRowsState(known);
+        setLoading(false);
+      } else if (saved) {
+        setRows(mergePending(saved, await pendingLearnRows(userId, level)));
+        setLoading(false);
+      }
+    } else {
+      // Esta tela ainda pode estar no estado inicial (montou antes de outra preencher a memória).
+      setRowsState(memory.get(key) as V2Row[]);
+      setLoading(false);
+    }
     const { data, error } = await supabase
       .from('learn_history_v2')
       .select('module_id, unit_id, activity_type, score, completed, attempts')
@@ -99,7 +138,7 @@ export function useLearnProgressV2(
       if (!error && data) cacheSet(progressCacheKey(userId, level), merged);
     }
     setLoading(false);
-  }, [userId, level]);
+  }, [userId, level, setRows]);
 
   useEffect(() => { refetch(); }, [refetch]);
 
@@ -226,7 +265,7 @@ export function useLearnProgressV2(
     // Conquistas da trilha (ex.: primeira lição, módulo concluído): confere depois de salvar.
     checkForNewAchievements(1500);
     return next;
-  }, [userId, level, get, rows, checkForNewAchievements]);
+  }, [userId, level, get, rows, checkForNewAchievements, setRows]);
 
   return {
     loading,

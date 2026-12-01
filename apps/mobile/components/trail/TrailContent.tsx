@@ -646,6 +646,15 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
     }
   }, [onCurrentTopicRef]));
 
+  // Progresso ainda não conhecido (abertura a frio): carregando em vez de tudo em 0 e travado por um instante.
+  if (v2Progress.loading && userId && !isPreview) {
+    return (
+      <View style={{ paddingTop: 48, paddingBottom: 40, alignItems: 'center' }}>
+        <ActivityIndicator color={accent} />
+      </View>
+    );
+  }
+
   return (
     <View style={{ paddingTop: 4, paddingBottom: 40 }}>
       {isPreview && (

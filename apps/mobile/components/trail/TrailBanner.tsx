@@ -78,6 +78,8 @@ export function TrailBanner({ userId, level, flush = false, currentLevel, onLeve
   const moduleCount = modules.length;
   const itemLabel   = isPortuguese ? 'tópicos' : 'topics';
   const pct       = total > 0 ? Math.min(100, Math.round((completed / total) * 100)) : 0;
+  // Progresso ainda não conhecido (abertura a frio): os números ficam invisíveis em vez de mostrar 0.
+  const hide      = v2Progress.loading ? { opacity: 0 } : null;
 
   const wrapperStyle = flush
     ? { padding: 20 }
@@ -118,19 +120,19 @@ export function TrailBanner({ userId, level, flush = false, currentLevel, onLeve
             userId={userId}
           />
         ) : (
-          <AppText display style={{ fontSize: 18, fontWeight: '900', color: accent }}>{pct}%</AppText>
+          <AppText display style={[{ fontSize: 18, fontWeight: '900', color: accent }, hide]}>{pct}%</AppText>
         )}
       </View>
       {flush ? (
         // Home: o progresso do nível é a onda da marca — 0% é o "queizy"
         // (torto, rosa), 100% é o "crazy" (reto, verde).
         <View>
-          <QueizyWave progress={total > 0 ? completed / total : 0} />
+          <View style={hide}><QueizyWave progress={total > 0 ? completed / total : 0} /></View>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 6 }}>
-            <AppText style={{ fontSize: 12, color: C.navyLight, fontWeight: '600' }}>
+            <AppText style={[{ fontSize: 12, color: C.navyLight, fontWeight: '600' }, hide]}>
               {completed} {isPortuguese ? 'de' : 'of'} {total} {itemLabel} {isPortuguese ? 'concluídos' : 'completed'}
             </AppText>
-            <AppText style={{ fontSize: 13, fontWeight: '800', color: accent }}>
+            <AppText style={[{ fontSize: 13, fontWeight: '800', color: accent }, hide]}>
               {pct}%
             </AppText>
           </View>
@@ -139,15 +141,15 @@ export function TrailBanner({ userId, level, flush = false, currentLevel, onLeve
         <>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
             <View style={{ flex: 1 }}>
-              <QueizyWave progress={pct / 100} height={14} strokeWidth={4} />
+              <View style={hide}><QueizyWave progress={pct / 100} height={14} strokeWidth={4} /></View>
             </View>
             {onLevelChange && (
-              <AppText style={{ fontSize: 13, fontWeight: '800', color: accent, minWidth: 36, textAlign: 'right' }}>
+              <AppText style={[{ fontSize: 13, fontWeight: '800', color: accent, minWidth: 36, textAlign: 'right' }, hide]}>
                 {pct}%
               </AppText>
             )}
           </View>
-          <AppText style={{ fontSize: 11, color: C.navyLight, fontWeight: '600', marginTop: 6 }}>
+          <AppText style={[{ fontSize: 11, color: C.navyLight, fontWeight: '600', marginTop: 6 }, hide]}>
             {completed} {isPortuguese ? 'de' : 'of'} {total} {itemLabel} {isPortuguese ? 'concluídos' : 'completed'}
           </AppText>
         </>
