@@ -105,7 +105,7 @@ export async function enqueue(userId: string, op: QueuedOp): Promise<void> {
  */
 export async function sendOrQueue(userId: string, op: QueuedOp): Promise<'sent' | 'queued' | 'failed'> {
   // Prática com id fixo desde a 1ª tentativa: se o servidor gravou e a resposta se perdeu, o reenvio
-  // não credita o XP de novo (migration 20261201120000_practices_idempotent_insert).
+  // não credita o XP de novo (migration 20261201150000_practices_idempotent_insert).
   if (op.kind === 'insert' && op.table === 'charlotte_practices' && !op.row.id) op = { ...op, row: { ...op.row, id: opId() } };
   // Com fila pendente, o novo vai atrás (mantém a ordem: XP e resultado chegam na sequência certa).
   if ((await load()).some(s => s.userId === userId)) {
