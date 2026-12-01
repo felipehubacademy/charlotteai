@@ -50,10 +50,11 @@ export function OfflineBanner() {
         paddingVertical: 8,
         paddingHorizontal: 16,
         borderRadius: 20,
+        maxWidth: '92%',
       }}>
         <WifiSlash size={14} color="#FF4F8B" weight="fill" />
-        <AppText style={{ color: '#FFFFFF', fontSize: 12, fontWeight: '600' }}>
-          {isPt ? 'Sem conexão com a internet' : 'No internet connection'}
+        <AppText style={{ color: '#FFFFFF', fontSize: 12, fontWeight: '600', flexShrink: 1 }}>
+          {isPt ? 'Sem conexão: seu progresso será enviado quando a internet voltar' : "Offline: your progress will be sent when you're back online"}
         </AppText>
       </View>
     </Animated.View>

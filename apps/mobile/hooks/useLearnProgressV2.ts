@@ -19,6 +19,8 @@ import { useAchievementsContext } from '@/components/achievements/AchievementsPr
 import { soundEngine } from '@/lib/soundEngine';
 import { getModule } from '@/lib/curriculum-v2/loader';
 import { noteTopicCompleted } from '@/lib/storeReview';
+import { cacheGet, cacheSet } from '@/lib/offlineCache';
+import { enqueue, isNetworkError, pendingLearnRows, withQueueLock } from '@/lib/offlineQueue';
 
 export type V2Activity = 'grammar' | 'speaking' | 'roleplay' | 'chat';
 export type V2Level    = 'Novice' | 'Inter' | 'Advanced' | 'Igorfina';
@@ -53,6 +55,25 @@ export function meetsThreshold(activity: V2Activity, score: number): boolean {
 
 export type CascadeMode = 'linear' | 'unlocked';
 
+const progressCacheKey = (userId: string, level: string) => `learn_v2_${userId}_${level}`;
+
+/** Junta os resultados ainda na fila do modo offline: maior nota, concluída não volta atrás. */
+function mergePending(base: V2Row[], pending: Record<string, unknown>[]): V2Row[] {
+  const out = base.slice();
+  for (const p of pending) {
+    const i = out.findIndex(r => r.module_id === p.module_id && r.unit_id === p.unit_id && r.activity_type === p.activity_type);
+    const cur = i >= 0 ? out[i] : null;
+    const row: V2Row = {
+      module_id: String(p.module_id), unit_id: String(p.unit_id), activity_type: p.activity_type as V2Activity,
+      score: Math.max(Number(cur?.score ?? 0), Number(p.score ?? 0)),
+      completed: !!cur?.completed || !!p.completed,
+      attempts: Math.max(Number(cur?.attempts ?? 0), Number(p.attempts ?? 0)),
+    };
+    if (i >= 0) out[i] = row; else out.push(row);
+  }
+  return out;
+}
+
 export function useLearnProgressV2(
   userId: string | undefined,
   level: V2Level,
@@ -69,7 +90,14 @@ export function useLearnProgressV2(
       .select('module_id, unit_id, activity_type, score, completed, attempts')
       .eq('user_id', userId)
       .eq('level',   level);
-    if (!error && data) setRows(data as V2Row[]);
+    let base: V2Row[] | null = null;
+    if (!error && data) base = data as V2Row[];
+    else base = await cacheGet<V2Row[]>(progressCacheKey(userId, level)); // modo offline: trilha abre sem internet
+    if (base) {
+      const merged = mergePending(base, await pendingLearnRows(userId, level));
+      setRows(merged);
+      if (!error && data) cacheSet(progressCacheKey(userId, level), merged);
+    }
     setLoading(false);
   }, [userId, level]);
 
@@ -149,14 +177,27 @@ export function useLearnProgressV2(
       updated_at:    new Date().toISOString(),
     };
 
-    const { data, error } = await supabase
-      .from('learn_history_v2')
-      .upsert(payload, { onConflict: 'user_id,level,module_id,unit_id,activity_type' })
-      .select('module_id, unit_id, activity_type, score, completed, attempts')
-      .single();
-
-    if (error || !data) return null;
-    const next = data as V2Row;
+    const onConflict = 'user_id,level,module_id,unit_id,activity_type';
+    let next: V2Row;
+    try {
+      // Na mesma trava do envio da fila do modo offline: os dois nunca se cruzam.
+      const { data, error } = await withQueueLock(async () => supabase
+        .from('learn_history_v2')
+        .upsert(payload, { onConflict })
+        .select('module_id, unit_id, activity_type, score, completed, attempts')
+        .single());
+      if (error && !isNetworkError(error)) return null;
+      if (error || !data) throw error ?? new Error('network');
+      next = data as V2Row;
+    } catch (e) {
+      // Sem internet (modo offline, 2.0.4): guarda na fila e segue com o resultado local.
+      if (!isNetworkError(e)) return null;
+      await enqueue(userId, { kind: 'upsert', table: 'learn_history_v2', row: payload, onConflict });
+      next = {
+        module_id: moduleId, unit_id: unitId, activity_type: activity,
+        score: bestScore, completed: newCompleted, attempts: newAttempts,
+      };
+    }
 
     // Tópico = a unidade inteira (as 4 atividades). O "Topic done!" toca quando ESTA atividade
     // fecha a unidade (normalmente o Guided Chat), e "Module complete!" quando fecha o módulo.
@@ -177,12 +218,9 @@ export function useLearnProgressV2(
       const i = prev.findIndex(r =>
         r.module_id === moduleId && r.unit_id === unitId && r.activity_type === activity
       );
-      if (i >= 0) {
-        const copy = prev.slice();
-        copy[i] = next;
-        return copy;
-      }
-      return [...prev, next];
+      const updated = i >= 0 ? prev.map((r, j) => (j === i ? next : r)) : [...prev, next];
+      cacheSet(progressCacheKey(userId, level), updated);
+      return updated;
     });
 
     // Conquistas da trilha (ex.: primeira lição, módulo concluído): confere depois de salvar.

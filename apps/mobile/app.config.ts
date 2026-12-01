@@ -17,7 +17,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: 'Queizy',
   slug: 'charlotte-rn',
-  version: '2.0.3',
+  version: '2.0.4',
   orientation: 'portrait',
   icon: './assets/icon.png',
   userInterfaceStyle: 'automatic',
@@ -32,6 +32,11 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ios: {
     supportsTablet: false,
     bundleIdentifier: 'com.hubacademy.charlotte',
+    // Widget da sequência (targets/streak-widget): o app grava a sequência no App Group e o widget lê.
+    appleTeamId: 'S3BGJ3648D',
+    entitlements: {
+      'com.apple.security.application-groups': ['group.com.hubacademy.charlotte'],
+    },
     // "Continuar com a Apple" (entitlement com.apple.developer.applesignin).
     usesAppleSignIn: true,
     // associatedDomains removido temporariamente: Xcode 26 exige perfil atualizado.
@@ -174,6 +179,31 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         // Android: resize empurra a tela inteira pra cima quando o teclado
         // abre — substitui o workaround manual via KeyboardAvoidingView.
         android: { softwareKeyboardLayoutMode: 'resize' },
+        // iOS compilado do código-fonte: o React Native pré-compilado ignora os patches de
+        // patches/ (correção do Sentry CHARLOTTE-MOBILE-C em RCTAppSetupUtils.mm). Build mais lento.
+        ios: { buildReactNativeFromSource: true },
+      },
+    ],
+    // Widget da sequência no iPhone (targets/streak-widget, SwiftUI/WidgetKit).
+    '@bacons/apple-targets',
+    // Widget da sequência no Android (widgets/android, desenhado em JS).
+    [
+      'react-native-android-widget',
+      {
+        widgets: [
+          {
+            name: 'StreakWidget',
+            label: 'Queizy',
+            description: 'Sua sequência e a lição do dia',
+            minWidth: '110dp',
+            minHeight: '110dp',
+            targetCellWidth: 2,
+            targetCellHeight: 2,
+            resizeMode: 'horizontal|vertical',
+            // Recalcula a cada 30 min (o mínimo do Android) para virar o dia sem abrir o app.
+            updatePeriodMillis: 1800000,
+          },
+        ],
       },
     ],
     [

@@ -1,0 +1,32 @@
+diff --git a/node_modules/react-native/Libraries/AppDelegate/RCTAppSetupUtils.mm b/node_modules/react-native/Libraries/AppDelegate/RCTAppSetupUtils.mm
+index 2ffbbd0..28d61c3 100644
+--- a/node_modules/react-native/Libraries/AppDelegate/RCTAppSetupUtils.mm
++++ b/node_modules/react-native/Libraries/AppDelegate/RCTAppSetupUtils.mm
+@@ -106,12 +106,21 @@ void RCTAppSetupPrepareApp(UIApplication *application, BOOL turboModuleEnabled)
+         initWithHandlersProvider:^NSArray<id<RCTURLRequestHandler>> *(RCTModuleRegistry *moduleRegistry) {
+           NSArray *URLRequestHandlerModules =
+               extractModuleConformingToProtocol(moduleRegistry, @protocol(RCTURLRequestHandler));
+-          return [@[
+-            [RCTHTTPRequestHandler new],
+-            [RCTDataRequestHandler new],
+-            [RCTFileRequestHandler new],
+-            [moduleRegistry moduleForName:"BlobModule"],
+-          ] arrayByAddingObjectsFromArray:URLRequestHandlerModules];
++          // Queizy (Sentry CHARLOTTE-MOBILE-C): moduleForName pode devolver nil com pouca memória, e um nil
++          // no literal @[...] derruba o app (NSInvalidArgumentException). Só entra o BlobModule que existir.
++          NSMutableArray *handlers = [NSMutableArray arrayWithObjects:
++                                                         [RCTHTTPRequestHandler new],
++                                                         [RCTDataRequestHandler new],
++                                                         [RCTFileRequestHandler new],
++                                                         nil];
++          id blobModule = [moduleRegistry moduleForName:"BlobModule"];
++          if (blobModule != nil) {
++            [handlers addObject:blobModule];
++          }
++          if (URLRequestHandlerModules != nil) {
++            [handlers addObjectsFromArray:URLRequestHandlerModules];
++          }
++          return handlers;
+         }];
+   }
+   // No custom initializer here.

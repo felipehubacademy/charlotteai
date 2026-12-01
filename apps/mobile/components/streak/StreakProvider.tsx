@@ -10,6 +10,8 @@ import { useAuth } from '@/hooks/useAuth';
 import { useAchievementsContext } from '@/components/achievements/AchievementsProvider';
 import { StreakCelebrationModal } from '@/components/streak/StreakCelebration';
 import { fetchStreakStatus, StreakStatus } from '@/lib/streak';
+import { syncStreakWidget, widgetAvailable } from '@/lib/streakWidget';
+import { StreakWidgetHint } from '@/components/streak/StreakWidgetHint';
 import { track } from '@/lib/analytics';
 import { supabase } from '@/lib/supabase';
 
@@ -39,12 +41,16 @@ export function StreakProvider({ children }: { children: React.ReactNode }) {
   const [showing, setShowing] = useState<StreakStatus | null>(null);
   const [offerShow, setOfferShow] = useState(false);
   const [viewing, setViewing] = useState(false);
+  const [widgetHint, setWidgetHint] = useState<number | null>(null);
   const busy = useRef(false);
   const openRef = useRef(false);
 
   const refreshStreak = useCallback(async () => {
     const s = await fetchStreakStatus();
-    if (s) setStatus(s);
+    if (s) {
+      setStatus(s);
+      syncStreakWidget(s); // widget da tela inicial do celular (2.0.4)
+    }
     return s;
   }, []);
 
@@ -105,11 +111,22 @@ export function StreakProvider({ children }: { children: React.ReactNode }) {
     openRef.current = false;
     setShowing(null);
     refreshStreak();
+    // Widget da tela inicial (2.0.4): convite uma vez só, depois da comemoração de uma sequência de 2+ dias.
+    if (userId && showing && !viewing && showing.streak >= 2 && widgetAvailable()) {
+      const hintKey = `streak_widget_hint_${userId}`;
+      SecureStore.getItemAsync(hintKey).catch(() => '1').then(seen => {
+        if (seen) return;
+        SecureStore.setItemAsync(hintKey, '1').catch(() => {});
+        track('streak_widget_hint_shown', { streak: showing.streak });
+        setWidgetHint(showing.streak);
+      });
+    }
   }, [userId, showing, viewing, refreshStreak]);
 
   return (
     <StreakContext.Provider value={{ status, refreshStreak, celebrateStreak, openStreakWeek }}>
       {children}
+      {widgetHint !== null && <StreakWidgetHint streak={widgetHint} onClose={() => setWidgetHint(null)} />}
       {showing && <StreakCelebrationModal status={showing} offer={{ show: offerShow, onShown: onOfferShown }} onClose={close} mode={viewing ? 'view' : 'celebrate'} />}
     </StreakContext.Provider>
   );

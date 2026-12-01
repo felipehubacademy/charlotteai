@@ -17,7 +17,11 @@ Recursos: trilha de estudos do básico ao avançado (Novice, Intermediate e Adva
 `Os botões, avisos e menus seguem o idioma do celular (português ou inglês), mas dá para escolher em Perfil > Idioma do app: Automático (do celular), Português ou English. O app reinicia no idioma escolhido.
 O conteúdo das lições segue o nível: o inglês dos exercícios é sempre em inglês; as explicações são em português na Novice e em inglês no Inter e no Advanced.` },
   { section: 'Sobre o app', question: 'O app funciona sem internet?', answer:
-`Não. O Queizy precisa de internet: as conversas, as correções e as vozes da Charlotte e do Igorfina são geradas na hora. Para o Live Voice, use Wi-Fi ou 4G estável.` },
+`Em parte, a partir da versão 2.0.4 do app. Sem internet, aparece o aviso "Sem conexão" no topo e dá para:
+- fazer a Gramática da trilha (a do tópico liberado e as já feitas);
+- revisar no Vocabulário as palavras do dia que o app guardou da última vez que abriu com internet.
+O progresso, o XP e as revisões ficam guardados no celular e são enviados sozinhos quando a internet volta. A sequência conta o dia em que o envio chega: se estudar sem internet, abra o app com conexão no mesmo dia para o dia valer.
+Precisam de internet: Listening & Speaking, Role-play, Guided Chat, Live Voice, Practice, pronúncia e a loja. Nelas aparece o aviso "Precisa de internet". Nas versões mais antigas, o app não funciona sem internet. Para o Live Voice, use Wi-Fi ou 4G estável.` },
   { section: 'Sobre o app', question: 'Tem versão para iPad ou tablet?', answer:
 `Não. O Queizy foi feito para celular (iPhone e Android) e não tem versão própria para iPad ou tablet.` },
   { section: 'Sobre o app', question: 'Como atualizar o app?', answer:
@@ -46,6 +50,11 @@ Se preferir, toque em "Pular" na primeira tela para ir direto ao aviso e à liç
 - Desafio dos 7 dias: conta nova pode aceitar logo depois do cadastro, na tela "Seu plano" ("Aceito o desafio"); depois, na tela da sequência, toque em "Aceitar o desafio". Praticando 7 dias seguidos a partir do aceite, você ganha 10 minutos de ligação por voz (uma vez por conta).
 - Marcos: conquistas de 3, 7, 14, 30, 50, 100, 200, 365, 500, 730 e 1.000 dias seguidos.
 - Com amigos: em Estudar junto, cada amigo mostra os dias seguidos em que vocês dois praticaram.` },
+  { section: 'Guia do app', question: 'Tem widget da sequência para a tela inicial do celular?', answer:
+`Sim, a partir da versão 2.0.4 do app. O widget da Queizy mostra a sua sequência (dias seguidos) e se a lição de hoje já foi feita: "Lição de hoje feita" com a chama acesa, ou "Pratique hoje" com a chama apagada. Tocando nele, o app abre.
+- iPhone: toque e segure um espaço vazio da tela inicial, toque em Editar (ou no +), depois em Adicionar widget, e procure Queizy.
+- Android: toque e segure um espaço vazio da tela inicial, toque em Widgets e procure Queizy. Depois de comemorar uma sequência de 2 dias ou mais, o app também oferece o botão "Adicionar widget".
+O widget se atualiza quando você abre o app e conclui atividades. Se ele mostrar um número antigo, abra o app uma vez. Ao sair da conta, o widget deixa de mostrar a sequência.` },
   { section: 'Guia do app', question: 'Como ganho XP?', answer:
 `Ganha XP quem estuda: concluindo atividades da trilha (Gramática, Listening & Speaking, Role-play e Guided Chat), mandando mensagens no Practice (Free Chat por texto ou áudio, e Gramática), revisando palavras no Vocabulário e cumprindo as metas. As missões do dia e o desafio da semana pagam XP extra quando concluídos (cada um paga uma vez por período). O XP soma no total, na sequência e no ranking.` },
   { section: 'Guia do app', question: 'Onde vejo meu nível?', answer:

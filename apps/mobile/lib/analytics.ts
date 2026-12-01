@@ -28,6 +28,7 @@ export type AnalyticsEvent =
   | 'lesson_end_call_tap'
   | 'streak_celebration_shown'
   | 'streak_week_opened'
+  | 'streak_widget_hint_shown' | 'streak_widget_hint_add' | 'streak_widget_hint_dismiss'
   | 'vocab_review_card_tap'
   | 'call_vocab_shown'
   | 'call_vocab_saved'

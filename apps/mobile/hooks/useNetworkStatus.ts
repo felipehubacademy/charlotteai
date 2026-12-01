@@ -27,6 +27,15 @@ async function reachable(): Promise<boolean> {
   }
 }
 
+/** Confere agora se há internet (mesma regra do hook: netinfo conectado, ou teste real). */
+export async function checkOnline(): Promise<boolean> {
+  try {
+    const state = await NetInfo.fetch();
+    if (state.isConnected === true && state.isInternetReachable !== false) return true;
+  } catch { /* segue para o teste */ }
+  return reachable();
+}
+
 export function useNetworkStatus(): boolean {
   const [isOnline, setIsOnline] = useState(true); // otimista no cold start
 

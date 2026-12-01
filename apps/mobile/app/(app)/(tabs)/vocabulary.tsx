@@ -4,6 +4,7 @@
 // botão em cada linha, na palavra do dia e no detalhe (que também toca a frase
 // de exemplo e tem "ouvir devagar"). Tocar numa linha abre o detalhe.
 
+import { cachedDueCount } from '@/lib/vocabOffline';
 import React, { useState, useCallback, useRef, useMemo } from 'react';
 import {
   View, ScrollView, TouchableOpacity, TextInput,
@@ -220,7 +221,8 @@ export default function VocabularyTab() {
       i => i.term.toLowerCase() === tip.term.toLowerCase(),
     );
     setTipAdded(alreadyAdded);
-    const due = srRes.count ?? 0;
+    // Sem internet: conta os cartões do dia guardados no aparelho (modo offline, lib/vocabOffline).
+    const due = srRes.error ? await cachedDueCount(userId) : (srRes.count ?? 0);
     setDueCount(due);
     setLoading(false);
   }, [userId, tip]);
