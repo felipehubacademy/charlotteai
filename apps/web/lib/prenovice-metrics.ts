@@ -12,7 +12,7 @@ const PN_UNITS = ['PN01', 'PN02', 'PN03', 'PN04', 'PN05', 'PN06', 'PN07', 'PN08'
 type GroupId = 'prenovice' | 'control' | 'other_zero';
 interface UserRow {
   id: string; created_at: string; onboarding_level_answer: string | null; prenovice_group: string | null;
-  start_from_zero: boolean | null; subscription_status: string | null;
+  start_from_zero: boolean | null; subscription_status: string | null; subscription_expires_at: string | null;
 }
 interface AttemptRow {
   user_id: string; created_at: string; level: string; module_id: string | null; unit_id: string | null;
@@ -52,7 +52,7 @@ export async function prenoviceReport(days: number): Promise<PrenoviceReport> {
   const since = new Date(Date.now() - days * DAY).toISOString();
   const users = await readAll<UserRow>('primeiros passos: contas', () => supabase
     .from('charlotte_users')
-    .select('id, created_at, onboarding_level_answer, prenovice_group, start_from_zero, subscription_status')
+    .select('id, created_at, onboarding_level_answer, prenovice_group, start_from_zero, subscription_status, subscription_expires_at')
     .gte('created_at', since)
     // Quem respondeu a pergunta do onboarding, ou começa do zero por outro caminho (teste de nível, convite).
     .or('onboarding_level_answer.not.is.null,start_from_zero.eq.true')
@@ -113,8 +113,9 @@ export async function prenoviceReport(days: number): Promise<PrenoviceReport> {
       group: g,
       users: us.length,
       retention: { d1: pct(r1.hit, r1.base), d3: pct(r3.hit, r3.base), d7: pct(r7.hit, r7.base), base: { d1: r1.base, d3: r3.base, d7: r7.base } },
-      // Com plano = teste da loja ou assinatura ativos hoje (expired, cancelled e none não contam).
-      withPlan: pct(us.filter(u => u.subscription_status === 'active' || u.subscription_status === 'trial').length, us.length),
+      // Com plano = teste da loja ou assinatura com acesso hoje (cancelada conta até a data de vencimento).
+      withPlan: pct(us.filter(u => u.subscription_status === 'active' || u.subscription_status === 'trial'
+        || (u.subscription_status === 'cancelled' && !!u.subscription_expires_at && Date.parse(u.subscription_expires_at) > now)).length, us.length),
       n01FirstTryError: pct(n01.filter(a => !a.passed).length, n01.length),
       n01Answers: n01.length,
     };
