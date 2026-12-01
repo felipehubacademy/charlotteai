@@ -17,12 +17,19 @@ export const WIDGET_APP_GROUP = 'group.com.hubacademy.charlotte';
 export const WIDGET_SNAPSHOT_KEY = 'streak_widget_snapshot';
 export const ANDROID_WIDGET_NAME = 'StreakWidget';
 
+/** Estado de cada dia da semana nas bolinhas (segunda a domingo). */
+export type WidgetDay = 'done' | 'frozen' | 'today' | 'missed' | 'future';
+
 export interface StreakWidgetSnapshot {
   /** Dia (AAAA-MM-DD, fuso do aluno) em que o retrato foi tirado. */
   day: string;
   streak: number;
   practicedToday: boolean;
   lang: 'pt' | 'en';
+  /** Semana do retrato, segunda a domingo (streak_status.week). Ausente em retratos antigos. */
+  week?: WidgetDay[];
+  /** Próximo tópico da trilha (formato largo). */
+  next?: string | null;
 }
 
 /** O que o widget mostra num dado momento, a partir do último retrato. */
@@ -31,6 +38,37 @@ export interface StreakWidgetView {
   streak: number | null;
   doneToday: boolean;
   lang: 'pt' | 'en';
+  /** Sempre 7 dias, segunda a domingo, já ajustados para hoje. */
+  week: WidgetDay[];
+  next: string | null;
+}
+
+/** 0 = segunda ... 6 = domingo, para uma data AAAA-MM-DD. */
+function weekdayIndex(day: string): number {
+  const d = new Date(Date.UTC(+day.slice(0, 4), +day.slice(5, 7) - 1, +day.slice(8, 10)));
+  return (d.getUTCDay() + 6) % 7;
+}
+
+/** Semana ajustada para `today`: dias passados do retrato ficam, o dia do retrato fecha e hoje vira "hoje". */
+function weekFor(snap: StreakWidgetSnapshot | null, today: string): WidgetDay[] {
+  const ti = weekdayIndex(today);
+  const fresh = Array.from({ length: 7 }, (_, i): WidgetDay => (i === ti ? 'today' : i < ti ? 'missed' : 'future'));
+  if (!snap?.week || snap.week.length !== 7) {
+    return fresh.map(d => (d === 'missed' ? 'future' : d)); // sem dados da semana: só marca hoje
+  }
+  const diff = daysBetween(snap.day, today);
+  if (diff <= 0) {
+    return snap.week.map((d, i) => (i === ti && snap.practicedToday ? 'done' : d));
+  }
+  const si = weekdayIndex(snap.day);
+  if (diff > 6 || ti <= si) return fresh.map(d => (d === 'missed' ? 'future' : d)); // semana nova
+  return snap.week.map((d, i): WidgetDay => {
+    if (i < si) return d;
+    if (i === si) return snap.practicedToday ? 'done' : 'missed';
+    if (i < ti) return 'missed';
+    if (i === ti) return 'today';
+    return 'future';
+  });
 }
 
 /* eslint-disable @typescript-eslint/no-var-requires */
@@ -67,21 +105,34 @@ function daysBetween(from: string, to: string): number {
  * - 2 dias ou mais: o número pode ter mudado; o widget só chama para praticar.
  */
 export function dayView(snap: StreakWidgetSnapshot | null, today: string = localDay()): StreakWidgetView {
-  if (!snap) return { streak: null, doneToday: false, lang: systemIsPt ? 'pt' : 'en' };
+  const week = weekFor(snap, today);
+  if (!snap) return { streak: null, doneToday: false, lang: systemIsPt ? 'pt' : 'en', week, next: null };
+  const next = snap.next ?? null;
   const diff = daysBetween(snap.day, today);
-  if (diff <= 0) return { streak: snap.streak, doneToday: snap.practicedToday, lang: snap.lang };
-  if (diff === 1) return { streak: snap.streak, doneToday: false, lang: snap.lang };
-  return { streak: null, doneToday: false, lang: snap.lang };
+  if (diff <= 0) return { streak: snap.streak, doneToday: snap.practicedToday, lang: snap.lang, week, next };
+  if (diff === 1) return { streak: snap.streak, doneToday: false, lang: snap.lang, week, next };
+  return { streak: null, doneToday: false, lang: snap.lang, week, next };
+}
+
+/** Letras dos dias (segunda a domingo) no idioma do widget. */
+export function weekLetters(lang: 'pt' | 'en'): string[] {
+  return lang === 'pt' ? ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'] : ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 }
 
 /** Textos do widget (o Swift tem os mesmos). */
 export function widgetTexts(v: StreakWidgetView): { number: string; unit: string; status: string } {
   const pt = v.lang === 'pt';
   const n = v.streak ?? 0;
-  const unit = pt ? (n === 1 ? 'dia' : 'dias') : (n === 1 ? 'day' : 'days');
+  const unit = pt ? (n === 1 ? 'dia seguido' : 'dias seguidos') : (n === 1 ? 'day in a row' : 'days in a row');
   if (v.doneToday) return { number: String(n), unit, status: pt ? 'Lição de hoje feita' : "Today's lesson done" };
   if (v.streak && v.streak > 0) return { number: String(n), unit, status: pt ? 'Pratique hoje' : 'Practice today' };
   return { number: v.streak === null ? '' : '0', unit: v.streak === null ? '' : unit, status: pt ? 'Comece sua sequência' : 'Start your streak' };
+}
+
+/** Linha do próximo tópico (formato largo). */
+export function nextLine(v: StreakWidgetView): string | null {
+  if (!v.next) return null;
+  return (v.lang === 'pt' ? 'Próximo: ' : 'Next: ') + v.next;
 }
 
 export function readAndroidSnapshot(): StreakWidgetSnapshot | null {
@@ -95,9 +146,15 @@ export function readAndroidSnapshot(): StreakWidgetSnapshot | null {
 let lastWritten: string | null = null;
 
 /** Grava o retrato e pede para os widgets se redesenharem. null = saiu da conta (limpa o widget). */
-export async function syncStreakWidget(status: StreakStatus | null): Promise<void> {
+export async function syncStreakWidget(status: StreakStatus | null, next: string | null = null): Promise<void> {
   const snap: StreakWidgetSnapshot | null = status
-    ? { day: status.today, streak: status.streak, practicedToday: status.practiced_today, lang: systemIsPt ? 'pt' : 'en' }
+    ? {
+      day: status.today, streak: status.streak, practicedToday: status.practiced_today, lang: systemIsPt ? 'pt' : 'en',
+      week: status.week?.length === 7
+        ? status.week.map(d => (d.state === 'before_start' ? 'future' : d.state) as WidgetDay)
+        : undefined,
+      next,
+    }
     : null;
   const json = snap ? JSON.stringify(snap) : '';
   if (json === lastWritten) return;
@@ -116,7 +173,7 @@ export async function syncStreakWidget(status: StreakStatus | null): Promise<voi
       else await SecureStore.deleteItemAsync(WIDGET_SNAPSHOT_KEY);
       // Import tardio: o desenho do widget só é carregado quando há widget para atualizar.
       const { renderStreakWidget } = require('@/widgets/android/StreakWidget') as typeof import('@/widgets/android/StreakWidget');
-      await lib.requestWidgetUpdate({ widgetName: ANDROID_WIDGET_NAME, renderWidget: () => renderStreakWidget() });
+      await lib.requestWidgetUpdate({ widgetName: ANDROID_WIDGET_NAME, renderWidget: (info) => renderStreakWidget(info) });
     }
   } catch { /* binário sem o widget: nada a fazer */ }
 }

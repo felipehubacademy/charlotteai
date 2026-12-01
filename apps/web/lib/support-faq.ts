@@ -51,7 +51,7 @@ Se preferir, toque em "Pular" na primeira tela para ir direto ao aviso e à liç
 - Marcos: conquistas de 3, 7, 14, 30, 50, 100, 200, 365, 500, 730 e 1.000 dias seguidos.
 - Com amigos: em Estudar junto, cada amigo mostra os dias seguidos em que vocês dois praticaram.` },
   { section: 'Guia do app', question: 'Tem widget da sequência para a tela inicial do celular?', answer:
-`Sim, a partir da versão 2.0.4 do app. O widget da Queizy mostra a sua sequência (dias seguidos) e se a lição de hoje já foi feita: "Lição de hoje feita" com a chama acesa, ou "Pratique hoje" com a chama apagada. Tocando nele, o app abre.
+`Sim, a partir da versão 2.0.4 do app. O widget da Queizy mostra a sua sequência (dias seguidos), a semana em bolinhas e se a lição de hoje já foi feita: fica verde-limão com a chama acesa e "Lição de hoje feita", ou escuro com a chama apagada e "Pratique hoje". Tem dois tamanhos: quadrado e largo (o largo mostra também o próximo tópico da trilha). Tocando nele, o app abre.
 - iPhone: toque e segure um espaço vazio da tela inicial, toque em Editar (ou no +), depois em Adicionar widget, e procure Queizy.
 - Android: toque e segure um espaço vazio da tela inicial, toque em Widgets e procure Queizy. Depois de comemorar uma sequência de 2 dias ou mais, o app também oferece o botão "Adicionar widget".
 O widget se atualiza quando você abre o app e conclui atividades. Se ele mostrar um número antigo, abra o app uma vez. Ao sair da conta, o widget deixa de mostrar a sequência.` },
