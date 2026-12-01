@@ -575,11 +575,13 @@ A Charlotte pergunta como o aluno está. Aceita good, fine ou great, com ou sem 
 
 ### 2. Listening/Speaking (5 phrases)
 
+Sem letras soltas para falar: o reconhecimento de voz erra com elas. Soletrar fica no Palavras, por toque.
+
 1. **"How do you spell it?"** — Pergunte como se escreve.
-2. **"A, E, I."** — Diga as três vogais que mais confundem.
-3. **"G, J."** — Diga as duas letras: dji e djei.
-4. **"W, Y."** — Diga as duas letras: dâbliu e uai.
-5. **"My name is Ana. A, N, A."** — Diga o nome e soletre.
+2. **"What's your name?"** — Pergunte o nome da pessoa.
+3. **"My name is Ana."** — Diga o seu nome.
+4. **"Sorry? Again, please."** — Você não entendeu. Peça para repetir.
+5. **"Nice to meet you."** — Diga que foi um prazer conhecer a pessoa.
 
 ---
 

@@ -1264,24 +1264,24 @@
           "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/c6cfcab65809be68.flac"
         },
         {
-          "text": "A, E, I.",
-          "context": "Diga as três vogais que mais confundem.",
-          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/430ed01fe735a50e.flac"
+          "text": "What's your name?",
+          "context": "Pergunte o nome da pessoa.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/b420c3086cabf449.flac"
         },
         {
-          "text": "G, J.",
-          "context": "Diga as duas letras: dji e djei.",
-          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/daaf9cc2562421a2.flac"
+          "text": "My name is Ana.",
+          "context": "Diga o seu nome.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/6ebb427c77bb2d39.flac"
         },
         {
-          "text": "W, Y.",
-          "context": "Diga as duas letras: dâbliu e uai.",
-          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/3dbf4f235e83169d.flac"
+          "text": "Sorry? Again, please.",
+          "context": "Você não entendeu. Peça para repetir.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/7f104d468729bc7c.flac"
         },
         {
-          "text": "My name is Ana. A, N, A.",
-          "context": "Diga o nome e soletre.",
-          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/ae5d7bef91aeea8e.flac"
+          "text": "Nice to meet you.",
+          "context": "Diga que foi um prazer conhecer a pessoa.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/novice/661d5856e30a9f0d.flac"
         }
       ],
       "roleplay": null,
