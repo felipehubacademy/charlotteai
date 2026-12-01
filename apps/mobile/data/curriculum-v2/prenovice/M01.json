@@ -102,7 +102,8 @@
       "listening_speaking": [
         {
           "text": "Hi, Charlotte!",
-          "context": "A Charlotte disse: Hi! I'm Charlotte. Responda com um oi: Oi, Charlotte!"
+          "context": "A Charlotte disse: Hi! I'm Charlotte. Responda com um oi: Oi, Charlotte!",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/6bd22731190ac421.flac"
         }
       ],
       "roleplay": null,
@@ -247,7 +248,8 @@
       "listening_speaking": [
         {
           "text": "Thank you!",
-          "context": "A Charlotte disse: Here's your coffee. Agradeça: Obrigado!"
+          "context": "A Charlotte disse: Here's your coffee. Agradeça: Obrigado!",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/de2c682b5a1230c0.flac"
         }
       ],
       "roleplay": null,
@@ -395,7 +397,8 @@
       "listening_speaking": [
         {
           "text": "What's your name?",
-          "context": "Você quer saber o nome do Igor. Pergunte: Qual é o seu nome?"
+          "context": "Você quer saber o nome do Igor. Pergunte: Qual é o seu nome?",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/b420c3086cabf449.flac"
         }
       ],
       "roleplay": null,
@@ -542,7 +545,8 @@
       "listening_speaking": [
         {
           "text": "Again, please!",
-          "context": "A Charlotte falou rápido e você não entendeu. Peça para ela repetir: De novo, por favor!"
+          "context": "A Charlotte falou rápido e você não entendeu. Peça para ela repetir: De novo, por favor!",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/7fb03a67fc4edde9.flac"
         }
       ],
       "roleplay": null,
@@ -702,7 +706,1023 @@
       "listening_speaking": [
         {
           "text": "I'm good. And you?",
-          "context": "A Charlotte perguntou: How are you? Responda que está bem e pergunte de volta: Estou bem. E você?"
+          "context": "A Charlotte perguntou: How are you? Responda que está bem e pergunte de volta: Estou bem. E você?",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/f881e9a9cf62cc41.flac"
+        }
+      ],
+      "roleplay": null,
+      "guided_chat": null
+    },
+    {
+      "id": "PN06",
+      "title": "Números e telefone",
+      "sub_cefr": "A1",
+      "grammar_focus": "Números de 0 a 10",
+      "tense": "PRIMEIROS PASSOS",
+      "markers": [],
+      "real_life_context": "Alguém pede o seu telefone e você diz número por número.",
+      "grammar": [
+        {
+          "type": "multiple_choice",
+          "sentence": "O que quer dizer I'm tired?",
+          "options": [
+            "Estou cansado.",
+            "Estou feliz.",
+            "Estou bem."
+          ],
+          "answer": "Estou cansado.",
+          "explanation": "Tired é cansado. Happy é feliz.",
+          "review": "PN05"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual frase você ouviu?",
+          "options": [
+            "Slowly, please.",
+            "Again, please.",
+            "I don't know."
+          ],
+          "answer": "Slowly, please.",
+          "explanation": "Você ouviu slowly, please: devagar, por favor.",
+          "listen": "Slowly, please.",
+          "review": "PN04"
+        },
+        {
+          "type": "learn_card",
+          "sentence": "Números de hoje",
+          "explanation": "Toque em cada número para ouvir. No three, a ponta da língua não encosta em nada.",
+          "cards": [
+            {
+              "en": "zero",
+              "pt": "zero"
+            },
+            {
+              "en": "one",
+              "pt": "um"
+            },
+            {
+              "en": "two",
+              "pt": "dois"
+            },
+            {
+              "en": "three",
+              "pt": "três"
+            },
+            {
+              "en": "four",
+              "pt": "quatro"
+            },
+            {
+              "en": "five",
+              "pt": "cinco"
+            }
+          ],
+          "answer": ""
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "O que quer dizer three?",
+          "options": [
+            "três",
+            "dois"
+          ],
+          "answer": "três",
+          "explanation": "Three é três. Two é dois."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual número você ouviu?",
+          "options": [
+            "four",
+            "five"
+          ],
+          "answer": "four",
+          "explanation": "Você ouviu four: quatro.",
+          "listen": "four"
+        },
+        {
+          "type": "learn_card",
+          "sentence": "Mais números",
+          "explanation": "Toque em cada número para ouvir.",
+          "cards": [
+            {
+              "en": "six",
+              "pt": "seis"
+            },
+            {
+              "en": "seven",
+              "pt": "sete"
+            },
+            {
+              "en": "eight",
+              "pt": "oito"
+            },
+            {
+              "en": "nine",
+              "pt": "nove"
+            },
+            {
+              "en": "ten",
+              "pt": "dez"
+            }
+          ],
+          "answer": ""
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Como se diz oito em inglês?",
+          "options": [
+            "eight",
+            "nine",
+            "seven"
+          ],
+          "answer": "eight",
+          "explanation": "Eight é oito. Nine é nove."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual número você ouviu?",
+          "options": [
+            "nine",
+            "five",
+            "one"
+          ],
+          "answer": "nine",
+          "explanation": "Você ouviu nine: nove. Five é cinco.",
+          "listen": "nine"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "O que quer dizer What's your phone number?",
+          "options": [
+            "Qual é o seu telefone?",
+            "Qual é o seu nome?",
+            "De onde você é?"
+          ],
+          "answer": "Qual é o seu telefone?",
+          "explanation": "Phone number é número de telefone."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual telefone você ouviu?",
+          "options": [
+            "98753",
+            "98763",
+            "58753"
+          ],
+          "answer": "98753",
+          "explanation": "Em inglês, o telefone é dito número por número: nine, eight, seven, five, three.",
+          "listen": "It's nine, eight, seven, five, three."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "No telefone, o zero muitas vezes é dito como:",
+          "options": [
+            "oh",
+            "two",
+            "ten"
+          ],
+          "answer": "oh",
+          "explanation": "Ao ditar telefone, muita gente fala o zero como oh, igual à letra O."
+        },
+        {
+          "type": "word_order",
+          "sentence": "Qual é o seu telefone?",
+          "answer": "What's your phone number?",
+          "explanation": "Igual a what's your name?, só que com phone number no lugar de name.",
+          "words": [
+            "your",
+            "number?",
+            "What's",
+            "phone"
+          ]
+        }
+      ],
+      "listening_speaking": [
+        {
+          "text": "One, two, three.",
+          "context": "Conte de 1 a 3 em inglês.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/4f121665ccf587b8.flac"
+        },
+        {
+          "text": "Four, five, six.",
+          "context": "Continue a contagem.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/78316af52820ff48.flac"
+        },
+        {
+          "text": "Eight, nine, ten.",
+          "context": "Termine a contagem.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/e612f2f52691c0a9.flac"
+        },
+        {
+          "text": "What's your phone number?",
+          "context": "Pergunte o telefone de alguém.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/4cac3d2f207d12f8.flac"
+        },
+        {
+          "text": "It's nine, eight, seven.",
+          "context": "Diga um telefone, número por número.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/cfbdf0723693e6fa.flac"
+        }
+      ],
+      "roleplay": null,
+      "guided_chat": null
+    },
+    {
+      "id": "PN07",
+      "title": "De onde você é?",
+      "sub_cefr": "A1",
+      "grammar_focus": "Dizer de onde é e onde mora",
+      "tense": "PRIMEIROS PASSOS",
+      "markers": [],
+      "real_life_context": "Alguém pergunta de onde você é e onde você mora.",
+      "grammar": [
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual número você ouviu?",
+          "options": [
+            "seven",
+            "six",
+            "ten"
+          ],
+          "answer": "seven",
+          "explanation": "Você ouviu seven: sete.",
+          "listen": "seven",
+          "review": "PN06"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "A Charlotte pergunta: What's your name? Você se chama Rafa. O que você responde?",
+          "options": [
+            "My name is Rafa.",
+            "Nice to meet you.",
+            "I don't know."
+          ],
+          "answer": "My name is Rafa.",
+          "explanation": "My name is Rafa é meu nome é Rafa.",
+          "review": "PN03"
+        },
+        {
+          "type": "learn_card",
+          "sentence": "Frases de hoje",
+          "explanation": "Toque em cada frase para ouvir. From é de: I'm from Brazil.",
+          "cards": [
+            {
+              "en": "Where are you from?",
+              "pt": "De onde você é?"
+            },
+            {
+              "en": "I'm from Brazil.",
+              "pt": "Eu sou do Brasil."
+            },
+            {
+              "en": "Where do you live?",
+              "pt": "Onde você mora?"
+            },
+            {
+              "en": "I live in São Paulo.",
+              "pt": "Eu moro em São Paulo."
+            }
+          ],
+          "answer": ""
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "O que quer dizer Where are you from?",
+          "options": [
+            "De onde você é?",
+            "Onde você mora?"
+          ],
+          "answer": "De onde você é?",
+          "explanation": "Where are you from? é de onde você é? Where do you live? é onde você mora?"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual frase você ouviu?",
+          "options": [
+            "I'm from Brazil.",
+            "I live in Brazil."
+          ],
+          "answer": "I'm from Brazil.",
+          "explanation": "Você ouviu I'm from Brazil: eu sou do Brasil.",
+          "listen": "I'm from Brazil."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "A Charlotte pergunta: Where are you from? Você é do Brasil. O que você responde?",
+          "options": [
+            "I'm from Brazil.",
+            "I'm Brazil."
+          ],
+          "answer": "I'm from Brazil.",
+          "explanation": "Para dizer de onde você é, use I'm from: I'm from Brazil."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Como se diz eu moro em Recife?",
+          "options": [
+            "I live in Recife.",
+            "I'm from Recife.",
+            "I'm Recife."
+          ],
+          "answer": "I live in Recife.",
+          "explanation": "Live in é morar em. I'm from é eu sou de."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "O que quer dizer Where do you live?",
+          "options": [
+            "Onde você mora?",
+            "De onde você é?",
+            "Qual é o seu nome?"
+          ],
+          "answer": "Onde você mora?",
+          "explanation": "Live é morar. Where do you live? é onde você mora?"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual palavra você ouviu?",
+          "options": [
+            "live",
+            "leave"
+          ],
+          "answer": "live",
+          "explanation": "Live (morar) tem o i curto e rápido. Leave (ir embora) tem o i longo, como no português.",
+          "listen": "live"
+        },
+        {
+          "type": "word_order",
+          "sentence": "Eu sou do Brasil.",
+          "answer": "I'm from Brazil.",
+          "explanation": "I'm from e o lugar: I'm from Brazil.",
+          "words": [
+            "from",
+            "Brazil.",
+            "I'm"
+          ]
+        },
+        {
+          "type": "word_order",
+          "sentence": "De onde você é?",
+          "answer": "Where are you from?",
+          "explanation": "A pergunta começa com where e termina com from.",
+          "words": [
+            "you",
+            "Where",
+            "from?",
+            "are"
+          ]
+        }
+      ],
+      "listening_speaking": [
+        {
+          "text": "I'm from Brazil.",
+          "context": "Diga que você é do Brasil.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/novice/7f07e5fca7ed8a95.flac"
+        },
+        {
+          "text": "Where are you from?",
+          "context": "Pergunte de onde a pessoa é.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/novice/2f94522912c725b8.flac"
+        },
+        {
+          "text": "I live in São Paulo.",
+          "context": "Diga que você mora em São Paulo.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/927841c81494638e.flac"
+        },
+        {
+          "text": "Where do you live?",
+          "context": "Pergunte onde a pessoa mora.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/8eef4d23bc2f9865.flac"
+        },
+        {
+          "text": "Nice to meet you.",
+          "context": "Diga que foi um prazer conhecer a pessoa.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/novice/661d5856e30a9f0d.flac"
+        }
+      ],
+      "roleplay": null,
+      "guided_chat": null
+    },
+    {
+      "id": "PN08",
+      "title": "Como se escreve?",
+      "sub_cefr": "A1",
+      "grammar_focus": "O alfabeto e soletrar",
+      "tense": "PRIMEIROS PASSOS",
+      "markers": [],
+      "real_life_context": "Alguém não entendeu o seu nome e pede para você soletrar.",
+      "grammar": [
+        {
+          "type": "multiple_choice",
+          "sentence": "O que quer dizer I live in Rio?",
+          "options": [
+            "Eu moro no Rio.",
+            "Eu sou do Rio.",
+            "Eu gosto do Rio."
+          ],
+          "answer": "Eu moro no Rio.",
+          "explanation": "Live in é morar em.",
+          "review": "PN07"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual número você ouviu?",
+          "options": [
+            "five",
+            "nine",
+            "four"
+          ],
+          "answer": "five",
+          "explanation": "Você ouviu five: cinco.",
+          "listen": "five",
+          "review": "PN06"
+        },
+        {
+          "type": "learn_card",
+          "sentence": "As letras que mais confundem",
+          "explanation": "Toque em cada linha para ouvir. Em inglês, o E tem som de í e o I tem som de ai.",
+          "cards": [
+            {
+              "en": "A, E, I",
+              "pt": "ei, í, ai"
+            },
+            {
+              "en": "G, J",
+              "pt": "dji, djei"
+            },
+            {
+              "en": "H, R",
+              "pt": "eitch, ar"
+            },
+            {
+              "en": "W, Y",
+              "pt": "dâbliu, uai"
+            },
+            {
+              "en": "How do you spell it?",
+              "pt": "Como se escreve?"
+            }
+          ],
+          "answer": ""
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Em inglês, a letra I tem o som de:",
+          "options": [
+            "ai",
+            "i"
+          ],
+          "answer": "ai",
+          "explanation": "O I em inglês soa como ai. O som de í é da letra E."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Em inglês, a letra E tem o som de:",
+          "options": [
+            "í",
+            "é",
+            "ei"
+          ],
+          "answer": "í",
+          "explanation": "O E em inglês soa como í. O som de ei é da letra A."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual letra você ouviu?",
+          "options": [
+            "G",
+            "J"
+          ],
+          "answer": "G",
+          "explanation": "G soa como dji. J soa como djei.",
+          "listen": "G"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "O que quer dizer How do you spell it?",
+          "options": [
+            "Como se escreve?",
+            "Como se diz?",
+            "Qual é o seu nome?"
+          ],
+          "answer": "Como se escreve?",
+          "explanation": "Spell é soletrar. How do you spell it? é como se escreve?"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual nome você ouviu?",
+          "options": [
+            "ANA",
+            "ENA",
+            "ANE"
+          ],
+          "answer": "ANA",
+          "explanation": "A soa como ei. Você ouviu A, N, A: Ana.",
+          "listen": "A, N, A."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Em inglês, a letra A tem o som de:",
+          "options": [
+            "ei",
+            "a",
+            "ai"
+          ],
+          "answer": "ei",
+          "explanation": "O A em inglês soa como ei."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Como se diz como se escreve?",
+          "options": [
+            "How do you spell it?",
+            "What's your name?",
+            "Where are you from?"
+          ],
+          "answer": "How do you spell it?",
+          "explanation": "How do you spell it? é como se escreve?"
+        },
+        {
+          "type": "word_order",
+          "sentence": "Como se escreve?",
+          "answer": "How do you spell it?",
+          "explanation": "How do you, depois spell it: How do you spell it?",
+          "words": [
+            "spell",
+            "it?",
+            "How",
+            "you",
+            "do"
+          ]
+        }
+      ],
+      "listening_speaking": [
+        {
+          "text": "How do you spell it?",
+          "context": "Pergunte como se escreve.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/c6cfcab65809be68.flac"
+        },
+        {
+          "text": "What's your name?",
+          "context": "Pergunte o nome da pessoa.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/b420c3086cabf449.flac"
+        },
+        {
+          "text": "My name is Ana.",
+          "context": "Diga o seu nome.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/6ebb427c77bb2d39.flac"
+        },
+        {
+          "text": "Sorry? Again, please.",
+          "context": "Você não entendeu. Peça para repetir.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/7f104d468729bc7c.flac"
+        },
+        {
+          "text": "Nice to meet you.",
+          "context": "Diga que foi um prazer conhecer a pessoa.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/novice/661d5856e30a9f0d.flac"
+        }
+      ],
+      "roleplay": null,
+      "guided_chat": null
+    },
+    {
+      "id": "PN09",
+      "title": "Família e coisas",
+      "sub_cefr": "A1",
+      "grammar_focus": "Apresentar alguém e dizer o que é",
+      "tense": "PRIMEIROS PASSOS",
+      "markers": [],
+      "real_life_context": "Você mostra fotos da família e pergunta o que é uma coisa.",
+      "grammar": [
+        {
+          "type": "multiple_choice",
+          "sentence": "Em inglês, a letra A tem o som de:",
+          "options": [
+            "ei",
+            "a",
+            "ai"
+          ],
+          "answer": "ei",
+          "explanation": "O A em inglês soa como ei.",
+          "review": "PN08"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual frase você ouviu?",
+          "options": [
+            "Where are you from?",
+            "Where do you live?",
+            "What's your name?"
+          ],
+          "answer": "Where are you from?",
+          "explanation": "Você ouviu where are you from?: de onde você é?",
+          "listen": "Where are you from?",
+          "review": "PN07"
+        },
+        {
+          "type": "learn_card",
+          "sentence": "A família",
+          "explanation": "Toque em cada palavra para ouvir. This is my é este é o meu, ou esta é a minha.",
+          "cards": [
+            {
+              "en": "mom",
+              "pt": "mãe"
+            },
+            {
+              "en": "dad",
+              "pt": "pai"
+            },
+            {
+              "en": "brother",
+              "pt": "irmão"
+            },
+            {
+              "en": "sister",
+              "pt": "irmã"
+            },
+            {
+              "en": "This is my mom.",
+              "pt": "Esta é a minha mãe."
+            }
+          ],
+          "answer": ""
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "O que quer dizer brother?",
+          "options": [
+            "irmão",
+            "irmã"
+          ],
+          "answer": "irmão",
+          "explanation": "Brother é irmão. Sister é irmã."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual palavra você ouviu?",
+          "options": [
+            "sister",
+            "brother"
+          ],
+          "answer": "sister",
+          "explanation": "Você ouviu sister: irmã.",
+          "listen": "sister"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Você mostra uma foto do seu pai. O que você diz?",
+          "options": [
+            "This is my dad.",
+            "This is my mom.",
+            "This is my sister."
+          ],
+          "answer": "This is my dad.",
+          "explanation": "Dad é pai. This is my dad é este é o meu pai."
+        },
+        {
+          "type": "learn_card",
+          "sentence": "Coisas",
+          "explanation": "Toque em cada frase para ouvir.",
+          "cards": [
+            {
+              "en": "What's this?",
+              "pt": "O que é isto?"
+            },
+            {
+              "en": "It's a phone.",
+              "pt": "É um celular."
+            },
+            {
+              "en": "It's a bag.",
+              "pt": "É uma bolsa."
+            },
+            {
+              "en": "It's a key.",
+              "pt": "É uma chave."
+            },
+            {
+              "en": "friend",
+              "pt": "amigo, amiga"
+            }
+          ],
+          "answer": ""
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "O que quer dizer What's this?",
+          "options": [
+            "O que é isto?",
+            "Quem é este?"
+          ],
+          "answer": "O que é isto?",
+          "explanation": "What's this? é o que é isto?"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual frase você ouviu?",
+          "options": [
+            "It's a key.",
+            "It's a bag."
+          ],
+          "answer": "It's a key.",
+          "explanation": "Você ouviu it's a key: é uma chave.",
+          "listen": "It's a key."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Como se diz é um celular?",
+          "options": [
+            "It's a phone.",
+            "It's a key.",
+            "It's a bag."
+          ],
+          "answer": "It's a phone.",
+          "explanation": "Phone é celular ou telefone."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual palavra você ouviu?",
+          "options": [
+            "keys",
+            "key"
+          ],
+          "answer": "keys",
+          "explanation": "Keys é chaves. O s do fim soa como z, sem vogal depois: keys, e não keysi.",
+          "listen": "keys"
+        },
+        {
+          "type": "word_order",
+          "sentence": "Este é o meu amigo.",
+          "answer": "This is my friend.",
+          "explanation": "This is my e a pessoa: This is my friend.",
+          "words": [
+            "friend.",
+            "This",
+            "my",
+            "is"
+          ]
+        }
+      ],
+      "listening_speaking": [
+        {
+          "text": "This is my mom.",
+          "context": "Apresente a sua mãe.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/e1dbe94c0333d7fe.flac"
+        },
+        {
+          "text": "This is my friend.",
+          "context": "Apresente um amigo ou uma amiga.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/d2a37ed9c476bf52.flac"
+        },
+        {
+          "text": "What's this?",
+          "context": "Pergunte o que é uma coisa.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/06425f6f72cbbaed.flac"
+        },
+        {
+          "text": "It's a phone.",
+          "context": "Responda que é um celular.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/79b948d2e0cb49dc.flac"
+        },
+        {
+          "text": "It's a bag.",
+          "context": "Responda que é uma bolsa.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/1c5057cb7ee899d8.flac"
+        }
+      ],
+      "roleplay": null,
+      "guided_chat": null
+    },
+    {
+      "id": "PN10",
+      "title": "Comer, beber e pagar",
+      "sub_cefr": "A1",
+      "grammar_focus": "Pedir e perguntar o preço",
+      "tense": "PRIMEIROS PASSOS",
+      "markers": [],
+      "real_life_context": "Você está num café, pede algo e pergunta quanto custa.",
+      "grammar": [
+        {
+          "type": "multiple_choice",
+          "sentence": "O que quer dizer This is my sister?",
+          "options": [
+            "Esta é a minha irmã.",
+            "Este é o meu irmão.",
+            "Esta é a minha mãe."
+          ],
+          "answer": "Esta é a minha irmã.",
+          "explanation": "Sister é irmã.",
+          "review": "PN09"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual número você ouviu?",
+          "options": [
+            "eight",
+            "three",
+            "ten"
+          ],
+          "answer": "eight",
+          "explanation": "Você ouviu eight: oito.",
+          "listen": "eight",
+          "review": "PN06"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Como se diz por favor em inglês?",
+          "options": [
+            "please",
+            "sorry",
+            "thank you"
+          ],
+          "answer": "please",
+          "explanation": "Please é por favor.",
+          "review": "PN02"
+        },
+        {
+          "type": "learn_card",
+          "sentence": "No café",
+          "explanation": "Toque em cada frase para ouvir. Can I have... é o jeito educado de pedir.",
+          "cards": [
+            {
+              "en": "water",
+              "pt": "água"
+            },
+            {
+              "en": "coffee",
+              "pt": "café"
+            },
+            {
+              "en": "bread",
+              "pt": "pão"
+            },
+            {
+              "en": "Can I have a coffee, please?",
+              "pt": "Pode me ver um café, por favor?"
+            },
+            {
+              "en": "How much is it?",
+              "pt": "Quanto é?"
+            }
+          ],
+          "answer": ""
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "O que quer dizer water?",
+          "options": [
+            "água",
+            "pão"
+          ],
+          "answer": "água",
+          "explanation": "Water é água. Bread é pão."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Você quer um café. O que você diz?",
+          "options": [
+            "Can I have a coffee, please?",
+            "How much is it?"
+          ],
+          "answer": "Can I have a coffee, please?",
+          "explanation": "Can I have a coffee, please? é pode me ver um café, por favor? How much is it? é quanto é?"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual frase você ouviu?",
+          "options": [
+            "How much is it?",
+            "What's this?",
+            "Where are you from?"
+          ],
+          "answer": "How much is it?",
+          "explanation": "Você ouviu how much is it?: quanto é?",
+          "listen": "How much is it?"
+        },
+        {
+          "type": "learn_card",
+          "sentence": "Números para pagar",
+          "explanation": "Toque em cada número para ouvir. Em thirteen, a força é no fim. Em thirty, é no começo.",
+          "cards": [
+            {
+              "en": "eleven",
+              "pt": "onze"
+            },
+            {
+              "en": "twelve",
+              "pt": "doze"
+            },
+            {
+              "en": "thirteen",
+              "pt": "treze"
+            },
+            {
+              "en": "twenty",
+              "pt": "vinte"
+            },
+            {
+              "en": "thirty",
+              "pt": "trinta"
+            },
+            {
+              "en": "fifty",
+              "pt": "cinquenta"
+            },
+            {
+              "en": "one hundred",
+              "pt": "cem"
+            }
+          ],
+          "answer": ""
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual número você ouviu?",
+          "options": [
+            "thirteen",
+            "thirty"
+          ],
+          "answer": "thirteen",
+          "explanation": "Thirteen (13) tem a força no fim: thir-TEEN. Thirty (30) tem a força no começo: THIR-ty.",
+          "listen": "thirteen"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Qual número você ouviu?",
+          "options": [
+            "thirty",
+            "thirteen",
+            "twenty"
+          ],
+          "answer": "thirty",
+          "explanation": "Thirty (30) tem a força no começo: THIR-ty.",
+          "listen": "thirty"
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Que número é twenty?",
+          "options": [
+            "20",
+            "12",
+            "2"
+          ],
+          "answer": "20",
+          "explanation": "Twenty é vinte. Twelve é doze."
+        },
+        {
+          "type": "multiple_choice",
+          "sentence": "Quanto custa? Ouça a resposta.",
+          "options": [
+            "50",
+            "15",
+            "5"
+          ],
+          "answer": "50",
+          "explanation": "Fifty é cinquenta, com a força no começo: FIF-ty.",
+          "listen": "It's fifty."
+        },
+        {
+          "type": "word_order",
+          "sentence": "Pode me ver uma água, por favor?",
+          "answer": "Can I have a water, please?",
+          "explanation": "Can I have e o que você quer, com please no fim.",
+          "words": [
+            "have",
+            "please?",
+            "Can",
+            "water,",
+            "I",
+            "a"
+          ]
+        }
+      ],
+      "listening_speaking": [
+        {
+          "text": "Can I have a coffee, please?",
+          "context": "Peça um café.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/6c58693edb34ff90.flac"
+        },
+        {
+          "text": "How much is it?",
+          "context": "Pergunte quanto é.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/novice/6073d26b758e7831.flac"
+        },
+        {
+          "text": "It's thirteen.",
+          "context": "Diga que custa treze.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/1f19cfae1a0d7dc1.flac"
+        },
+        {
+          "text": "It's thirty.",
+          "context": "Diga que custa trinta.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/a67f45bc1f24e9c2.flac"
+        },
+        {
+          "text": "Thank you!",
+          "context": "Agradeça.",
+          "audio_url": "https://fnvjibzreepubageztoi.supabase.co/storage/v1/object/public/curriculum-audio/ls/prenovice/de2c682b5a1230c0.flac"
         }
       ],
       "roleplay": null,

@@ -2,6 +2,7 @@
 // o mini-teste "Já sei isso"). A frase é gerada uma vez pelo servidor e fica guardada no aparelho.
 import Constants from 'expo-constants';
 import * as FileSystem from 'expo-file-system/legacy';
+import { systemIsPt } from '@/lib/systemLang';
 
 const API_BASE_URL = (Constants.expoConfig?.extra?.apiBaseUrl as string) ?? 'https://charlotte.hubacademybr.com';
 
@@ -32,12 +33,17 @@ async function generate(text: string): Promise<string | null> {
   } catch { return null; }
 }
 
-/** Mini-teste "Já sei isso" (PN01 a PN05). Acertou 4 ou mais: o Novice abre na hora. */
-export const JA_SEI_QUESTIONS = [
-  { audio: 'Bye!',                options: ['Tchau!', 'Oi!', 'Sim!'],                                     answer: 'Tchau!' },
-  { audio: "You're welcome!",     options: ['De nada!', 'Com licença!', 'Desculpa!'],                     answer: 'De nada!' },
-  { audio: 'Nice to meet you.',   options: ['Prazer em te conhecer.', 'Qual é o seu nome?', 'E você?'],   answer: 'Prazer em te conhecer.' },
-  { audio: "I don't understand.", options: ['Não entendi.', 'Não sei.', 'Devagar, por favor.'],           answer: 'Não entendi.' },
-  { audio: "I'm tired.",          options: ['Estou cansado.', 'Estou feliz.', 'Estou ótimo.'],            answer: 'Estou cansado.' },
+/** Mini-teste "Já sei isso" (PN01 a PN05). Acertou 4 ou mais: o Novice abre na hora.
+ *  As alternativas seguem o idioma do aparelho (o áudio é sempre em inglês). A 1ª alternativa é a certa. */
+const JA_SEI_RAW = [
+  { audio: 'Bye!',                pt: ['Tchau!', 'Oi!', 'Sim!'],                                   en: ['Goodbye', 'Hello', 'Yes'] },
+  { audio: "You're welcome!",     pt: ['De nada!', 'Com licença!', 'Desculpa!'],                   en: ['Answering a thank you', 'Asking to pass', 'Apologizing'] },
+  { audio: 'Nice to meet you.',   pt: ['Prazer em te conhecer.', 'Qual é o seu nome?', 'E você?'], en: ['Greeting someone new', 'Asking a name', 'Returning a question'] },
+  { audio: "I don't understand.", pt: ['Não entendi.', 'Não sei.', 'Devagar, por favor.'],         en: ['Saying you did not understand', 'Saying you do not know', 'Asking to slow down'] },
+  { audio: "I'm tired.",          pt: ['Estou cansado.', 'Estou feliz.', 'Estou ótimo.'],          en: ['Feeling tired', 'Feeling happy', 'Feeling great'] },
 ];
+export const JA_SEI_QUESTIONS = JA_SEI_RAW.map(q => {
+  const options = systemIsPt ? q.pt : q.en;
+  return { audio: q.audio, options, answer: options[0] };
+});
 export const JA_SEI_PASS = 4;

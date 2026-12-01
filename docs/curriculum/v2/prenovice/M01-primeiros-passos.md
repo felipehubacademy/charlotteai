@@ -347,3 +347,407 @@ O aluno pede para a Charlotte repetir. Aceita again please, sorry again please o
 A Charlotte pergunta como o aluno está. Aceita good, fine ou great, com ou sem and you, e aprova na 2ª tentativa.
 
 1. **"I'm good. And you?"** — A Charlotte perguntou: How are you? Responda que está bem e pergunte de volta: Estou bem. E você?
+
+---
+
+## Unit PN06 — Números e telefone
+
+> **Sub-CEFR**: A1 | **Grammar focus**: Números de 0 a 10 | **Markers**: — | **Tense**: PRIMEIROS PASSOS
+> **Real-life context**: Alguém pede o seu telefone e você diz número por número.
+
+### 1. Grammar (12 exercises)
+
+1. **multiple_choice** — "O que quer dizer I'm tired?"
+   **Review**: PN05
+   **Options**: Estou cansado. / Estou feliz. / Estou bem.
+   **Answer**: Estou cansado.
+   **Explanation**: Tired é cansado. Happy é feliz.
+
+2. **multiple_choice** — "Qual frase você ouviu?"
+   **Review**: PN04
+   **Listen**: Slowly, please.
+   **Options**: Slowly, please. / Again, please. / I don't know.
+   **Answer**: Slowly, please.
+   **Explanation**: Você ouviu slowly, please: devagar, por favor.
+
+3. **learn_card** — "Números de hoje"
+   **Cards**: zero = zero | one = um | two = dois | three = três | four = quatro | five = cinco
+   **Explanation**: Toque em cada número para ouvir. No three, a ponta da língua não encosta em nada.
+
+4. **multiple_choice** — "O que quer dizer three?"
+   **Options**: três / dois
+   **Answer**: três
+   **Explanation**: Three é três. Two é dois.
+
+5. **multiple_choice** — "Qual número você ouviu?"
+   **Listen**: four
+   **Options**: four / five
+   **Answer**: four
+   **Explanation**: Você ouviu four: quatro.
+
+6. **learn_card** — "Mais números"
+   **Cards**: six = seis | seven = sete | eight = oito | nine = nove | ten = dez
+   **Explanation**: Toque em cada número para ouvir.
+
+7. **multiple_choice** — "Como se diz oito em inglês?"
+   **Options**: eight / nine / seven
+   **Answer**: eight
+   **Explanation**: Eight é oito. Nine é nove.
+
+8. **multiple_choice** — "Qual número você ouviu?"
+   **Listen**: nine
+   **Options**: nine / five / one
+   **Answer**: nine
+   **Explanation**: Você ouviu nine: nove. Five é cinco.
+
+9. **multiple_choice** — "O que quer dizer What's your phone number?"
+   **Options**: Qual é o seu telefone? / Qual é o seu nome? / De onde você é?
+   **Answer**: Qual é o seu telefone?
+   **Explanation**: Phone number é número de telefone.
+
+10. **multiple_choice** — "Qual telefone você ouviu?"
+   **Listen**: It's nine, eight, seven, five, three.
+   **Options**: 98753 / 98763 / 58753
+   **Answer**: 98753
+   **Explanation**: Em inglês, o telefone é dito número por número: nine, eight, seven, five, three.
+
+11. **multiple_choice** — "No telefone, o zero muitas vezes é dito como:"
+   **Options**: oh / two / ten
+   **Answer**: oh
+   **Explanation**: Ao ditar telefone, muita gente fala o zero como oh, igual à letra O.
+
+12. **word_order** — "Qual é o seu telefone?"
+   **Words**: your / number? / What's / phone
+   **Answer**: What's your phone number?
+   **Explanation**: Igual a what's your name?, só que com phone number no lugar de name.
+
+### 2. Listening/Speaking (5 phrases)
+
+1. **"One, two, three."** — Conte de 1 a 3 em inglês.
+2. **"Four, five, six."** — Continue a contagem.
+3. **"Eight, nine, ten."** — Termine a contagem.
+4. **"What's your phone number?"** — Pergunte o telefone de alguém.
+5. **"It's nine, eight, seven."** — Diga um telefone, número por número.
+
+---
+
+## Unit PN07 — De onde você é?
+
+> **Sub-CEFR**: A1 | **Grammar focus**: Dizer de onde é e onde mora | **Markers**: — | **Tense**: PRIMEIROS PASSOS
+> **Real-life context**: Alguém pergunta de onde você é e onde você mora.
+
+### 1. Grammar (11 exercises)
+
+1. **multiple_choice** — "Qual número você ouviu?"
+   **Review**: PN06
+   **Listen**: seven
+   **Options**: seven / six / ten
+   **Answer**: seven
+   **Explanation**: Você ouviu seven: sete.
+
+2. **multiple_choice** — "A Charlotte pergunta: What's your name? Você se chama Rafa. O que você responde?"
+   **Review**: PN03
+   **Options**: My name is Rafa. / Nice to meet you. / I don't know.
+   **Answer**: My name is Rafa.
+   **Explanation**: My name is Rafa é meu nome é Rafa.
+
+3. **learn_card** — "Frases de hoje"
+   **Cards**: Where are you from? = De onde você é? | I'm from Brazil. = Eu sou do Brasil. | Where do you live? = Onde você mora? | I live in São Paulo. = Eu moro em São Paulo.
+   **Explanation**: Toque em cada frase para ouvir. From é de: I'm from Brazil.
+
+4. **multiple_choice** — "O que quer dizer Where are you from?"
+   **Options**: De onde você é? / Onde você mora?
+   **Answer**: De onde você é?
+   **Explanation**: Where are you from? é de onde você é? Where do you live? é onde você mora?
+
+5. **multiple_choice** — "Qual frase você ouviu?"
+   **Listen**: I'm from Brazil.
+   **Options**: I'm from Brazil. / I live in Brazil.
+   **Answer**: I'm from Brazil.
+   **Explanation**: Você ouviu I'm from Brazil: eu sou do Brasil.
+
+6. **multiple_choice** — "A Charlotte pergunta: Where are you from? Você é do Brasil. O que você responde?"
+   **Options**: I'm from Brazil. / I'm Brazil.
+   **Answer**: I'm from Brazil.
+   **Explanation**: Para dizer de onde você é, use I'm from: I'm from Brazil.
+
+7. **multiple_choice** — "Como se diz eu moro em Recife?"
+   **Options**: I live in Recife. / I'm from Recife. / I'm Recife.
+   **Answer**: I live in Recife.
+   **Explanation**: Live in é morar em. I'm from é eu sou de.
+
+8. **multiple_choice** — "O que quer dizer Where do you live?"
+   **Options**: Onde você mora? / De onde você é? / Qual é o seu nome?
+   **Answer**: Onde você mora?
+   **Explanation**: Live é morar. Where do you live? é onde você mora?
+
+9. **multiple_choice** — "Qual palavra você ouviu?"
+   **Listen**: live
+   **Options**: live / leave
+   **Answer**: live
+   **Explanation**: Live (morar) tem o i curto e rápido. Leave (ir embora) tem o i longo, como no português.
+
+10. **word_order** — "Eu sou do Brasil."
+   **Words**: from / Brazil. / I'm
+   **Answer**: I'm from Brazil.
+   **Explanation**: I'm from e o lugar: I'm from Brazil.
+
+11. **word_order** — "De onde você é?"
+   **Words**: you / Where / from? / are
+   **Answer**: Where are you from?
+   **Explanation**: A pergunta começa com where e termina com from.
+
+### 2. Listening/Speaking (5 phrases)
+
+1. **"I'm from Brazil."** — Diga que você é do Brasil.
+2. **"Where are you from?"** — Pergunte de onde a pessoa é.
+3. **"I live in São Paulo."** — Diga que você mora em São Paulo.
+4. **"Where do you live?"** — Pergunte onde a pessoa mora.
+5. **"Nice to meet you."** — Diga que foi um prazer conhecer a pessoa.
+
+---
+
+## Unit PN08 — Como se escreve?
+
+> **Sub-CEFR**: A1 | **Grammar focus**: O alfabeto e soletrar | **Markers**: — | **Tense**: PRIMEIROS PASSOS
+> **Real-life context**: Alguém não entendeu o seu nome e pede para você soletrar.
+
+### 1. Grammar (11 exercises)
+
+1. **multiple_choice** — "O que quer dizer I live in Rio?"
+   **Review**: PN07
+   **Options**: Eu moro no Rio. / Eu sou do Rio. / Eu gosto do Rio.
+   **Answer**: Eu moro no Rio.
+   **Explanation**: Live in é morar em.
+
+2. **multiple_choice** — "Qual número você ouviu?"
+   **Review**: PN06
+   **Listen**: five
+   **Options**: five / nine / four
+   **Answer**: five
+   **Explanation**: Você ouviu five: cinco.
+
+3. **learn_card** — "As letras que mais confundem"
+   **Cards**: A, E, I = ei, í, ai | G, J = dji, djei | H, R = eitch, ar | W, Y = dâbliu, uai | How do you spell it? = Como se escreve?
+   **Explanation**: Toque em cada linha para ouvir. Em inglês, o E tem som de í e o I tem som de ai.
+
+4. **multiple_choice** — "Em inglês, a letra I tem o som de:"
+   **Options**: ai / i
+   **Answer**: ai
+   **Explanation**: O I em inglês soa como ai. O som de í é da letra E.
+
+5. **multiple_choice** — "Em inglês, a letra E tem o som de:"
+   **Options**: í / é / ei
+   **Answer**: í
+   **Explanation**: O E em inglês soa como í. O som de ei é da letra A.
+
+6. **multiple_choice** — "Qual letra você ouviu?"
+   **Listen**: G
+   **Options**: G / J
+   **Answer**: G
+   **Explanation**: G soa como dji. J soa como djei.
+
+7. **multiple_choice** — "O que quer dizer How do you spell it?"
+   **Options**: Como se escreve? / Como se diz? / Qual é o seu nome?
+   **Answer**: Como se escreve?
+   **Explanation**: Spell é soletrar. How do you spell it? é como se escreve?
+
+8. **multiple_choice** — "Qual nome você ouviu?"
+   **Listen**: A, N, A.
+   **Options**: ANA / ENA / ANE
+   **Answer**: ANA
+   **Explanation**: A soa como ei. Você ouviu A, N, A: Ana.
+
+9. **multiple_choice** — "Em inglês, a letra A tem o som de:"
+   **Options**: ei / a / ai
+   **Answer**: ei
+   **Explanation**: O A em inglês soa como ei.
+
+10. **multiple_choice** — "Como se diz como se escreve?"
+   **Options**: How do you spell it? / What's your name? / Where are you from?
+   **Answer**: How do you spell it?
+   **Explanation**: How do you spell it? é como se escreve?
+
+11. **word_order** — "Como se escreve?"
+   **Words**: spell / it? / How / you / do
+   **Answer**: How do you spell it?
+   **Explanation**: How do you, depois spell it: How do you spell it?
+
+### 2. Listening/Speaking (5 phrases)
+
+Sem letras soltas para falar: o reconhecimento de voz erra com elas. Soletrar fica no Palavras, por toque.
+
+1. **"How do you spell it?"** — Pergunte como se escreve.
+2. **"What's your name?"** — Pergunte o nome da pessoa.
+3. **"My name is Ana."** — Diga o seu nome.
+4. **"Sorry? Again, please."** — Você não entendeu. Peça para repetir.
+5. **"Nice to meet you."** — Diga que foi um prazer conhecer a pessoa.
+
+---
+
+## Unit PN09 — Família e coisas
+
+> **Sub-CEFR**: A1 | **Grammar focus**: Apresentar alguém e dizer o que é | **Markers**: — | **Tense**: PRIMEIROS PASSOS
+> **Real-life context**: Você mostra fotos da família e pergunta o que é uma coisa.
+
+### 1. Grammar (12 exercises)
+
+1. **multiple_choice** — "Em inglês, a letra A tem o som de:"
+   **Review**: PN08
+   **Options**: ei / a / ai
+   **Answer**: ei
+   **Explanation**: O A em inglês soa como ei.
+
+2. **multiple_choice** — "Qual frase você ouviu?"
+   **Review**: PN07
+   **Listen**: Where are you from?
+   **Options**: Where are you from? / Where do you live? / What's your name?
+   **Answer**: Where are you from?
+   **Explanation**: Você ouviu where are you from?: de onde você é?
+
+3. **learn_card** — "A família"
+   **Cards**: mom = mãe | dad = pai | brother = irmão | sister = irmã | This is my mom. = Esta é a minha mãe.
+   **Explanation**: Toque em cada palavra para ouvir. This is my é este é o meu, ou esta é a minha.
+
+4. **multiple_choice** — "O que quer dizer brother?"
+   **Options**: irmão / irmã
+   **Answer**: irmão
+   **Explanation**: Brother é irmão. Sister é irmã.
+
+5. **multiple_choice** — "Qual palavra você ouviu?"
+   **Listen**: sister
+   **Options**: sister / brother
+   **Answer**: sister
+   **Explanation**: Você ouviu sister: irmã.
+
+6. **multiple_choice** — "Você mostra uma foto do seu pai. O que você diz?"
+   **Options**: This is my dad. / This is my mom. / This is my sister.
+   **Answer**: This is my dad.
+   **Explanation**: Dad é pai. This is my dad é este é o meu pai.
+
+7. **learn_card** — "Coisas"
+   **Cards**: What's this? = O que é isto? | It's a phone. = É um celular. | It's a bag. = É uma bolsa. | It's a key. = É uma chave. | friend = amigo, amiga
+   **Explanation**: Toque em cada frase para ouvir.
+
+8. **multiple_choice** — "O que quer dizer What's this?"
+   **Options**: O que é isto? / Quem é este?
+   **Answer**: O que é isto?
+   **Explanation**: What's this? é o que é isto?
+
+9. **multiple_choice** — "Qual frase você ouviu?"
+   **Listen**: It's a key.
+   **Options**: It's a key. / It's a bag.
+   **Answer**: It's a key.
+   **Explanation**: Você ouviu it's a key: é uma chave.
+
+10. **multiple_choice** — "Como se diz é um celular?"
+   **Options**: It's a phone. / It's a key. / It's a bag.
+   **Answer**: It's a phone.
+   **Explanation**: Phone é celular ou telefone.
+
+11. **multiple_choice** — "Qual palavra você ouviu?"
+   **Listen**: keys
+   **Options**: keys / key
+   **Answer**: keys
+   **Explanation**: Keys é chaves. O s do fim soa como z, sem vogal depois: keys, e não keysi.
+
+12. **word_order** — "Este é o meu amigo."
+   **Words**: friend. / This / my / is
+   **Answer**: This is my friend.
+   **Explanation**: This is my e a pessoa: This is my friend.
+
+### 2. Listening/Speaking (5 phrases)
+
+1. **"This is my mom."** — Apresente a sua mãe.
+2. **"This is my friend."** — Apresente um amigo ou uma amiga.
+3. **"What's this?"** — Pergunte o que é uma coisa.
+4. **"It's a phone."** — Responda que é um celular.
+5. **"It's a bag."** — Responda que é uma bolsa.
+
+---
+
+## Unit PN10 — Comer, beber e pagar
+
+> **Sub-CEFR**: A1 | **Grammar focus**: Pedir e perguntar o preço | **Markers**: — | **Tense**: PRIMEIROS PASSOS
+> **Real-life context**: Você está num café, pede algo e pergunta quanto custa.
+
+### 1. Grammar (13 exercises)
+
+1. **multiple_choice** — "O que quer dizer This is my sister?"
+   **Review**: PN09
+   **Options**: Esta é a minha irmã. / Este é o meu irmão. / Esta é a minha mãe.
+   **Answer**: Esta é a minha irmã.
+   **Explanation**: Sister é irmã.
+
+2. **multiple_choice** — "Qual número você ouviu?"
+   **Review**: PN06
+   **Listen**: eight
+   **Options**: eight / three / ten
+   **Answer**: eight
+   **Explanation**: Você ouviu eight: oito.
+
+3. **multiple_choice** — "Como se diz por favor em inglês?"
+   **Review**: PN02
+   **Options**: please / sorry / thank you
+   **Answer**: please
+   **Explanation**: Please é por favor.
+
+4. **learn_card** — "No café"
+   **Cards**: water = água | coffee = café | bread = pão | Can I have a coffee, please? = Pode me ver um café, por favor? | How much is it? = Quanto é?
+   **Explanation**: Toque em cada frase para ouvir. Can I have... é o jeito educado de pedir.
+
+5. **multiple_choice** — "O que quer dizer water?"
+   **Options**: água / pão
+   **Answer**: água
+   **Explanation**: Water é água. Bread é pão.
+
+6. **multiple_choice** — "Você quer um café. O que você diz?"
+   **Options**: Can I have a coffee, please? / How much is it?
+   **Answer**: Can I have a coffee, please?
+   **Explanation**: Can I have a coffee, please? é pode me ver um café, por favor? How much is it? é quanto é?
+
+7. **multiple_choice** — "Qual frase você ouviu?"
+   **Listen**: How much is it?
+   **Options**: How much is it? / What's this? / Where are you from?
+   **Answer**: How much is it?
+   **Explanation**: Você ouviu how much is it?: quanto é?
+
+8. **learn_card** — "Números para pagar"
+   **Cards**: eleven = onze | twelve = doze | thirteen = treze | twenty = vinte | thirty = trinta | fifty = cinquenta | one hundred = cem
+   **Explanation**: Toque em cada número para ouvir. Em thirteen, a força é no fim. Em thirty, é no começo.
+
+9. **multiple_choice** — "Qual número você ouviu?"
+   **Listen**: thirteen
+   **Options**: thirteen / thirty
+   **Answer**: thirteen
+   **Explanation**: Thirteen (13) tem a força no fim: thir-TEEN. Thirty (30) tem a força no começo: THIR-ty.
+
+10. **multiple_choice** — "Qual número você ouviu?"
+   **Listen**: thirty
+   **Options**: thirty / thirteen / twenty
+   **Answer**: thirty
+   **Explanation**: Thirty (30) tem a força no começo: THIR-ty.
+
+11. **multiple_choice** — "Que número é twenty?"
+   **Options**: 20 / 12 / 2
+   **Answer**: 20
+   **Explanation**: Twenty é vinte. Twelve é doze.
+
+12. **multiple_choice** — "Quanto custa? Ouça a resposta."
+   **Listen**: It's fifty.
+   **Options**: 50 / 15 / 5
+   **Answer**: 50
+   **Explanation**: Fifty é cinquenta, com a força no começo: FIF-ty.
+
+13. **word_order** — "Pode me ver uma água, por favor?"
+   **Words**: have / please? / Can / water, / I / a
+   **Answer**: Can I have a water, please?
+   **Explanation**: Can I have e o que você quer, com please no fim.
+
+### 2. Listening/Speaking (5 phrases)
+
+1. **"Can I have a coffee, please?"** — Peça um café.
+2. **"How much is it?"** — Pergunte quanto é.
+3. **"It's thirteen."** — Diga que custa treze.
+4. **"It's thirty."** — Diga que custa trinta.
+5. **"Thank you!"** — Agradeça.

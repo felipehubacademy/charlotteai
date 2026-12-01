@@ -25,6 +25,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { usePaywallContext } from '@/lib/paywallContext';
 import { LEVEL_ACCENT } from '@/lib/levelColors';
 import { extraTrack, unitImpression } from '@/lib/tracks';
+import { track as trackEvent } from '@/lib/analytics';
 import { TASTE_DAYS, tasteDayNumber, tasteFreeUnits } from '@/lib/tasteDays';
 import { ImpressionTag } from '@/components/trail/ImpressionTag';
 import { aulaForUnit, aulaForPreNovice, aulaLength, AULA_BETA_KEY } from '@/lib/aulas';
@@ -861,11 +862,31 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
                 <AppText style={{ fontSize: 13, fontWeight: '700', color: accent }}>{isPt ? 'Ver' : 'Show'}</AppText>
               </TouchableOpacity>
             ) : block1.map(card)}
-            {noviceGated && (
-              <AppText style={{ marginHorizontal: 24, marginBottom: 14, fontSize: 13, color: C.navyMid, lineHeight: 19, textAlign: 'center' }}>
-                {isPt ? 'Conclua o PN05 para abrir o Novice.' : 'Finish PN05 to unlock Novice.'}
-              </AppText>
-            )}
+            {noviceGated && (() => {
+              // Correção de rota: acertou tudo no PN01 e no PN02 → convite em destaque para o "Já sei isso".
+              const perfect = ['PN01', 'PN02'].every(u => preProgress.get(PRE_NOVICE_MODULE, u, 'grammar')?.score === 100);
+              const openJaSei = () => {
+                if (perfect) trackEvent('route_offer_accepted', { to: 'novice' });
+                router.push('/(app)/ja-sei' as any);
+              };
+              return perfect ? (
+                <View style={{ marginHorizontal: 20, marginBottom: 14, padding: 16, borderRadius: 16, backgroundColor: accent + '1A', gap: 10 }}>
+                  <AppText style={{ fontSize: 14, lineHeight: 20, color: C.navy }}>
+                    {isPt ? 'Você acertou tudo no PN01 e no PN02. Já sabe isso? Faça um teste rápido e vá direto para o Novice.'
+                          : 'You got everything right in PN01 and PN02. Already know this? Take a quick test and go straight to Novice.'}
+                  </AppText>
+                  <TouchableOpacity onPress={openJaSei} activeOpacity={0.85}
+                    style={{ alignSelf: 'flex-start', paddingHorizontal: 16, paddingVertical: 10, borderRadius: 999, backgroundColor: accent }}>
+                    <AppText style={{ fontSize: 14, fontWeight: '800', color: '#FFF' }}>{isPt ? 'Já sei isso' : 'I know this'}</AppText>
+                  </TouchableOpacity>
+                </View>
+              ) : (
+                <AppText style={{ marginHorizontal: 24, marginBottom: 14, fontSize: 13, color: C.navyMid, lineHeight: 19, textAlign: 'center' }}>
+                  {isPt ? 'Conclua o PN05 para abrir o Novice. ' : 'Finish PN05 to unlock Novice. '}
+                  <AppText onPress={openJaSei} style={{ fontSize: 13, fontWeight: '800', color: accent }}>{isPt ? 'Já sei isso' : 'I know this'}</AppText>
+                </AppText>
+              );
+            })()}
             {block2.length > 0 && (
               <>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4, marginBottom: 10, paddingHorizontal: 4 }}>
