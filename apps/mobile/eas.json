@@ -21,6 +21,13 @@
         "SENTRY_DISABLE_AUTO_UPLOAD": "true"
       }
     },
+    "development-device": {
+      "extends": "development",
+      "environment": "production",
+      "android": {
+        "buildType": "apk"
+      }
+    },
     "preview": {
       "distribution": "internal",
       "channel": "production",
