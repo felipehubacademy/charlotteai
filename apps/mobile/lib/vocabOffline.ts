@@ -40,3 +40,8 @@ export async function dropCachedCard(userId: string, cardId: string): Promise<vo
 export function prefetchVocabDue(userId: string): void {
   fetchDueCards(userId).catch(() => {});
 }
+
+/** Quantos cartões do dia estão guardados no aparelho (entrada da revisão quando a contagem online falha). */
+export async function cachedDueCount(userId: string): Promise<number> {
+  return ((await cacheGet<{ id: string }[]>(key(userId))) ?? []).length;
+}

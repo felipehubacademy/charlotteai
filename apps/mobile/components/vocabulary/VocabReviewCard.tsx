@@ -1,6 +1,7 @@
 // components/vocabulary/VocabReviewCard.tsx — tela inicial: há palavras do Vocabulário para revisar hoje
 // (revisão espaçada). Leva direto à revisão; some quando não há pelo menos 3 palavras vencidas.
 // É o momento no fluxo da revisão: o aluno não precisa lembrar de abrir a aba Vocabulário.
+import { cachedDueCount } from '@/lib/vocabOffline';
 import React, { useCallback, useState } from 'react';
 import { View, TouchableOpacity, Platform } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
@@ -29,7 +30,11 @@ export function VocabReviewCard({ userId }: { userId: string | null | undefined 
     let alive = true;
     supabase.from('user_vocabulary').select('id', { count: 'exact', head: true })
       .eq('user_id', userId).lte('next_review_at', new Date().toISOString())
-      .then(({ count }) => { if (alive) setDue(count ?? 0); }, () => {});
+      .then(async ({ count, error }) => {
+        // Sem internet: conta os cartões do dia guardados no aparelho (modo offline, lib/vocabOffline).
+        const n = error ? await cachedDueCount(userId) : (count ?? 0);
+        if (alive) setDue(n);
+      }, async () => { const n = await cachedDueCount(userId); if (alive) setDue(n); });
     return () => { alive = false; };
   }, [userId]));
 
