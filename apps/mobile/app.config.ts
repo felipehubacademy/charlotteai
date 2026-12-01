@@ -17,7 +17,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: 'Queizy',
   slug: 'charlotte-rn',
-  version: '2.0.3',
+  version: '2.0.4',
   orientation: 'portrait',
   icon: './assets/icon.png',
   userInterfaceStyle: 'automatic',
@@ -174,6 +174,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         // Android: resize empurra a tela inteira pra cima quando o teclado
         // abre — substitui o workaround manual via KeyboardAvoidingView.
         android: { softwareKeyboardLayoutMode: 'resize' },
+        // iOS compilado do código-fonte: o React Native pré-compilado ignora os patches de
+        // patches/ (correção do Sentry CHARLOTTE-MOBILE-C em RCTAppSetupUtils.mm). Build mais lento.
+        ios: { buildReactNativeFromSource: true },
       },
     ],
     [
