@@ -54,11 +54,12 @@ export async function prenoviceReport(days: number): Promise<PrenoviceReport> {
     .from('charlotte_users')
     .select('id, created_at, onboarding_level_answer, prenovice_group, start_from_zero, subscription_status')
     .gte('created_at', since)
-    .not('onboarding_level_answer', 'is', null)
+    // Quem respondeu a pergunta do onboarding, ou começa do zero por outro caminho (teste de nível, convite).
+    .or('onboarding_level_answer.not.is.null,start_from_zero.eq.true')
     .order('id'));
 
   const answers: Record<string, number> = {};
-  for (const u of users) answers[u.onboarding_level_answer!] = (answers[u.onboarding_level_answer!] ?? 0) + 1;
+  for (const u of users) if (u.onboarding_level_answer) answers[u.onboarding_level_answer] = (answers[u.onboarding_level_answer] ?? 0) + 1;
 
   const groupOf = (u: UserRow): GroupId | null =>
     u.prenovice_group === 'prenovice' ? 'prenovice'

@@ -6,7 +6,7 @@
 --    - prenovice_group: teste do Pré-Novice entre quem respondeu "Nada" (prenovice = 85%, control = 15%).
 -- 2. guard_user_update: o grupo e a 1ª resposta não mudam depois de gravados (o resto da função é igual
 --    à de produção em 01/12/2026).
--- 3. Conquista "Primeiros passos" (concluir PN01 a PN05, aula e Palavras), tipo novo prenovice_units no
+-- 3. Conquista "Primeiros passos" (concluir Palavras do PN01 ao PN05), tipo novo prenovice_units no
 --    rn_award_achievements (o resto da função é igual à de produção em 01/12/2026).
 -- O tipo de prática `aula` já está no guard de XP (20261124120000_aula_practice_xp.sql).
 begin;
@@ -182,14 +182,12 @@ BEGIN
   ) u;
   v_trail_topics := GREATEST(v_trail_topics, v_trail_v2);
 
-  -- Primeiros passos (Pré-Novice): unidade concluída = aula e Palavras concluídas.
-  SELECT COUNT(*) INTO v_prenovice_units FROM (
-    SELECT unit_id FROM public.learn_history_v2
-    WHERE user_id = p_user_id AND level = 'PreNovice' AND completed = true
-      AND unit_id IN ('PN01', 'PN02', 'PN03', 'PN04', 'PN05')
-    GROUP BY unit_id
-    HAVING COUNT(DISTINCT activity_type) >= 2
-  ) u;
+  -- Primeiros passos (Pré-Novice): unidade concluída = Palavras concluída. Palavras só abre depois da aula
+  -- (quando a unidade tem aula publicada) e, no bloco 1, já inclui a fala final; é a mesma regra da trilha.
+  SELECT COUNT(DISTINCT unit_id) INTO v_prenovice_units
+    FROM public.learn_history_v2
+    WHERE user_id = p_user_id AND level = 'PreNovice' AND completed = true AND activity_type = 'grammar'
+      AND unit_id IN ('PN01', 'PN02', 'PN03', 'PN04', 'PN05');
 
   SELECT COUNT(*) INTO v_referrals FROM public.referrals WHERE inviter_id = p_user_id;
   SELECT COUNT(*) INTO v_rally_wins FROM public.rallies WHERE winner_id = p_user_id;

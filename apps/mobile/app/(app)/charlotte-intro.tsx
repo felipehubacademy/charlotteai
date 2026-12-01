@@ -30,8 +30,7 @@ import {
 } from '@/lib/welcome';
 import { getAula } from '@/lib/aulas';
 import { prefetchAula } from '@/lib/aulaCache';
-import Constants from 'expo-constants';
-import * as FileSystem from 'expo-file-system/legacy';
+import { levelCheckAudio } from '@/lib/levelCheck';
 import { SpeakerHigh } from 'phosphor-react-native';
 
 const isPt = systemIsPt;
@@ -255,37 +254,21 @@ const CHECK_QUESTIONS = [
   { audio: "What's your name?",  options: ['Qual é o seu nome?', 'Onde você mora?', 'Quantos anos você tem?'], answer: 'Qual é o seu nome?' },
   { audio: 'How are you?',       options: ['Tudo bem?', 'De onde você é?', 'Que horas são?'],                 answer: 'Tudo bem?' },
 ];
-const API_BASE_URL = (Constants.expoConfig?.extra?.apiBaseUrl as string) ?? 'https://charlotte.hubacademybr.com';
-async function checkAudio(text: string): Promise<string | null> {
-  try {
-    const uri = `${FileSystem.cacheDirectory}levelcheck_${text.replace(/[^a-z]/gi, '_').toLowerCase()}.mp3`;
-    const info = await FileSystem.getInfoAsync(uri);
-    if (info.exists) return uri;
-    const res = await fetch(`${API_BASE_URL}/api/tts`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text, source: 'welcome' }),
-    });
-    if (!res.ok) return null;
-    const data = await res.json();
-    if (!data?.audio) return null;
-    await FileSystem.writeAsStringAsync(uri, data.audio, { encoding: 'base64' as any });
-    return uri;
-  } catch { return null; }
-}
-
 function CheckStep({ onBack, onDone }: { onBack: () => void; onDone: (correct: number) => void }) {
   const insets = useSafeAreaInsets();
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const score = useRef(0);
-  const audios = useRef<Promise<string | null>[]>(CHECK_QUESTIONS.map(q => checkAudio(q.audio)));
+  // Gera os áudios uma vez só (não a cada renderização).
+  const audios = useRef<Promise<string | null>[] | null>(null);
+  if (!audios.current) audios.current = CHECK_QUESTIONS.map(q => levelCheckAudio(q.audio));
   const player = useRef<AudioPlayer | null>(null);
   const q = CHECK_QUESTIONS[i];
   const options = useRef(CHECK_QUESTIONS.map(x => [...x.options].sort(() => Math.random() - 0.5))).current;
   const play = useCallback(async () => {
     setLoading(true);
-    const uri = await audios.current[i];
+    const uri = await audios.current![i];
     setLoading(false);
     if (!uri) return;
     try { player.current?.remove(); const p = createAudioPlayer({ uri }); player.current = p; p.play(); } catch {}
