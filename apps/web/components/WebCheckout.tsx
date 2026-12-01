@@ -59,6 +59,16 @@ const maskCep = (v: string) => v.replace(/\D/g, '').slice(0, 8).replace(/^(\d{5}
 export default function WebCheckout({ initialPlan, notice, forceMode }: { initialPlan: Plan; notice?: string; forceMode?: Mode }) {
   const [plan, setPlan] = useState<Plan>(initialPlan);
   const [annualPay, setAnnualPay] = useState<AnnualPay>('card');
+  // "Ano novo, vida nova" (26/12 a 04/01, horário de Brasília) ou link da campanha (?destaque=anonovo): destaque com o
+  // apelo e o Pix em evidência. Só texto: preços, teste grátis e cupons seguem iguais.
+  const [newYear, setNewYear] = useState(false);
+  useEffect(() => {
+    try {
+      const now = Date.now();
+      const inWindow = now >= Date.parse('2026-12-26T03:00:00Z') && now < Date.parse('2027-01-05T03:00:00Z');
+      setNewYear(inWindow || new URLSearchParams(window.location.search).get('destaque') === 'anonovo');
+    } catch { /* sem URL: segue sem o destaque */ }
+  }, []);
   const [info, setInfo] = useState<Info | null>(null);
   const [aff, setAff] = useState<string | null>(null);
   const [name, setName] = useState('');
@@ -286,13 +296,14 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
     }
   }
 
-  const payOption = (k: AnnualPay, title: string, detail: string) => {
+  const payOption = (k: AnnualPay, title: string, detail: string, badge?: string) => {
     const sel = annualPay === k;
     return (
       <button type="button" key={k} onClick={() => setAnnualPay(k)} className="wc-pay"
-        style={{ borderColor: sel ? INK : BORDER, background: sel ? '#fff' : 'transparent' }}>
+        style={{ borderColor: sel || badge ? INK : BORDER, background: sel ? '#fff' : 'transparent' }}>
         <span className="wc-radio" style={{ borderColor: sel ? INK : BORDER }}>{sel && <i />}</span>
         <span style={{ textAlign: 'left' }}>
+          {badge && <span style={{ display: 'inline-block', background: LIME, color: INK, fontSize: 11.5, fontWeight: 800, borderRadius: 999, padding: '2px 9px', marginBottom: 5 }}>{badge}</span>}
           <span style={{ display: 'block', fontWeight: 800, fontSize: 15 }}>{title}</span>
           <span style={{ display: 'block', fontSize: 13, color: MID, marginTop: 2 }}>{detail}</span>
         </span>
@@ -332,7 +343,8 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
             {payOption('card', 'Cartão de crédito à vista', trial > 0
               ? `${trial} dias grátis: a primeira cobrança é só no ${trial + 1}º dia. Depois ${annualRenewTxt}`
               : `${annualRenewTxt} Cancele quando quiser.`)}
-            {payOption('pix', 'Pix à vista', `Paga ${brl(annual)} agora. Não gostou? Reembolso em até 7 dias. Não renova sozinho.`)}
+            {payOption('pix', 'Pix à vista', `Paga ${brl(annual)} agora. Não gostou? Reembolso em até 7 dias. Não renova sozinho.`,
+              newYear ? 'Comece hoje, sem cartão' : undefined)}
             {annualPay !== 'card' && (
               <details className="wc-help">
                 <summary>Como peço o reembolso?</summary>
@@ -408,6 +420,15 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
       <p style={{ color: MID, margin: '0 0 22px', lineHeight: 1.5 }}>
         Acesso completo: conversa por voz com a Charlotte, correção na hora e a trilha inteira, do básico ao avançado.
       </p>
+      {newYear && (
+        <div style={{ background: INK, color: '#fff', borderRadius: 16, padding: '16px 18px', marginBottom: 16 }}>
+          <div style={{ color: LIME, fontWeight: 800, fontSize: 17, marginBottom: 4 }}>Ano novo, vida nova</div>
+          <div style={{ fontSize: 14.5, lineHeight: 1.5 }}>
+            Sua meta de 2027 cabe em poucos minutos por dia. Comece na primeira semana do ano.
+            {' '}<strong style={{ color: LIME }}>No Pix, o Anual começa na hora e sem cartão</strong>: pagamento único, não renova sozinho e tem reembolso em até 7 dias.
+          </div>
+        </div>
+      )}
       {disc > 0 && !coupon && (
         <div style={{ background: '#E3F6EC', color: GREEN, borderRadius: 12, padding: '10px 14px', fontSize: 14, fontWeight: 700, marginBottom: 16 }}>
           Desconto de {disc}% aplicado pelo seu link.

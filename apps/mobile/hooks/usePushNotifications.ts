@@ -1,6 +1,8 @@
 // hooks/usePushNotifications.ts
 // Registers Expo Push Token, saves to Supabase, handles received notifications
 
+import { isSeasonalPush } from '@/lib/seasonalCampaign';
+import { requestPaywallOpen } from '@/lib/paywallContext';
 import React from 'react';
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
@@ -166,6 +168,9 @@ export function usePushNotifications(userId?: string) {
             break;
           default:
             router.push('/(app)');
+            // Campanha sazonal (ny_*): abre a oferta por cima da tela inicial. Quem já assina não vê nada a mais
+            // (o paywall só abre forçado para quem não tem acesso; ver PaywallModal).
+            if (isSeasonalPush(data?.type)) setTimeout(() => requestPaywallOpen(), 600);
         }
       } catch (e) {
         console.warn('Push deep link failed:', e);

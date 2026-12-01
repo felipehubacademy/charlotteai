@@ -37,6 +37,7 @@ import { appAlert, AppAlertHost } from '@/components/ui/AppAlert';
 import { track } from '@/lib/analytics';
 import { router } from 'expo-router';
 import { tasteDayNumber } from '@/lib/tasteDays';
+import { activeSeasonalCampaign } from '@/lib/seasonalCampaign';
 import { tasteExtraUsed, markTasteExtraUsed } from '@/lib/tasteExtra';
 
 // Dado real (contas de 20/10 a 02/11/2026): nas 2 primeiras semanas, assinantes concluíram 41 atividades
@@ -86,6 +87,11 @@ export function PaywallModal() {
   const isPt = systemIsPt;
 
   const forcedOpen = paywallOpen && !!profile && hasAccess;
+  // Push de campanha tocado por quem já tem acesso pago (assinou depois do envio, em teste da loja ou com a renovação
+  // desligada e o período ainda valendo): não mostra a oferta. Na degustação, abre normalmente.
+  useEffect(() => {
+    if (forcedOpen && paywallReason === 'campaign' && !isTaster) closePaywall();
+  }, [forcedOpen, paywallReason, isTaster]); // eslint-disable-line react-hooks/exhaustive-deps
   const visible    = (!!profile && !hasAccess) || forcedOpen;
 
   // Funil do paywall (charlotte_analytics_events): viu -> tocou em assinar -> comprou/cancelou/erro, ou fechou.
@@ -98,6 +104,7 @@ export function PaywallModal() {
     plan: selected.includes('yearly') ? 'yearly' : 'monthly',
     trial_days: selTrialRef.current,
     reason: paywallReason,
+    campaign: activeSeasonalCampaign(isPt)?.id ?? null,
   });
   const selTrialRef = useRef(0);
   useEffect(() => {
@@ -427,6 +434,7 @@ export function PaywallModal() {
         : (firstName ? `${firstName}, choose your plan to start` : 'Choose your plan to start'));
 
   const headline = isNewUser ? newLine : useStreak ? streakLine : useXp ? xpLine : neutralLine;
+  const seasonal = activeSeasonalCampaign(isPt);
 
   // Degustação: a frase diz por que a oferta abriu (o X e "Continuar na degustação" deixam seguir de graça).
   const reasonLine = !isTaster ? null
@@ -536,6 +544,18 @@ export function PaywallModal() {
           <View style={{ marginBottom: 28 }}>
             <HeaderLogo height={30} />
           </View>
+
+          {/* Campanha sazonal (só texto, sem mudar preço): "Ano novo, vida nova", 26/12 a 04/01. */}
+          {seasonal && (
+            <View style={{ alignSelf: 'stretch', backgroundColor: C.navy, borderRadius: 16, paddingVertical: 12, paddingHorizontal: 16, marginBottom: 20 }}>
+              <AppText style={{ fontSize: 15, fontWeight: '800', color: C.green, textAlign: 'center', marginBottom: 2 }}>
+                {seasonal.title}
+              </AppText>
+              <AppText style={{ fontSize: 14, color: C.white, textAlign: 'center', lineHeight: 20 }}>
+                {seasonal.body}
+              </AppText>
+            </View>
+          )}
 
           {/* Headline personalizada */}
           <AppText display style={{
