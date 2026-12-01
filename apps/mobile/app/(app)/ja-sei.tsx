@@ -31,6 +31,7 @@ export default function JaSeiScreen() {
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState<null | { correct: number; passed: boolean }>(null);
   const [saving, setSaving] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
   const score = useRef(0);
   // Gera os áudios uma vez só (não a cada renderização).
   const audios = useRef<Promise<string | null>[] | null>(null);
@@ -65,11 +66,16 @@ export default function JaSeiScreen() {
     if (!done) return;
     if (done.passed && profile?.id) {
       setSaving(true);
+      setSaveFailed(false);
+      let ok = false;
       try {
-        await supabase.from('charlotte_users').update({ start_from_zero: false }).eq('id', profile.id);
-        await refreshProfile();
-      } catch { /* tenta de novo outra hora */ }
+        const { error } = await supabase.from('charlotte_users').update({ start_from_zero: false }).eq('id', profile.id);
+        ok = !error;
+        if (ok) await refreshProfile();
+      } catch { ok = false; }
       setSaving(false);
+      // Falhou (sem internet, sessão expirada): fica na tela com a aprovação e deixa tentar de novo.
+      if (!ok) { setSaveFailed(true); return; }
     }
     router.replace('/(app)/(tabs)' as any);
   };
@@ -90,11 +96,16 @@ export default function JaSeiScreen() {
             : (isPt ? `Você acertou ${done.correct} de ${JA_SEI_QUESTIONS.length}. Seguir os Primeiros passos vai deixar o Novice mais fácil.`
                     : `You got ${done.correct} of ${JA_SEI_QUESTIONS.length} right. First Steps will make Novice easier.`)}
         </AppText>
+        {saveFailed && (
+          <AppText style={{ fontSize: 14, lineHeight: 20, color: '#FFB4A8', textAlign: 'center' }}>
+            {isPt ? 'Não foi possível salvar agora. Confira a internet e tente de novo.' : "Couldn't save right now. Check your connection and try again."}
+          </AppText>
+        )}
         <TouchableOpacity onPress={finish} disabled={saving} activeOpacity={0.85}
           style={{ marginTop: 12, height: 58, borderRadius: 29, backgroundColor: VOLT, alignItems: 'center', justifyContent: 'center' }}>
           {saving ? <ActivityIndicator color={INK} /> : (
             <AppText display style={{ fontSize: 18, fontWeight: '800', color: INK }}>
-              {done.passed ? (isPt ? 'Ir para o Novice' : 'Go to Novice') : (isPt ? 'Voltar aos Primeiros passos' : 'Back to First Steps')}
+              {done.passed ? (saveFailed ? (isPt ? 'Tentar de novo' : 'Try again') : (isPt ? 'Ir para o Novice' : 'Go to Novice')) : (isPt ? 'Voltar aos Primeiros passos' : 'Back to First Steps')}
             </AppText>
           )}
         </TouchableOpacity>
