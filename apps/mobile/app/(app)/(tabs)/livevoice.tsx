@@ -2,6 +2,7 @@
 // Live Voice tab — hero com video da Charlotte + ring de pool mensal +
 // resumo da última chamada + botão Start now. Beta only (new_layout).
 
+import { requireOnline } from '@/lib/offlineGate';
 import { characterInfo, impressionInfo, personaDisplay, type ImpressionId } from '@/lib/characters';
 import { FamilyCallModal } from '@/components/voice/FamilyCallModal';
 import React, { useState, useCallback, useMemo, useEffect } from 'react';
@@ -645,7 +646,9 @@ export default function LiveVoiceTab() {
     }
   }, [loadData]);
 
-  const startCall = useCallback(() => {
+  const startCall = useCallback(async () => {
+    // Sem internet a ligação não funciona: avisa em vez de não fazer nada (modo offline leve).
+    if (!(await requireOnline())) return;
     // Só inicia quando o pool é conhecido e há tempo — nunca com status incerto
     // (senão daria pra burlar o limite quando a leitura falha).
     if (!poolKnown) return;

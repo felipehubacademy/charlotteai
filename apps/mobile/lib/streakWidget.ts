@@ -91,7 +91,8 @@ export function readAndroidSnapshot(): StreakWidgetSnapshot | null {
   } catch { return null; }
 }
 
-let lastWritten = '';
+// null = nada gravado nesta abertura do app (a primeira gravação, inclusive a limpeza, sempre passa).
+let lastWritten: string | null = null;
 
 /** Grava o retrato e pede para os widgets se redesenharem. null = saiu da conta (limpa o widget). */
 export async function syncStreakWidget(status: StreakStatus | null): Promise<void> {

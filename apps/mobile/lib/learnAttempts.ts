@@ -4,7 +4,7 @@
 // certo e reprova) e abandono no meio ficam invisíveis. Vira o painel "Onde os alunos travam" no
 // /admin e o alerta diário. Nunca lança nem atrasa a tela: grava em segundo plano.
 import { Platform } from 'react-native';
-import { supabase } from './supabase';
+import { sendOrQueue } from './offlineQueue';
 import { getAppVersionFields } from './appVersion';
 
 export type AttemptEvent = 'attempt' | 'skip' | 'exit' | 'asr_error' | 'mic_blocked';
@@ -49,7 +49,6 @@ export function logAttempt(userId: string | undefined | null, a: AttemptLog): vo
     platform: Platform.OS,
     app_version: version,
   };
-  Promise.resolve(supabase.from('learn_attempts').insert(row)).then(({ error }) => {
-    if (error) console.warn('[learnAttempts] insert failed', error.message);
-  }).catch(() => {});
+  // Sem internet, vai para a fila do modo offline (lib/offlineQueue).
+  sendOrQueue(userId, { kind: 'insert', table: 'learn_attempts', row }).catch(() => {});
 }

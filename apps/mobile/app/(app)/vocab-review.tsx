@@ -27,6 +27,8 @@ import { router } from 'expo-router';
 import {
   ArrowLeft, SpeakerHigh, Lightning, Microphone, Stop, CheckCircle,
 } from 'phosphor-react-native';
+import { fetchDueCards, dropCachedCard } from '@/lib/vocabOffline';
+import { sendOrQueue } from '@/lib/offlineQueue';
 import { useAudioRecorder, transcribeAudio, PRONUNCIATION_RECORDING_OPTIONS } from '@/hooks/useAudioRecorder';
 import { ReportIssueButton } from '@/components/ui/ReportIssue';
 import * as Haptics from '@/lib/hapticsGated';
@@ -202,6 +204,7 @@ export default function VocabReview() {
 
   const [cards,    setCards]    = useState<VocabCard[]>([]);
   const [loading,  setLoading]  = useState(true);
+  const [offline,  setOffline]  = useState(false); // revisão com a cópia do aparelho (sem internet)
   const [idx,      setIdx]      = useState(0);
   const [flipped,  setFlipped]  = useState(false);
   const [phase,    setPhase]    = useState<'card' | 'summary'>('card');
@@ -239,24 +242,21 @@ export default function VocabReview() {
   useEffect(() => {
     if (!userId) { setLoading(false); return; }
     (async () => {
-      const { data } = await supabase
-        .from('user_vocabulary')
-        .select('id, term, definition, example, example_translation, phonetic, category, ease_factor, interval_days, repetitions')
-        .eq('user_id', userId)
-        .lte('next_review_at', new Date().toISOString())
-        .order('next_review_at', { ascending: true })
-        .limit(20);
-      setCards(data ?? []);
+      // Sem internet, usa os cartões do dia guardados no aparelho (modo offline, lib/vocabOffline).
+      const { cards: due, offline: off } = await fetchDueCards<VocabCard>(userId);
+      setCards(due);
+      setOffline(off);
       setLoading(false);
       // XP total (mesma fonte do header das abas) — o selo soma a sessão em cima.
       const { data: prog } = await supabase
         .from('charlotte_progress').select('total_xp').eq('user_id', userId).maybeSingle();
-      setBaseXP(prog?.total_xp ?? 0);
+      setBaseXP(prog?.total_xp ?? (off ? null : 0));
     })();
   }, [userId]);
 
   const current = cards[idx];
-  const spoken = isSpokenCard(current);
+  // Sem internet não dá para conferir a fala (o reconhecimento é no servidor): o cartão vira de texto.
+  const spoken = isSpokenCard(current) && !offline;
 
   // ── Interpolations — real 3D flip ───────────────────────────────────────────
   const frontRotate = flipAnim.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '180deg'] });
@@ -350,20 +350,21 @@ export default function VocabReview() {
       repetitions:  current.repetitions   ?? 0,
     });
 
-    // Update user_vocabulary SM-2 fields
-    await supabase.from('user_vocabulary').update({
+    // Update user_vocabulary SM-2 fields (sem internet, vai para a fila do modo offline)
+    await sendOrQueue(userId, { kind: 'update', table: 'user_vocabulary', match: { id: current.id }, values: {
       ease_factor:      next.easeFactor,
       interval_days:    next.intervalDays,
       repetitions:      next.repetitions,
       next_review_at:   next.nextReviewAt.toISOString(),
       last_reviewed_at: new Date().toISOString(),
       last_rating:      rating,
-    }).eq('id', current.id);
+    } });
+    dropCachedCard(userId, current.id);
 
     // XP
-    supabase.from('charlotte_practices').insert({
+    sendOrQueue(userId, { kind: 'insert', table: 'charlotte_practices', row: {
       user_id: userId, practice_type: 'vocab_review', xp_earned: xp,
-    }).then(() => {});
+    } }).catch(() => {});
 
     // Sound
     soundEngine.play(rating === 'hard' ? 'answer_wrong' : 'answer_correct').catch(() => {});
@@ -453,10 +454,12 @@ export default function VocabReview() {
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 32 }}>
           <CharlotteAvatar size="xl" />
           <AppText display style={{ fontSize: 22, fontWeight: '800', color: C.navy, marginTop: 20, textAlign: 'center' }}>
-            {isPt ? 'Tudo em dia!' : 'All caught up!'}
+            {offline ? (isPt ? 'Sem conexão' : 'No connection') : (isPt ? 'Tudo em dia!' : 'All caught up!')}
           </AppText>
           <AppText style={{ fontSize: 15, color: C.navyMid, marginTop: 8, textAlign: 'center', lineHeight: 22 }}>
-            {isPt ? 'Nenhuma palavra para revisar agora.' : 'No vocabulary words due right now.'}
+            {offline
+              ? (isPt ? 'Não há palavras guardadas no celular para revisar sem internet. Conecte-se para ver as palavras de hoje.' : 'There are no words saved on your phone to review offline. Connect to see today\'s words.')
+              : (isPt ? 'Nenhuma palavra para revisar agora.' : 'No vocabulary words due right now.')}
           </AppText>
           <TouchableOpacity
             onPress={() => goBack()}

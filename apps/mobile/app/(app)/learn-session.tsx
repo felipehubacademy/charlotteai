@@ -55,8 +55,10 @@ import { useLearnProgressV2 } from '@/hooks/useLearnProgressV2';
 import BluetoothMicHint from '@/components/BluetoothMicHint';
 import { supabase } from '@/lib/supabase';
 import { appAlert } from '@/components/ui/AppAlert';
+import { useRequireOnline } from '@/lib/offlineGate';
 import { goBack } from '@/lib/goBack';
 import { clearFirstLessonPending } from '@/lib/welcome';
+import { sendOrQueue } from '@/lib/offlineQueue';
 
 // ── Color helper — rgba() for Android hex+alpha compatibility ──
 function a(hex: string, alpha: number): string {
@@ -156,6 +158,8 @@ export default function LearnSessionScreen() {
   // sem tocar no microfone (lugar onde não dá para falar?); "Agora não dá pra falar" volta depois, sem travar.
   // Só nas 3 primeiras vezes da conta (neste aparelho): depois disso o aluno já conhece a sequência.
   const lsIntroAsked = params.intro === '1' && params.activity === 'ls';
+  // Modo offline leve: só a Gramática funciona sem internet (Listening & Speaking usa o servidor).
+  useRequireOnline(params.activity !== 'grammar');
   const [lsIntroState, setLsIntroState] = useState<'checking' | 'show' | 'hide'>(lsIntroAsked ? 'checking' : 'hide');
   const showLsIntro = lsIntroState === 'show';
   const setShowLsIntro = (v: boolean) => setLsIntroState(v ? 'show' : 'hide');
@@ -204,13 +208,12 @@ export default function LearnSessionScreen() {
     }
     // v2 path: só XP via charlotte_practices (sem learn_history v1)
     if (!userId || typeof params?.xpEarned !== 'number') return;
-    try {
-      await supabase.from('charlotte_practices').insert({
-        user_id:       userId,
-        practice_type: 'learn_exercise',
-        xp_earned:     params.xpEarned,
-      });
-    } catch (e) { console.warn('[v2] charlotte_practices insert failed', e); }
+    // Sem internet, o XP vai para a fila do modo offline (lib/offlineQueue) e chega quando a conexão voltar.
+    await sendOrQueue(userId, { kind: 'insert', table: 'charlotte_practices', row: {
+      user_id:       userId,
+      practice_type: 'learn_exercise',
+      xp_earned:     params.xpEarned,
+    } });
   }, [isV2, userId, level]);
   const v2Progress        = useLearnProgressV2(userId, level as V2Level);
 

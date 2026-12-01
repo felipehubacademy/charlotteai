@@ -17,6 +17,9 @@ import Constants from 'expo-constants';
 import { signInWithApple, signInWithGoogle, signOutSocial, type SocialProvider, type SocialResult } from '@/lib/socialAuth';
 import { prefetchWelcomeVoice } from '@/lib/welcome';
 import { syncStreakWidget } from '@/lib/streakWidget';
+import { cacheGet, cacheSet } from '@/lib/offlineCache';
+import { isNetworkError, startOfflineQueue } from '@/lib/offlineQueue';
+import { prefetchVocabDue } from '@/lib/vocabOffline';
 
 const API_BASE_URL_AUTH = (Constants.expoConfig?.extra?.apiBaseUrl as string) ?? 'https://charlotte.hubacademybr.com';
 
@@ -224,9 +227,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     if (error) {
       console.error('[AuthProvider] Erro ao buscar perfil:', (error as any).message ?? error);
+      // Modo offline leve (2.0.4): sem internet, entra com o último perfil guardado no aparelho
+      // (antes o app ficava preso na tela de carregamento). Conta apagada dá erro do banco, não de rede.
+      if (isNetworkError(error)) {
+        const cached = await cacheGet<UserProfile>(`profile_${userId}`);
+        if (cached) { console.warn('[AuthProvider] sem internet: usando o perfil guardado'); startOfflineQueue(); return cached; }
+      }
       return null;
     }
     console.log('[AuthProvider] fetchProfile success for:', userId);
+    cacheSet(`profile_${userId}`, data);
+    startOfflineQueue();
+    prefetchVocabDue(userId);
     return data as UserProfile;
   };
 

@@ -19,6 +19,8 @@ import { useAchievementsContext } from '@/components/achievements/AchievementsPr
 import { soundEngine } from '@/lib/soundEngine';
 import { getModule } from '@/lib/curriculum-v2/loader';
 import { noteTopicCompleted } from '@/lib/storeReview';
+import { cacheGet, cacheSet } from '@/lib/offlineCache';
+import { enqueue, isNetworkError } from '@/lib/offlineQueue';
 
 export type V2Activity = 'grammar' | 'speaking' | 'roleplay' | 'chat';
 export type V2Level    = 'Novice' | 'Inter' | 'Advanced' | 'Igorfina';
@@ -53,6 +55,8 @@ export function meetsThreshold(activity: V2Activity, score: number): boolean {
 
 export type CascadeMode = 'linear' | 'unlocked';
 
+const progressCacheKey = (userId: string, level: string) => `learn_v2_${userId}_${level}`;
+
 export function useLearnProgressV2(
   userId: string | undefined,
   level: V2Level,
@@ -69,7 +73,13 @@ export function useLearnProgressV2(
       .select('module_id, unit_id, activity_type, score, completed, attempts')
       .eq('user_id', userId)
       .eq('level',   level);
-    if (!error && data) setRows(data as V2Row[]);
+    if (!error && data) {
+      setRows(data as V2Row[]);
+      cacheSet(progressCacheKey(userId, level), data); // modo offline: trilha abre sem internet
+    } else {
+      const cached = await cacheGet<V2Row[]>(progressCacheKey(userId, level));
+      if (cached) setRows(cached);
+    }
     setLoading(false);
   }, [userId, level]);
 
@@ -149,14 +159,26 @@ export function useLearnProgressV2(
       updated_at:    new Date().toISOString(),
     };
 
-    const { data, error } = await supabase
-      .from('learn_history_v2')
-      .upsert(payload, { onConflict: 'user_id,level,module_id,unit_id,activity_type' })
-      .select('module_id, unit_id, activity_type, score, completed, attempts')
-      .single();
-
-    if (error || !data) return null;
-    const next = data as V2Row;
+    const onConflict = 'user_id,level,module_id,unit_id,activity_type';
+    let next: V2Row;
+    try {
+      const { data, error } = await supabase
+        .from('learn_history_v2')
+        .upsert(payload, { onConflict })
+        .select('module_id, unit_id, activity_type, score, completed, attempts')
+        .single();
+      if (error && !isNetworkError(error)) return null;
+      if (error || !data) throw error ?? new Error('network');
+      next = data as V2Row;
+    } catch (e) {
+      // Sem internet (modo offline, 2.0.4): guarda na fila e segue com o resultado local.
+      if (!isNetworkError(e)) return null;
+      await enqueue(userId, { kind: 'upsert', table: 'learn_history_v2', row: payload, onConflict });
+      next = {
+        module_id: moduleId, unit_id: unitId, activity_type: activity,
+        score: bestScore, completed: newCompleted, attempts: newAttempts,
+      };
+    }
 
     // Tópico = a unidade inteira (as 4 atividades). O "Topic done!" toca quando ESTA atividade
     // fecha a unidade (normalmente o Guided Chat), e "Module complete!" quando fecha o módulo.
@@ -177,12 +199,9 @@ export function useLearnProgressV2(
       const i = prev.findIndex(r =>
         r.module_id === moduleId && r.unit_id === unitId && r.activity_type === activity
       );
-      if (i >= 0) {
-        const copy = prev.slice();
-        copy[i] = next;
-        return copy;
-      }
-      return [...prev, next];
+      const updated = i >= 0 ? prev.map((r, j) => (j === i ? next : r)) : [...prev, next];
+      cacheSet(progressCacheKey(userId, level), updated);
+      return updated;
     });
 
     // Conquistas da trilha (ex.: primeira lição, módulo concluído): confere depois de salvar.

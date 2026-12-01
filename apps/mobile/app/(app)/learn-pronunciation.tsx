@@ -24,6 +24,7 @@ import Constants from 'expo-constants';
 import { useAudioRecorder, RecordingPresets, RecordingOptions, IOSOutputFormat, AudioQuality } from 'expo-audio';
 import { useMessageAudioPlayer } from '@/hooks/useMessageAudioPlayer';
 import BluetoothMicHint from '@/components/BluetoothMicHint';
+import { useRequireOnline } from '@/lib/offlineGate';
 import { goBack } from '@/lib/goBack';
 
 // ── Palette ────────────────────────────────────────────────────
@@ -167,6 +168,7 @@ const TYPE_LABELS: Record<ExerciseType, string> = {
 // ── Main Screen ────────────────────────────────────────────────
 
 export default function LearnPronunciationScreen() {
+  useRequireOnline(); // modo offline leve: precisa do servidor (lib/offlineGate)
   const { profile } = useAuth();
   const userId    = profile?.id;
   const userLevel = (profile?.charlotte_level ?? 'Novice') as string;

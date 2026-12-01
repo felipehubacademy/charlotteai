@@ -17,7 +17,11 @@ Recursos: trilha de estudos do básico ao avançado (Novice, Intermediate e Adva
 `Os botões, avisos e menus seguem o idioma do celular (português ou inglês), mas dá para escolher em Perfil > Idioma do app: Automático (do celular), Português ou English. O app reinicia no idioma escolhido.
 O conteúdo das lições segue o nível: o inglês dos exercícios é sempre em inglês; as explicações são em português na Novice e em inglês no Inter e no Advanced.` },
   { section: 'Sobre o app', question: 'O app funciona sem internet?', answer:
-`Não. O Queizy precisa de internet: as conversas, as correções e as vozes da Charlotte e do Igorfina são geradas na hora. Para o Live Voice, use Wi-Fi ou 4G estável.` },
+`Em parte, a partir da versão 2.0.4 do app. Sem internet, aparece o aviso "Sem conexão" no topo e dá para:
+- fazer a Gramática da trilha (a do tópico liberado e as já feitas);
+- revisar no Vocabulário as palavras do dia que o app guardou da última vez que abriu com internet.
+O progresso, o XP e as revisões ficam guardados no celular e são enviados sozinhos quando a internet volta. A sequência conta o dia em que o envio chega: se estudar sem internet, abra o app com conexão no mesmo dia para o dia valer.
+Precisam de internet: Listening & Speaking, Role-play, Guided Chat, Live Voice, Practice, pronúncia e a loja. Nelas aparece o aviso "Precisa de internet". Nas versões mais antigas, o app não funciona sem internet. Para o Live Voice, use Wi-Fi ou 4G estável.` },
   { section: 'Sobre o app', question: 'Tem versão para iPad ou tablet?', answer:
 `Não. O Queizy foi feito para celular (iPhone e Android) e não tem versão própria para iPad ou tablet.` },
   { section: 'Sobre o app', question: 'Como atualizar o app?', answer:

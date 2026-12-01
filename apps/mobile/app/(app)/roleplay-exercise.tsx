@@ -39,6 +39,7 @@ import AnimatedXPBadge from '@/components/ui/AnimatedXPBadge';
 import { ReportIssueButton } from '@/components/ui/ReportIssue';
 import { useTotalXP } from '@/hooks/useTotalXP';
 import { soundEngine } from '@/lib/soundEngine';
+import { useRequireOnline } from '@/lib/offlineGate';
 import { goBack } from '@/lib/goBack';
 import { useAchievementsContext } from '@/components/achievements/AchievementsProvider';
 
@@ -64,6 +65,7 @@ const C = {
 
 // ── Main ──────────────────────────────────────────────────────────
 export default function RolePlayExerciseScreen() {
+  useRequireOnline(); // modo offline leve: precisa do servidor (lib/offlineGate)
   const params = useLocalSearchParams<{
     level?: string; moduleId?: string; unitId?: string;
   }>();
