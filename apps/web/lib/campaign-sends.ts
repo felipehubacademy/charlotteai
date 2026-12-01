@@ -96,7 +96,10 @@ export async function runCampaignSends(now = Date.now()): Promise<Record<string,
         continue;
       }
       if (!(await lock(r.id))) { log.push({ id: r.id, action: 'locked' }); return log; }
-      await supabase.from('campaign_sends').update({ status: 'sending', started_at: new Date().toISOString() } as never).eq('id', r.id);
+      // Começa só se continua aprovado neste instante (alguém pode ter tirado a aprovação depois da leitura).
+      const { data: started } = await supabase.from('campaign_sends').update({ status: 'sending', started_at: new Date().toISOString() } as never)
+        .eq('id', r.id).eq('status', 'scheduled').not('approved_at', 'is', null).select('id');
+      if (!started || !(started as unknown[]).length) { await save(r.id, {}); log.push({ id: r.id, action: 'approval_changed' }); continue; }
       const out = await callAdmin('/api/admin/release-broadcast', { campaign: r.id, confirm: true, channels: r.channels });
       await finishStep(r, out, { first: out });
       log.push({ id: r.id, action: 'send', out });
@@ -115,7 +118,7 @@ export async function runCampaignSends(now = Date.now()): Promise<Record<string,
       // trava de 24 h e mandaria em dobro): confere o registro e encerra.
       if (!r.channels.includes('email')) {
         const { count } = await supabase.from('notification_logs').select('id', { count: 'exact', head: true })
-          .eq('notification_type', r.id).gte('created_at', r.started_at ?? r.send_at);
+          .eq('notification_type', r.id).eq('status', 'sent').gte('created_at', r.started_at ?? r.send_at);
         const sentSome = (count ?? 0) > 0;
         await save(r.id, sentSome
           ? { status: 'sent', finished_at: new Date().toISOString(), result: { ...(r.result as object ?? {}), recoveredFromLogs: count } }
