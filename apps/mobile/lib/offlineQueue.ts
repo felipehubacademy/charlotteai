@@ -27,9 +27,18 @@ let flushing: Promise<void> | null = null;
 let started = false;
 const listeners = new Set<(pending: number) => void>();
 
-async function load(): Promise<Stored[]> {
-  if (!items) items = (await cacheGet<Stored[]>(KEY)) ?? [];
-  return items;
+let loading: Promise<Stored[]> | null = null;
+
+/** Uma única leitura do arquivo, compartilhada por chamadas simultâneas (senão uma apagaria a outra). */
+function load(): Promise<Stored[]> {
+  if (items) return Promise.resolve(items);
+  if (!loading) {
+    loading = cacheGet<Stored[]>(KEY).then(v => {
+      if (!items) items = v ?? [];
+      return items;
+    });
+  }
+  return loading;
 }
 
 async function save(): Promise<void> {
@@ -148,6 +157,13 @@ export function flushOfflineQueue(): Promise<void> {
     }
   })();
   return flushing;
+}
+
+/** Resultados da trilha ainda na fila (para a trilha não travar de novo ao recarregar do servidor). */
+export async function pendingLearnRows(userId: string, level: string): Promise<Record<string, unknown>[]> {
+  return (await load())
+    .filter(s => s.userId === userId && s.op.kind === 'upsert' && s.op.table === 'learn_history_v2' && s.op.row.level === level)
+    .map(s => (s.op as { row: Record<string, unknown> }).row);
 }
 
 /** Cartões de vocabulário com revisão ainda na fila (não podem voltar para a revisão offline). */

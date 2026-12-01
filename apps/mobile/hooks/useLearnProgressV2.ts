@@ -20,7 +20,7 @@ import { soundEngine } from '@/lib/soundEngine';
 import { getModule } from '@/lib/curriculum-v2/loader';
 import { noteTopicCompleted } from '@/lib/storeReview';
 import { cacheGet, cacheSet } from '@/lib/offlineCache';
-import { enqueue, isNetworkError } from '@/lib/offlineQueue';
+import { enqueue, isNetworkError, pendingLearnRows } from '@/lib/offlineQueue';
 
 export type V2Activity = 'grammar' | 'speaking' | 'roleplay' | 'chat';
 export type V2Level    = 'Novice' | 'Inter' | 'Advanced' | 'Igorfina';
@@ -57,6 +57,23 @@ export type CascadeMode = 'linear' | 'unlocked';
 
 const progressCacheKey = (userId: string, level: string) => `learn_v2_${userId}_${level}`;
 
+/** Junta os resultados ainda na fila do modo offline: maior nota, concluída não volta atrás. */
+function mergePending(base: V2Row[], pending: Record<string, unknown>[]): V2Row[] {
+  const out = base.slice();
+  for (const p of pending) {
+    const i = out.findIndex(r => r.module_id === p.module_id && r.unit_id === p.unit_id && r.activity_type === p.activity_type);
+    const cur = i >= 0 ? out[i] : null;
+    const row: V2Row = {
+      module_id: String(p.module_id), unit_id: String(p.unit_id), activity_type: p.activity_type as V2Activity,
+      score: Math.max(Number(cur?.score ?? 0), Number(p.score ?? 0)),
+      completed: !!cur?.completed || !!p.completed,
+      attempts: Math.max(Number(cur?.attempts ?? 0), Number(p.attempts ?? 0)),
+    };
+    if (i >= 0) out[i] = row; else out.push(row);
+  }
+  return out;
+}
+
 export function useLearnProgressV2(
   userId: string | undefined,
   level: V2Level,
@@ -73,12 +90,13 @@ export function useLearnProgressV2(
       .select('module_id, unit_id, activity_type, score, completed, attempts')
       .eq('user_id', userId)
       .eq('level',   level);
-    if (!error && data) {
-      setRows(data as V2Row[]);
-      cacheSet(progressCacheKey(userId, level), data); // modo offline: trilha abre sem internet
-    } else {
-      const cached = await cacheGet<V2Row[]>(progressCacheKey(userId, level));
-      if (cached) setRows(cached);
+    let base: V2Row[] | null = null;
+    if (!error && data) base = data as V2Row[];
+    else base = await cacheGet<V2Row[]>(progressCacheKey(userId, level)); // modo offline: trilha abre sem internet
+    if (base) {
+      const merged = mergePending(base, await pendingLearnRows(userId, level));
+      setRows(merged);
+      if (!error && data) cacheSet(progressCacheKey(userId, level), merged);
     }
     setLoading(false);
   }, [userId, level]);
