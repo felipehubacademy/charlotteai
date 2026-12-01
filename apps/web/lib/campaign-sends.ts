@@ -111,6 +111,19 @@ export async function runCampaignSends(now = Date.now()): Promise<Record<string,
         continue;
       }
       if (!(await lock(r.id))) { log.push({ id: r.id, action: 'locked' }); return log; }
+      // Só push (ny_remind): a 1ª rodada caiu sem resposta. Nunca dispara de novo (o force passaria por cima da
+      // trava de 24 h e mandaria em dobro): confere o registro e encerra.
+      if (!r.channels.includes('email')) {
+        const { count } = await supabase.from('notification_logs').select('id', { count: 'exact', head: true })
+          .eq('notification_type', r.id).gte('created_at', r.started_at ?? r.send_at);
+        const sentSome = (count ?? 0) > 0;
+        await save(r.id, sentSome
+          ? { status: 'sent', finished_at: new Date().toISOString(), result: { ...(r.result as object ?? {}), recoveredFromLogs: count } }
+          : { status: 'failed', result: { ...(r.result as object ?? {}), error: 'rodada sem resposta e nenhum push registrado' } });
+        if (!sentSome) await notifyAdmins({ title: 'Campanha não confirmada', body: `${r.label}: a rodada caiu e não há push registrado. Nada foi reenviado; confira antes de mandar de novo.`, url: '/admin/notifications', tag: `camp_fail_${r.id}`, category: 'pushes' }).catch(() => 0);
+        log.push({ id: r.id, action: 'push_only_recovered', count });
+        continue;
+      }
       const out = await callAdmin('/api/admin/release-broadcast', { campaign: r.id, confirm: true, force: true, channels: ['email'] });
       const prev = (r.result ?? {}) as Record<string, any>;
       await finishStep(r, out, { ...prev, rounds: [...(prev.rounds ?? []), out.email ?? out] });
