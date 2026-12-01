@@ -2167,12 +2167,41 @@ const TASTE_COPY: Record<'taste_daily' | 'taste_last' | 'taste_nudge' | 'taste_e
   },
 };
 
+// Primeiros passos (quem começa do zero): do dia 2 ao 5 o aviso diz o nome da unidade do dia (dia N = PN0N).
+// Títulos iguais aos de docs/curriculum/v2/prenovice/M01-primeiros-passos.md.
+const PRENOVICE_DAY_UNIT: Record<number, { pt: string; en: string }> = {
+  2: { pt: 'Por favor e obrigado', en: 'Please and thank you' },
+  3: { pt: 'Meu nome é...', en: 'My name is...' },
+  4: { pt: 'Não entendi!', en: "I don't understand!" },
+  5: { pt: 'Tudo bem?', en: 'How are you?' },
+};
+function prenoviceTasteCopy(day: number, isPt: boolean, studiedYesterday: boolean): MsgTemplate | null {
+  const unit = PRENOVICE_DAY_UNIT[day];
+  if (!unit) return null;
+  if (isPt) {
+    return {
+      title: `Aula de hoje: ${unit.pt}`,
+      body: day === TASTE_DAYS
+        ? '{name}, é o último dia da sua degustação. A aula de hoje dos Primeiros passos já está liberada.'
+        : studiedYesterday
+          ? '{name}, a próxima aula dos Primeiros passos está liberada. Leva uns 5 minutos.'
+          : '{name}, a próxima aula dos Primeiros passos está esperando. Cinco minutinhos hoje já contam.',
+    };
+  }
+  return {
+    title: `Today's lesson: ${unit.en}`,
+    body: day === TASTE_DAYS
+      ? "{name}, it's the last day of your free taste. Today's First Steps lesson is ready."
+      : "{name}, your next First Steps lesson is ready. It takes about 5 minutes.",
+  };
+}
+
 export async function sendTastePushes(supabase: any): Promise<void> {
   try {
     const since = new Date(Date.now() - 12 * 86400000).toISOString();
     const rows = await readAll<any>('degustação', () => supabase
       .from('charlotte_users')
-      .select('id, name, expo_push_token, charlotte_level, app_language, timezone, reminder_hour, created_at, subscription_status, is_institutional')
+      .select('id, name, expo_push_token, charlotte_level, app_language, timezone, reminder_hour, created_at, subscription_status, is_institutional, start_from_zero')
       .or('subscription_status.is.null,subscription_status.eq.none')
       .not('is_institutional', 'is', true)
       .not('expo_push_token', 'is', null)
@@ -2194,22 +2223,23 @@ export async function sendTastePushes(supabase: any): Promise<void> {
     const prog = await readIn<any>('prática da degustação', ids, c => supabase.from('charlotte_progress').select('user_id, last_practice_date').in('user_id', c).order('user_id'));
     const lastPractice = new Map((prog as { user_id: string; last_practice_date: string | null }[]).map(r => [String(r.user_id), r.last_practice_date]));
 
-    const plan: { u: any; type: NotificationType['id']; copy: keyof typeof TASTE_COPY }[] = [];
+    const plan: { u: any; type: NotificationType['id']; copy: keyof typeof TASTE_COPY; tpl?: MsgTemplate | null }[] = [];
     for (const u of atHour) {
       if (already.has(String(u.id))) continue;
       const day = tasteDay(u.created_at, now.getTime());
       const yesterday = new Intl.DateTimeFormat('en-CA', { timeZone: u.timezone || DEFAULT_TZ }).format(new Date(now.getTime() - 86400000));
       const studiedYesterday = (lastPractice.get(String(u.id)) ?? '') >= yesterday;
-      if (day >= 2 && day < TASTE_DAYS) plan.push({ u, type: studiedYesterday ? 'taste_daily' : 'taste_nudge', copy: studiedYesterday ? 'taste_daily' : 'taste_nudge' });
-      else if (day === TASTE_DAYS) plan.push({ u, type: 'taste_daily', copy: 'taste_last' });
+      const pre = u.start_from_zero ? prenoviceTasteCopy(day, pushIsPt(u), studiedYesterday) : null;
+      if (day >= 2 && day < TASTE_DAYS) plan.push({ u, type: studiedYesterday ? 'taste_daily' : 'taste_nudge', copy: studiedYesterday ? 'taste_daily' : 'taste_nudge', tpl: pre });
+      else if (day === TASTE_DAYS) plan.push({ u, type: 'taste_daily', copy: 'taste_last', tpl: pre });
       else if (day === TASTE_DAYS + 1) plan.push({ u, type: 'taste_ended', copy: 'taste_ended' });
       else if (day === TASTE_DAYS + 4) plan.push({ u, type: 'taste_offer', copy: 'taste_offer' });
     }
     if (!plan.length) return;
 
-    const messages: ExpoMessage[] = plan.map(({ u, type, copy }) => {
+    const messages: ExpoMessage[] = plan.map(({ u, type, copy, tpl: pre }) => {
       const firstName = u.name?.split(/[\s\-]+/)[0] || (pushIsPt(u) ? 'Oi' : 'Hi');
-      const tpl = TASTE_COPY[copy][pushIsPt(u) ? 'pt' : 'en'];
+      const tpl = pre ?? TASTE_COPY[copy][pushIsPt(u) ? 'pt' : 'en'];
       return {
         to: u.expo_push_token, title: tpl.title, body: tpl.body.replace('{name}', firstName),
         data: { type }, sound: 'default', priority: 'high',
