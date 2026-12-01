@@ -8,7 +8,7 @@ export async function streakWidgetTaskHandler(props: WidgetTaskHandlerProps): Pr
     case 'WIDGET_ADDED':
     case 'WIDGET_UPDATE':
     case 'WIDGET_RESIZED':
-      props.renderWidget(renderStreakWidget());
+      props.renderWidget(renderStreakWidget(props.widgetInfo)); // tamanho real: quadrado ou largo
       break;
     default:
       break;

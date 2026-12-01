@@ -11,6 +11,7 @@ import { useAchievementsContext } from '@/components/achievements/AchievementsPr
 import { StreakCelebrationModal } from '@/components/streak/StreakCelebration';
 import { fetchStreakStatus, StreakStatus } from '@/lib/streak';
 import { syncStreakWidget, widgetAvailable } from '@/lib/streakWidget';
+import { currentTopicTitle } from '@/lib/currentTopic';
 import { StreakWidgetHint } from '@/components/streak/StreakWidgetHint';
 import { track } from '@/lib/analytics';
 import { supabase } from '@/lib/supabase';
@@ -49,10 +50,14 @@ export function StreakProvider({ children }: { children: React.ReactNode }) {
     const s = await fetchStreakStatus();
     if (s) {
       setStatus(s);
-      syncStreakWidget(s); // widget da tela inicial do celular (2.0.4)
+      // Widget da tela inicial do celular (2.0.4), com o próximo tópico da trilha para o formato largo.
+      // Sem esperar: quem chamou recebe a sequência na hora.
+      const lvl = profile?.charlotte_level;
+      (userId && lvl ? currentTopicTitle(userId, lvl as never).catch(() => null) : Promise.resolve(null))
+        .then(topic => syncStreakWidget(s, topic));
     }
     return s;
-  }, []);
+  }, [userId, profile?.charlotte_level]);
 
   const celebrateStreak = useCallback(async () => {
     if (!userId || busy.current || openRef.current) return;
