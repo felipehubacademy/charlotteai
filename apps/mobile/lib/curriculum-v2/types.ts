@@ -26,7 +26,8 @@ export type GrammarExType =
   | 'fix_error'
   | 'read_answer'
   | 'word_order'
-  | 'short_write';
+  | 'short_write'
+  | 'learn_card';   // Primeiros passos: cartão com as palavras novas (inglês, português e som). Não vale nota nem XP.
 
 export interface GrammarExercise {
   type:            GrammarExType;
@@ -48,6 +49,10 @@ export interface GrammarExercise {
   listen?: string;
   /** Palavra em inglês do enunciado que o aluno toca para ver a tradução (treino do toque, Primeiros passos). */
   tap?: string;
+  /** Passo de revisão (Primeiros passos): unidade de onde vem o item, ex. "PN01". Medido à parte no /admin. */
+  review?: string;
+  /** learn_card: as palavras novas da unidade. */
+  cards?: { en: string; pt: string }[];
 }
 
 // ── Listening/Speaking ────────────────────────────────────────────

@@ -208,7 +208,10 @@ export default function LearnSessionScreen() {
       logAttempt(userId, {
         level, moduleId: params.moduleId ?? null, unitId: params.unitId ?? null, activityType: 'grammar',
         stepIdx: stepIdxRef.current, expected: params.exerciseData?.correctAnswer ?? params.exerciseData?.question ?? null,
-        answer: params.exerciseData?.userAnswer ?? null, passed: !!params.isCorrect, source: 'typed',
+        // Primeiros passos: passo de revisão (item de unidade anterior) sai como 'review', para o /admin medir
+        // o que o aluno lembra no dia 3 e no dia 5.
+        answer: params.exerciseData?.userAnswer ?? null, passed: !!params.isCorrect,
+        source: params.review ? 'review' : 'typed',
       });
     }
     // v2 path: só XP via charlotte_practices (sem learn_history v1)
@@ -414,6 +417,10 @@ export default function LearnSessionScreen() {
   const [userAnswer, setUserAnswer]     = useState('');
   const [isCorrect, setIsCorrect]       = useState<boolean | null>(null);
   const [repeatedPrompt, setRepeatedPrompt] = useState(false); // "corrigir o erro": mandou a frase do enunciado sem mudar
+  // Primeiros passos: no 1º erro do passo o aluno tenta de novo (a opção errada fica apagada); a resposta
+  // aparece só no 2º erro. Acerto de primeira vale 10 XP; na 2ª tentativa, 5.
+  const [preMissed, setPreMissed] = useState<string[]>([]);
+  const preRetryRef = useRef(false);
   const [showHint, setShowHint]         = useState(false);
   const [shuffledOptions, setShuffledOptions] = useState<string[]>([]);
   const [shuffledChoices, setShuffledChoices] = useState<string[]>([]);
@@ -706,6 +713,8 @@ export default function LearnSessionScreen() {
     setUserAnswer('');
     setIsCorrect(null);
     setRepeatedPrompt(false);
+    setPreMissed([]);
+    preRetryRef.current = false;
     setShowHint(false);
     setHelpExplanation(null);
     setHelpLoading(false);
@@ -828,18 +837,37 @@ export default function LearnSessionScreen() {
 
   // ── Grammar: botão "Ouvir" (exercícios sobre som) ──────────
   const [grammarListenLoading, setGrammarListenLoading] = useState(false);
-  const playGrammarListen = useCallback(async (text: string) => {
+  const playGrammarListen = useCallback(async (text: string, key?: string) => {
     if (grammarListenLoading) return;
     setGrammarListenLoading(true);
     try {
       const uri = await fetchTTS(text);
       if (!uri) return;
       await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true, shouldRouteThroughEarpiece: false, interruptionMode: 'doNotMix' }).catch(() => {});
-      toggleAudio(`grammar-listen-${stepIdx}`, uri);
+      toggleAudio(key ?? `grammar-listen-${stepIdx}`, uri);
     } finally {
       setGrammarListenLoading(false);
     }
   }, [fetchTTS, toggleAudio, stepIdx, grammarListenLoading]);
+
+  // Primeiros passos, 1º erro do passo (escolha ou montar a frase): registra o erro e deixa tentar de novo,
+  // sem mostrar a resposta. Devolve true quando tratou o erro (quem chamou para por aí).
+  const preNoviceFirstMiss = (correct: boolean, answerText: string): boolean => {
+    if (!isPreNovice || correct || preRetryRef.current || !currentStep || currentStep.kind !== 'grammar') return false;
+    const ex = currentStep.exercise;
+    if (ex.type !== 'multiple_choice' && ex.type !== 'word_order') return false;
+    preRetryRef.current = true;
+    saveExercise({ level, moduleIndex, topicIndex, exerciseType: ex.type, review: ex.review, isCorrect: false, xpEarned: 0,
+      exerciseData: { question: ex.prompt, correctAnswer: ex.answer, userAnswer: answerText } });
+    setSessionErrors(prev => prev + 1);
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+    soundEngine.play('answer_wrong').catch(() => {});
+    if (ex.type === 'word_order') setPreMissed(['*']);
+    return true;
+  };
+
+  // Balão da tradução: toca o som da palavra tocada (Novice, Igorfina e Primeiros passos).
+  const speakWord = useCallback((word: string) => { playGrammarListen(word, `word-${word.toLowerCase()}`); }, [playGrammarListen]);
 
   // ── Grammar: check answer ──────────────────────────────────
   const handleGrammarSubmit = () => {
@@ -853,7 +881,7 @@ export default function LearnSessionScreen() {
       setIsCorrect(true);
       setGStatus('submitted');
       setSessionXP(prev => prev + 8);
-      saveExercise({ level, moduleIndex, topicIndex, exerciseType: ex.type, isCorrect: true, xpEarned: 8,
+      saveExercise({ level, moduleIndex, topicIndex, exerciseType: ex.type, review: ex.review, isCorrect: true, xpEarned: 8,
         exerciseData: { question: ex.prompt, correctAnswer: ex.answer, userAnswer: userAnswer.trim() } });
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       soundEngine.play('answer_correct').catch(() => {});
@@ -866,14 +894,19 @@ export default function LearnSessionScreen() {
       if (wordOrderPlaced.length === 0) return;
       const answerText = wordOrderPlaced.join(' ');
       const correct = checkGrammar(ex, answerText);
-      const xp = correct ? 10 : 0;
+      if (preNoviceFirstMiss(correct, answerText)) {
+        setWordOrderPool([...(ex.words ?? [])].sort(() => Math.random() - 0.5));
+        setWordOrderPlaced([]);
+        return;
+      }
+      const xp = correct ? (preRetryRef.current ? 5 : 10) : 0;
       setIsCorrect(correct);
       setGStatus('submitted');
       setSessionXP(prev => prev + xp);
-      saveExercise({ level, moduleIndex, topicIndex, exerciseType: ex.type, isCorrect: correct, xpEarned: xp,
+      saveExercise({ level, moduleIndex, topicIndex, exerciseType: ex.type, review: ex.review, isCorrect: correct, xpEarned: xp,
         exerciseData: { question: ex.prompt, correctAnswer: ex.answer, userAnswer: answerText } });
       if (correct) { Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success); soundEngine.play('answer_correct').catch(() => {}); }
-      else         { Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);   soundEngine.play('answer_wrong').catch(() => {}); setSessionErrors(prev => prev + 1); }
+      else         { Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);   soundEngine.play('answer_wrong').catch(() => {}); if (!preRetryRef.current) setSessionErrors(prev => prev + 1); }
       Animated.spring(feedbackAnim, { toValue: 1, useNativeDriver: true, friction: 8, tension: 60 }).start();
       return;
     }
@@ -881,7 +914,12 @@ export default function LearnSessionScreen() {
     if (!userAnswer.trim()) return;
 
     const correct = checkGrammar(ex, userAnswer);
-    const xp = correct ? 10 : 0;
+    if (preNoviceFirstMiss(correct, userAnswer.trim())) {
+      setPreMissed(m => [...m, userAnswer]);
+      setUserAnswer('');
+      return;
+    }
+    const xp = correct ? (preRetryRef.current ? 5 : 10) : 0;
     setIsCorrect(correct);
     setRepeatedPrompt(!correct && ex.type === 'fix_error' && repeatsPrompt(userAnswer, ex.sentence));
     setGStatus('submitted');
@@ -889,7 +927,7 @@ export default function LearnSessionScreen() {
 
     saveExercise({
       level, moduleIndex, topicIndex,
-      exerciseType: ex.type,
+      exerciseType: ex.type, review: ex.review,
       isCorrect: correct, xpEarned: xp,
       exerciseData: { question: ex.prompt, correctAnswer: ex.answer, userAnswer: userAnswer.trim() },
     });
@@ -900,7 +938,7 @@ export default function LearnSessionScreen() {
     } else {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
       soundEngine.play('answer_wrong').catch(() => {});
-      setSessionErrors(prev => prev + 1);
+      if (!preRetryRef.current) setSessionErrors(prev => prev + 1);
     }
     Animated.spring(feedbackAnim, { toValue: 1, useNativeDriver: true, friction: 8, tension: 60 }).start();
   };
@@ -2003,8 +2041,43 @@ export default function LearnSessionScreen() {
             </View>
           )}
 
+          {/* ── Cartão de palavras (Primeiros passos): as palavras novas antes de qualquer pergunta. ── */}
+          {currentStep.kind === 'grammar' && currentStep.exercise.type === 'learn_card' && (
+            <View style={{ flex: 1 }}>
+              <View style={{ backgroundColor: accentBg, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 9, marginBottom: 16, alignSelf: 'center' }}>
+                <AppText style={{ fontSize: 12, color: accent, fontWeight: '700', textAlign: 'center' }}>
+                  {isPortuguese ? 'Toque em cada uma para ouvir.' : 'Tap each one to listen.'}
+                </AppText>
+              </View>
+              <AppText display style={{ fontSize: 24, fontWeight: '800', color: C.navy, marginBottom: 14 }}>
+                {isPortuguese ? (currentStep.exercise.sentence ?? 'Palavras de hoje') : 'New words'}
+              </AppText>
+              <View style={{ gap: 10 }}>
+                {(currentStep.exercise.cards ?? []).map((card, i) => (
+                  <TouchableOpacity
+                    key={i}
+                    onPress={() => playGrammarListen(card.en.split(' / ')[0], `card-${stepIdx}-${i}`)}
+                    activeOpacity={0.8}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${card.en}: ${card.pt}`}
+                    style={{ flexDirection: 'row', alignItems: 'center', gap: 14, borderRadius: 14, borderWidth: 2, borderColor: C.border, backgroundColor: C.card, paddingHorizontal: 16, paddingVertical: 14 }}
+                  >
+                    <SpeakerHigh size={22} color={accent} weight="fill" />
+                    <View style={{ flex: 1 }}>
+                      <AppText style={{ fontSize: 17, fontWeight: '800', color: C.navy }}>{card.en}</AppText>
+                      {isPortuguese && <AppText style={{ fontSize: 14, color: C.navyMid, marginTop: 2 }}>{card.pt}</AppText>}
+                    </View>
+                  </TouchableOpacity>
+                ))}
+              </View>
+              {isPortuguese && !!currentStep.exercise.explanation && (
+                <AppText style={{ fontSize: 14, color: C.navyMid, lineHeight: 20, marginTop: 16 }}>{currentStep.exercise.explanation}</AppText>
+              )}
+            </View>
+          )}
+
           {/* ── GRAMMAR (full-screen, no card wrapper) ── */}
-          {currentStep.kind === 'grammar' && (
+          {currentStep.kind === 'grammar' && currentStep.exercise.type !== 'learn_card' && (
             <View style={{ flex: 1 }}>
               {/* Instruction — bubble na cor do nível, sem avatar, centralizado */}
               <View style={{ backgroundColor: accentBg, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 9, marginBottom: 16, alignSelf: 'center' }}>
@@ -2083,7 +2156,7 @@ export default function LearnSessionScreen() {
                   {(currentStep.exercise.type === 'read_answer' || currentStep.exercise.type === 'multiple_choice') && currentStep.exercise.passage && (
                     <View style={{ backgroundColor: C.ghost, borderRadius: 14, padding: 14, marginBottom: 12, borderLeftWidth: 3, borderLeftColor: accent }}>
                       {isPortuguese
-                        ? <TranslatableText text={formatDialogue(currentStep.exercise.passage)} style={{ fontSize: 14, color: C.navy, lineHeight: 22 }} />
+                        ? <TranslatableText onSpeak={speakWord} text={formatDialogue(currentStep.exercise.passage)} style={{ fontSize: 14, color: C.navy, lineHeight: 22 }} />
                         : <AppText style={{ fontSize: 14, color: C.navy, lineHeight: 22 }}>{formatDialogue(currentStep.exercise.passage)}</AppText>
                       }
                     </View>
@@ -2129,7 +2202,7 @@ export default function LearnSessionScreen() {
                             ))}
                           </View>
                         ) : currentStep.exercise.tap && isPortuguese ? (
-                          <TranslatableText text={sentence} style={baseStyle} />
+                          <TranslatableText onSpeak={speakWord} text={sentence} style={baseStyle} />
                         ) : (
                           <AppText style={baseStyle}>{sentence}</AppText>
                         )}
@@ -2165,7 +2238,7 @@ export default function LearnSessionScreen() {
                   const preLines    = beforeLines.slice(0, -1);  // linhas antes da do gap
                   const postLines   = afterLines.slice(1);       // linhas depois da do gap
                   const renderText = (txt: string, key?: string) => isPortuguese
-                    ? <TranslatableText key={key} text={txt} style={ts} />
+                    ? <TranslatableText onSpeak={speakWord} key={key} text={txt} style={ts} />
                     : <AppText key={key} style={ts}>{txt}</AppText>;
                   return (
                     <View style={{ marginBottom: isWordBank ? 24 : 16 }}>
@@ -2240,6 +2313,7 @@ export default function LearnSessionScreen() {
                   {shuffledOptions.map((opt, i) => {
                     const selected = userAnswer === opt;
                     const isCorrectOpt = opt === currentStep.exercise.answer || !!currentStep.exercise.accepts?.includes(opt);
+                    const missed = preMissed.includes(opt); // Primeiros passos: errou esta na 1ª tentativa
                     // locked state colours (after submit)
                     let borderColor = selected ? accent : C.border;
                     let bgColor     = selected ? accentBg : C.card;
@@ -2254,9 +2328,11 @@ export default function LearnSessionScreen() {
                     return (
                       <TouchableOpacity
                         key={i}
-                        onPress={() => gStatus === 'answering' && setUserAnswer(selected ? '' : opt)}
-                        activeOpacity={gStatus === 'submitted' ? 1 : 0.7}
+                        onPress={() => gStatus === 'answering' && !missed && setUserAnswer(selected ? '' : opt)}
+                        activeOpacity={gStatus === 'submitted' || missed ? 1 : 0.7}
+                        disabled={missed && gStatus === 'answering'}
                         style={{
+                          opacity: missed && gStatus === 'answering' ? 0.4 : 1,
                           flexDirection: 'row', alignItems: 'center', gap: 14,
                           borderRadius: 14, borderWidth: 2,
                           borderColor, backgroundColor: bgColor,
@@ -2275,7 +2351,7 @@ export default function LearnSessionScreen() {
                         {/* Primeiros passos: opção em inglês sem tradução ao toque quando ela entregaria a
                             resposta ("Como se diz tchau em inglês?"). Nos de ouvir, a tradução não entrega. */}
                         {isPortuguese && !(isPreNovice && !currentStep.exercise.listen)
-                          ? <View style={{ flex: 1 }}><TranslatableText text={opt} style={{ fontSize: 15, fontWeight: '600', color: C.navy }} /></View>
+                          ? <View style={{ flex: 1 }}><TranslatableText onSpeak={speakWord} text={opt} style={{ fontSize: 15, fontWeight: '600', color: C.navy }} /></View>
                           : <AppText style={{ fontSize: 15, fontWeight: '600', color: C.navy, flex: 1 }}>{opt}</AppText>
                         }
                         {trailIcon}
@@ -2306,7 +2382,7 @@ export default function LearnSessionScreen() {
                         }}
                       >
                         {isPortuguese
-                          ? <TranslatableText text={chip} style={{ fontSize: 17, fontWeight: '700', color: used ? accent : C.navy }} />
+                          ? <TranslatableText onSpeak={speakWord} text={chip} style={{ fontSize: 17, fontWeight: '700', color: used ? accent : C.navy }} />
                           : <AppText style={{ fontSize: 17, fontWeight: '700', color: used ? accent : C.navy }}>{chip}</AppText>
                         }
                       </TouchableOpacity>
@@ -2751,7 +2827,13 @@ export default function LearnSessionScreen() {
           backgroundColor: '#FAF7F0',
         }}>
           {/* ── Grammar ── */}
-          {currentStep.kind === 'grammar' && gStatus === 'answering' && (() => {
+          {currentStep.kind === 'grammar' && currentStep.exercise.type === 'learn_card' && (
+            <TouchableOpacity onPress={handleNext} activeOpacity={0.85}
+              style={{ backgroundColor: C.navy, borderRadius: 16, paddingVertical: 15, alignItems: 'center' }}>
+              <AppText style={{ fontSize: 15, fontWeight: '800', color: '#FFF' }}>{isPortuguese ? 'Entendi' : 'Got it'}</AppText>
+            </TouchableOpacity>
+          )}
+          {currentStep.kind === 'grammar' && currentStep.exercise.type !== 'learn_card' && gStatus === 'answering' && (() => {
             const ex = currentStep.exercise;
             const canSubmit =
               ex.type === 'word_order'  ? wordOrderPlaced.length > 0 :
@@ -2759,6 +2841,14 @@ export default function LearnSessionScreen() {
               !!userAnswer.trim();
             return (
               <View style={{ gap: 10 }}>
+                {preMissed.length > 0 && (
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#FFEEF4', borderRadius: 12, padding: 12 }}>
+                    <XCircle size={18} color={C.red} weight="fill" />
+                    <AppText style={{ flex: 1, fontSize: 14, color: '#D12A64', fontWeight: '700' }}>
+                      {isPortuguese ? 'Ainda não. Tente de novo!' : 'Not yet. Try again!'}
+                    </AppText>
+                  </View>
+                )}
                 {ex.hint && showHint && (
                   <View style={{ backgroundColor: accentBg, borderRadius: 12, padding: 12 }}>
                     <AppText style={{ fontSize: 14, color: accent, lineHeight: 19 }}>{ex.hint}</AppText>
@@ -2930,7 +3020,7 @@ export default function LearnSessionScreen() {
             </AppText>
             <View style={{ backgroundColor: isCorrect ? 'rgba(8,128,74,0.12)' : 'rgba(255,79,139,0.10)', borderRadius: 20, paddingHorizontal: 10, paddingVertical: 4 }}>
               <AppText style={{ fontSize: 12, fontWeight: '800', color: isCorrect ? C.green : C.red }}>
-                +{!isCorrect ? 0 : currentStep.exercise.type === 'short_write' ? 8 : 10} XP
+                +{!isCorrect ? 0 : currentStep.exercise.type === 'short_write' ? 8 : preRetryRef.current ? 5 : 10} XP
               </AppText>
             </View>
           </View>
@@ -2953,7 +3043,7 @@ export default function LearnSessionScreen() {
                 {isPortuguese ? 'Resposta correta' : 'Correct answer'}
               </AppText>
               {isPortuguese
-                ? <TranslatableText text={currentStep.exercise.answer ?? ''} style={{ fontSize: 15, color: C.navy, fontWeight: '600' }} />
+                ? <TranslatableText onSpeak={speakWord} text={currentStep.exercise.answer ?? ''} style={{ fontSize: 15, color: C.navy, fontWeight: '600' }} />
                 : <AppText style={{ fontSize: 15, color: C.navy, fontWeight: '600' }}>{currentStep.exercise.answer}</AppText>}
             </View>
           )}

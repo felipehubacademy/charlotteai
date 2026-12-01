@@ -25,7 +25,7 @@ export interface AttemptLog {
   score?: number | null;
   passed?: boolean | null;
   /** 'device' = reconhecimento do celular; 'server' = transcrição pelo servidor; 'typed' = digitado. */
-  source?: 'device' | 'server' | 'typed' | null;
+  source?: 'device' | 'server' | 'typed' | 'review' | null; // review = passo de revisão dos Primeiros passos
   errorCode?: string | null;
   /** Resultado do corretor da fala: pass, close, fail ou retry (pedido de falar de novo). */
   outcome?: 'pass' | 'close' | 'fail' | 'retry' | null;
