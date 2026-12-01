@@ -74,6 +74,8 @@ export async function identifyUser(userId: string) {
 
 export async function resetUser() {
   try {
+    // Sem login na loja (anônimo), logOut só gera erro: pula.
+    if (await Purchases.isAnonymous()) return;
     await Purchases.logOut();
   } catch (e) {
     console.warn('[purchases] resetUser error:', e);
