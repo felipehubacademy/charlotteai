@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { RefreshCw, Moon, ChevronLeft, ChevronRight } from 'lucide-react';
+import CampaignSends from './CampaignSends';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 interface TokenStats { total: number; withToken: number; withoutToken: number; }
@@ -229,6 +230,8 @@ export default function AdminNotificationsPage() {
             </div>
           </div>
         </div>
+
+        <CampaignSends />
 
         <div className="adm-panel" style={{ marginBottom: 16 }}>
           <div className="adm-panel-hdr"><span className="adm-panel-title">Envios por dia (30 dias)</span></div>

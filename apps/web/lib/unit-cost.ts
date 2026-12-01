@@ -6,3 +6,4 @@ export const unitCostByCategory = (category: string) => UNIT_COST_CATEGORIES.inc
 
 export const countsInUnitCost = (e: { category: string; unit_cost?: boolean | null }) =>
   e.unit_cost ?? unitCostByCategory(e.category);
+

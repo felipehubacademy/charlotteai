@@ -11,6 +11,7 @@ export interface CatalogEntry {
   howToEarnPT: string;
   howToEarnEN: string;
   level?:      'Novice' | 'Inter' | 'Advanced'; // undefined = general (all levels)
+  startFromZeroOnly?: boolean; // só para quem faz os Primeiros passos
 }
 
 // ── General badges (all levels) ───────────────────────────────────────────────
@@ -217,6 +218,13 @@ export const GENERAL_ACHIEVEMENTS: CatalogEntry[] = [
 export const LEVEL_ACHIEVEMENTS: CatalogEntry[] = [
   // Novice (PT titles)
   {
+    // Primeiros passos (Pré-Novice): só aparece para quem começa do zero (ou já ganhou).
+    code: 'first_steps', title: 'Primeiros passos', titleEN: 'First Steps', category: 'learn', rarity: 'common', xpReward: 50,
+    level: 'Novice', startFromZeroOnly: true,
+    howToEarnPT: 'Conclua os 5 primeiros tópicos dos Primeiros passos.',
+    howToEarnEN: 'Finish the first 5 First Steps topics.',
+  },
+  {
     code: 'novice_first_topic', title: 'A Jornada Começa', titleEN: 'The Journey Begins', category: 'learn', rarity: 'common', xpReward: 15,
     level: 'Novice',
     howToEarnPT: 'Complete o primeiro tópico da trilha Novice.',
@@ -298,9 +306,9 @@ export const LEVEL_ACHIEVEMENTS: CatalogEntry[] = [
 export const ALL_ACHIEVEMENTS = GENERAL_ACHIEVEMENTS;
 
 /** Returns the 30 badges visible to a given user level (26 general + 4 level-specific) */
-export function getBadgesForLevel(level: string): CatalogEntry[] {
+export function getBadgesForLevel(level: string, startFromZero = false): CatalogEntry[] {
   return [
     ...GENERAL_ACHIEVEMENTS,
-    ...LEVEL_ACHIEVEMENTS.filter(a => a.level === level),
+    ...LEVEL_ACHIEVEMENTS.filter(a => a.level === level && (startFromZero || !a.startFromZeroOnly)),
   ];
 }

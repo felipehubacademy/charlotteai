@@ -2,7 +2,9 @@
 // Generates definition, example, phonetic and category for a given term.
 // Called by the Add Word modal in the RN app.
 
+import { requestUserId } from '@/lib/request-user';
 import { NextRequest, NextResponse } from 'next/server';
+import { checkAiAccess } from '@/lib/entitlement';
 import OpenAI from 'openai';
 import { aiFetch } from '@/lib/ai-models';
 import { logOpenAIUsage } from '@/lib/openai-usage';
@@ -13,7 +15,12 @@ const openai = new OpenAI({ fetch: aiFetch, apiKey: process.env.OPENAI_API_KEY |
 
 export async function POST(request: NextRequest) {
   try {
-    const { term, level, userId } = await request.json() as { term: string; level: string; userId?: string };
+    const { term, level } = await request.json() as { term: string; level: string };
+    const userId = await requestUserId(request);
+    // Plano e limite do aluno (lib/entitlement): sem assinatura, 402; acima do limite, 429.
+    const denied = await checkAiAccess(userId, 'vocabulary', request.headers.get('x-lang'));
+    if (denied) return denied;
+    if (typeof term === 'string' && term.length > 80) return NextResponse.json({ error: 'Term too long' }, { status: 413 });
     if (!term?.trim()) {
       return NextResponse.json({ error: 'term required' }, { status: 400 });
     }

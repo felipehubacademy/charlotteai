@@ -21,9 +21,11 @@ import { getModule } from '@/lib/curriculum-v2/loader';
 import { noteTopicCompleted } from '@/lib/storeReview';
 import { cacheGet, cacheSet } from '@/lib/offlineCache';
 import { enqueue, isNetworkError, pendingLearnRows, withQueueLock } from '@/lib/offlineQueue';
+import { preNoviceActivities } from '@/lib/prenovice';
 
-export type V2Activity = 'grammar' | 'speaking' | 'roleplay' | 'chat';
-export type V2Level    = 'Novice' | 'Inter' | 'Advanced' | 'Igorfina';
+// 'aula' = aula em motion interativa, que conta como atividade só no Pré-Novice.
+export type V2Activity = 'grammar' | 'speaking' | 'roleplay' | 'chat' | 'aula';
+export type V2Level    = 'Novice' | 'Inter' | 'Advanced' | 'Igorfina' | 'PreNovice';
 
 interface V2Row {
   module_id:     string;
@@ -45,9 +47,15 @@ const THRESHOLD: Record<V2Activity, number> = {
   speaking: 60,
   roleplay: 0,
   chat:     0,
+  aula:     0,
 };
 
 const ACTIVITY_ORDER: V2Activity[] = ['grammar', 'speaking', 'roleplay', 'chat'];
+// Primeiros passos (Pré-Novice): a unidade tem 2 ou 3 atividades (aula, Palavras e, no bloco 2, L&S).
+export function unitActivities(level: V2Level, unitId?: string): V2Activity[] {
+  if (level === 'PreNovice') return unitId ? preNoviceActivities(unitId) : ['aula', 'grammar'];
+  return ACTIVITY_ORDER;
+}
 
 export function meetsThreshold(activity: V2Activity, score: number): boolean {
   return score >= THRESHOLD[activity];
@@ -153,8 +161,8 @@ export function useLearnProgressV2(
   }, [get]);
 
   const isUnitComplete = useCallback((moduleId: string, unitId: string): boolean => {
-    return ACTIVITY_ORDER.every(a => isActivityComplete(moduleId, unitId, a));
-  }, [isActivityComplete]);
+    return unitActivities(level, unitId).every(a => isActivityComplete(moduleId, unitId, a));
+  }, [isActivityComplete, level]);
 
   /**
    * Activity unlock rule within a unit: each activity destrava só depois que
@@ -178,12 +186,13 @@ export function useLearnProgressV2(
       if (!isUnitComplete(gateModuleId, prevUnitId)) return false;
     }
     // Activity gate: anteriores da própria unit precisam estar completas
-    const idx = ACTIVITY_ORDER.indexOf(activity);
+    const order = unitActivities(level, unitId);
+    const idx = order.indexOf(activity);
     for (let i = 0; i < idx; i++) {
-      if (!isActivityComplete(moduleId, unitId, ACTIVITY_ORDER[i])) return false;
+      if (!isActivityComplete(moduleId, unitId, order[i])) return false;
     }
     return true;
-  }, [isActivityComplete, isUnitComplete, cascadeMode]);
+  }, [isActivityComplete, isUnitComplete, cascadeMode, level]);
 
   /**
    * Save attempt. Upserts the row, increments attempts, updates score (latest),
@@ -243,7 +252,7 @@ export function useLearnProgressV2(
     if (next.completed && !existing?.completed) {
       const done = (m: string, u: string, a: V2Activity) =>
         (m === moduleId && u === unitId && a === activity) || rows.some(r => r.module_id === m && r.unit_id === u && r.activity_type === a && r.completed);
-      const unitDone = (m: string, u: string) => ACTIVITY_ORDER.every(a => done(m, u, a));
+      const unitDone = (m: string, u: string) => unitActivities(level, u).every(a => done(m, u, a));
       if (unitDone(moduleId, unitId)) {
         const mod = getModule(level as any, moduleId);
         const moduleDone = !!mod && mod.units.every(u => unitDone(moduleId, u.id));

@@ -46,7 +46,7 @@ export const AUTO_INTENTS = new Set([
   'encerramento',   // aluno agradece ou diz que resolveu: despedida e encerra o atendimento
   'reembolso',      // só quando a FAQ tem o caminho (needsHuman=false); o resto escala
   'excluir_conta',  // a FAQ tem o passo a passo; se não deu certo, o modelo marca needsHuman
-  'email_errado',   // assinou pelo site com o e-mail errado: o código localiza, confere e corrige (lib/email-fix)
+  'email_errado',   // assinou pelo site com o e-mail errado: o código localiza e confere; a troca é aprovada por um atendente (lib/email-fix)
   'desinteresse',   // "não tenho mais interesse": agradece e pergunta o que faltou, sem insistir nem desligar nada
   'cancelamento',   // quer cancelar a PRÓPRIA assinatura: entende o motivo, uma tentativa de reverter e cancela (site) ou orienta (loja)
 ]);
@@ -145,7 +145,8 @@ REGRAS:
 - Responda APENAS com base na FAQ abaixo. NUNCA invente preços, políticas ou passos que não estejam na FAQ.
 - Nunca cite a FAQ, "nossa base", documentos ou fontes para o aluno ("a FAQ não menciona", "não consta", "pelo que sei"). Fale como a equipe fala, com naturalidade.
 - Nunca diga que a resposta é automática nem que você é IA, robô ou assistente virtual. Você fala como alguém da equipe do Queizy.
-- Se a resposta está na FAQ, mesmo que em outras palavras ou espalhada em mais de um item, responda (ex.: quem assinou pelo site usa o app em qualquer celular entrando com o mesmo e-mail). Se o assunto NÃO aparece na FAQ, NÃO deduza, não "chute" pelo bom senso e não sugira caminhos para o aluno descobrir sozinho: diga em uma frase que vai confirmar com a equipe, needsHuman=true, intent outro. (Ex.: uma política, prazo ou função que não aparece em nenhum item da FAQ.) Pedido de função nova ou de outro curso ("vocês podiam ter...", "vai ter espanhol?") não é dúvida: siga a regra de sugestão abaixo.
+- Se a resposta está na FAQ, mesmo que em outras palavras ou espalhada em mais de um item, responda (ex.: quem assinou pelo site usa o app em qualquer celular entrando com o mesmo e-mail). Se o assunto NÃO aparece na FAQ, NÃO deduza, não "chute" pelo bom senso e não sugira caminhos para o aluno descobrir sozinho: diga em uma frase que vai confirmar com a equipe, needsHuman=true, intent outro. (Ex.: uma política, prazo ou função que não aparece em nenhum item da FAQ.) Pedido de função nova ("vocês podiam ter...") não é dúvida: siga a regra de sugestão abaixo.
+- Pergunta sobre estudar outro idioma (espanhol, francês, italiano, alemão etc.): não é sugestão nem escala. Responda com o item da FAQ sobre outros idiomas: por enquanto o Queizy tem inglês, vamos incluir outros idiomas em breve, mas o espanhol já está no forno (cite o espanhol mesmo quando perguntarem de outro idioma). Nunca prometa data, mês, preço nem quais outros idiomas virão. Intent como_usar, needsHuman=false.
 - Mensagem vaga, sem pergunta concreta ("uma informação", "tenho uma dúvida", "preciso de ajuda", "oi, tudo bem?", "é sobre pagamento"): NÃO abra chamado. Use intent saudacao, needsHuman=false, e pergunte em uma frase qual é a dúvida. Vale também quando falta um detalhe para responder (ex.: em qual parte do app o problema acontece).
 - Pedido para falar com uma pessoa ("atendente", "quero falar com um humano"): needsHuman=true, intent outro, mesmo sem outra pergunta.
 - Empresas, escolas, parcerias, imprensa ou quem quer ser afiliado/parceiro: needsHuman=true, intent outro (a equipe responde).
@@ -276,11 +277,14 @@ export async function runSupportAgent(input: {
       correctEmail: f.correctEmail || input.contactEmail || null,
       wrongEmail: f.wrongEmail ?? null, fullName: f.fullName ?? null, cardLast4: f.cardLast4 ?? null,
     }).catch(e => ({ status: 'escalate' as const, reason: `Falha ao conferir: ${e instanceof Error ? e.message : String(e)}` }));
-    if (fix.status === 'fixed') {
-      needsHuman = false;
+    if (fix.status === 'pending_review') {
+      // Conferido, mas a troca de e-mail de conta paga passa por um atendente (aprova no /admin/support).
+      // O pedido (fix.requestId) vai na nota interna da conversa (noteCancelReason), onde fica o botão de aprovar.
+      needsHuman = true;
+      reason = `Troca de e-mail aguardando aprovação: de ${fix.from ?? '(sem e-mail)'} para ${fix.email}, nome${fix.cardChecked ? ' e 4 dígitos do cartão' : ''} conferido${fix.cardChecked ? 's' : ''} pela IA. Pedido ${fix.requestId}.`;
       reply = replyLang === 'en'
-        ? `Done! We found your purchase and changed your account email to ${fix.email}. We just sent the link to create your password to that address: then sign in to the app with this email.`
-        : `Pronto! Encontramos a sua compra e corrigimos o e-mail da conta para ${fix.email}. Acabamos de mandar para ele o link para criar a senha: depois é só entrar no app com esse e-mail.`;
+        ? `We found your purchase. Our team will confirm the change to ${fix.email} and get back to you here shortly.`
+        : `Encontramos a sua compra. A nossa equipe vai confirmar a troca para ${fix.email} e te avisa por aqui em breve.`;
     } else if (fix.status === 'need_info') {
       needsHuman = false;
       const askEmail = fix.missing.includes('correctEmail');

@@ -164,5 +164,10 @@ export interface UserProfile {
   is_admin: boolean;
   active_character?: string | null;   // Família Queizy: quem fala na tela inicial (padrão 'igorfina' no banco)
   family_picked_at?: string | null;   // quando escolheu em "Quem vai te acompanhar?" (vale em qualquer aparelho)
+  // Pré-Novice ("Primeiros passos"): começa do zero (N01 abre depois do PN05), resposta do onboarding
+  // ("Quanto inglês você já sabe?") e grupo do teste (prenovice ou control). Ver docs/pre-novice-proposta.md.
+  start_from_zero?: boolean | null;
+  onboarding_level_answer?: 'nada' | 'algumas' | 'conversa' | 'nao_sei' | null;
+  prenovice_group?: 'prenovice' | 'control' | null;
   created_at?: string | null;         // criação da conta (convite da Família nos primeiros 7 dias)
 }

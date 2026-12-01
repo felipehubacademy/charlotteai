@@ -15,9 +15,11 @@ import {
   asaasConfigured, AsaasError, cancelSubscription, createCheckout, priceFor,
   WEB_TRIAL_DAYS, resolveCoupon, COUPON_ERROR_PT, type WebPlan,
   refundPayment, refundInstallment, REFUND_WINDOW_DAYS, disableCustomerNotifications, activeSubscriptionsOf,
+  subscriptionPayments, PAID_STATUSES,
 } from '@/lib/asaas';
 import { prepareWebCheckout, checkoutRowFields } from '@/lib/web-checkout';
 import { logOpsError } from '@/lib/ops-monitor';
+import { overLimit, clientIp } from '@/lib/rate-hits';
 import { sendRefundNotice } from '@/lib/subscription-notices';
 
 export const dynamic = 'force-dynamic';
@@ -37,18 +39,40 @@ export async function GET(req: NextRequest) {
   if (req.nextUrl.searchParams.get('mine') === '1') return mine(req);
   const d = await discountFor(cleanAffiliateCode(req.nextUrl.searchParams.get('aff')) || null);
   const couponRaw = req.nextUrl.searchParams.get('coupon');
-  const c = couponRaw ? await resolveCoupon(couponRaw) : null;
+  // Consulta de cupom: no máximo 30 a cada 10 min por IP (impede testar códigos em massa).
+  const ip = couponRaw ? clientIp(req.headers) : null;
+  const tooMany = !!ip && await overLimit('coupon_check', ip, 30, 10 * 60000);
+  const c = couponRaw && !tooMany ? await resolveCoupon(couponRaw) : null;
   const pctFor = (plan: WebPlan) => Math.max(d?.pct ?? 0, c?.ok && c.plans.includes(plan) ? c.pct : 0);
+  const limitedWins = (plan: WebPlan) => !!(c?.ok && c.kind === 'coupon' && c.cycles && c.plans.includes(plan) && c.pct > 0 && c.pct >= (d?.pct ?? 0));
+  const noTrialWins = (plan: WebPlan) => !!(c?.ok && c.kind === 'coupon' && c.noTrial && c.plans.includes(plan) && c.pct > 0 && c.pct >= (d?.pct ?? 0));
   return NextResponse.json({
     enabled: asaasConfigured(),
     // Checkout próprio (cartão e Pix no queizy.com) ligado para todos. Enquanto não, só por ?checkout=novo.
     direct: process.env.CHECKOUT_DIRECT === '1',
     trialDays: WEB_TRIAL_DAYS,
+    // Por plano: o cupom "cobra na hora" tira os 7 dias grátis só dos planos em que ele vale.
+    // Mesma precedência do checkout (web-checkout): só tira o teste se o cupom vence o desconto do afiliado.
+    trialDaysByPlan: {
+      monthly: noTrialWins('monthly') ? 0 : WEB_TRIAL_DAYS,
+      annual: noTrialWins('annual') ? 0 : WEB_TRIAL_DAYS,
+    },
     discountPct: Math.max(pctFor('monthly'), pctFor('annual')),
-    coupon: c ? (c.ok ? { ok: true, code: c.code, pct: c.pct, plans: c.plans } : { ok: false, error: COUPON_ERROR_PT[c.error] }) : null,
+    coupon: tooMany ? { ok: false, error: 'Muitas tentativas de cupom. Espere alguns minutos e tente de novo.' }
+      : c ? (c.ok ? { ok: true, code: c.code, pct: c.pct, plans: c.plans, expiresAt: c.kind === 'coupon' ? c.expiresAt ?? null : null,
+          // Validade só no Anual quando é o cupom que define o preço dele (mesma precedência do pctFor).
+          annualExpiresAt: c.kind === 'coupon' && c.plans.includes('annual') && c.pct > 0 && c.pct >= (d?.pct ?? 0) ? c.expiresAt ?? null : null } : { ok: false, error: COUPON_ERROR_PT[c.error] }) : null,
+    fullPrices: { monthly: priceFor('monthly', 0), annual: priceFor('annual', 0) }, // preço sem desconto, para mostrar riscado
     prices: {
       monthly: priceFor('monthly', pctFor('monthly')), annual: priceFor('annual', pctFor('annual')),
     },
+    // Preço da renovação quando o cupom que vence vale só por algumas cobranças (ex.: Black Friday, só o 1º ano):
+    // depois dele volta ao preço com o desconto do afiliado, se houver (igual ao webhook). null = renova pelo mesmo preço.
+    renewPrices: {
+      monthly: limitedWins('monthly') ? priceFor('monthly', d?.pct ?? 0) : null,
+      annual: limitedWins('annual') ? priceFor('annual', d?.pct ?? 0) : null,
+    },
+    renewCycles: c?.ok && c.kind === 'coupon' ? c.cycles ?? null : null, // quantas cobranças levam o desconto
   });
 }
 
@@ -61,12 +85,27 @@ async function mine(req: NextRequest) {
   const user = auth?.user;
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   const { data } = await supabase.from('asaas_checkouts')
-    .select('created_at, trial_days, value_brl, paid_at, refunded_at, refund_requested_at, asaas_payment_id')
+    .select('created_at, trial_days, value_brl, paid_at, refunded_at, refund_requested_at, asaas_payment_id, asaas_subscription_id, sandbox')
     .eq('user_id', user.id).eq('status', 'paid').order('created_at', { ascending: false }).limit(1).maybeSingle();
-  const r = data as { created_at: string; trial_days: number; value_brl: number; paid_at: string | null; refunded_at: string | null; refund_requested_at: string | null; asaas_payment_id: string | null } | null;
+  const r = data as { created_at: string; trial_days: number; value_brl: number; paid_at: string | null; refunded_at: string | null; refund_requested_at: string | null; asaas_payment_id: string | null; asaas_subscription_id: string | null; sandbox: boolean | null } | null;
   if (!r) return NextResponse.json({ found: false });
   const DAY = 86400000;
-  const inTrial = r.trial_days > 0 && !r.asaas_payment_id;
+  // Cobrança do cartão recusada e ainda não paga: o app mostra "Pagar agora" (página do Asaas: outro cartão ou Pix).
+  let pending: { value: number; dueDate: string | null; payUrl: string } | null = null;
+  if (r.asaas_subscription_id && !r.sandbox) {
+    try {
+      const payments = await subscriptionPayments(r.asaas_subscription_id);
+      // Recusa pode ficar como PENDING até virar OVERDUE: com a conta já pausada (expired), a cobrança do dia ou
+      // anterior também conta.
+      const { data: me } = await supabase.from('charlotte_users').select('subscription_status').eq('id', user.id).maybeSingle();
+      const paused = (me as { subscription_status?: string } | null)?.subscription_status === 'expired';
+      const today = new Date(Date.now() - 3 * 3600000).toISOString().slice(0, 10);
+      const overdue = payments.find(p => p.invoiceUrl && (p.status === 'OVERDUE' || (paused && p.status === 'PENDING' && (p.dueDate ?? '9999') <= today)));
+      const paidLater = overdue && payments.some(p => PAID_STATUSES.includes(p.status) && (p.dueDate ?? '') >= (overdue.dueDate ?? ''));
+      if (overdue && !paidLater) pending = { value: Number(overdue.value), dueDate: overdue.dueDate ?? null, payUrl: String(overdue.invoiceUrl) };
+    } catch { /* sem o processador agora: a tela segue sem o botão */ }
+  }
+  const inTrial = r.trial_days > 0 && !r.asaas_payment_id && !pending;
   const firstChargeAt = r.trial_days > 0 ? new Date(new Date(r.created_at).getTime() + r.trial_days * DAY).toISOString() : null;
   const refundableUntil = r.paid_at && !r.refunded_at && !r.refund_requested_at
     ? new Date(new Date(r.paid_at).getTime() + REFUND_WINDOW_DAYS * DAY).toISOString() : null;
@@ -74,6 +113,7 @@ async function mine(req: NextRequest) {
     found: true, inTrial, firstChargeAt, value: Number(r.value_brl),
     refundableUntil: refundableUntil && new Date(refundableUntil).getTime() > Date.now() ? refundableUntil : null,
     refundPending: !!r.refund_requested_at && !r.refunded_at,
+    pending,
   });
 }
 

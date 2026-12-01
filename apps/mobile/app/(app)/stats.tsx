@@ -115,7 +115,7 @@ export default function StatsScreen() {
   const trailUnits  = listModules(userLevel as V2Level).flatMap(m => m.units.map(u => ({ m: m.id, u: u.id })));
   const trailTotal  = trailUnits.length;
   const trailCount  = trailUnits.filter(x => v2Progress.isUnitComplete(x.m, x.u)).length;
-  const catalog     = getBadgesForLevel(userLevel);
+  const catalog     = getBadgesForLevel(userLevel, userId === profile?.id && !!profile?.start_from_zero);
   const catalogMap  = Object.fromEntries(catalog.map(c => [c.code, c]));
   const earnedCodes = new Set(earned.map(e => e.code));
   const earnedInCatalog = catalog.filter(c => earnedCodes.has(c.code)).length;

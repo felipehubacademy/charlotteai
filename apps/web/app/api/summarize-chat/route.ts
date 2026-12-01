@@ -4,7 +4,9 @@
 // como o resto da interface. Sem `lang` (app antigo), segue o nível:
 // Novice/Inter → PT-BR, Advanced → EN.
 
+import { requestUserId } from '@/lib/request-user';
 import { NextRequest, NextResponse } from 'next/server';
+import { checkAiAccess } from '@/lib/entitlement';
 import OpenAI from 'openai';
 import { aiFetch } from '@/lib/ai-models';
 import { createClient } from '@supabase/supabase-js';
@@ -34,7 +36,11 @@ export async function POST(request: NextRequest) {
     }
 
     const body = (await request.json()) as Partial<Body>;
-    const { sessionId, userId, userLevel, lang } = body;
+    const { sessionId, userLevel, lang } = body;
+    const userId = await requestUserId(request); // só o aluno do login (o userId do corpo não vale)
+    // Plano e limite do aluno (lib/entitlement): sem assinatura, 402; acima do limite, 429.
+    const denied = await checkAiAccess(userId, 'summarize-chat', request.headers.get('x-lang'));
+    if (denied) return denied;
 
     if (!sessionId || !userId || !userLevel) {
       return NextResponse.json(
@@ -103,7 +109,8 @@ Return only the sentence, no quotes, no extra text.`;
     const { error: updateError } = await supabase
       .from('charlotte_chat_sessions')
       .update({ summary, message_count: realMessages.length })
-      .eq('id', sessionId);
+      .eq('id', sessionId)
+      .eq('user_id', userId); // só a conversa do próprio aluno
     if (updateError) {
       console.warn('[summarize-chat] update error:', updateError);
     }

@@ -7,6 +7,7 @@ import { Search } from 'lucide-react';
 import { exLabel, practiceLabel, accColor, ago } from './labels';
 import StuckPanel from './StuckPanel';
 import ReportsPanel from './ReportsPanel';
+import PrenovicePanel from './PrenovicePanel';
 
 interface Overview {
   days: number;
@@ -188,6 +189,7 @@ export default function LearningPage() {
             </div>
           </div>
 
+          <PrenovicePanel />
           <StuckPanel />
           <ReportsPanel />
 

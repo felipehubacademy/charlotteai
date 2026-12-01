@@ -58,6 +58,7 @@ import { usePromotion } from '@/lib/curriculum-v2/usePromotion';
 import { usePromotionVideoPrefetch } from '@/hooks/usePromotionVideoPrefetch';
 import { usePromotionPending } from '@/lib/promotionState';
 import { PlacementPromptSheet } from '@/components/onboarding/PlacementPromptSheet';
+import { prenoviceOnboardingEnabled } from '@/lib/welcome';
 import { maybeRequestReview } from '@/lib/storeReview';
 import { AcquisitionSheet } from '@/components/onboarding/AcquisitionSheet';
 
@@ -186,6 +187,10 @@ export default function HomeTab() {
   // Placement opcional (Fase 1): pop único na Home pra quem ainda não fez o
   // teste. Sempre dispensável. Flag por device em SecureStore.
   const [showPlacementPrompt, setShowPlacementPrompt] = useState(false);
+  // 'start' = convite depois da 1ª atividade; 'topic_done' = degustação, ao terminar o tópico do dia, antes da
+  // oferta (a oferta depois do teste de nível converte o dobro das outras; só 18% das contas faziam o teste).
+  const [placementMoment, setPlacementMoment] = useState<'start' | 'topic_done'>('start');
+  const pendingOfferRef = useRef<(() => void) | null>(null);
   const placementDone = profile?.placement_test_done === true;
   // Convite visto/fechado: por conta (antes era por aparelho e uma conta nova no mesmo celular nunca via).
   const placementKey = profile?.id ? `placement_prompt_dismissed_${profile.id}` : null;
@@ -232,6 +237,10 @@ export default function HomeTab() {
 
   // Uma coisa de cada vez (todos): 1ª abertura = só a Família; o convite do teste de nível vem depois da 1ª atividade.
   const [tasterDone, setTasterDone] = useState<number | null>(null);
+  // Primeiros passos: quem começa do zero não recebe convite ao teste de nível, e o tópico do dia tem 2
+  // atividades (aula e Palavras), não 4.
+  const startFromZero = !!profile?.start_from_zero;
+  const activitiesPerTasteUnit = startFromZero ? 2 : 4;
   // "Como você conheceu" (conta nova): na volta da 1ª atividade, depois da Família e antes do convite do teste de nível.
   const askAcquisition = (profile?.created_at ?? '') >= '2026-10-27T00:00:00Z';
   const [acquisitionDone, setAcquisitionDone] = useState(false);
@@ -248,6 +257,7 @@ export default function HomeTab() {
     // Mesma experiência para todos (degustação ou assinante): o convite vem depois da 1ª atividade concluída,
     // nunca empilhado com o aceite e a Família na primeira entrada. Na degustação, some ao fechar o tópico grátis
     // (aí a oferta da degustação já abre sozinha).
+    if (startFromZero) return;
     if (tasterDone === null || tasterDone < 1 || (isTaster && tasterDone >= 4)) return;
     if (askAcquisition && !acquisitionDone) return; // a pergunta de origem vem antes
     if (!placementKey) return;
@@ -256,22 +266,58 @@ export default function HomeTab() {
       ? SecureStore.getItemAsync('PLACEMENT_PROMPT_DISMISSED').catch(() => null) : Promise.resolve(null);
     Promise.all([SecureStore.getItemAsync(placementKey), legacy]).then(([own, old]) => { const v = own || old;
       if (!v) {
-        const t = setTimeout(() => setShowPlacementPrompt(true), 800);
+        const t = setTimeout(() => {
+          setPlacementMoment('start'); setShowPlacementPrompt(true);
+          track('placement_prompt_shown', { moment: 'start' });
+        }, 800);
         return () => clearTimeout(t);
       }
     }).catch(() => {});
-  }, [loading, placementDone, familyPickDone, isTaster, tasterDone, placementKey, profile?.created_at, askAcquisition, acquisitionDone]);
+  }, [loading, placementDone, familyPickDone, isTaster, tasterDone, placementKey, profile?.created_at, askAcquisition, acquisitionDone, startFromZero]);
 
   const dismissPlacementPrompt = useCallback(() => {
     setShowPlacementPrompt(false);
-    if (placementKey) SecureStore.setItemAsync(placementKey, '1').catch(() => {});
-  }, [placementKey]);
+    if (placementMoment === 'start' && placementKey) SecureStore.setItemAsync(placementKey, '1').catch(() => {});
+  }, [placementKey, placementMoment]);
+
+  // "Agora não": no fim do tópico, segue para a oferta da degustação que estava esperando.
+  // "Começar do zero" (convite depois da 1ª atividade): leva aos Primeiros passos.
+  const declinePlacementPrompt = useCallback(() => {
+    track('placement_prompt_declined', { moment: placementMoment });
+    dismissPlacementPrompt();
+    if (placementMoment === 'start' && profile?.id && prenoviceOnboardingEnabled(profile)) {
+      const uid = profile.id;
+      (async () => {
+        try {
+          await supabase.from('charlotte_users').update({ start_from_zero: true }).eq('id', uid);
+          await refreshProfile();
+          router.push({ pathname: '/(app)/aula', params: { id: 'pre-novice-01' } } as any);
+        } catch { /* segue na trilha como está */ }
+      })();
+      return;
+    }
+    const offer = pendingOfferRef.current;
+    pendingOfferRef.current = null;
+    if (offer) setTimeout(offer, 350);
+  }, [dismissPlacementPrompt, placementMoment, profile, refreshProfile]);
+
+  // Degustação, tópico do dia concluído: quem ainda não fez o teste de nível é convidado antes da oferta.
+  const handleTasteTopicDone = useCallback((openOffer: () => void) => {
+    if (!isTaster || placementDone || startFromZero) return false;
+    pendingOfferRef.current = openOffer;
+    setPlacementMoment('topic_done');
+    setShowPlacementPrompt(true);
+    track('placement_prompt_shown', { moment: 'topic_done' });
+    return true;
+  }, [isTaster, placementDone, startFromZero]);
 
   const handleTakePlacement = useCallback(() => {
+    track('placement_prompt_accepted', { moment: placementMoment });
+    pendingOfferRef.current = null; // o resultado do teste já traz a oferta
     dismissPlacementPrompt();
     // direct=1: já escolheu fazer o teste no pop → pula o intro do placement.
     router.push('/(app)/placement-test?direct=1');
-  }, [dismissPlacementPrompt, isTaster, openPaywall]);
+  }, [dismissPlacementPrompt, isTaster, openPaywall, placementMoment]);
 
   // Charlotte greeting animado em WebP com alpha. expo-image faz loop nativo
   // e não toca AVAudioSession (substitui expo-video que floodava MediaPlayback
@@ -770,11 +816,11 @@ export default function HomeTab() {
         {/* Degustação sem nenhuma atividade concluída (passada a 1ª meia hora): a ligação como alternativa. */}
         {isTaster && tasterDone === 0 && !!profile?.created_at && Date.now() - new Date(profile.created_at).getTime() > 30 * 60000 && <TasteCallCard />}
         {/* Faltou ontem e a proteção da semana segurou: avisa e pede a prática de hoje. */}
-        {protectedYesterday(streakStatus) && !streakStatus!.practiced_today && <StreakProtectedCard streak={streakStatus!.streak} />}
+        {protectedYesterday(streakStatus) && !streakStatus!.practiced_today && <StreakProtectedCard streak={streakStatus!.streak} protectedDay={streakStatus!.protected_day!} />}
         {/* Palavras do Vocabulário vencidas (3 ou mais): revisão rápida direto daqui. */}
         {!isTaster && <VocabReviewCard userId={userId} />}
         {/* Degustação com o tópico grátis de hoje feito (4 atividades por tópico) e mais dias pela frente: volte amanhã. */}
-        {isTaster && tasterDone !== null && !!profile?.created_at && tasterDone >= 4 * tasteFreeUnits(profile.created_at)
+        {isTaster && tasterDone !== null && !!profile?.created_at && tasterDone >= activitiesPerTasteUnit * tasteFreeUnits(profile.created_at)
           && tasteDayNumber(profile.created_at) < TASTE_DAYS && <TasteTomorrowCard />}
         <TrailContent
           userId={userId}
@@ -786,6 +832,7 @@ export default function HomeTab() {
             // measureLayout (tryScroll) as vezes falha silencioso.
             if (y > 0) activeTopicYRef.current = y + (scrollLevel ? topBlockHRef.current : 0);
           }}
+          onTasteTopicDone={handleTasteTopicDone}
           onTrailFinished={(finished) => {
             trailFinishedRef.current = finished;
             // Limpa o Y do (ex-)modulo ativo ao finalizar — assim mesmo que o
@@ -831,8 +878,9 @@ export default function HomeTab() {
       <PlacementPromptSheet
         visible={showPlacementPrompt}
         isPt={systemIsPt}
+        moment={placementMoment}
         onTakeTest={handleTakePlacement}
-        onStartFromZero={dismissPlacementPrompt}
+        onStartFromZero={declinePlacementPrompt}
       />
 
       {/* Promotion (level-up) vs Graduation (terminal): renderiza um ou outro

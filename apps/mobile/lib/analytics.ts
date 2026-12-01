@@ -30,6 +30,8 @@ export type AnalyticsEvent =
   | 'streak_week_opened'
   | 'streak_widget_hint_shown' | 'streak_widget_hint_add' | 'streak_widget_hint_dismiss'
   | 'vocab_review_card_tap'
+  | 'vocab_review_card_dismiss'
+  | 'streak_protected_card_dismiss'
   | 'call_vocab_shown'
   | 'call_vocab_saved'
   | 'streak_challenge_accepted'
@@ -38,11 +40,20 @@ export type AnalyticsEvent =
   | 'welcome_voice'
   | 'welcome_skip'
   | 'welcome_done'
+  | 'welcome_level' | 'welcome_check' | 'welcome_level_result' // Primeiros passos: "Quanto inglês você já sabe?"
+  | 'ja_sei_started' | 'ja_sei_done' | 'route_offer_shown' | 'route_offer_accepted' // Primeiros passos: "Já sei isso" e correção de rota
   | 'welcome_first_lesson_open'
   // Tela antes do Listening & Speaking que vem depois da Gramática (learn-session)
   | 'ls_intro_go'
   | 'ls_intro_later'
   | 'taste_tomorrow_reminder_tap'
+  | 'taste_extra_start'        // degustação: "Fazer mais uma atividade grátis" na oferta do fim do tópico
+  | 'taste_extra_done'         // terminou a atividade extra (a oferta abre de novo)
+  | 'placement_prompt_shown'   // convite do teste de nível (moment: start | topic_done)
+  | 'placement_prompt_accepted'
+  | 'placement_prompt_declined'
+  | 'taste_call_summary_shown' // degustação: resumo no fim da ligação grátis
+  | 'taste_call_summary_continue'
   | 'rank_leader_shown'
   | 'rank_leader_share'
   | 'acquisition_answered'

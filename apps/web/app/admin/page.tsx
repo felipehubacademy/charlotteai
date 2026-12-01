@@ -289,10 +289,10 @@ export default function AdminOverviewPage() {
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10, marginTop: 18 }}>
                   {[
-                    { label: 'Degustação', value: u.taste, sub: 'sem teste nem assinatura' },
+                    { label: 'Degustação', value: u.taste, sub: 'nos 5 dias, ainda podem converter' },
                     { label: 'Em teste grátis', value: u.trial, sub: u.trialCancelled ? `${int(u.trialCancelled)} ${u.trialCancelled === 1 ? 'cancelou e usa' : 'cancelaram e usam'} até o fim` : `loja ${u.trialStore} · site ${u.trialSite}` },
                     { label: 'Pagantes', value: u.paying, sub: u.payingCancelled ? `${int(u.payingCancelled)} ${u.payingCancelled === 1 ? 'cancelou e usa' : 'cancelaram e usam'} até o fim` : 'com renovação ativa' },
-                    { label: 'Sem acesso', value: u.noAccess, sub: 'teste ou assinatura encerrados' },
+                    { label: 'Sem acesso', value: u.noAccess, sub: u.tasteEnded != null ? `${int(u.tasteEnded)} da degustação · ${int(u.noAccess - u.tasteEnded)} de teste ou assinatura` : 'degustação, teste ou assinatura encerrados' },
                   ].map(g => (
                     <div key={g.label} style={{ background: 'rgba(255,255,255,0.07)', borderRadius: 'var(--r2)', padding: '12px 14px' }}>
                       <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>{g.label}</div>
@@ -413,6 +413,45 @@ export default function AdminOverviewPage() {
                 {' '}({int(data.money.cancelledWithAccess.trial)} no teste, {int(data.money.cancelledWithAccess.paying)} {data.money.cancelledWithAccess.paying === 1 ? 'pagante' : 'pagantes'})
               </div>
             </Panel>
+
+            {/* e2. Aquisição e retorno */}
+            {(() => {
+              // Leitura guardada antes deste quadro existir (cache de até 30 min) não traz acquisition.
+              const aq = data.money.acquisition;
+              if (!aq) return null;
+              const months = (n: number | null) => (n == null ? '—' : `${n.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} ${n === 1 ? 'mês' : 'meses'}`);
+              const ratioColor = aq.ltvToCac == null ? undefined : aq.ltvToCac >= 3 ? 'var(--ok)' : aq.ltvToCac >= 1 ? 'var(--warn)' : 'var(--err)';
+              return (
+                <Panel title="Aquisição e retorno" sub="Quanto custa trazer um pagante e quanto ele devolve" href={link('finance', '/admin/finance')} linkLabel="Financeiro">
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 16 }}>
+                    <div title="Gasto do mês em Marketing e mídia no Financeiro ÷ contas com a 1ª cobrança no mês.">
+                      <div className="kpi-label" style={{ textTransform: 'uppercase' }}>CAC de {aq.current.label}</div>
+                      <div className="kpi-value" style={{ fontSize: '1.5rem' }}>{aq.current.cac == null ? '—' : brl(aq.current.cac)}</div>
+                      <div className="kpi-context">{brl(aq.current.marketing)} em marketing ÷ {int(aq.current.newPayers)} {aq.current.newPayers === 1 ? 'novo pagante' : 'novos pagantes'}</div>
+                      <div className="kpi-context" style={{ marginTop: 2 }}>{aq.previous.label}: {aq.previous.cac == null ? '—' : brl(aq.previous.cac)} ({brl(aq.previous.marketing)} ÷ {int(aq.previous.newPayers)})</div>
+                    </div>
+                    <div title="Ticket líquido (preço médio menos taxas e impostos) menos o custo de servir por pagante (IA, infraestrutura, lojas, domínios e e-mail, sem as taxas de venda).">
+                      <div className="kpi-label">Margem por pagante (mês)</div>
+                      <div className="kpi-value" style={{ fontSize: '1.5rem', color: aq.marginPerPayer != null && aq.marginPerPayer < 0 ? 'var(--err)' : undefined }}>{aq.marginPerPayer == null ? '—' : brl(aq.marginPerPayer)}</div>
+                      <div className="kpi-context">ticket líquido {aq.ticketNet == null ? '—' : brl(aq.ticketNet)} − custo de servir {aq.servePerPayer == null ? '—' : brl(aq.servePerPayer)}</div>
+                    </div>
+                    <div title="O LTV do Financeiro (receita líquida que cada assinante deixa, pela renovação de cada plano) menos o custo de servir esse pagante pelos meses esperados de assinatura.">
+                      <div className="kpi-label">Valor do pagante (LTV)</div>
+                      <div className="kpi-value" style={{ fontSize: '1.5rem', color: aq.ltv != null && aq.ltv < 0 ? 'var(--err)' : undefined }}>{aq.ltv == null ? '—' : brl(aq.ltv)}</div>
+                      <div className="kpi-context">
+                        {aq.ltvNet == null ? 'sem pagantes ainda' : <>receita {brl(aq.ltvNet)} − custo de servir em {months(aq.lifetimeMonths)}</>}
+                      </div>
+                      {aq.ltvUsesReference && <div className="kpi-context" style={{ marginTop: 2 }}>renovação de referência até termos amostra própria</div>}
+                    </div>
+                    <div title="LTV ÷ CAC: acima de 3 o marketing se paga com folga; abaixo de 1, cada pagante novo dá prejuízo. Payback = CAC ÷ margem por pagante.">
+                      <div className="kpi-label">LTV ÷ CAC</div>
+                      <div className="kpi-value" style={{ fontSize: '1.5rem', color: ratioColor }}>{aq.ltvToCac == null ? '—' : `${aq.ltvToCac.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}×`}</div>
+                      <div className="kpi-context">recupera o CAC em {months(aq.paybackMonths)}</div>
+                    </div>
+                  </div>
+                </Panel>
+              );
+            })()}
 
             {/* f. Engajamento */}
             <Panel title="Engajamento" sub="Usuário ativo = fez alguma atividade no dia" href={link('metrics', '/admin/metrics')} linkLabel="Métricas">

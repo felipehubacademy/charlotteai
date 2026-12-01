@@ -310,6 +310,7 @@
             "arm",
             "help"
           ],
+          "hint": "Parte do corpo: em português também se diz \"me dá uma mão\"",
           "answer": "hand",
           "explanation": "\"Give me a hand\" = me dá uma mão, me ajuda. Igualzinho ao português, só que em inglês."
         },
@@ -327,12 +328,12 @@
         },
         {
           "type": "word_bank",
-          "sentence": "A: Sorry I'm late! B: No _____, bro.",
+          "sentence": "A: Sorry I'm late! B: No _____, bro. It's all good.",
           "choices": [
             "worries",
-            "problem of",
-            "worry",
-            "worrying"
+            "way",
+            "bad",
+            "real"
           ],
           "hint": "De boa (No ___), sempre no plural",
           "answer": "worries",
@@ -1096,9 +1097,9 @@
           "sentence": "A: Sorry! B: No _____, bro. It happens.",
           "choices": [
             "worries",
-            "worry",
-            "worrying",
-            "way"
+            "way",
+            "bad",
+            "real"
           ],
           "hint": "De boa (No ___), sempre no plural",
           "answer": "worries",
