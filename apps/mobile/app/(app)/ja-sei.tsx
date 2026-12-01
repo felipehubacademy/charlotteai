@@ -43,7 +43,9 @@ export default function JaSeiScreen() {
   useEffect(() => { track('ja_sei_started', {}); }, []);
   const play = useCallback(async () => {
     setLoading(true);
-    const uri = await audios.current![i];
+    let uri = await audios.current![i];
+    // Falhou antes (sem internet, erro do servidor): tenta gerar de novo ao tocar.
+    if (!uri) { audios.current![i] = levelCheckAudio(q.audio); uri = await audios.current![i]; }
     setLoading(false);
     if (!uri) return;
     await setAudioModeAsync({ playsInSilentMode: true }).catch(() => {});

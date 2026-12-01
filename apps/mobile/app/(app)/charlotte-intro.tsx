@@ -278,7 +278,9 @@ function CheckStep({ onBack, onDone }: { onBack: () => void; onDone: (correct: n
   const options = useRef(CHECK_QUESTIONS.map(x => [...x.options].sort(() => Math.random() - 0.5))).current;
   const play = useCallback(async () => {
     setLoading(true);
-    const uri = await audios.current![i];
+    let uri = await audios.current![i];
+    // Falhou antes (sem internet, erro do servidor): tenta gerar de novo ao tocar.
+    if (!uri) { audios.current![i] = levelCheckAudio(q.audio); uri = await audios.current![i]; }
     setLoading(false);
     if (!uri) return;
     try { player.current?.remove(); const p = createAudioPlayer({ uri }); player.current = p; p.play(); } catch {}
