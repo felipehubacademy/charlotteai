@@ -45,18 +45,21 @@ export function StreakProvider({ children }: { children: React.ReactNode }) {
   const [widgetHint, setWidgetHint] = useState<number | null>(null);
   const busy = useRef(false);
   const openRef = useRef(false);
+  const widgetGen = useRef(0);
 
   const refreshStreak = useCallback(async () => {
     const s = await fetchStreakStatus();
     if (s) {
       setStatus(s);
       // Widget da tela inicial do celular (2.0.4), com o próximo tópico da trilha para o formato largo.
-      // Sem esperar: quem chamou recebe a sequência na hora.
+      // Sem esperar: quem chamou recebe a sequência na hora. Só a atualização mais recente grava o widget.
+      const gen = ++widgetGen.current;
       const lvl = profile?.charlotte_level;
       (userId && lvl ? currentTopicTitle(userId, lvl as never).catch(() => null) : Promise.resolve(null))
         .then(async topic => {
           // Saiu da conta (ou trocou) enquanto buscava o tópico: não grava o widget da conta anterior.
           const { data } = await supabase.auth.getSession().catch(() => ({ data: { session: null } }));
+          if (gen !== widgetGen.current) return; // chegou depois de uma atualização mais nova
           if (!userId || data.session?.user?.id !== userId) return;
           syncStreakWidget(s, topic);
         });
