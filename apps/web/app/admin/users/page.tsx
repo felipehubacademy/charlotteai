@@ -34,7 +34,7 @@ interface Form {
   email: string; password: string; name: string; charlotte_level: string;
   is_institutional: boolean; is_active: boolean; subscription_status: string;
   must_change_password: boolean; placement_test_done: boolean;
-  beta_karaoke: boolean; beta_new_layout: boolean; beta_openai_tts: boolean; beta_curriculum_v2: boolean; beta_igorfina_trail: boolean;
+  beta_karaoke: boolean; beta_new_layout: boolean; beta_openai_tts: boolean; beta_curriculum_v2: boolean; beta_igorfina_trail: boolean; beta_aula_motion: boolean;
   is_admin: boolean;
 }
 
@@ -193,7 +193,7 @@ const EMPTY_FORM: Form = {
   email: '', password: '', name: '', charlotte_level: '',
   is_institutional: false, is_active: true,
   subscription_status: 'none', must_change_password: false,
-  placement_test_done: false, beta_karaoke: false, beta_new_layout: false, beta_openai_tts: false, beta_curriculum_v2: false, beta_igorfina_trail: false, is_admin: false,
+  placement_test_done: false, beta_karaoke: false, beta_new_layout: false, beta_openai_tts: false, beta_curriculum_v2: false, beta_igorfina_trail: false, beta_aula_motion: false, is_admin: false,
 };
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -278,6 +278,7 @@ export default function AdminUsersPage() {
       beta_openai_tts: (u.beta_features ?? []).includes('openai_tts'),
       beta_curriculum_v2: (u.beta_features ?? []).includes('curriculum_v2'),
       beta_igorfina_trail: (u.beta_features ?? []).includes('igorfina_trail'),
+      beta_aula_motion: (u.beta_features ?? []).includes('aula_motion'),
       is_admin: u.is_admin ?? false,
     });
     setFormErr(''); setModal('edit');
@@ -321,6 +322,9 @@ export default function AdminUsersPage() {
         ...(form.beta_openai_tts ? ['openai_tts'] : []),
         ...(form.beta_curriculum_v2 ? ['curriculum_v2'] : []),
         ...(form.beta_igorfina_trail ? ['igorfina_trail'] : []),
+        ...(form.beta_aula_motion ? ['aula_motion'] : []),
+        // Chaves sem caixa aqui (ex.: welcome_v2) ficam como estão.
+        ...((selected.beta_features ?? []) as string[]).filter(k => !['karaoke', 'new_layout', 'openai_tts', 'curriculum_v2', 'igorfina_trail', 'aula_motion'].includes(k)),
       ];
       const body: any = {
         id: selected.id, name: form.name || null,
@@ -433,7 +437,7 @@ export default function AdminUsersPage() {
             </div>
             <div className="col-3">
               <StatCard label="Degustação" value={stats.taste?.total ?? 0} delay={60}
-                sub={stats.taste ? `${stats.taste.active} nos 5 dias · ${stats.taste.ended} já encerraram` : undefined} />
+                sub="nos 5 dias, ainda podem converter" />
             </div>
             <div className="col-3">
               <StatCard label="Em teste grátis" value={stats.onTrial} accent="var(--accent)" delay={120}
@@ -454,7 +458,7 @@ export default function AdminUsersPage() {
                   </div>
                 ) : undefined} />
             </div>
-            <div className="col-3"><StatCard label="Sem acesso" value={stats.noAccess ?? stats.trialExpired} delay={300} sub="teste ou assinatura encerrados" /></div>
+            <div className="col-3"><StatCard label="Sem acesso" value={stats.noAccess ?? stats.trialExpired} delay={300} sub={stats.taste ? `${stats.taste.ended} da degustação · ${(stats.noAccess ?? 0) - stats.taste.ended} de teste ou assinatura` : "degustação, teste ou assinatura encerrados"} /></div>
             <div className="col-3">
               <StatCard label="Novos (24h)" value={stats.last24h ?? 0}
                 sub={`${stats.prev24h ?? 0} nas 24 h anteriores · ${stats.last30} em 30 dias`}
@@ -588,7 +592,8 @@ export default function AdminUsersPage() {
                               <a href={`/admin/users/${u.id}`} style={{ color: 'inherit', textDecoration: 'none', borderBottom: '1px dashed var(--b3)' }} title="Abrir ficha do aluno">
                                 {u.name ?? <span style={{ color: 'var(--t3)', fontStyle: 'italic' }}>sem nome</span>}
                               </a>
-                              {!u.is_active && <span className="badge badge-err" style={{ marginLeft: 6, verticalAlign: 'middle' }}>Inativo</span>}
+                              {/* Só para quem está sem acesso: institucional entra mesmo com a marca desligada. */}
+                              {!u.is_active && !u.is_institutional && <span className="badge badge-err" style={{ marginLeft: 6, verticalAlign: 'middle' }}>Inativo</span>}
                             </div>
                             <div style={{ fontSize: 11.5, color: 'var(--t3)', fontFamily: 'var(--font-mono)' }}>{u.email}</div>
                           </div>
@@ -800,11 +805,16 @@ export default function AdminUsersPage() {
                       { key: 'beta_openai_tts',     label: 'Beta: OpenAI TTS (coral, gpt-4o-mini-tts)' },
                       { key: 'beta_curriculum_v2',  label: 'Beta: Curriculum v2 (new trail content)' },
                       { key: 'beta_igorfina_trail', label: 'Revisão: Trilha do Igorfina toda aberta (só equipe e Igor)' },
+                      { key: 'beta_aula_motion',    label: 'Beta: Aula em vídeo no tópico N01 (teste)' },
                       { key: 'is_admin',            label: 'Admin (OTA + welcome reset)' },
                     ] as { key: keyof Form; label: string }[]).map(({ key, label }) => (
                       <label key={key} style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', fontSize: 13.5, color: 'var(--t2)' }}>
                         <div
-                          onClick={() => patchForm(key, !form[key])}
+                          onClick={() => {
+                            patchForm(key, !form[key]);
+                            // Virou institucional: a conta passa a ter acesso, então fica ativa também.
+                            if (key === 'is_institutional' && !form.is_institutional) patchForm('is_active', true);
+                          }}
                           style={{
                             width: 18, height: 18, borderRadius: 4, flexShrink: 0,
                             background: form[key] ? 'var(--accent)' : 'var(--s2)',

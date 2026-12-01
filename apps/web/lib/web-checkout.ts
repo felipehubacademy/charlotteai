@@ -105,9 +105,11 @@ export async function prepareWebCheckout(req: NextRequest, body: any): Promise<F
   // 7 dias grátis no cartão (mensal ou anual) e só para quem nunca teve teste nem assinatura.
   const { count: paidBefore } = await supabase.from('asaas_checkouts').select('id', { count: 'exact', head: true }).eq('user_id', u.id).eq('status', 'paid');
   const neverTried = (!u.subscription_status || u.subscription_status === 'none') && !u.trial_ends_at && !paidBefore;
-  const trialDays = methodHasTrial(method!) && neverTried ? WEB_TRIAL_DAYS : 0;
   const value = priceForMethod(method!, discountPct);
   const couponWins = couponPct > 0 && couponPct >= affPct && !!coupon?.ok;
+  // Cupom "cobra na hora" (ex.: Black Friday): sem os 7 dias grátis, a 1ª cobrança sai no ato.
+  const couponNoTrial = couponWins && coupon?.ok === true && !!coupon.noTrial;
+  const trialDays = methodHasTrial(method!) && neverTried && !couponNoTrial ? WEB_TRIAL_DAYS : 0;
   const recurring = method === 'monthly' || method === 'annual';
   const payer: PayerData | null = customerData ? {
     name, cpfCnpj: cpf, email, phone, postalCode: customerData.postalCode, address: customerData.address,
@@ -125,10 +127,11 @@ export function checkoutRowFields(ctx: CheckoutContext, req: NextRequest) {
   return {
     user_id: ctx.u.id, plan: ctx.plan, method, value_brl: ctx.value, trial_days: ctx.trialDays,
     affiliate_code: ctx.affiliate?.code ?? null, created_account: ctx.isNewAccount,
-    // Aceite de cookies + identificadores do navegador: base da conversão enviada pelo servidor.
+    // Identificadores do navegador: base da conversão enviada pelo servidor (o site mede todas as visitas).
     meta_tracking: {
-      consent: req.cookies.get('qz_consent')?.value === 'all',
+      consent: true,
       fbp: req.cookies.get('_fbp')?.value ?? null, fbc: req.cookies.get('_fbc')?.value ?? null,
+      externalId: req.cookies.get('qz_vid')?.value ?? null, // mesma visita do pixel (lib/meta-pixel browserIds)
       ip: ctx.ip, ua: req.headers.get('user-agent'), url: req.headers.get('referer'),
       // Campanha do anúncio que trouxe a visita (cookie qz_utm, components/AdAttribution): teste A/B site x lojas.
       utm: (() => { try { return JSON.parse(decodeURIComponent(req.cookies.get('qz_utm')?.value ?? '')); } catch { return null; } })(),

@@ -1,6 +1,8 @@
 // app/api/pronunciation/route.ts - IMPLEMENTAÇÃO DEFINITIVA COM CONVERSÃO DE ÁUDIO
 
+import { requestUserId } from '@/lib/request-user';
 import { NextRequest, NextResponse } from 'next/server';
+import { checkAiAccess } from '@/lib/entitlement';
 import OpenAI from 'openai';
 import { aiFetch, transcribeModel } from '@/lib/ai-models';
 import { assessPronunciationOfficial } from '@/lib/azure-speech-sdk';
@@ -107,7 +109,10 @@ export async function POST(request: NextRequest) {
     const formData = await request.formData();
     const audioFile = formData.get('audio') as File;
     const referenceText = formData.get('referenceText') as string;
-    const userId = (formData.get('userId') as string | null) || null;
+    const userId = await requestUserId(request); // aluno do login
+    // Plano e limite do aluno (lib/entitlement): sem assinatura, 402; acima do limite, 429.
+    const denied = await checkAiAccess(userId, 'pronunciation', request.headers.get('x-lang'));
+    if (denied) return denied;
 
     if (!audioFile) {
       return NextResponse.json({

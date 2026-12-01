@@ -23,6 +23,7 @@ import { characterInfo } from '@/lib/characters';
 import { TrackHostReaction } from '@/components/trail/TrackHostReaction';
 import { systemIsPt } from '@/lib/systemLang';
 import { bestSpeechMatch, normalizeSpeech } from '@/lib/speechMatch';
+import { gradeSpeech, decideTake, SPEECH_PASS_PCT, MAX_SPEECH_RETRIES } from '@/lib/speechGrade';
 import { logAttempt } from '@/lib/learnAttempts';
 import { checkGrammarAnswer, repeatsPrompt } from '@/lib/grammarAnswer';
 import { ReportIssueButton } from '@/components/ui/ReportIssue';
@@ -41,6 +42,7 @@ import {
 const ASR_AVAILABLE = !!ExpoSpeechRecognitionModule?.start;
 import Constants from 'expo-constants';
 import { useAuth } from '@/hooks/useAuth';
+import { usePaywallContext } from '@/lib/paywallContext';
 import { useStreak } from '@/components/streak/StreakProvider';
 import { useTotalXP } from '@/hooks/useTotalXP';
 import { AppText } from '@/components/ui/Text';
@@ -49,6 +51,8 @@ import CharlotteAvatar from '@/components/ui/CharlotteAvatar';
 import { QueizyWave } from '@/components/ui/QueizyWave';
 import { useMessageAudioPlayer } from '@/hooks/useMessageAudioPlayer';
 import type { TrailLevel, GrammarEx, PronStep } from '@/data/trailTypes';
+import { askPushAfterFirstWin } from '@/hooks/usePushNotifications';
+import { prenoviceOnboardingEnabled } from '@/lib/welcome';
 import { getV2TopicForUnit } from '@/lib/curriculum-v2/adapter';
 import type { Level as V2Level } from '@/lib/curriculum-v2/types';
 import { useLearnProgressV2 } from '@/hooks/useLearnProgressV2';
@@ -145,13 +149,16 @@ export default function LearnSessionScreen() {
     v?: string; moduleId?: string; unitId?: string; activity?: string;
     first?: string; // '1' = 1ª lição da conta, vinda da abertura (lib/welcome)
     intro?: string; // '1' = Listening & Speaking logo depois da Gramática: antes, a tela "Agora é sua vez de falar"
+    extra?: string; // '1' = degustação: "atividade extra" do tópico de amanhã (lib/tasteExtra); no fim, a oferta
   }>();
   const level       = (params.level ?? 'Novice') as TrailLevel;
   const moduleIndex = parseInt(params.moduleIndex ?? '0', 10);
   const topicIndex  = parseInt(params.topicIndex  ?? '0', 10);
   const isV2        = params.v === 'v2' && !!params.moduleId && !!params.unitId;
 
-  const { profile, refreshProfile } = useAuth();
+  const { profile, refreshProfile, isTaster } = useAuth();
+  const { openPaywall } = usePaywallContext();
+  const isTasteExtra = params.extra === '1' && isTaster;
   const { celebrateStreak, status: streakStatus } = useStreak();
   const firstLesson = params.first === '1';
   // Tela "Agora é sua vez de falar" antes do L&S que vem logo depois da Gramática. Muita gente saía em segundos
@@ -187,7 +194,11 @@ export default function LearnSessionScreen() {
   // gerada no servidor por `userLevel`) NÃO é afetado por esta flag.
   const isPortuguese = systemIsPt;
   // Trilhas extras (ex.: Igorfina) seguem as regras do Novice (pronúncia binária etc.).
-  const isNoviceLike = level === 'Novice' || !!extraTrack(level);
+  // Primeiros passos (Pré-Novice, chave beta aula_motion): Palavras + 1 fala curta no fim, sem reprovar.
+  const isPreNovice = (level as string) === 'PreNovice';
+  const isNoviceLike = level === 'Novice' || !!extraTrack(level) || isPreNovice;
+  // As APIs (Me ajuda, explicação do erro) não conhecem o Pré-Novice: vão como Novice.
+  const apiLevel = isPreNovice ? 'Novice' : level;
   const baseTotalXP = useTotalXP(userId);
   const insets      = useSafeAreaInsets();
   const bottomInset = useBottomInset();
@@ -195,26 +206,30 @@ export default function LearnSessionScreen() {
   const { height: winH } = useWindowDimensions();
   // Progresso da atividade vai para learn_history_v2 (v2Progress); aqui cada resposta grava
   // o XP em charlotte_practices (pill da home, ranking, progresso global).
-  const saveExercise = useCallback(async (params: any) => {
+  const saveExercise = useCallback(async (ex: any) => {
     if (!isV2) return;
     // Gramática: cada resposta vai para learn_attempts (a fala é registrada em finishPronAttempt,
     // com as leituras do reconhecimento).
-    if (params?.exerciseType && params.exerciseType !== 'repeat') {
+    if (ex?.exerciseType && ex.exerciseType !== 'repeat') {
       logAttempt(userId, {
+        // A unidade vem da rota (o argumento só traz a resposta): antes, module_id e unit_id iam nulos.
         level, moduleId: params.moduleId ?? null, unitId: params.unitId ?? null, activityType: 'grammar',
-        stepIdx: stepIdxRef.current, expected: params.exerciseData?.correctAnswer ?? params.exerciseData?.question ?? null,
-        answer: params.exerciseData?.userAnswer ?? null, passed: !!params.isCorrect, source: 'typed',
+        stepIdx: stepIdxRef.current, expected: ex.exerciseData?.correctAnswer ?? ex.exerciseData?.question ?? null,
+        // Primeiros passos: passo de revisão (item de unidade anterior) sai como 'review', para o /admin medir
+        // o que o aluno lembra no dia 3 e no dia 5.
+        answer: ex.exerciseData?.userAnswer ?? null, passed: !!ex.isCorrect,
+        source: ex.review ? 'review' : 'typed',
       });
     }
     // v2 path: só XP via charlotte_practices (sem learn_history v1)
-    if (!userId || typeof params?.xpEarned !== 'number') return;
+    if (!userId || typeof ex?.xpEarned !== 'number') return;
     // Sem internet, o XP vai para a fila do modo offline (lib/offlineQueue) e chega quando a conexão voltar.
     await sendOrQueue(userId, { kind: 'insert', table: 'charlotte_practices', row: {
       user_id:       userId,
       practice_type: 'learn_exercise',
-      xp_earned:     params.xpEarned,
+      xp_earned:     ex.xpEarned,
     } });
-  }, [isV2, userId, level]);
+  }, [isV2, userId, level, params.moduleId, params.unitId]);
   const v2Progress        = useLearnProgressV2(userId, level as V2Level);
 
   // v2 score trackers — populated during the session, persisted on completion
@@ -254,7 +269,7 @@ export default function LearnSessionScreen() {
 
   // ── Build flat steps array ─────────────────────────────────
   const steps: SessionStep[] = [
-    ...((isFirstActivity ? topic?.grammar.slice(0, FIRST_ACTIVITY_EXERCISES) : topic?.grammar)?.map(ex => ({ kind: 'grammar' as const, exercise: ex })) ?? []),
+    ...((isFirstActivity && !isPreNovice ? topic?.grammar.slice(0, FIRST_ACTIVITY_EXERCISES) : topic?.grammar)?.map(ex => ({ kind: 'grammar' as const, exercise: ex })) ?? []),
     ...(topic?.pronunciation.map(ph => ({ kind: 'pronunciation' as const, phrase: ph })) ?? []),
   ];
   const totalSteps = steps.length;
@@ -277,6 +292,8 @@ export default function LearnSessionScreen() {
   // Atividade concluída: a tela da sequência do dia (1x por dia, depois das conquistas).
   useEffect(() => { if (isComplete) celebrateStreak(); }, [isComplete]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (isComplete && firstLesson && userId) clearFirstLessonPending(userId); }, [isComplete, firstLesson, userId]);
+  // Conta nova: a permissão de notificação é pedida aqui, depois da 1ª lição concluída (uma vez só).
+  useEffect(() => { if (isComplete && userId) setTimeout(() => { askPushAfterFirstWin(userId).catch(() => {}); }, 1500); }, [isComplete, userId]);
   // Começou e largou: lesson_started ao abrir, lesson_abandoned ao sair sem terminar (em que passo parou).
   const isCompleteRef = useRef(false);
   isCompleteRef.current = isComplete;
@@ -408,6 +425,10 @@ export default function LearnSessionScreen() {
   const [userAnswer, setUserAnswer]     = useState('');
   const [isCorrect, setIsCorrect]       = useState<boolean | null>(null);
   const [repeatedPrompt, setRepeatedPrompt] = useState(false); // "corrigir o erro": mandou a frase do enunciado sem mudar
+  // Primeiros passos: no 1º erro do passo o aluno tenta de novo (a opção errada fica apagada); a resposta
+  // aparece só no 2º erro. Acerto de primeira vale 10 XP; na 2ª tentativa, 5.
+  const [preMissed, setPreMissed] = useState<string[]>([]);
+  const preRetryRef = useRef(false);
   const [showHint, setShowHint]         = useState(false);
   const [shuffledOptions, setShuffledOptions] = useState<string[]>([]);
   const [shuffledChoices, setShuffledChoices] = useState<string[]>([]);
@@ -450,12 +471,48 @@ export default function LearnSessionScreen() {
   const usedAsrRef = useRef(false);
   // Falhas seguidas na frase atual (zera ao trocar de frase).
   const stepFailsRef = useRef(0);
+  // Pedidos de "fale de novo" na frase atual (fala vazia ou cortada não reprova; depois de 2, conta como erro).
+  const stepRetriesRef = useRef(0);
+  // Microfone abre sozinho quando a frase termina de tocar (o aluno não precisa segurar o botão).
+  // Armado ao entrar na frase, no "Tentar de novo" e depois de um "fale de novo".
+  const autoArmRef = useRef(false);
+  // Dedo no botão: enquanto segura, quem para é o soltar (modo antigo, "segurar para falar").
+  const holdingRef = useRef(false);
+  const pressInAtRef = useRef(0);
+  const stopOnReleaseRef = useRef(false);
+  // Vigia do silêncio: para a gravação ~1,2 s depois que o aluno termina de falar.
+  const vadTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  // Gravação atual: aberta sozinha (sem toque)? Já ouviu fala? O aparelho informa o nível do som?
+  // Com o microfone aberto sozinho e sem fala ouvida, o 1º toque não para (o aluno achou que precisava
+  // tocar para começar); só reinicia o prazo de "sem fala".
+  const autoOpenedRef = useRef(false);
+  const heardRef = useRef(false);
+  const meterOkRef = useRef(false);
+  const tapIgnoredRef = useRef(false);
+  const noSpeechFromRef = useRef(0);
+  // Por que a gravação parou (vai para learn_attempts.stop_reason; o relatório separa os "fale de novo").
+  type StopReason = 'silence' | 'no_speech' | 'max' | 'tap' | 'release' | 'tap_before_speech';
+  const stopReasonRef = useRef<StopReason | null>(null);
+  const [micReady, setMicReady] = useState(false);
   // Microfone negado: mostra aviso com atalho para os Ajustes, em vez de o botão não fazer nada.
   const [micBlocked, setMicBlocked] = useState(false);
   // Microfone ainda não liberado: o botão vira "toque para liberar" e o toque só pede a permissão.
   // Antes o pedido do sistema abria no meio do "segurar para falar": o aluno soltava o dedo com o
   // aviso na tela e a primeira gravação dava erro (AudioRecorder.stop rejeitado, ~1 em cada aluno novo no Android).
   const [micAsk, setMicAsk] = useState(false);
+  // Aviso curto embaixo do microfone depois de um toque rápido demais ("segure, não é só tocar").
+  const [pronHint, setPronHint] = useState<string | null>(null);
+  const pronHintTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Cada gravação ganha um número; resultado que chega depois de trocar de frase (ou do tempo-limite) é ignorado.
+  const pronAttemptRef = useRef(0);
+  // Dedo no botão, gravador ainda ligando: "Espere…" (o "Pode falar" só aparece quando já está gravando).
+  const [micStarting, setMicStarting] = useState(false);
+  const showPronHint = (msg: string) => {
+    if (pronHintTimerRef.current) clearTimeout(pronHintTimerRef.current);
+    setPronHint(msg);
+    pronHintTimerRef.current = setTimeout(() => setPronHint(null), 4000);
+  };
+  useEffect(() => () => { if (pronHintTimerRef.current) clearTimeout(pronHintTimerRef.current); }, []);
 
   // Loop de pulso do mic ring durante gravacao.
   // (declarado aqui, apos o useState de pronStatus, para evitar TDZ.)
@@ -503,6 +560,8 @@ export default function LearnSessionScreen() {
   // WAV/PCM 16kHz mono — required by Azure Speech SDK (M4A causes NoMatch)
   const recorder = useAudioRecorder({
     ...RecordingPresets.HIGH_QUALITY,
+    // Nível do som durante a gravação: o app percebe quando o aluno terminou de falar e para sozinho.
+    isMeteringEnabled: true,
     ios: {
       extension: '.wav',
       outputFormat: 'lpcm' as any,
@@ -554,7 +613,7 @@ export default function LearnSessionScreen() {
           userAnswer,
           correctAnswer: ex.answer ?? '',
           exerciseType: ex.type,
-          userLevel: level,
+          userLevel: apiLevel,
           mode: 'explain_error',
         }),
       });
@@ -662,6 +721,8 @@ export default function LearnSessionScreen() {
     setUserAnswer('');
     setIsCorrect(null);
     setRepeatedPrompt(false);
+    setPreMissed([]);
+    preRetryRef.current = false;
     setShowHint(false);
     setHelpExplanation(null);
     setHelpLoading(false);
@@ -685,9 +746,13 @@ export default function LearnSessionScreen() {
   useEffect(() => { charlotteAudioUriRef.current = charlotteAudioUri; }, [charlotteAudioUri]);
 
   const loadPronStep = useCallback(async (ph: PronStep) => {
+    pronAttemptRef.current += 1; // resultado atrasado da frase anterior não aparece nesta
+    setPronHint(null);
     setPronStatus('loading_audio');
     setPronFeedback(null);
     stepFailsRef.current = 0;
+    stepRetriesRef.current = 0;
+    autoArmRef.current = ph.type === 'repeat';
     pronFeedbackAnim.setValue(0);
     setListenWriteAnswer('');
     setListenWriteCorrect(null);
@@ -778,20 +843,57 @@ export default function LearnSessionScreen() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stepIdx, params.moduleId, params.unitId, params.activity]);
 
+  // Primeiros passos: a instrução de cada tipo de passo é lida em voz alta na 1ª vez que aparece na sessão
+  // (o aluno do zero pode ainda não estar à vontade com a tela). Áudio gerado uma vez e guardado no aparelho.
+  const spokenInstr = useRef<Set<string>>(new Set());
+  useEffect(() => {
+    if (!isPreNovice || !isPortuguese || !currentStep || currentStep.kind !== 'grammar' || !celebrationClear) return;
+    const ex = currentStep.exercise;
+    const text = ex.type === 'learn_card' ? 'Toque em cada uma para ouvir.'
+      : ex.type === 'word_order' ? 'Toque nas palavras abaixo para montar a frase na ordem correta.'
+      : ex.type === 'multiple_choice' && ex.tap ? `Toque em ${ex.tap} para ver a tradução. Depois, escolha a opção correta.`
+      : ex.type === 'multiple_choice' && ex.listen ? 'Ouça e escolha a opção correta.'
+      : ex.type === 'multiple_choice' ? 'Escolha a opção correta.'
+      : null;
+    if (!text || spokenInstr.current.has(text)) return;
+    spokenInstr.current.add(text);
+    const at = stepIdx;
+    fetchTTS(text).then(uri => { if (uri && stepIdxRef.current === at) toggleAudio(`instr-${at}`, uri); }).catch(() => {});
+  }, [stepIdx, celebrationClear]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // ── Grammar: botão "Ouvir" (exercícios sobre som) ──────────
   const [grammarListenLoading, setGrammarListenLoading] = useState(false);
-  const playGrammarListen = useCallback(async (text: string) => {
+  const playGrammarListen = useCallback(async (text: string, key?: string) => {
     if (grammarListenLoading) return;
     setGrammarListenLoading(true);
     try {
       const uri = await fetchTTS(text);
       if (!uri) return;
       await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true, shouldRouteThroughEarpiece: false, interruptionMode: 'doNotMix' }).catch(() => {});
-      toggleAudio(`grammar-listen-${stepIdx}`, uri);
+      toggleAudio(key ?? `grammar-listen-${stepIdx}`, uri);
     } finally {
       setGrammarListenLoading(false);
     }
   }, [fetchTTS, toggleAudio, stepIdx, grammarListenLoading]);
+
+  // Primeiros passos, 1º erro do passo (escolha ou montar a frase): registra o erro e deixa tentar de novo,
+  // sem mostrar a resposta. Devolve true quando tratou o erro (quem chamou para por aí).
+  const preNoviceFirstMiss = (correct: boolean, answerText: string): boolean => {
+    if (!isPreNovice || correct || preRetryRef.current || !currentStep || currentStep.kind !== 'grammar') return false;
+    const ex = currentStep.exercise;
+    if (ex.type !== 'multiple_choice' && ex.type !== 'word_order') return false;
+    preRetryRef.current = true;
+    saveExercise({ level, moduleIndex, topicIndex, exerciseType: ex.type, review: ex.review, isCorrect: false, xpEarned: 0,
+      exerciseData: { question: ex.prompt, correctAnswer: ex.answer, userAnswer: answerText } });
+    setSessionErrors(prev => prev + 1);
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+    soundEngine.play('answer_wrong').catch(() => {});
+    if (ex.type === 'word_order') setPreMissed(['*']);
+    return true;
+  };
+
+  // Balão da tradução: toca o som da palavra tocada (Novice, Igorfina e Primeiros passos).
+  const speakWord = useCallback((word: string) => { playGrammarListen(word, `word-${word.toLowerCase()}`); }, [playGrammarListen]);
 
   // ── Grammar: check answer ──────────────────────────────────
   const handleGrammarSubmit = () => {
@@ -805,7 +907,7 @@ export default function LearnSessionScreen() {
       setIsCorrect(true);
       setGStatus('submitted');
       setSessionXP(prev => prev + 8);
-      saveExercise({ level, moduleIndex, topicIndex, exerciseType: ex.type, isCorrect: true, xpEarned: 8,
+      saveExercise({ level, moduleIndex, topicIndex, exerciseType: ex.type, review: ex.review, isCorrect: true, xpEarned: 8,
         exerciseData: { question: ex.prompt, correctAnswer: ex.answer, userAnswer: userAnswer.trim() } });
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       soundEngine.play('answer_correct').catch(() => {});
@@ -818,14 +920,19 @@ export default function LearnSessionScreen() {
       if (wordOrderPlaced.length === 0) return;
       const answerText = wordOrderPlaced.join(' ');
       const correct = checkGrammar(ex, answerText);
-      const xp = correct ? 10 : 0;
+      if (preNoviceFirstMiss(correct, answerText)) {
+        setWordOrderPool([...(ex.words ?? [])].sort(() => Math.random() - 0.5));
+        setWordOrderPlaced([]);
+        return;
+      }
+      const xp = correct ? (preRetryRef.current ? 5 : 10) : 0;
       setIsCorrect(correct);
       setGStatus('submitted');
       setSessionXP(prev => prev + xp);
-      saveExercise({ level, moduleIndex, topicIndex, exerciseType: ex.type, isCorrect: correct, xpEarned: xp,
+      saveExercise({ level, moduleIndex, topicIndex, exerciseType: ex.type, review: ex.review, isCorrect: correct, xpEarned: xp,
         exerciseData: { question: ex.prompt, correctAnswer: ex.answer, userAnswer: answerText } });
       if (correct) { Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success); soundEngine.play('answer_correct').catch(() => {}); }
-      else         { Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);   soundEngine.play('answer_wrong').catch(() => {}); setSessionErrors(prev => prev + 1); }
+      else         { Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);   soundEngine.play('answer_wrong').catch(() => {}); if (!preRetryRef.current) setSessionErrors(prev => prev + 1); }
       Animated.spring(feedbackAnim, { toValue: 1, useNativeDriver: true, friction: 8, tension: 60 }).start();
       return;
     }
@@ -833,7 +940,12 @@ export default function LearnSessionScreen() {
     if (!userAnswer.trim()) return;
 
     const correct = checkGrammar(ex, userAnswer);
-    const xp = correct ? 10 : 0;
+    if (preNoviceFirstMiss(correct, userAnswer.trim())) {
+      setPreMissed(m => [...m, userAnswer]);
+      setUserAnswer('');
+      return;
+    }
+    const xp = correct ? (preRetryRef.current ? 5 : 10) : 0;
     setIsCorrect(correct);
     setRepeatedPrompt(!correct && ex.type === 'fix_error' && repeatsPrompt(userAnswer, ex.sentence));
     setGStatus('submitted');
@@ -841,7 +953,7 @@ export default function LearnSessionScreen() {
 
     saveExercise({
       level, moduleIndex, topicIndex,
-      exerciseType: ex.type,
+      exerciseType: ex.type, review: ex.review,
       isCorrect: correct, xpEarned: xp,
       exerciseData: { question: ex.prompt, correctAnswer: ex.answer, userAnswer: userAnswer.trim() },
     });
@@ -852,14 +964,21 @@ export default function LearnSessionScreen() {
     } else {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
       soundEngine.play('answer_wrong').catch(() => {});
-      setSessionErrors(prev => prev + 1);
+      if (!preRetryRef.current) setSessionErrors(prev => prev + 1);
     }
     Animated.spring(feedbackAnim, { toValue: 1, useNativeDriver: true, friction: 8, tension: 60 }).start();
   };
 
   // ── Pronunciation: play ────────────────────────────────────
   const handlePlayCharlotte = () => {
-    if (charlotteAudioUri) playPhrase(charlotteAudioUri);
+    if (!charlotteAudioUri) return;
+    // Gravando: cancela, toca a frase e o microfone abre de novo quando ela terminar.
+    if (recordingRef.current) {
+      autoArmRef.current = true;
+      cancelRecording().then(() => playPhrase(charlotteAudioUri));
+      return;
+    }
+    playPhrase(charlotteAudioUri);
   };
 
   // Ondas animadas no icone de speaker quando audio toca: alterna entre
@@ -890,6 +1009,7 @@ export default function LearnSessionScreen() {
     pronFeedbackAnim.setValue(0);
     speechTranscriptRef.current = '';
     speechAltsRef.current = [];
+    autoArmRef.current = true;
     setPronStatus('listening');
   };
 
@@ -924,17 +1044,24 @@ export default function LearnSessionScreen() {
     return out.slice(0, 6);
   };
 
-  // Corrige a tentativa (todas as leituras do reconhecimento) e mostra o resultado.
+  // Corrige a tentativa (todas as leituras do reconhecimento) e mostra o resultado (lib/speechGrade).
+  // Fala vazia ou cortada no meio pede "fale de novo" e reabre o microfone, sem reprovar; só depois de
+  // MAX_SPEECH_RETRIES pedidos na mesma frase conta como erro.
   const finishPronAttempt = (alts: string[], source: 'device' | 'server') => {
     if (!currentStep || currentStep.kind !== 'pronunciation') return;
     const phraseText = currentStep.phrase.text ?? '';
-    const m = alts.length ? bestSpeechMatch(alts, phraseText) : { percent: 0, missing: [], transcript: '' };
-    const pct = m.percent;
+    const g = gradeSpeech(alts, phraseText);
+    const pct = g.percent;
     // Sem a pontuação final da transcrição (senão a mensagem fica com 'thank you.".').
-    const transcript = (m.transcript ?? '').replace(/[.!?…]+\s*$/, '');
-    const missing = missingDisplay(phraseText, m.missing);
+    const transcript = (g.transcript ?? '').replace(/[.!?…]+\s*$/, '');
+    const missing = missingDisplay(phraseText, g.missing);
     const missLine = missing.length && transcript
       ? (isPortuguese ? ` Faltou: ${missing.join(', ')}.` : ` Missing: ${missing.join(', ')}.`) : '';
+    // O corretor de antes (para o relatório mostrar o que o novo salvou ou deixou de aprovar).
+    const legacy = alts.length ? bestSpeechMatch(alts, phraseText, { legacy: true }).percent : 0;
+    const legacyPassed = isNoviceLike
+      ? (legacy >= 70 || (isPreNovice && (legacy >= 50 || (stepFailsRef.current >= 1 && alts.length > 0))))
+      : legacy >= 85;
 
     // A frase é uma pergunta e o aluno RESPONDEU ("I'm fine", "Yes, I was") em vez de repetir: diz isso.
     const answered = /\?\s*["')]*\s*$/.test(phraseText.trim()) && !!transcript
@@ -943,50 +1070,68 @@ export default function LearnSessionScreen() {
       ? `É para repetir a pergunta, não responder. Entendemos: "${transcript}". Ouça e diga a pergunta igual.`
       : `Repeat the question, don't answer it. We heard: "${transcript}". Listen and say the same question.`;
 
+    // Nada entendido (depois dos pedidos de "fale de novo"): microfone longe ou fala baixa demais.
+    const noSpeechMsg = isPortuguese
+      ? 'Não ouvimos sua voz. Fale perto do celular quando o botão ficar vermelho, com a frase inteira.'
+      : "We couldn't hear you. Speak close to the phone when the button turns red, and say the whole phrase.";
+
+    // Novice: binário (acerto/erro) a partir de 70%. Inter/Advanced: passa com 80%, "quase" de 50% a 80%.
+    // Pré-Novice: aceita o oi sem o nome (ou só o nome) e aprova na 2ª tentativa em que algo foi ouvido.
+    const preNovicePass = isPreNovice && !g.empty && (pct >= 50 || stepFailsRef.current >= 1);
+    let outcome = decideTake(g, {
+      passPct: isNoviceLike ? 70 : SPEECH_PASS_PCT,
+      closePct: isNoviceLike ? null : 50,
+      retriesSoFar: answered ? MAX_SPEECH_RETRIES : stepRetriesRef.current,
+    });
+    if (preNovicePass && !g.negationMismatch) outcome = 'pass';
+
+    const logBase = { ...pronLogBase(), answer: transcript, alternatives: alts, score: pct, source,
+      errorCode: asrErrorRef.current, legacyScore: legacy, legacyPassed, stopReason: stopReasonRef.current };
+
+    if (outcome === 'retry') {
+      stepRetriesRef.current += 1;
+      logAttempt(userId, { ...logBase, event: 'retry', passed: null, outcome: 'retry' });
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
+      showPronHint(g.empty
+        ? (isPortuguese ? 'Não ouvimos sua voz. Fale de novo: o microfone já vai abrir.' : "We couldn't hear you. Say it again: the mic will open.")
+        : (isPortuguese ? `Faltou o fim da frase. Diga a frase inteira de novo.` : 'The end of the phrase was missing. Say the whole phrase again.'));
+      autoArmRef.current = true;
+      setPronStatus('listening');
+      return;
+    }
+
     let feedback: NonNullable<PronFeedback>;
-    // Novice: binário (acerto/erro). Inter/Advanced: 3 estados.
-    if (isNoviceLike) {
-      if (pct >= 70) {
-        feedback = { state: 'correct', xp: 15, message: isPortuguese ? pickNoviceCorrectMessage(hostName) : 'Nice! Pronunciation ok.' };
-        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-        soundEngine.play('answer_correct').catch(() => {});
-      } else {
-        feedback = { state: 'error', xp: 0, message: transcript
-          ? (answered ? answeredMsg : isPortuguese ? `Tente de novo. Entendemos: "${transcript}".${missLine}` : `Try again. We heard: "${transcript}".${missLine}`)
-          : (isPortuguese ? 'Não ouvimos nada. Segure o botão enquanto fala, perto do microfone.' : "We didn't hear anything. Hold the button while you speak, close to the mic.") };
-        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
-        soundEngine.play('answer_wrong').catch(() => {});
-        setSessionErrors(prev => prev + 1);
-      }
-    } else if (pct >= 85) {
-      feedback = { state: 'correct', xp: 15, message: isPortuguese ? 'Perfeito! Ótima pronúncia.' : 'Perfect! Great pronunciation.' };
+    if (outcome === 'pass') {
+      feedback = { state: 'correct', xp: 15, message: isNoviceLike
+        ? (isPortuguese ? pickNoviceCorrectMessage(hostName) : 'Nice! Pronunciation ok.')
+        : (isPortuguese ? 'Perfeito! Ótima pronúncia.' : 'Perfect! Great pronunciation.') };
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       soundEngine.play('answer_correct').catch(() => {});
-    } else if (pct >= 50) {
+    } else if (outcome === 'close') {
       feedback = { state: 'close', xp: 8, message: answered ? answeredMsg : isPortuguese ? `Quase! Entendemos: "${transcript}".${missLine} Tente de novo.` : `Close! We heard: "${transcript}".${missLine} Try again.` };
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
     } else {
       feedback = { state: 'error', xp: 0, message: transcript
         ? (answered ? answeredMsg : isPortuguese ? `Tente de novo. Entendemos: "${transcript}".${missLine}` : `Try again. We heard: "${transcript}".${missLine}`)
-        : (isPortuguese ? 'Não ouvimos nada. Segure o botão enquanto fala, perto do microfone.' : "We didn't hear anything. Hold the button while you speak, close to the mic.") };
+        : noSpeechMsg };
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
       soundEngine.play('answer_wrong').catch(() => {});
       setSessionErrors(prev => prev + 1);
     }
     if (feedback.state === 'correct') stepFailsRef.current = 0;
     else { stepFailsRef.current += 1; if (stepFailsRef.current >= 2) feedback.listenAgain = true; }
+    stepRetriesRef.current = 0;
     feedback.missing = missing;
     // v2: Novice binário (100/0), outros níveis score real. Map por stepIdx
     // garante que retry sobrescreve a tentativa anterior do mesmo step.
     if (isV2) {
       pronScoresRef.current.set(stepIdx,
-        isNoviceLike ? (feedback.state === 'correct' ? 100 : 0) : pct
+        isNoviceLike ? (feedback.state === 'correct' ? 100 : 0) : (feedback.state === 'correct' ? Math.max(pct, SPEECH_PASS_PCT) : Math.min(pct, SPEECH_PASS_PCT - 1))
       );
     }
     saveExercise({ level, moduleIndex, topicIndex, exerciseType: 'repeat', isCorrect: feedback.state === 'correct', xpEarned: feedback.xp,
       exerciseData: { question: phraseText, score: pct, userAnswer: transcript } });
-    logAttempt(userId, { ...pronLogBase(), answer: transcript, alternatives: alts, score: pct,
-      passed: feedback.state === 'correct', source, errorCode: asrErrorRef.current });
+    logAttempt(userId, { ...logBase, passed: feedback.state === 'correct', outcome });
     showPronResult(feedback);
   };
 
@@ -994,10 +1139,18 @@ export default function LearnSessionScreen() {
   // Erros do reconhecimento que significam "serviço indisponível neste aparelho" (sem inglês
   // instalado, sem serviço de voz, rede do serviço fora): daí em diante a conferência vai pelo
   // servidor. "no-speech", "speech-timeout" e "aborted" são normais (o aluno não falou / soltou).
-  const ASR_BROKEN = new Set(['language-not-supported', 'service-not-allowed', 'network', 'client', 'busy', 'audio-capture', 'unknown']);
+  // "not-allowed" = reconhecimento de fala negado nos Ajustes do iPhone (o microfone pode estar liberado):
+  // vai direto para o servidor em vez de tentar o aparelho a cada frase.
+  const ASR_BROKEN = new Set(['language-not-supported', 'service-not-allowed', 'not-allowed', 'network', 'client', 'busy', 'audio-capture', 'unknown']);
 
   const blockMic = () => {
     recordingRef.current = false;
+    stopVad();
+    setMicReady(false);
+    // Volta dos Ajustes confere de novo (o AppState só reconfere enquanto o microfone não está pronto).
+    micReadyRef.current = false;
+    recorderPreparedRef.current = false;
+    setMicAsk(false);
     setMicBlocked(true);
     setPronStatus('listening');
     logAttempt(userId, { ...pronLogBase(), event: 'mic_blocked' });
@@ -1053,8 +1206,9 @@ export default function LearnSessionScreen() {
   };
   // A frase tocou e acabou (e o aluno está na hora de falar): prepara o gravador no iPhone.
   useEffect(() => {
-    if (Platform.OS !== 'ios') return;
+    // Vale nos dois sistemas: sem isso o Android só destravava o microfone 4 s depois de a frase acabar.
     if (isPlaying) { phrasePlayedRef.current = true; return; }
+    if (Platform.OS !== 'ios') return;
     if (!phrasePlayedRef.current || pronStatus !== 'listening') return;
     if (!currentStep || currentStep.kind !== 'pronunciation' || currentStep.phrase.type !== 'repeat') return;
     const t = setTimeout(() => { if (!isPlayingRef.current) prepareIosWhenQuiet(); }, 250);
@@ -1078,6 +1232,7 @@ export default function LearnSessionScreen() {
     setMicAsk(false);
     setMicBlocked(false);
     await prepareRecorderAhead();
+    setMicReady(true);
   };
 
   // Quando o exercício de fala aparece, só CONFERE a permissão (sem abrir o pedido do sistema).
@@ -1117,6 +1272,14 @@ export default function LearnSessionScreen() {
     Linking.openSettings().catch(() => {});
   };
 
+  /** Frase e palavras da frase atual, como dica para o reconhecimento do iPhone. */
+  const phraseHintWords = (): string[] => {
+    const text = currentStep?.kind === 'pronunciation' ? (currentStep.phrase.text ?? '') : '';
+    if (!text) return [];
+    const words = text.replace(/[^\p{L}\p{N}' ]+/gu, ' ').split(/\s+/).filter(w => w.length > 2);
+    return [...new Set([text, ...words])].slice(0, 20);
+  };
+
   /** Reconhecimento do iPhone sobre o arquivo gravado. Devolve as leituras (vazio se não entendeu). */
   const recognizeFile = (uri: string): Promise<string[]> => new Promise(resolve => {
     speechTranscriptRef.current = '';
@@ -1130,12 +1293,121 @@ export default function LearnSessionScreen() {
     fileAsrEndRef.current = finish;
     setTimeout(finish, 6000);
     try {
-      ExpoSpeechRecognitionModule.start({ lang: 'en-US', interimResults: false, maxAlternatives: 3, audioSource: { uri } });
+      ExpoSpeechRecognitionModule.start({ lang: 'en-US', interimResults: false, maxAlternatives: 3, audioSource: { uri },
+        // Dica para o reconhecimento: as palavras da frase (nomes e gíria, como "Felipe" e "bro"). Quem decide é o corretor.
+        contextualStrings: phraseHintWords() });
     } catch { finish(); }
   });
 
-  const startRecording = async () => {
-    if (recordingRef.current) return;
+  // Gravação em andamento: o toque inicia (startPromiseRef) e o soltar só para DEPOIS de o início terminar.
+  // Antes, no Android, soltar enquanto o gravador ainda se preparava fazia o stop chegar antes do record():
+  // o gravador seguia gravando sem ninguém parar, e os toques seguintes não faziam nada ("não para").
+  const startPromiseRef = useRef<Promise<void> | null>(null);
+  const recordStartedAtRef = useRef(0); // quando o record() de fato rodou (0 = não começou)
+  const stoppingRef = useRef(false);    // parando/processando: o botão não aceita novo toque
+
+  const withTimeout = <T,>(p: Promise<T>, ms: number): Promise<T> => new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error('timeout')), ms);
+    p.then(v => { clearTimeout(t); resolve(v); }, e => { clearTimeout(t); reject(e); });
+  });
+  const wait = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
+
+  /** Microfone negado no sistema? (o iPhone grava silêncio sem avisar quando o microfone está bloqueado) */
+  const micDenied = async () => {
+    const perm = await getRecordingPermissionsAsync().catch(() => null);
+    return !!perm && !perm.granted;
+  };
+
+  const resetAudioAfterRecording = async () => {
+    await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true, interruptionMode: 'doNotMix' }).catch(() => {});
+    await setIsAudioActiveAsync(true).catch(() => {});
+  };
+
+  /** Para o gravador. O Android recusa parar logo depois de começar (ainda sem som gravado): espera e tenta de novo.
+   *  Devolve true só se parou de verdade com um arquivo válido. */
+  const stopRecorderSafely = async (): Promise<boolean> => {
+    // Garante um mínimo de gravação real antes de parar (o MediaRecorder do Android recusa parar sem dados).
+    const since = recordStartedAtRef.current ? Date.now() - recordStartedAtRef.current : 0;
+    if (Platform.OS === 'android' && since < 600) await wait(600 - since);
+    for (let i = 0; i < 2; i++) {
+      try { await withTimeout(recorder.stop(), 4000); return true; } catch { /* tenta de novo */ }
+      let still = false;
+      try { still = !!recorder.getStatus().isRecording; } catch { /* sem status */ }
+      if (!still) return false; // o sistema já soltou o gravador; o arquivo não vale
+      await wait(500);
+    }
+    return false;
+  };
+
+  // ── Vigia do silêncio ──
+  // Lê o nível do som a cada 100 ms. Depois que o aluno falou, ~1,2 s de silêncio para a gravação; sem fala
+  // nenhuma em 7 s (10 s no Novice M01), para também (vira "não ouvimos, fale de novo"); no máximo 15 s. O ruído de fundo de cada
+  // lugar é aprendido na hora (o menor nível ouvido), e "fala" é ficar bem acima dele.
+  const VAD = { tickMs: 100, silenceMs: 1200, noSpeechMs: 7000, maxMs: 15000, minSpeechMs: 250 };
+  // Primeiras frases do curso (Novice M01): o aluno ainda está entendendo o microfone; 10 s antes do "sem fala".
+  const noSpeechMs = () => (level === 'Novice' && params.moduleId === 'M01' ? 10000 : VAD.noSpeechMs);
+  const stopVad = () => {
+    if (vadTimerRef.current) { clearInterval(vadTimerRef.current); vadTimerRef.current = null; }
+  };
+  const startVad = (attempt: number) => {
+    stopVad();
+    const t0 = Date.now();
+    noSpeechFromRef.current = t0;
+    heardRef.current = false;
+    meterOkRef.current = false;
+    let floor = Infinity;
+    let speechMs = 0;
+    let quietSince = 0;
+    vadTimerRef.current = setInterval(() => {
+      if (!recordingRef.current || pronAttemptRef.current !== attempt) { stopVad(); return; }
+      const now = Date.now();
+      const elapsed = now - t0;
+      // Segurando o botão: quem para é o soltar (mas a fala continua sendo medida).
+      const holding = holdingRef.current;
+      if (elapsed >= VAD.maxMs && !holding) { stopVad(); stopRecording('max'); return; }
+      let level: number | undefined;
+      try { level = recorder.getStatus().metering; } catch { /* sem nível */ }
+      // Sem leitura de nível (aparelho que não informa): para só pelo tempo máximo ou pelo toque.
+      if (typeof level !== 'number' || Number.isNaN(level)) return;
+      meterOkRef.current = true;
+      // Silêncio total (o Android informa -160 quando a amplitude é zero): conta como silêncio, mas não
+      // entra no ruído de fundo (senão qualquer som baixo passaria a valer como fala).
+      if (!isFinite(level) || level <= -100) level = -100;
+      else floor = Math.min(floor, level);
+      const f = floor === Infinity ? -65 : Math.min(Math.max(floor, -65), -35);
+      if (level > Math.max(f + 12, -50)) {
+        speechMs += VAD.tickMs;
+        quietSince = 0;
+        if (speechMs >= VAD.minSpeechMs) heardRef.current = true;
+      } else if (level < f + 6) {
+        if (holding) return;
+        if (heardRef.current) {
+          if (!quietSince) quietSince = now;
+          if (now - quietSince >= VAD.silenceMs) { stopVad(); stopRecording('silence'); }
+        } else if (now - noSpeechFromRef.current >= noSpeechMs()) { stopVad(); stopRecording('no_speech'); }
+      } else {
+        quietSince = 0; // entre o ruído e a fala: ainda não é silêncio
+      }
+    }, VAD.tickMs);
+  };
+  useEffect(() => () => stopVad(), []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /** Cancela a gravação sem corrigir (ex.: o aluno pediu para ouvir a frase de novo). */
+  const cancelRecording = async () => {
+    if (!recordingRef.current) return;
+    stopVad();
+    pronAttemptRef.current += 1; // o que chegar desta gravação é ignorado
+    recordingRef.current = false;
+    holdingRef.current = false;
+    setMicStarting(false);
+    if (startPromiseRef.current) await withTimeout(startPromiseRef.current, 5000).catch(() => {});
+    if (recordStartedAtRef.current) await stopRecorderSafely().catch(() => false);
+    await resetAudioAfterRecording();
+    setPronStatus('listening');
+  };
+
+  const startRecording = (auto = false) => {
+    if (recordingRef.current || stoppingRef.current) return;
     if (!currentStep || currentStep.kind !== 'pronunciation') return;
     // Sem permissão o botão está em "toque para liberar" (requestMic); aqui nunca abre o pedido do sistema.
     if (!micReadyRef.current) return;
@@ -1145,69 +1417,119 @@ export default function LearnSessionScreen() {
     // o usuário "não conseguia repetir" se o áudio ainda estava/ficava tocando.
     stopAudio();
 
+    pronAttemptRef.current += 1;
     recordingRef.current = true;
+    autoOpenedRef.current = auto;
+    tapIgnoredRef.current = false;
+    heardRef.current = false;
+    meterOkRef.current = false;
+    stopReasonRef.current = null;
     recordingStartRef.current = Date.now();
+    recordStartedAtRef.current = 0;
     speechTranscriptRef.current = '';
     speechAltsRef.current = [];
     asrErrorRef.current = null;
-    setPronStatus('recording');
-    // Vibração junto com a animação: a gravação começa neste toque.
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    setPronHint(null);
+    setMicBlocked(false);
+    setMicStarting(true);
+    usedAsrRef.current = false;
 
-    try {
-      setMicBlocked(false);
-      usedAsrRef.current = false;
-      if (preparingRef.current) await preparingRef.current;
-      if (recorderPreparedRef.current) {
-        recorderPreparedRef.current = false;
+    const p = (async () => {
+      try {
+        if (preparingRef.current) await preparingRef.current;
+        if (recorderPreparedRef.current) {
+          recorderPreparedRef.current = false;
+        } else {
+          await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true, interruptionMode: 'doNotMix' });
+          await setIsAudioActiveAsync(true).catch(() => {});
+          try { await recorder.prepareToRecordAsync(); } catch {
+            // Gravador preso de uma tentativa anterior: solta e prepara de novo.
+            await recorder.stop().catch(() => {});
+            await recorder.prepareToRecordAsync();
+          }
+        }
         recorder.record();
-      } else {
-        await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true, interruptionMode: 'doNotMix' });
-        await setIsAudioActiveAsync(true).catch(() => {});
-        await recorder.prepareToRecordAsync();
-        recorder.record();
+        recordStartedAtRef.current = Date.now();
+        if (recordingRef.current) startVad(pronAttemptRef.current);
+        // O "sinal": o botão fica vermelho com "Pode falar" e vibra só quando o gravador já está gravando.
+        // Antes ficava vermelho no toque, e quem falava logo perdia o começo (ou tudo, se soltava rápido).
+        setMicStarting(false);
+        if (recordingRef.current) {
+          setPronStatus('recording');
+          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+        }
+        // Quanto o gravador levou do toque até gravar, por aparelho (diagnóstico).
+        track('mic_start', { ms: Date.now() - recordingStartRef.current, platform: Platform.OS });
+      } catch {
+        recordStartedAtRef.current = 0;
+        setMicStarting(false);
+        if (recordingRef.current) {
+          recordingRef.current = false;
+          if (await micDenied()) blockMic(); else setPronStatus('listening');
+        }
       }
-      // Quanto o gravador levou do toque até gravar, por aparelho (diagnóstico).
-      track('mic_start', { ms: Date.now() - recordingStartRef.current, platform: Platform.OS });
-    } catch {
-      recordingRef.current = false;
-      setPronStatus('listening');
-    }
+    })();
+    startPromiseRef.current = p;
+    p.finally(() => { if (startPromiseRef.current === p) startPromiseRef.current = null; });
   };
 
-  const stopRecording = async () => {
-    if (!recordingRef.current || !currentStep || currentStep.kind !== 'pronunciation') return;
+  const stopRecording = async (reason: StopReason = 'tap') => {
+    if (!recordingRef.current || stoppingRef.current || !currentStep || currentStep.kind !== 'pronunciation') return;
+    // Toque (ou soltar) antes de qualquer fala ouvida: se vier vazia, não é "fale de novo" nem erro.
+    const tapBeforeSpeech = (reason === 'tap' || reason === 'release') && meterOkRef.current && !heardRef.current;
+    stopReasonRef.current = tapBeforeSpeech ? 'tap_before_speech' : reason;
 
-    const elapsed = Date.now() - recordingStartRef.current;
-
-    // Ignore accidental releases shorter than 300ms
-    if (elapsed < 300) {
-      recordingRef.current = false;
-      try { await recorder.stop(); } catch {}
-      await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true, interruptionMode: 'doNotMix' });
-      await setIsAudioActiveAsync(true).catch(() => {});
-      setPronStatus('listening');
-      prepareRecorderAhead();
-      return;
-    }
-
+    stopVad();
+    holdingRef.current = false;
+    const attempt = pronAttemptRef.current;
+    const stale = () => pronAttemptRef.current !== attempt;
+    const heldMs = Date.now() - recordingStartRef.current;
     recordingRef.current = false;
+    stoppingRef.current = true;
+    setMicStarting(false);
+    // "Processando": o botão some até o gravador parar de verdade e a fala ser conferida.
     setPronStatus('assessing');
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+
+    // Tempo-limite de segurança: o botão nunca fica preso (gravador ou internet que não respondem).
+    const safety = setTimeout(() => {
+      if (stale()) return;
+      pronAttemptRef.current += 1; // o que chegar depois é ignorado
+      stoppingRef.current = false;
+      logAttempt(userId, { ...pronLogBase(), event: 'asr_error', errorCode: 'stop_timeout' });
+      resetAudioAfterRecording();
+      setPronStatus('error');
+    }, 25000);
 
     try {
-      // Android às vezes recusa parar uma gravação que não chegou a começar direito ("AudioRecorder.stop has been
-      // rejected"). Não é erro do aluno: volta para "segure e fale" com o gravador preparado de novo.
-      try { await recorder.stop(); } catch {
-        logAttempt(userId, { ...pronLogBase(), event: 'asr_error', errorCode: 'stop_rejected' });
-        await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true, interruptionMode: 'doNotMix' }).catch(() => {});
-        await setIsAudioActiveAsync(true).catch(() => {});
+      // Espera o início terminar (o gravador pode ainda estar ligando).
+      if (startPromiseRef.current) await withTimeout(startPromiseRef.current, 5000).catch(() => {});
+      if (stale()) return;
+      const started = recordStartedAtRef.current > 0;
+
+      // Toque rápido (sem segurar) ou soltou antes de o microfone ligar: não corrige, só orienta.
+      if (!started || heldMs < 300) {
+        if (started) await stopRecorderSafely();
+        await resetAudioAfterRecording();
+        if (stale()) return;
+        if (!started && await micDenied()) { blockMic(); return; }
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
+        showPronHint(isPortuguese ? 'Fale a frase depois que o botão ficar vermelho.' : 'Say the phrase after the button turns red.');
         setPronStatus('listening');
         return;
       }
-      await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true, interruptionMode: 'doNotMix' });
-      await setIsAudioActiveAsync(true).catch(() => {});
+
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+      const stopped = await stopRecorderSafely();
+      await resetAudioAfterRecording();
+      if (stale()) return;
+      if (!stopped) {
+        // O sistema não entregou a gravação (Android). Não é erro do aluno: pede para gravar de novo.
+        logAttempt(userId, { ...pronLogBase(), event: 'asr_error', errorCode: 'stop_rejected' });
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
+        showPronHint(isPortuguese ? 'Não deu para gravar. Toque no microfone e fale a frase de novo.' : "Couldn't record that. Tap the mic and say the phrase again.");
+        setPronStatus('listening');
+        return;
+      }
       const audioUri = recorder.uri;
       if (!audioUri) { setPronStatus('error'); return; }
       const isWav = audioUri.toLowerCase().endsWith('.wav');
@@ -1216,8 +1538,8 @@ export default function LearnSessionScreen() {
       if (Platform.OS === 'ios' && isWav && ASR_AVAILABLE && !asrBrokenRef.current) {
         const alts = await recognizeFile(audioUri);
         // O reconhecimento usa a sessão de áudio: devolve o som para o alto-falante.
-        await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true, interruptionMode: 'doNotMix' });
-        await setIsAudioActiveAsync(true).catch(() => {});
+        await resetAudioAfterRecording();
+        if (stale()) return;
         if (alts.length) { usedAsrRef.current = true; finishPronAttempt(alts, 'device'); return; }
         const err = asrErrorRef.current;
         if (err && ASR_BROKEN.has(err)) {
@@ -1231,19 +1553,85 @@ export default function LearnSessionScreen() {
       const formData = new FormData();
       formData.append('audio', { uri: audioUri, name: isWav ? 'recording.wav' : 'recording.m4a', type: isWav ? 'audio/wav' : 'audio/x-m4a' } as unknown as Blob);
       if (userId) formData.append('userId', userId);
+      // Dica para a transcrição: a frase que o aluno está treinando (quem decide se acertou é o corretor).
+      if (currentStep.phrase.text) formData.append('target', currentStep.phrase.text.slice(0, 200));
 
       const res = await fetch(`${API_BASE_URL}/api/transcribe`, { method: 'POST', body: formData });
       if (!res.ok) throw new Error('Transcription failed');
       const data = await res.json();
+      if (stale()) return;
 
       const transcript = (data.transcription as string) ?? '';
+      // Nada ouvido e microfone negado: mostra o caminho para liberar em vez de "não ouvimos" de novo.
+      if (!transcript && await micDenied()) { if (!stale()) blockMic(); return; }
+      if (stale()) return;
+      if (!transcript && tapBeforeSpeech) {
+        // Parou no toque antes de falar e nada foi dito: só orienta e reabre o microfone.
+        logAttempt(userId, { ...pronLogBase(), event: 'mic_tap', source: 'server', stopReason: 'tap_before_speech' });
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
+        showPronHint(isPortuguese ? 'Pode falar a frase: o microfone abre de novo e para sozinho quando você terminar.' : 'Go ahead and say the phrase: the mic opens again and stops by itself when you finish.');
+        autoArmRef.current = true;
+        setPronStatus('listening');
+        return;
+      }
       finishPronAttempt(transcript ? [transcript] : [], 'server');
     } catch (e) {
+      if (stale()) return;
       logAttempt(userId, { ...pronLogBase(), event: 'asr_error', errorCode: e instanceof Error ? e.message.slice(0, 60) : 'erro' });
       setPronStatus('error');
     } finally {
+      clearTimeout(safety);
+      stoppingRef.current = false;
       prepareRecorderAhead(); // próxima tentativa (ou próxima frase) já com o gravador pronto
     }
+  };
+
+  // Microfone abre sozinho: quando a frase termina de tocar (ou no "Tentar de novo"), sem precisar do botão.
+  useEffect(() => {
+    if (!autoArmRef.current) return;
+    if (pronStatus !== 'listening' || micLocked || isPlaying || !micReady || micAsk || micBlocked || lsIntroState !== 'hide') return;
+    if (!currentStep || currentStep.kind !== 'pronunciation' || currentStep.phrase.type !== 'repeat') return;
+    // Só depois de a frase tocar (se ela tem áudio): nunca grava por cima da voz da Charlotte.
+    if (charlotteAudioUriRef.current && !phrasePlayedRef.current) return;
+    const t = setTimeout(() => {
+      if (!autoArmRef.current || recordingRef.current || stoppingRef.current || isPlayingRef.current) return;
+      autoArmRef.current = false;
+      startRecording(true);
+    }, 450);
+    return () => clearTimeout(t);
+  }, [pronStatus, micLocked, isPlaying, micReady, micAsk, micBlocked, lsIntroState, stepIdx, charlotteAudioUri]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Botão do microfone: toque abre (e para sozinho no silêncio); toque com ele aberto para; segurar e
+  // soltar também funciona (quem já se acostumou a segurar não perde a fala).
+  const onMicPressIn = () => {
+    pressInAtRef.current = Date.now();
+    if (recordingRef.current) {
+      // Microfone aberto sozinho e nada ouvido ainda: o aluno tocou para começar. Não para; segue gravando,
+      // reinicia o prazo de "sem fala" e avisa. Só o 1º toque (o 2º para, para ninguém ficar preso) e só
+      // em aparelho que informa o nível do som (sem ele não dá para saber se já houve fala).
+      if (autoOpenedRef.current && meterOkRef.current && !heardRef.current && !tapIgnoredRef.current) {
+        tapIgnoredRef.current = true;
+        noSpeechFromRef.current = Date.now();
+        stopOnReleaseRef.current = false;
+        holdingRef.current = true; // se segurar e falar, o soltar para (como no "segurar para falar")
+        logAttempt(userId, { ...pronLogBase(), event: 'mic_tap', stopReason: 'tap_before_speech' });
+        showPronHint(isPortuguese ? 'Pode falar, o microfone já está aberto.' : 'Go ahead, the mic is already open.');
+        return;
+      }
+      stopOnReleaseRef.current = true;
+      return;
+    }
+    stopOnReleaseRef.current = false;
+    holdingRef.current = true;
+    autoArmRef.current = false;
+    startRecording();
+  };
+  const onMicPressOut = () => {
+    const held = Date.now() - pressInAtRef.current;
+    const wasHolding = holdingRef.current;
+    holdingRef.current = false;
+    if (stopOnReleaseRef.current) { stopOnReleaseRef.current = false; stopRecording('tap'); return; }
+    if (wasHolding && held >= 600 && recordingRef.current) stopRecording('release');
   };
 
   // ── Pronunciation: listen_write check ─────────────────────
@@ -1300,13 +1688,13 @@ export default function LearnSessionScreen() {
           rawScore = Math.round(((totalSteps - sessionErrors) / totalSteps) * 100);
         }
         const finalScore = Math.max(0, Math.min(100, rawScore));
-        const threshold = isFirstActivity ? 0 : activityType === 'grammar' ? 70 : activityType === 'speaking' ? 60 : 100;
+        const threshold = isFirstActivity || isPreNovice ? 0 : activityType === 'grammar' ? 70 : activityType === 'speaking' ? 60 : 100;
         const prevRow = v2Progress.get(params.moduleId, params.unitId, activityType);
         const previous = typeof prevRow?.score === 'number' && (prevRow?.attempts ?? 0) > 0 ? prevRow.score : null;
         setCompletedActivityScore({ score: finalScore, threshold, activityType, previous });
         try {
           await v2Progress.saveAttempt(
-            params.moduleId, params.unitId, activityType, finalScore, isFirstActivity,
+            params.moduleId, params.unitId, activityType, finalScore, isFirstActivity || isPreNovice,
           );
         } catch (e) {
           console.warn('[v2Progress] save attempt failed', e);
@@ -1333,13 +1721,37 @@ export default function LearnSessionScreen() {
   const tenseTag   = (topic && (topic as any).tense) ? String((topic as any).tense) : '';
 
   // ── Completion screen ──────────────────────────────────────
+  // Correção de rota (Primeiros passos): N01 com 2 ou mais erros nos 5 primeiros exercícios.
+  const routeOffer = isComplete && level === 'Novice' && isFirstActivity && sessionErrors >= 2
+    && !profile?.start_from_zero && profile?.prenovice_group !== 'control' && prenoviceOnboardingEnabled(profile);
+  const acceptRouteOffer = async () => {
+    track('route_offer_accepted', { to: 'prenovice' });
+    let ok = false;
+    try {
+      if (userId) {
+        const { error } = await supabase.from('charlotte_users').update({ start_from_zero: true }).eq('id', userId);
+        ok = !error;
+      }
+      if (ok) await refreshProfile();
+    } catch { ok = false; }
+    // Sem gravar, a trilha não mostraria os Primeiros passos: fica aqui e deixa tentar de novo.
+    if (!ok) {
+      appAlert(
+        systemIsPt ? 'Não foi possível salvar' : "Couldn't save",
+        systemIsPt ? 'Confira a internet e toque de novo em "Começar pelos Primeiros passos".' : 'Check your connection and tap "Start with First Steps" again.',
+      );
+      return;
+    }
+    router.replace({ pathname: '/(app)/aula', params: { id: 'pre-novice-01' } } as any);
+  };
+  useEffect(() => { if (routeOffer) track('route_offer_shown', { to: 'prenovice' }); }, [routeOffer]); // eslint-disable-line react-hooks/exhaustive-deps
   if (isComplete) {
     const done = completedActivityScore;
     const passedNow = !!done && done.score >= done.threshold;
-    const nextLabel = isV2 && passedNow
+    const nextLabel = isV2 && passedNow && !isTasteExtra && !isPreNovice
       ? (done!.activityType === 'grammar' ? 'Listening & Speaking' : done!.activityType === 'speaking' ? 'Role-play' : null)
       : null;
-    const firstDay = !!profile?.created_at && Date.now() - new Date(profile.created_at).getTime() < 24 * 3600000;
+    const firstDay = !isTasteExtra && !!profile?.created_at && Date.now() - new Date(profile.created_at).getTime() < 24 * 3600000;
     const callHost = characterInfo(profile?.active_character).name;
     // ── Tela de conclusão: APRENDIZADO NORMAL ──────────────────
     return (
@@ -1372,6 +1784,21 @@ export default function LearnSessionScreen() {
               ? (isPortuguese ? 'Seu inglês começou hoje. Amanhã tem mais.' : 'Your English started today. More tomorrow.')
               : topicTitle}
           </AppText>
+          {/* Correção de rota (Primeiros passos): errou 2 ou mais dos 5 primeiros exercícios do N01. Não vale para
+              o grupo de controle do teste, nem para quem já começou do zero. */}
+          {routeOffer && (
+            <View style={{ width: '100%', maxWidth: 360, backgroundColor: C.navy, borderRadius: 18, padding: 16, marginBottom: 14, gap: 12 }}>
+              <AppText style={{ fontSize: 15, lineHeight: 21, color: '#FFF' }}>
+                {isPortuguese
+                  ? 'Quer começar pelos Primeiros passos? São aulas curtas em vídeo com as palavras do dia a dia, para chegar aqui com mais segurança.'
+                  : 'Want to start with First Steps? Short video lessons with everyday words, so you come back here more confident.'}
+              </AppText>
+              <TouchableOpacity onPress={acceptRouteOffer} activeOpacity={0.85}
+                style={{ backgroundColor: '#DCFF4A', borderRadius: 14, paddingVertical: 12, alignItems: 'center' }}>
+                <AppText style={{ fontSize: 15, fontWeight: '800', color: C.navy }}>{isPortuguese ? 'Começar pelos Primeiros passos' : 'Start with First Steps'}</AppText>
+              </TouchableOpacity>
+            </View>
+          )}
           {/* Desafio dos 7 dias aceito na abertura: o 1º dia já conta. */}
           {firstLesson && streakStatus?.challenge?.status === 'active' && (
             <View style={{ width: '100%', maxWidth: 360, backgroundColor: C.navy, borderRadius: 18, padding: 14, marginBottom: 14, gap: 10 }}>
@@ -1489,6 +1916,15 @@ export default function LearnSessionScreen() {
             return (
               <TouchableOpacity
                 onPress={() => {
+                  // Atividade extra da degustação: o resto do tópico libera amanhã; agora, a oferta.
+                  if (isTasteExtra) {
+                    track('taste_extra_done', { level, passed: !!(c && c.score >= c.threshold) });
+                    router.replace('/(app)/(tabs)' as any);
+                    setTimeout(() => openPaywall('taste_extra'), 400);
+                    return;
+                  }
+                  // Primeiros passos: Palavras é a última atividade da unidade; volta para a trilha.
+                  if (isPreNovice) { router.replace('/(app)/(tabs)' as any); return; }
                   if (isV2) {
                     const passed = c && c.score >= c.threshold;
                     if (passed && params.moduleId && params.unitId) {
@@ -1670,13 +2106,51 @@ export default function LearnSessionScreen() {
             </View>
           )}
 
+          {/* ── Cartão de palavras (Primeiros passos): as palavras novas antes de qualquer pergunta. ── */}
+          {currentStep.kind === 'grammar' && currentStep.exercise.type === 'learn_card' && (
+            <View style={{ flex: 1 }}>
+              <View style={{ backgroundColor: accentBg, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 9, marginBottom: 16, alignSelf: 'center' }}>
+                <AppText style={{ fontSize: 12, color: accent, fontWeight: '700', textAlign: 'center' }}>
+                  {isPortuguese ? 'Toque em cada uma para ouvir.' : 'Tap each one to listen.'}
+                </AppText>
+              </View>
+              <AppText display style={{ fontSize: 24, fontWeight: '800', color: C.navy, marginBottom: 14 }}>
+                {isPortuguese ? (currentStep.exercise.sentence ?? 'Palavras de hoje') : 'New words'}
+              </AppText>
+              <View style={{ gap: 10 }}>
+                {(currentStep.exercise.cards ?? []).map((card, i) => (
+                  <TouchableOpacity
+                    key={i}
+                    onPress={() => playGrammarListen(card.en.split(' / ')[0], `card-${stepIdx}-${i}`)}
+                    activeOpacity={0.8}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${card.en}: ${card.pt}`}
+                    style={{ flexDirection: 'row', alignItems: 'center', gap: 14, borderRadius: 14, borderWidth: 2, borderColor: C.border, backgroundColor: C.card, paddingHorizontal: 16, paddingVertical: 14 }}
+                  >
+                    <SpeakerHigh size={22} color={accent} weight="fill" />
+                    <View style={{ flex: 1 }}>
+                      <AppText style={{ fontSize: 17, fontWeight: '800', color: C.navy }}>{card.en}</AppText>
+                      {isPortuguese && <AppText style={{ fontSize: 14, color: C.navyMid, marginTop: 2 }}>{card.pt}</AppText>}
+                    </View>
+                  </TouchableOpacity>
+                ))}
+              </View>
+              {isPortuguese && !!currentStep.exercise.explanation && (
+                <AppText style={{ fontSize: 14, color: C.navyMid, lineHeight: 20, marginTop: 16 }}>{currentStep.exercise.explanation}</AppText>
+              )}
+            </View>
+          )}
+
           {/* ── GRAMMAR (full-screen, no card wrapper) ── */}
-          {currentStep.kind === 'grammar' && (
+          {currentStep.kind === 'grammar' && currentStep.exercise.type !== 'learn_card' && (
             <View style={{ flex: 1 }}>
               {/* Instruction — bubble na cor do nível, sem avatar, centralizado */}
               <View style={{ backgroundColor: accentBg, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 9, marginBottom: 16, alignSelf: 'center' }}>
                 <AppText style={{ fontSize: 12, color: accent, fontWeight: '700', textAlign: 'center' }}>
-                  {currentStep.exercise.type === 'multiple_choice' && currentStep.exercise.listen
+                  {currentStep.exercise.type === 'multiple_choice' && currentStep.exercise.tap && isPortuguese
+                    // Treino do toque (Primeiros passos): o aluno descobre que tocar na palavra mostra a tradução.
+                    ? `Toque em ${currentStep.exercise.tap} para ver a tradução. Depois, escolha a opção correta.`
+                    : currentStep.exercise.type === 'multiple_choice' && currentStep.exercise.listen
                     ? (isPortuguese ? 'Ouça e escolha a opção correta.' : 'Listen and choose the correct option.')
                     : currentStep.exercise.type === 'multiple_choice'
                     ? (() => {
@@ -1692,7 +2166,7 @@ export default function LearnSessionScreen() {
                       })()
                     : currentStep.exercise.type === 'word_bank'      ? (isPortuguese ? 'Toque na palavra correta para preencher o espaço.' : 'Tap the correct word to fill the blank.')
                     : currentStep.exercise.type === 'fill_gap'       ? (isPortuguese ? 'Digite a palavra que falta na lacuna.'            : 'Type the missing word in the blank.')
-                    : currentStep.exercise.type === 'fix_error'      ? (isPortuguese ? 'Encontre o erro e reescreva a frase corretamente.'  : 'Find the mistake and rewrite the sentence correctly.')
+                    : currentStep.exercise.type === 'fix_error'      ? (isPortuguese ? 'Encontre o erro e reescreva a frase corretamente, em inglês.'  : 'Find the mistake and rewrite the sentence correctly.')
                     : currentStep.exercise.type === 'word_order'     ? (isPortuguese ? 'Toque nas palavras abaixo para montar a frase na ordem correta.' : 'Tap the words below to build the sentence in the correct order.')
                     : currentStep.exercise.type === 'short_write'    ? (isPortuguese ? 'Escreva sua resposta em inglês. Depois, veja o exemplo.' : 'Write your answer in English. Then see the model answer.')
                     :                                                   (isPortuguese ? 'Leia o texto e responda à pergunta.'                : 'Read the text and answer the question.')}
@@ -1722,7 +2196,7 @@ export default function LearnSessionScreen() {
                 <View style={{ width: hostTrack ? Math.max(CHAR_W, Math.min(96, CHAR_H)) + 8 : CHAR_W, alignItems: 'center' }}>
                   {hostTrack ? (
                     // Trilha extra: o anfitrião (ex.: Igorfina) reage no lugar da Charlotte.
-                    <TrackHostReaction character={hostTrack.character} trackId={hostTrack.id} size={Math.max(CHAR_W, Math.min(96, CHAR_H))}
+                    <TrackHostReaction character={hostTrack.character} impression={unitImpression} trackId={hostTrack.id} size={Math.max(CHAR_W, Math.min(96, CHAR_H))}
                       mood={showCheering ? 'cheer' : showError ? 'error' : 'idle'} />
                   ) : (
                   <Image
@@ -1747,7 +2221,7 @@ export default function LearnSessionScreen() {
                   {(currentStep.exercise.type === 'read_answer' || currentStep.exercise.type === 'multiple_choice') && currentStep.exercise.passage && (
                     <View style={{ backgroundColor: C.ghost, borderRadius: 14, padding: 14, marginBottom: 12, borderLeftWidth: 3, borderLeftColor: accent }}>
                       {isPortuguese
-                        ? <TranslatableText text={formatDialogue(currentStep.exercise.passage)} style={{ fontSize: 14, color: C.navy, lineHeight: 22 }} />
+                        ? <TranslatableText onSpeak={speakWord} text={formatDialogue(currentStep.exercise.passage)} style={{ fontSize: 14, color: C.navy, lineHeight: 22 }} />
                         : <AppText style={{ fontSize: 14, color: C.navy, lineHeight: 22 }}>{formatDialogue(currentStep.exercise.passage)}</AppText>
                       }
                     </View>
@@ -1792,6 +2266,8 @@ export default function LearnSessionScreen() {
                               <AppText key={`post${i}`} style={[baseStyle, { marginTop: 2 }]}>{ln}</AppText>
                             ))}
                           </View>
+                        ) : currentStep.exercise.tap && isPortuguese ? (
+                          <TranslatableText onSpeak={speakWord} text={sentence} style={baseStyle} />
                         ) : (
                           <AppText style={baseStyle}>{sentence}</AppText>
                         )}
@@ -1827,7 +2303,7 @@ export default function LearnSessionScreen() {
                   const preLines    = beforeLines.slice(0, -1);  // linhas antes da do gap
                   const postLines   = afterLines.slice(1);       // linhas depois da do gap
                   const renderText = (txt: string, key?: string) => isPortuguese
-                    ? <TranslatableText key={key} text={txt} style={ts} />
+                    ? <TranslatableText onSpeak={speakWord} key={key} text={txt} style={ts} />
                     : <AppText key={key} style={ts}>{txt}</AppText>;
                   return (
                     <View style={{ marginBottom: isWordBank ? 24 : 16 }}>
@@ -1902,6 +2378,7 @@ export default function LearnSessionScreen() {
                   {shuffledOptions.map((opt, i) => {
                     const selected = userAnswer === opt;
                     const isCorrectOpt = opt === currentStep.exercise.answer || !!currentStep.exercise.accepts?.includes(opt);
+                    const missed = preMissed.includes(opt); // Primeiros passos: errou esta na 1ª tentativa
                     // locked state colours (after submit)
                     let borderColor = selected ? accent : C.border;
                     let bgColor     = selected ? accentBg : C.card;
@@ -1916,9 +2393,11 @@ export default function LearnSessionScreen() {
                     return (
                       <TouchableOpacity
                         key={i}
-                        onPress={() => gStatus === 'answering' && setUserAnswer(selected ? '' : opt)}
-                        activeOpacity={gStatus === 'submitted' ? 1 : 0.7}
+                        onPress={() => gStatus === 'answering' && !missed && setUserAnswer(selected ? '' : opt)}
+                        activeOpacity={gStatus === 'submitted' || missed ? 1 : 0.7}
+                        disabled={missed && gStatus === 'answering'}
                         style={{
+                          opacity: missed && gStatus === 'answering' ? 0.4 : 1,
                           flexDirection: 'row', alignItems: 'center', gap: 14,
                           borderRadius: 14, borderWidth: 2,
                           borderColor, backgroundColor: bgColor,
@@ -1934,8 +2413,10 @@ export default function LearnSessionScreen() {
                             {String.fromCharCode(65 + i)}
                           </AppText>
                         </View>
-                        {isPortuguese
-                          ? <View style={{ flex: 1 }}><TranslatableText text={opt} style={{ fontSize: 15, fontWeight: '600', color: C.navy }} /></View>
+                        {/* Primeiros passos: opção em inglês sem tradução ao toque quando ela entregaria a
+                            resposta ("Como se diz tchau em inglês?"). Nos de ouvir, a tradução não entrega. */}
+                        {isPortuguese && !(isPreNovice && !currentStep.exercise.listen)
+                          ? <View style={{ flex: 1 }}><TranslatableText onSpeak={speakWord} text={opt} style={{ fontSize: 15, fontWeight: '600', color: C.navy }} /></View>
                           : <AppText style={{ fontSize: 15, fontWeight: '600', color: C.navy, flex: 1 }}>{opt}</AppText>
                         }
                         {trailIcon}
@@ -1966,7 +2447,7 @@ export default function LearnSessionScreen() {
                         }}
                       >
                         {isPortuguese
-                          ? <TranslatableText text={chip} style={{ fontSize: 17, fontWeight: '700', color: used ? accent : C.navy }} />
+                          ? <TranslatableText onSpeak={speakWord} text={chip} style={{ fontSize: 17, fontWeight: '700', color: used ? accent : C.navy }} />
                           : <AppText style={{ fontSize: 17, fontWeight: '700', color: used ? accent : C.navy }}>{chip}</AppText>
                         }
                       </TouchableOpacity>
@@ -2093,16 +2574,32 @@ export default function LearnSessionScreen() {
           )}
 
           {/* ── PRONUNCIATION — sem card, mesmo padrao do grammar (direto na lavanda) ── */}
-          {currentStep.kind === 'pronunciation' && (
+          {currentStep.kind === 'pronunciation' && (() => { const preNoviceReply = isPreNovice && isPortuguese && currentStep.phrase.type === 'repeat' && !!currentStep.phrase.focus; return (
             <View style={{ flex: 1 }}>
               {/* Bubble centralizada (sem avatar embedded) */}
-              <View style={{ backgroundColor: accentBg, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 9, marginBottom: 16, alignSelf: 'center' }}>
+              <View style={{ backgroundColor: accentBg, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 9, marginBottom: 16, alignSelf: 'center', maxWidth: '100%' }}>
+                {preNoviceReply && (
+                  // Primeiros passos: a fala final é uma resposta à Charlotte, com o contexto da unidade.
+                  <AppText style={{ fontSize: 15, color: accent, fontWeight: '800', textAlign: 'center', marginBottom: 2 }}>
+                    Responda em voz alta
+                  </AppText>
+                )}
+                {currentStep.phrase.type === 'repeat' && !preNoviceReply && (
+                  // Título em destaque: é para REPETIR em voz alta. Alunos respondiam "I'm fine, thanks"
+                  // a "Hi! How are you?" em vez de repetir a frase.
+                  <AppText style={{ fontSize: 15, color: accent, fontWeight: '800', textAlign: 'center', marginBottom: 2 }}>
+                    {(currentStep.phrase.text ?? '').trim().endsWith('?')
+                      ? (isPortuguese ? 'Repita a pergunta em voz alta' : 'Repeat the question out loud')
+                      : (isPortuguese ? 'Repita a frase em voz alta' : 'Repeat the phrase out loud')}
+                  </AppText>
+                )}
                 <AppText style={{ fontSize: 12, color: accent, fontWeight: '700', textAlign: 'center' }}>
-                  {currentStep.phrase.type === 'repeat'
-                    // Frase que é pergunta: muitos alunos respondiam ("I'm fine") em vez de repetir.
+                  {preNoviceReply
+                    ? currentStep.phrase.focus
+                    : currentStep.phrase.type === 'repeat'
                     ? ((currentStep.phrase.text ?? '').trim().endsWith('?')
-                      ? (isPortuguese ? `Ouça ${hostTrack ? 'o' : 'a'} ${hostName} e repita a pergunta (não é para responder).` : `Listen to ${hostName} and repeat the question (don't answer it).`)
-                      : (isPortuguese ? `Ouça ${hostTrack ? 'o' : 'a'} ${hostName} e repita a frase.` : `Listen to ${hostName} and repeat the phrase.`))
+                      ? (isPortuguese ? `Diga igual ${hostTrack ? 'o' : 'a'} ${hostName}. Não é para responder.` : `Say it just like ${hostName}. Don't answer it.`)
+                      : (isPortuguese ? `Ouça ${hostTrack ? 'o' : 'a'} ${hostName} e diga igual.` : `Listen to ${hostName} and say it the same way.`))
                     : currentStep.phrase.type === 'minimal_pairs'
                     ? (isPortuguese ? `Ouça ${hostTrack ? 'o' : 'a'} ${hostName} e toque na palavra que ${hostSaidPt}.` : `Listen to ${hostName} and tap the word you heard.`)
                     : currentStep.phrase.type === 'sentence_stress'
@@ -2176,7 +2673,9 @@ export default function LearnSessionScreen() {
                             <View style={{ backgroundColor: C.navy, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 8 }}>
                               <AppText style={{ fontSize: 13, fontWeight: '700', color: '#FFF', textAlign: 'center' }}>
                                 {micBlocked
-                                  ? (isPortuguese ? 'Microfone bloqueado: toque para abrir os Ajustes' : 'Microphone blocked: tap to open Settings')
+                                  ? (Platform.OS === 'ios'
+                                    ? (isPortuguese ? 'Microfone bloqueado: toque para abrir os Ajustes' : 'Microphone blocked: tap to open Settings')
+                                    : (isPortuguese ? 'Microfone bloqueado: toque para abrir as Configurações' : 'Microphone blocked: tap to open Settings'))
                                   : (isPortuguese ? 'Toque aqui para liberar o microfone' : 'Tap here to allow the microphone')}
                               </AppText>
                             </View>
@@ -2187,8 +2686,8 @@ export default function LearnSessionScreen() {
                           activeOpacity={0.85}
                           onPress={needsMic ? (micBlocked ? openMicSettings : requestMic) : undefined}
                           disabled={locked}
-                          onPressIn={needsMic || locked ? undefined : startRecording}
-                          onPressOut={needsMic || locked ? undefined : stopRecording}
+                          onPressIn={needsMic || locked ? undefined : onMicPressIn}
+                          onPressOut={needsMic || locked ? undefined : onMicPressOut}
                           style={{
                             width: 120, height: 120, borderRadius: 60,
                             backgroundColor: bg,
@@ -2210,11 +2709,22 @@ export default function LearnSessionScreen() {
                         {locked
                           ? ' '
                           : isRec
-                          ? (isPortuguese ? 'Solte para parar' : 'Release to stop')
+                          // O sinal de que o microfone está ouvindo: botão vermelho + vibração + "Pode falar".
+                          ? (isPortuguese ? 'Pode falar! Paramos quando você terminar' : 'Speak now! We stop when you finish')
                           : needsMic
                             ? (isPortuguese ? 'Microfone ainda não liberado' : 'Microphone not allowed yet')
-                            : (isPortuguese ? 'Segure para falar' : 'Hold to speak')}
+                            : micStarting
+                            ? (isPortuguese ? 'Espere, ligando o microfone…' : 'Wait, turning on the mic…')
+                            : (isPortuguese ? 'Toque para falar' : 'Tap to speak')}
                       </AppText>
+                      {!needsMic && !locked && (!micStarting || !!pronHint) && (
+                        // Dica curta: o aluno só começa a falar depois do sinal ("Pode falar"); gravando, o toque para.
+                        <AppText style={{ marginTop: 4, fontSize: 12, color: pronHint ? '#D12A64' : C.navyLight, fontWeight: pronHint ? '700' : '500', textAlign: 'center', maxWidth: 300 }}>
+                          {pronHint ?? (isRec
+                            ? (isPortuguese ? 'Terminou antes? Toque no microfone' : 'Done early? Tap the mic')
+                            : (isPortuguese ? 'Fale quando aparecer "Pode falar"' : 'Start talking when you see "Speak now"'))}
+                        </AppText>
+                      )}
                       {!isRec && !needsMic && (
                         <BluetoothMicHint level={level} style={{ marginTop: 14, marginHorizontal: 0, maxWidth: 320 }} />
                       )}
@@ -2371,7 +2881,7 @@ export default function LearnSessionScreen() {
               )}
 
             </View>
-          )}
+          ); })()}
         </ScrollView>
 
         {/* ── Bottom CTA — lavanda sem border-top, integral com o body
@@ -2382,7 +2892,13 @@ export default function LearnSessionScreen() {
           backgroundColor: '#FAF7F0',
         }}>
           {/* ── Grammar ── */}
-          {currentStep.kind === 'grammar' && gStatus === 'answering' && (() => {
+          {currentStep.kind === 'grammar' && currentStep.exercise.type === 'learn_card' && (
+            <TouchableOpacity onPress={handleNext} activeOpacity={0.85}
+              style={{ backgroundColor: C.navy, borderRadius: 16, paddingVertical: 15, alignItems: 'center' }}>
+              <AppText style={{ fontSize: 15, fontWeight: '800', color: '#FFF' }}>{isPortuguese ? 'Entendi' : 'Got it'}</AppText>
+            </TouchableOpacity>
+          )}
+          {currentStep.kind === 'grammar' && currentStep.exercise.type !== 'learn_card' && gStatus === 'answering' && (() => {
             const ex = currentStep.exercise;
             const canSubmit =
               ex.type === 'word_order'  ? wordOrderPlaced.length > 0 :
@@ -2390,6 +2906,14 @@ export default function LearnSessionScreen() {
               !!userAnswer.trim();
             return (
               <View style={{ gap: 10 }}>
+                {preMissed.length > 0 && (
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#FFEEF4', borderRadius: 12, padding: 12 }}>
+                    <XCircle size={18} color={C.red} weight="fill" />
+                    <AppText style={{ flex: 1, fontSize: 14, color: '#D12A64', fontWeight: '700' }}>
+                      {isPortuguese ? 'Ainda não. Tente de novo!' : 'Not yet. Try again!'}
+                    </AppText>
+                  </View>
+                )}
                 {ex.hint && showHint && (
                   <View style={{ backgroundColor: accentBg, borderRadius: 12, padding: 12 }}>
                     <AppText style={{ fontSize: 14, color: accent, lineHeight: 19 }}>{ex.hint}</AppText>
@@ -2433,7 +2957,7 @@ export default function LearnSessionScreen() {
                             user_attempt:   userAnswer.trim() || undefined,
                             exercise_type:  ex.type,
                             options:        ex.options ?? ex.choices,
-                            level,
+                            level: apiLevel,
                             ...(userId ? { user_id: userId } : {}),
                           }),
                         });
@@ -2485,13 +3009,21 @@ export default function LearnSessionScreen() {
             ) : micBlocked && pronStatus === 'listening' ? (
               <View style={{ backgroundColor: 'rgba(255,79,139,0.08)', borderRadius: 16, padding: 14, gap: 10 }}>
                 <AppText style={{ fontSize: 13.5, color: C.navy, lineHeight: 19, textAlign: 'center' }}>
-                  {isPortuguese
-                    ? 'O Queizy está sem acesso ao microfone. Libere nos Ajustes do celular para fazer este exercício.'
-                    : "Queizy can't access your microphone. Allow it in your phone's Settings to do this exercise."}
+                  {Platform.OS === 'ios'
+                    ? (isPortuguese
+                      ? 'O Queizy está sem acesso ao microfone. Toque em "Abrir Ajustes", ative o Microfone e volte para o app.'
+                      : 'Queizy can\'t access your microphone. Tap "Open Settings", turn on Microphone and come back to the app.')
+                    : (isPortuguese
+                      ? 'O Queizy está sem acesso ao microfone. Toque em "Abrir Configurações", depois em Permissões > Microfone, escolha Permitir e volte para o app.'
+                      : 'Queizy can\'t access your microphone. Tap "Open Settings", then Permissions > Microphone, choose Allow and come back to the app.')}
                 </AppText>
                 <TouchableOpacity onPress={openMicSettings}
                   style={{ backgroundColor: C.navy, borderRadius: 14, paddingVertical: 13, alignItems: 'center' }}>
-                  <AppText style={{ fontSize: 14.5, fontWeight: '800', color: '#FFF' }}>{isPortuguese ? 'Abrir Ajustes' : 'Open Settings'}</AppText>
+                  <AppText style={{ fontSize: 14.5, fontWeight: '800', color: '#FFF' }}>
+                    {Platform.OS === 'ios'
+                      ? (isPortuguese ? 'Abrir Ajustes' : 'Open Settings')
+                      : (isPortuguese ? 'Abrir Configurações' : 'Open Settings')}
+                  </AppText>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={handleSkipPron} style={{ alignItems: 'center' }}>
                   <AppText style={{ fontSize: 13, color: C.navyLight, fontWeight: '600' }}>
@@ -2506,7 +3038,7 @@ export default function LearnSessionScreen() {
             ) : pronStatus === 'assessing' ? (
               <View style={{ alignItems: 'center', paddingVertical: 12 }}>
                 <ActivityIndicator color={accent} />
-                <AppText style={{ color: C.navyLight, fontSize: 13, marginTop: 6 }}>{isPortuguese ? 'Analisando…' : 'Assessing…'}</AppText>
+                <AppText style={{ color: C.navyLight, fontSize: 13, marginTop: 6 }}>{isPortuguese ? 'Processando sua fala…' : 'Processing your speech…'}</AppText>
               </View>
             ) : null
           )}
@@ -2553,7 +3085,7 @@ export default function LearnSessionScreen() {
             </AppText>
             <View style={{ backgroundColor: isCorrect ? 'rgba(8,128,74,0.12)' : 'rgba(255,79,139,0.10)', borderRadius: 20, paddingHorizontal: 10, paddingVertical: 4 }}>
               <AppText style={{ fontSize: 12, fontWeight: '800', color: isCorrect ? C.green : C.red }}>
-                +{!isCorrect ? 0 : currentStep.exercise.type === 'short_write' ? 8 : 10} XP
+                +{!isCorrect ? 0 : currentStep.exercise.type === 'short_write' ? 8 : preRetryRef.current ? 5 : 10} XP
               </AppText>
             </View>
           </View>
@@ -2576,7 +3108,7 @@ export default function LearnSessionScreen() {
                 {isPortuguese ? 'Resposta correta' : 'Correct answer'}
               </AppText>
               {isPortuguese
-                ? <TranslatableText text={currentStep.exercise.answer ?? ''} style={{ fontSize: 15, color: C.navy, fontWeight: '600' }} />
+                ? <TranslatableText onSpeak={speakWord} text={currentStep.exercise.answer ?? ''} style={{ fontSize: 15, color: C.navy, fontWeight: '600' }} />
                 : <AppText style={{ fontSize: 15, color: C.navy, fontWeight: '600' }}>{currentStep.exercise.answer}</AppText>}
             </View>
           )}

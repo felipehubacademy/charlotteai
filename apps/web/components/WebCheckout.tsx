@@ -23,8 +23,21 @@ type Plan = 'monthly' | 'annual';
 type AnnualPay = 'card' | 'pix';
 type Mode = 'hosted' | 'direct' | 'sandbox';
 type Pix = { image: string; payload: string; expiresAt: string };
-type Info = { enabled: boolean; direct?: boolean; trialDays: number; discountPct: number; prices: { monthly: number; annual: number };
-  coupon: { ok: true; code: string; pct: number } | { ok: false; error: string } | null };
+type Info = { enabled: boolean; direct?: boolean; fullPrices?: { monthly: number; annual: number }; trialDays: number; renewPrices?: { monthly: number | null; annual: number | null }; renewCycles?: number | null; trialDaysByPlan?: { monthly: number; annual: number }; discountPct: number; prices: { monthly: number; annual: number };
+  coupon: { ok: true; code: string; pct: number; expiresAt?: string | null; annualExpiresAt?: string | null } | { ok: false; error: string } | null };
+
+// Último minuto de validade do cupom no horário de Brasília: "23h59 de hoje", "23h59 de amanhã" ou "23h59 de 30/11".
+function couponUntil(expiresAt: string | null | undefined): string | null {
+  if (!expiresAt) return null;
+  const last = new Date(new Date(expiresAt).getTime() - 60000);
+  if (Number.isNaN(last.getTime()) || last.getTime() < Date.now()) return null;
+  const tz = { timeZone: 'America/Sao_Paulo' } as const;
+  const hm = last.toLocaleTimeString('pt-BR', { ...tz, hour: '2-digit', minute: '2-digit' }).replace(':', 'h');
+  const day = (d: Date) => d.toLocaleDateString('pt-BR', { ...tz, day: '2-digit', month: '2-digit' });
+  const tomorrow = new Date(Date.now() + 86400000);
+  const when = day(last) === day(new Date()) ? 'hoje' : day(last) === day(tomorrow) ? 'amanhã' : day(last);
+  return `${hm} de ${when}`;
+}
 
 const brl = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const maskPhone = (v: string) => v.replace(/\D/g, '').slice(0, 11)
@@ -46,6 +59,16 @@ const maskCep = (v: string) => v.replace(/\D/g, '').slice(0, 8).replace(/^(\d{5}
 export default function WebCheckout({ initialPlan, notice, forceMode }: { initialPlan: Plan; notice?: string; forceMode?: Mode }) {
   const [plan, setPlan] = useState<Plan>(initialPlan);
   const [annualPay, setAnnualPay] = useState<AnnualPay>('card');
+  // "Ano novo, vida nova" (26/12 a 04/01, horário de Brasília) ou link da campanha (?destaque=anonovo): destaque com o
+  // apelo e o Pix em evidência. Só texto: preços, teste grátis e cupons seguem iguais.
+  const [newYear, setNewYear] = useState(false);
+  useEffect(() => {
+    try {
+      const now = Date.now();
+      const inWindow = now >= Date.parse('2026-12-26T03:00:00Z') && now < Date.parse('2027-01-05T03:00:00Z');
+      setNewYear(inWindow || new URLSearchParams(window.location.search).get('destaque') === 'anonovo');
+    } catch { /* sem URL: segue sem o destaque */ }
+  }, []);
   const [info, setInfo] = useState<Info | null>(null);
   const [aff, setAff] = useState<string | null>(null);
   const [name, setName] = useState('');
@@ -113,7 +136,7 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
       const j = await loadInfo(aff, code);
       if (j.coupon?.ok) {
         setCoupon(code); setCouponInput(code);
-        setCouponMsg({ ok: true, text: j.coupon.pct > 0 ? `Cupom ${code} aplicado: ${j.coupon.pct}% de desconto.` : `Cupom ${code} aplicado.` });
+        setCouponMsg({ ok: true, text: (j.coupon.pct > 0 ? `Cupom ${code} aplicado: ${j.coupon.pct}% de desconto` : `Cupom ${code} aplicado`) + (couponUntil(j.coupon.expiresAt) ? `, válido até ${couponUntil(j.coupon.expiresAt)}.` : '.') });
       } else {
         setCoupon(null);
         setCouponMsg({ ok: false, text: (j.coupon && !j.coupon.ok ? j.coupon.error : null) ?? 'Cupom não encontrado.' });
@@ -147,14 +170,25 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
   async function applyCouponWith(affCode: string | null, raw: string) {
     const code = raw.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
     const j = await loadInfo(affCode, code);
-    if (j.coupon?.ok) { setCoupon(code); setCouponMsg({ ok: true, text: j.coupon.pct > 0 ? `Cupom ${code} aplicado: ${j.coupon.pct}% de desconto.` : `Cupom ${code} aplicado.` }); }
+    if (j.coupon?.ok) { setCoupon(code); setCouponMsg({ ok: true, text: (j.coupon.pct > 0 ? `Cupom ${code} aplicado: ${j.coupon.pct}% de desconto` : `Cupom ${code} aplicado`) + (couponUntil(j.coupon.expiresAt) ? `, válido até ${couponUntil(j.coupon.expiresAt)}.` : '.') }); }
     else { setCouponMsg({ ok: false, text: (j.coupon && !j.coupon.ok ? j.coupon.error : null) ?? 'Cupom não encontrado.' }); await loadInfo(affCode, null); }
   }
 
   const monthly = info?.prices.monthly ?? 29.99;
   const annual = info?.prices.annual ?? 199.99;
-  const trial = info?.trialDays ?? 7;
+  const fullAnnual = info?.fullPrices?.annual ?? 199.99;
+  const annualOff = annual < fullAnnual - 0.005; // há desconto no Anual: mostra o preço cheio riscado
+  const couponValid = info?.coupon?.ok ? couponUntil(info.coupon.annualExpiresAt) : null; // só quando o cupom define o preço do Anual
+  const trialFor = (p: 'monthly' | 'annual') => info?.trialDaysByPlan?.[p] ?? info?.trialDays ?? 7;
+  const trial = trialFor(plan === 'monthly' ? 'monthly' : 'annual');
   const method = plan === 'monthly' ? 'monthly' : annualPay === 'card' ? 'annual' : 'annual_pix';
+  // Cupom só nas primeiras cobranças (ex.: Black Friday, só o 1º ano): avisa o preço da renovação.
+  const renewAnnual = info?.renewPrices?.annual ?? null;
+  const renewMonthly = info?.renewPrices?.monthly ?? null;
+  const cycles = info?.renewCycles ?? 1;
+  const firstYears = cycles > 1 ? `nos ${cycles} primeiros anos` : 'no 1º ano';
+  const firstMonths = cycles > 1 ? `nos ${cycles} primeiros meses` : 'no 1º mês';
+  const annualRenewTxt = renewAnnual != null ? `${brl(annual)} ${firstYears}, em 1x; depois renova por ${brl(renewAnnual)} por ano.` : `${brl(annual)} por ano, em 1x, e renova sozinho.`;
   const hasTrial = method === 'monthly' || method === 'annual';
   const disc = info?.discountPct ?? 0;
   const mode: Mode = urlMode ?? forceMode ?? (info?.direct ? 'direct' : 'hosted');
@@ -262,13 +296,14 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
     }
   }
 
-  const payOption = (k: AnnualPay, title: string, detail: string) => {
+  const payOption = (k: AnnualPay, title: string, detail: string, badge?: string) => {
     const sel = annualPay === k;
     return (
       <button type="button" key={k} onClick={() => setAnnualPay(k)} className="wc-pay"
-        style={{ borderColor: sel ? INK : BORDER, background: sel ? '#fff' : 'transparent' }}>
+        style={{ borderColor: sel || badge ? INK : BORDER, background: sel ? '#fff' : 'transparent' }}>
         <span className="wc-radio" style={{ borderColor: sel ? INK : BORDER }}>{sel && <i />}</span>
         <span style={{ textAlign: 'left' }}>
+          {badge && <span style={{ display: 'inline-block', background: LIME, color: INK, fontSize: 11.5, fontWeight: 800, borderRadius: 999, padding: '2px 9px', marginBottom: 5 }}>{badge}</span>}
           <span style={{ display: 'block', fontWeight: 800, fontSize: 15 }}>{title}</span>
           <span style={{ display: 'block', fontSize: 13, color: MID, marginTop: 2 }}>{detail}</span>
         </span>
@@ -289,20 +324,27 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
             <span style={{ display: 'block', fontSize: 13, color: MID, marginTop: 2 }}>
               {p === 'annual' ? `${brl(annual / 12)}/mês · cartão ou Pix` : 'Cartão de crédito, renova todo mês'}
             </span>
-            {trial > 0 && <span style={{ display: 'block', fontSize: 13, color: GREEN, fontWeight: 700, marginTop: 4 }}>{trial} dias grátis</span>}
+            {trialFor(p) > 0 && <span style={{ display: 'block', fontSize: 13, color: GREEN, fontWeight: 700, marginTop: 4 }}>{trialFor(p)} dias grátis</span>}
           </span>
           <span style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+            {p === 'annual' && annualOff && <span style={{ display: 'block', fontSize: 14, color: LIGHT, textDecoration: 'line-through' }}>{brl(fullAnnual)}</span>}
             <span style={{ display: 'block', fontWeight: 800, fontSize: 22 }}>{brl(p === 'annual' ? annual : monthly)}</span>
             <span style={{ display: 'block', fontSize: 12, color: LIGHT }}>{p === 'annual' ? '/ano' : '/mês'}</span>
           </span>
         </button>
         {annualSel && (
           <div className="wc-pays" role="radiogroup" aria-label="Como pagar o Anual">
+            {annualOff && (
+              <div className="wc-offer">
+                <s style={{ color: LIGHT }}>{brl(fullAnnual)}</s> <strong>{brl(annual)}</strong> no cartão ou no Pix{couponValid ? ` · válido até ${couponValid}` : ''}
+              </div>
+            )}
             <div className="wc-pays-title">Como você quer pagar o Anual?</div>
             {payOption('card', 'Cartão de crédito à vista', trial > 0
-              ? `${trial} dias grátis: a primeira cobrança é só no ${trial + 1}º dia. Depois ${brl(annual)} por ano, em 1x, e renova sozinho.`
-              : `${brl(annual)} por ano, em 1x, e renova sozinho. Cancele quando quiser.`)}
-            {payOption('pix', 'Pix à vista', `Paga ${brl(annual)} agora. Não gostou? Reembolso em até 7 dias. Não renova sozinho.`)}
+              ? `${trial} dias grátis: a primeira cobrança é só no ${trial + 1}º dia. Depois ${annualRenewTxt}`
+              : `${annualRenewTxt} Cancele quando quiser.`)}
+            {payOption('pix', 'Pix à vista', `Paga ${brl(annual)} agora. Não gostou? Reembolso em até 7 dias. Não renova sozinho.`,
+              newYear ? 'Comece hoje, sem cartão' : undefined)}
             {annualPay !== 'card' && (
               <details className="wc-help">
                 <summary>Como peço o reembolso?</summary>
@@ -324,10 +366,14 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
   const note = method === 'monthly'
     ? (trial > 0
         ? `Grátis por ${trial} dias, depois ${brl(monthly)}/mês no cartão. Cancele antes do fim do teste e não paga nada. O teste vale para quem nunca assinou.`
+        : renewMonthly != null
+        ? `${brl(monthly)}/mês no cartão ${firstMonths}; depois ${brl(renewMonthly)}/mês. Cancele quando quiser.`
         : `${brl(monthly)}/mês no cartão. Cancele quando quiser.`)
     : method === 'annual'
     ? (trial > 0
         ? `Grátis por ${trial} dias, depois ${brl(annual)} por ano no cartão, em 1x. Cancele antes do fim do teste e não paga nada. O teste vale para quem nunca assinou.`
+        : renewAnnual != null
+        ? `${brl(annual)} ${firstYears}, no cartão, em 1x. Depois renova por ${brl(renewAnnual)} por ano; cancele a renovação quando quiser.`
         : `${brl(annual)} por ano no cartão, em 1x. Cancele a renovação quando quiser.`)
     : `Pagamento único de ${brl(annual)} no Pix, sem renovação automática. Teste por 7 dias: se não gostar, peça o reembolso no app ou por e-mail e devolvemos o valor.`;
 
@@ -341,6 +387,7 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
         .wc-plan-head { display: flex; gap: 12px; align-items: flex-start; width: 100%; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; }
         .wc-pays { display: grid; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(22,19,31,0.12); }
         .wc-pays-title { font-size: 13px; font-weight: 800; color: ${INK}; }
+        .wc-offer { font-size: 14px; line-height: 1.45; color: ${INK}; background: #fff; border: 1px solid ${BORDER}; border-radius: 12px; padding: 9px 12px; margin-bottom: 10px; }
         .wc-tag { position: absolute; top: -11px; right: 16px; background: ${INK}; color: ${LIME}; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; letter-spacing: 0.5px; }
         .wc label { display: block; font-size: 13px; font-weight: 600; color: ${MID}; margin: 14px 0 6px; }
         .wc input { width: 100%; box-sizing: border-box; border: 1px solid ${BORDER}; border-radius: 12px; padding: 13px 14px; font-size: 16px; background: #fff; color: ${INK}; }
@@ -373,6 +420,15 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
       <p style={{ color: MID, margin: '0 0 22px', lineHeight: 1.5 }}>
         Acesso completo: conversa por voz com a Charlotte, correção na hora e a trilha inteira, do básico ao avançado.
       </p>
+      {newYear && (
+        <div style={{ background: INK, color: '#fff', borderRadius: 16, padding: '16px 18px', marginBottom: 16 }}>
+          <div style={{ color: LIME, fontWeight: 800, fontSize: 17, marginBottom: 4 }}>Ano novo, vida nova</div>
+          <div style={{ fontSize: 14.5, lineHeight: 1.5 }}>
+            Sua meta de 2027 cabe em poucos minutos por dia. Comece na primeira semana do ano.
+            {' '}<strong style={{ color: LIME }}>No Pix, o Anual começa na hora e sem cartão</strong>: pagamento único, não renova sozinho e tem reembolso em até 7 dias.
+          </div>
+        </div>
+      )}
       {disc > 0 && !coupon && (
         <div style={{ background: '#E3F6EC', color: GREEN, borderRadius: 12, padding: '10px 14px', fontSize: 14, fontWeight: 700, marginBottom: 16 }}>
           Desconto de {disc}% aplicado pelo seu link.
@@ -522,7 +578,7 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
         <button className="wc-btn" type="submit" disabled={busy || (info?.enabled === false && mode !== 'sandbox')}>
           {info?.enabled === false && mode !== 'sandbox' ? 'Em breve' : busy ? (mode === 'hosted' ? 'Abrindo o pagamento...' : waiting ? 'Confirmando o pagamento...' : 'Processando...') : cta}
         </button>
-        <p style={{ fontSize: 13, color: LIGHT, textAlign: 'center', lineHeight: 1.5, marginTop: 12 }}>{note}</p>
+        <p style={{ fontSize: 13, color: LIGHT, textAlign: 'center', lineHeight: 1.5, marginTop: 12 }}>{note}{plan === 'annual' && annualOff && couponValid ? ` Oferta válida até ${couponValid}.` : ''}</p>
         <p style={{ fontSize: 12, color: LIGHT, textAlign: 'center', lineHeight: 1.5, marginTop: 8 }}>
           Pagamento seguro. Ao assinar, você concorda com os <a href="/termos" style={{ color: MID }}>Termos de Uso</a> e
           a <a href="/privacidade" style={{ color: MID }}>Política de Privacidade</a>.

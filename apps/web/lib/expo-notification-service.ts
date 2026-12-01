@@ -607,6 +607,43 @@ async function sendExpoPush(
   supabase?: any,
 ): Promise<{ sent: number; errors: number }> {
   if (messages.length === 0) return { sent: 0, errors: 0 };
+  const total = messages.length;
+
+  // Outros aparelhos da mesma conta (charlotte.push_devices): cada mensagem sai também para eles.
+  // As cópias não entram na contagem nem no registro: o registro e o limite de frequência seguem
+  // por aluno, pelo aparelho principal (expo_push_token).
+  // Cópia → token principal da mesma mensagem.
+  const copies = new Map<ExpoMessage, string>();
+  if (supabase) {
+    try {
+      const primaries = [...new Set(messages.map(m => m.to).filter(Boolean))];
+      const extraByPrimary = new Map<string, string[]>();
+      // Em lotes de tokens e paginado (a resposta para em 1.000 linhas).
+      const rows = await readIn<{ primary_token: string; token: string }>('aparelhos extras', primaries, chunk => supabase
+        .rpc('push_extra_devices', { p_tokens: chunk })
+        .order('primary_token')
+        .order('token'));
+      for (const r of rows) {
+        const list = extraByPrimary.get(r.primary_token) ?? [];
+        list.push(r.token);
+        extraByPrimary.set(r.primary_token, list);
+      }
+      if (extraByPrimary.size) {
+        const extra: ExpoMessage[] = [];
+        for (const m of messages) {
+          for (const token of extraByPrimary.get(m.to) ?? []) {
+            const copy = { ...m, to: token };
+            copies.set(copy, m.to);
+            extra.push(copy);
+          }
+        }
+        messages = [...messages, ...extra];
+      }
+    } catch (e) {
+      // Sem a lista, o push sai só para o aparelho principal, como antes.
+      console.warn('[Expo] outros aparelhos da conta não carregaram:', e);
+    }
+  }
 
   let sent = 0;
   let errors = 0;
@@ -615,8 +652,14 @@ async function sendExpoPush(
   // Mensagens que nunca foram logadas não podem acumular para sempre.
   if (ticketByMessage.size > 20000) ticketByMessage.clear();
   if (deadTicketByUser.size > 20000) deadTicketByUser.clear();
+  // Cópias aceitas pelo Expo, pela chave da mensagem principal: se o principal falhar e uma cópia sair,
+  // o aluno recebeu, e o registro precisa dizer 'sent' para o limite de frequência não mandar de novo.
+  const copyAccepted = new Set<string>();
   const keep = (m: ExpoMessage | undefined, t: ExpoTicket) => {
-    if (m?.to) ticketByMessage.set(ticketKey(m.to, m.title), t);
+    if (!m?.to) return;
+    const primary = copies.get(m);
+    if (primary === undefined) ticketByMessage.set(ticketKey(m.to, m.title), t);
+    else if (t.status === 'ok') copyAccepted.add(ticketKey(primary, m.title));
   };
 
   // Lote que caiu inteiro (rede, tempo esgotado, Expo fora): conta para o alerta da gestão.
@@ -655,7 +698,7 @@ async function sendExpoPush(
       if (!Array.isArray(result?.data)) {
         const msg = result?.errors?.[0]?.code ?? result?.errors?.[0]?.message ?? `HTTP ${httpStatus}`;
         console.error(`❌ [Expo] batch rejected: ${msg}`);
-        errors += batch.length;
+        errors += batch.filter(m => !copies.has(m)).length;
         batch.forEach(m => keep(m, { status: 'error', message: String(msg) }));
         return;
       }
@@ -664,10 +707,11 @@ async function sendExpoPush(
       // in the same order as the request batch.
       items.forEach((r: any, idx: number) => {
         keep(batch[idx], r);
+        const isCopy = copies.has(batch[idx]);
         if (r.status === 'ok') {
-          sent += 1;
+          if (!isCopy) sent += 1;
         } else {
-          errors += 1;
+          if (!isCopy) errors += 1;
           const token = batch[idx]?.to ?? '';
           const details = r.details ? ` details=${JSON.stringify(r.details)}` : '';
           console.error(`❌ [Expo] token=${token.slice(0, 30)} error="${r.message ?? 'unknown'}"${details}`);
@@ -680,8 +724,9 @@ async function sendExpoPush(
       });
     } catch (e) {
       console.error('❌ Expo Push batch error:', e);
-      errors += batch.length;
-      lostInRequest += batch.length;
+      const primaries = batch.filter(m => !copies.has(m)).length;
+      errors += primaries;
+      lostInRequest += primaries;
       batch.forEach(m => keep(m, { status: 'error', message: `request_failed: ${lastRequestError}`.slice(0, 200) }));
     }
   };
@@ -693,16 +738,24 @@ async function sendExpoPush(
   await Promise.all(Array.from({ length: Math.min(4, batches.length) }, async () => {
     while (next < batches.length) await sendBatch(batches[next++]);
   }));
+  // Principal falhou e alguma cópia saiu: registra como enviado, sem ticket (o recibo da cópia não diz
+  // nada sobre o token principal, e um DeviceNotRegistered dela apagaria o token errado).
+  for (const key of copyAccepted) {
+    if (ticketByMessage.get(key)?.status === 'error') ticketByMessage.set(key, { status: 'ok' });
+  }
   if (lostInRequest > 0) {
     await notifyAdmins({
       title: 'Pushes para os alunos não saíram',
-      body: `${lostInRequest} de ${messages.length} pushes falharam no envio, mesmo depois de 3 tentativas (${lastRequestError}). Exemplo: "${messages[0]?.title ?? ''}".`.slice(0, 300),
+      body: `${lostInRequest} de ${total} pushes falharam no envio, mesmo depois de 3 tentativas (${lastRequestError}). Exemplo: "${messages[0]?.title ?? ''}".`.slice(0, 300),
       url: '/admin/notifications', tag: 'push-failed', category: 'pushes',
     }).catch(e => console.warn('[Expo] alerta da gestão falhou:', e));
   }
 
   // Token cleanup — null out dead tokens so we stop trying to send to them.
   if (supabase && invalidTokens.length > 0) {
+    // Aparelhos extras mortos saem da lista da conta (o principal sai pelo gatilho ao zerar o token).
+    const { error: forgetErr } = await supabase.rpc('push_forget_devices', { p_tokens: invalidTokens });
+    if (forgetErr) console.warn('[Expo] limpeza dos aparelhos extras falhou:', forgetErr.message);
     try {
       const { data: cleared, error } = await supabase
         .from('charlotte_users')
@@ -2114,12 +2167,41 @@ const TASTE_COPY: Record<'taste_daily' | 'taste_last' | 'taste_nudge' | 'taste_e
   },
 };
 
+// Primeiros passos (quem começa do zero): do dia 2 ao 5 o aviso diz o nome da unidade do dia (dia N = PN0N).
+// Títulos iguais aos de docs/curriculum/v2/prenovice/M01-primeiros-passos.md.
+const PRENOVICE_DAY_UNIT: Record<number, { pt: string; en: string }> = {
+  2: { pt: 'Por favor e obrigado', en: 'Please and thank you' },
+  3: { pt: 'Meu nome é...', en: 'My name is...' },
+  4: { pt: 'Não entendi!', en: "I don't understand!" },
+  5: { pt: 'Tudo bem?', en: 'How are you?' },
+};
+function prenoviceTasteCopy(day: number, isPt: boolean, studiedYesterday: boolean): MsgTemplate | null {
+  const unit = PRENOVICE_DAY_UNIT[day];
+  if (!unit) return null;
+  if (isPt) {
+    return {
+      title: `Aula de hoje: ${unit.pt}`,
+      body: day === TASTE_DAYS
+        ? '{name}, é o último dia da sua degustação. A aula de hoje dos Primeiros passos já está liberada.'
+        : studiedYesterday
+          ? '{name}, a próxima aula dos Primeiros passos está liberada. Leva uns 5 minutos.'
+          : '{name}, a próxima aula dos Primeiros passos está esperando. Cinco minutinhos hoje já contam.',
+    };
+  }
+  return {
+    title: `Today's lesson: ${unit.en}`,
+    body: day === TASTE_DAYS
+      ? "{name}, it's the last day of your free taste. Today's First Steps lesson is ready."
+      : "{name}, your next First Steps lesson is ready. It takes about 5 minutes.",
+  };
+}
+
 export async function sendTastePushes(supabase: any): Promise<void> {
   try {
     const since = new Date(Date.now() - 12 * 86400000).toISOString();
     const rows = await readAll<any>('degustação', () => supabase
       .from('charlotte_users')
-      .select('id, name, expo_push_token, charlotte_level, app_language, timezone, reminder_hour, created_at, subscription_status, is_institutional')
+      .select('id, name, expo_push_token, charlotte_level, app_language, timezone, reminder_hour, created_at, subscription_status, is_institutional, start_from_zero')
       .or('subscription_status.is.null,subscription_status.eq.none')
       .not('is_institutional', 'is', true)
       .not('expo_push_token', 'is', null)
@@ -2141,22 +2223,23 @@ export async function sendTastePushes(supabase: any): Promise<void> {
     const prog = await readIn<any>('prática da degustação', ids, c => supabase.from('charlotte_progress').select('user_id, last_practice_date').in('user_id', c).order('user_id'));
     const lastPractice = new Map((prog as { user_id: string; last_practice_date: string | null }[]).map(r => [String(r.user_id), r.last_practice_date]));
 
-    const plan: { u: any; type: NotificationType['id']; copy: keyof typeof TASTE_COPY }[] = [];
+    const plan: { u: any; type: NotificationType['id']; copy: keyof typeof TASTE_COPY; tpl?: MsgTemplate | null }[] = [];
     for (const u of atHour) {
       if (already.has(String(u.id))) continue;
       const day = tasteDay(u.created_at, now.getTime());
       const yesterday = new Intl.DateTimeFormat('en-CA', { timeZone: u.timezone || DEFAULT_TZ }).format(new Date(now.getTime() - 86400000));
       const studiedYesterday = (lastPractice.get(String(u.id)) ?? '') >= yesterday;
-      if (day >= 2 && day < TASTE_DAYS) plan.push({ u, type: studiedYesterday ? 'taste_daily' : 'taste_nudge', copy: studiedYesterday ? 'taste_daily' : 'taste_nudge' });
-      else if (day === TASTE_DAYS) plan.push({ u, type: 'taste_daily', copy: 'taste_last' });
+      const pre = u.start_from_zero ? prenoviceTasteCopy(day, pushIsPt(u), studiedYesterday) : null;
+      if (day >= 2 && day < TASTE_DAYS) plan.push({ u, type: studiedYesterday ? 'taste_daily' : 'taste_nudge', copy: studiedYesterday ? 'taste_daily' : 'taste_nudge', tpl: pre });
+      else if (day === TASTE_DAYS) plan.push({ u, type: 'taste_daily', copy: 'taste_last', tpl: pre });
       else if (day === TASTE_DAYS + 1) plan.push({ u, type: 'taste_ended', copy: 'taste_ended' });
       else if (day === TASTE_DAYS + 4) plan.push({ u, type: 'taste_offer', copy: 'taste_offer' });
     }
     if (!plan.length) return;
 
-    const messages: ExpoMessage[] = plan.map(({ u, type, copy }) => {
+    const messages: ExpoMessage[] = plan.map(({ u, type, copy, tpl: pre }) => {
       const firstName = u.name?.split(/[\s\-]+/)[0] || (pushIsPt(u) ? 'Oi' : 'Hi');
-      const tpl = TASTE_COPY[copy][pushIsPt(u) ? 'pt' : 'en'];
+      const tpl = pre ?? TASTE_COPY[copy][pushIsPt(u) ? 'pt' : 'en'];
       return {
         to: u.expo_push_token, title: tpl.title, body: tpl.body.replace('{name}', firstName),
         data: { type }, sound: 'default', priority: 'high',

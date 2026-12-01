@@ -1,6 +1,8 @@
 // app/api/transcribe/route.ts
 
+import { requestUserId } from '@/lib/request-user';
 import { NextRequest, NextResponse } from 'next/server';
+import { checkAiAccess } from '@/lib/entitlement';
 import OpenAI from 'openai';
 import { aiFetch, transcribeModel, transcribedSeconds } from '@/lib/ai-models';
 import { logOpenAIUsage } from '@/lib/openai-usage';
@@ -61,8 +63,14 @@ export async function POST(request: NextRequest) {
     // Obter o FormData do request
     const formData = await request.formData();
     const audioFile = formData.get('audio') as File;
-    const userId   = (formData.get('userId') as string | null) ?? null;
+    const userId   = await requestUserId(request); // aluno do login
+    // Plano e limite do aluno (lib/entitlement): sem assinatura, 402; acima do limite, 429.
+    const denied = await checkAiAccess(userId, 'transcribe', request.headers.get('x-lang'));
+    if (denied) return denied;
     const hintNames = ((formData.get('names') as string | null) ?? '').replace(/[^\p{L}\p{N} ,'-]/gu, '').slice(0, 120).trim();
+    // target (opcional): a frase que o aluno está treinando na trilha. Ajuda com sotaque e gíria ("No worries,
+    // bro" virava "Novosibirsk"); quem decide se acertou continua sendo o corretor do app.
+    const hintTarget = ((formData.get('target') as string | null) ?? '').replace(/[^\p{L}\p{N} ,.!?'’:-]/gu, '').slice(0, 200).trim();
 
     if (!audioFile) {
       return NextResponse.json(
@@ -107,7 +115,7 @@ export async function POST(request: NextRequest) {
       temperature: 0.2,
       // names (opcional): nomes que podem aparecer na fala (do aluno, do personagem). Sem a dica, nome em
       // português vira palavra inventada ("I'm Felipe" -> "Amphilippe").
-      prompt: `Transcribe exactly what was said, word for word, without correcting or improving the speech.${hintNames ? ` Names that may be said: ${hintNames}.` : ''}`,
+      prompt: `Transcribe exactly what was said, word for word, without correcting or improving the speech.${hintTarget ? ` The speaker is a Brazilian student of English practicing this phrase: "${hintTarget}". If they said something different or stopped early, write what they actually said.` : ''}${hintNames ? ` Names that may be said: ${hintNames}.` : ''}`,
     });
 
     logOpenAIUsage({

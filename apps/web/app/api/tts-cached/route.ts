@@ -14,6 +14,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { logElevenLabsUsage } from '@/lib/openai-usage';
+import { requestUserId } from '@/lib/request-user';
+import { checkAiAccess } from '@/lib/entitlement';
 
 export const dynamic = 'force-dynamic';
 
@@ -37,6 +39,15 @@ export async function GET(req: NextRequest) {
   if (!term) {
     return NextResponse.json({ error: 'Missing term' }, { status: 400 });
   }
+  // Só termos de vocabulário em inglês: o nome do arquivo descarta o resto e um texto qualquer podia
+  // gravar outra fala no arquivo de uma palavra real (auditoria de 16/11).
+  if (term.length > 60 || !/^[A-Za-z0-9 '’.,?!-]+$/.test(term)) {
+    return NextResponse.json({ error: 'Invalid term' }, { status: 400 });
+  }
+
+  // Áudio pronto do vocabulário: liberado para todos os planos, com limite por aluno (lib/entitlement).
+  const denied = await checkAiAccess(await requestUserId(req), 'tts-cached', req.headers.get('x-lang'));
+  if (denied) return denied;
 
   const normalizedTerm = term.toLowerCase().trim();
   const slug           = termToSlug(term);

@@ -104,7 +104,7 @@ const API_BASE = process.env.API_BASE_URL || 'https://queizy.com';
 
 function collectPhrases() {
   const out = [];
-  const levels = ['novice', 'inter', 'advanced', 'igorfina'];
+  const levels = ['novice', 'inter', 'advanced', 'igorfina', 'prenovice']; // prenovice = Primeiros passos (voz da Charlotte)
   for (const level of levels) {
     const dir = path.join(OUT, level);
     if (!fs.existsSync(dir)) continue;

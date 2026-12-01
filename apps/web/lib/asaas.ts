@@ -22,7 +22,7 @@ export type WebPlan = keyof typeof ASAAS_PRICES;
 const SITE = 'https://queizy.com';
 
 export type CouponResult =
-  | { ok: true; code: string; pct: number; kind: 'coupon' | 'affiliate'; plans: WebPlan[]; affiliateCode?: string; cycles?: number | null }
+  | { ok: true; code: string; pct: number; kind: 'coupon' | 'affiliate'; plans: WebPlan[]; affiliateCode?: string; cycles?: number | null; noTrial?: boolean; expiresAt?: string | null }
   | { ok: false; error: 'not_found' | 'expired' | 'used_up' | 'inactive' | 'not_started' };
 
 /** Confere o cupom: primeiro cupom de campanha (tabela coupons), depois código de afiliado. */
@@ -32,17 +32,21 @@ export async function resolveCoupon(raw: unknown): Promise<CouponResult> {
   const { getSupabaseAdmin } = await import('@/lib/supabase-admin');
   const supabase = getSupabaseAdmin();
   const { data: c } = await supabase.from('coupons').select('*').eq('code', code).maybeSingle();
-  const row = c as { code: string; discount_pct: number; plans: string[]; active: boolean; starts_at: string | null; expires_at: string | null; max_uses: number | null; duration_cycles: number | null } | null;
+  const row = c as { code: string; discount_pct: number; plans: string[]; active: boolean; starts_at: string | null; expires_at: string | null; max_uses: number | null; duration_cycles: number | null; no_trial?: boolean | null } | null;
   if (row) {
     if (!row.active) return { ok: false, error: 'inactive' };
     if (row.starts_at && new Date(row.starts_at).getTime() > Date.now()) return { ok: false, error: 'not_started' };
     if (row.expires_at && new Date(row.expires_at).getTime() < Date.now()) return { ok: false, error: 'expired' };
     if (row.max_uses != null) {
-      const { count } = await supabase.from('asaas_checkouts').select('id', { count: 'exact', head: true }).eq('coupon_code', code).eq('status', 'paid');
-      if ((count ?? 0) >= row.max_uses) return { ok: false, error: 'used_up' };
+      // Conta as pagas e as em andamento dos últimos 30 min (checkouts em paralelo passavam do limite).
+      const recent = new Date(Date.now() - 30 * 60000).toISOString();
+      const { count, error: countErr } = await supabase.from('asaas_checkouts').select('id', { count: 'exact', head: true }).eq('coupon_code', code)
+        .or(`status.eq.paid,and(status.eq.created,created_at.gte.${recent})`);
+      // Sem conseguir contar, não libera um cupom limitado.
+      if (countErr || (count ?? 0) >= row.max_uses) return { ok: false, error: 'used_up' };
     }
     // duration_cycles: quantas cobranças levam o desconto (null = todas). Depois o webhook volta ao preço cheio.
-    return { ok: true, code, pct: row.discount_pct, kind: 'coupon', plans: (row.plans ?? ['monthly', 'annual']) as WebPlan[], cycles: row.duration_cycles ?? null };
+    return { ok: true, code, pct: row.discount_pct, kind: 'coupon', plans: (row.plans ?? ['monthly', 'annual']) as WebPlan[], cycles: row.duration_cycles ?? null, noTrial: !!row.no_trial, expiresAt: row.expires_at ?? null };
   }
   const { data: a } = await supabase.from('affiliates').select('code, status, user_discount_pct').eq('code', code).maybeSingle();
   const aff = a as { code: string; status: string; user_discount_pct: number } | null;
@@ -72,6 +76,15 @@ function baseUrl(sandbox = false): string {
 /** Ambiente de testes do checkout próprio (ASAAS_SANDBOX_API_KEY). Nada ali é cobrança de verdade. */
 export function asaasSandboxConfigured(): boolean {
   return !!process.env.ASAAS_SANDBOX_API_KEY;
+}
+
+// Equipe: o próprio e-mail com +qualquercoisa. Quem digitar esses e-mails sem ser da equipe não ganha
+// nada: a conta (e o acesso de teste) fica num e-mail que só a equipe recebe.
+const SANDBOX_EMAIL = /^(felipe\.xavier1987(\+[^@]*)?@gmail\.com|[^@]+@hubacademybr\.com)$/i;
+
+/** E-mail da equipe, o único que pode usar o modo de teste (sandbox) do checkout. */
+export function isSandboxEmail(email: string | null | undefined): boolean {
+  return SANDBOX_EMAIL.test(String(email ?? '').trim().toLowerCase());
 }
 
 export class AsaasError extends Error {
@@ -238,7 +251,7 @@ export const getCustomer = (id: string) => asaas<AsaasCustomer>(`/customers/${id
 
 export interface AsaasSubscription { id: string; customer: string; status: string; nextDueDate: string; value: number; cycle: string; externalReference?: string | null; checkoutSession?: string | null }
 export const getSubscription = (id: string) => asaas<AsaasSubscription>(`/subscriptions/${id}`);
-export interface AsaasSubscriptionPayment { id: string; status: string; value: number; dueDate: string; paymentDate?: string | null; confirmedDate?: string | null; billingType?: string; deleted?: boolean }
+export interface AsaasSubscriptionPayment { id: string; status: string; value: number; dueDate: string; paymentDate?: string | null; confirmedDate?: string | null; billingType?: string; deleted?: boolean; invoiceUrl?: string | null }
 /** Cobranças de uma assinatura (mais recentes primeiro). */
 export const subscriptionPayments = (id: string) => asaas<{ data: AsaasSubscriptionPayment[] }>(`/subscriptions/${id}/payments?limit=20`).then(r => r.data ?? []);
 /** Assinaturas ativas criadas para a conta (externalReference = id da conta). No checkout da página do
@@ -350,6 +363,7 @@ export interface AsaasPayment {
   id: string; customer: string; subscription?: string | null; installment?: string | null; installmentNumber?: number | null;
   status: string; value: number; netValue?: number | null; billingType?: string; dueDate?: string; paymentDate?: string | null;
   confirmedDate?: string | null; externalReference?: string | null; checkoutSession?: string | null;
+  invoiceUrl?: string | null; // página do Asaas onde o aluno paga a cobrança (troca o cartão ou paga no Pix)
 }
 export const PAID_STATUSES = ['CONFIRMED', 'RECEIVED', 'RECEIVED_IN_CASH'];
 
@@ -372,3 +386,29 @@ export async function paymentsOfSubscription(subscriptionId: string, sandbox: bo
   const r = await asaas<{ data: AsaasPayment[] }>(`/payments?subscription=${encodeURIComponent(subscriptionId)}&limit=10`, { sandbox });
   return r.data ?? [];
 }
+
+/** Cobranças da conta num status (todas as páginas). Usado no "A receber" do Financeiro. */
+export async function paymentsByStatus(status: string, opts: { dueFrom?: string } = {}): Promise<(AsaasPayment & { estimatedCreditDate?: string | null; creditDate?: string | null })[]> {
+  const out: (AsaasPayment & { estimatedCreditDate?: string | null; creditDate?: string | null })[] = [];
+  const due = opts.dueFrom ? `&dueDate%5Bge%5D=${encodeURIComponent(opts.dueFrom)}` : '';
+  for (let offset = 0; offset < 5000; offset += 100) {
+    const page = await asaas<{ data: typeof out; hasMore: boolean }>(`/payments?status=${encodeURIComponent(status)}${due}&limit=100&offset=${offset}`);
+    out.push(...(page.data ?? []));
+    if (!page.hasMore) break;
+  }
+  return out;
+}
+
+/** Saldo disponível na conta do Asaas (já compensado, pronto para sacar). */
+export async function accountBalance(): Promise<number> {
+  const r = await asaas<{ balance: number }>('/finance/balance');
+  return Number(r.balance ?? 0);
+}
+
+/** Uma cobrança, com o cartão salvo (token) quando a tokenização está ligada na conta. */
+export const getPayment = (id: string) =>
+  asaas<AsaasPayment & { creditCard?: { creditCardToken?: string | null; creditCardNumber?: string | null } | null }>(`/payments/${encodeURIComponent(id)}`);
+
+/** Nova tentativa de cobrar uma cobrança recusada com o cartão já salvo (token). */
+export const retryCardPayment = (id: string, creditCardToken: string) =>
+  asaas<AsaasPayment>(`/payments/${encodeURIComponent(id)}/payWithCreditCard`, { method: 'POST', body: { creditCardToken } });

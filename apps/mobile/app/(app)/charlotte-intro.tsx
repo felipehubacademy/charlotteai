@@ -26,7 +26,12 @@ import { track } from '@/lib/analytics';
 import {
   RHYTHM_OPTIONS, DEFAULT_RHYTHM, firstName, prefetchWelcomeVoice, saveRhythm, markFirstLessonPending,
   firstLessonRoute, welcomeV2Enabled, WELCOME_FALLBACK_PT, WELCOME_FALLBACK_EN,
+  prenoviceOnboardingEnabled, PRENOVICE_CONTROL_SHARE,
 } from '@/lib/welcome';
+import { getAula } from '@/lib/aulas';
+import { prefetchAula } from '@/lib/aulaCache';
+import { levelCheckAudio } from '@/lib/levelCheck';
+import { SpeakerHigh } from 'phosphor-react-native';
 
 const isPt = systemIsPt;
 const INK = '#16131F';
@@ -36,7 +41,8 @@ const MUTED = '#5E5868';
 const GREEN = '#08804A';
 const VOICE_WAIT_MS = 3000; // espera a fala com o nome; depois disso toca a gravada
 
-type Step = 'hello' | 'rhythm' | 'plan';
+type Step = 'hello' | 'level' | 'check' | 'rhythm' | 'plan';
+type LevelAnswer = 'nada' | 'algumas' | 'conversa' | 'nao_sei';
 
 function useFadeIn(delay: number, deps: unknown[] = []) {
   const o = useRef(new Animated.Value(0)).current;
@@ -179,6 +185,158 @@ function HelloStep({ name, speaking, played, onReplay, onNext, onSkip }: {
 
       <View style={{ paddingHorizontal: 24, paddingTop: 32, paddingBottom: 24 }}>
         <PrimaryButton label={isPt ? 'Bora!' : "Let's go!"} onPress={onNext} />
+      </View>
+    </View>
+  );
+}
+
+// ── Passo 2 (Primeiros passos): quanto inglês você já sabe? ──────────────────────────
+const LEVEL_OPTIONS: { id: LevelAnswer; pt: string; en: string; subPt: string; subEn: string }[] = [
+  { id: 'nada',     pt: 'Nada',                 en: 'Nothing',                subPt: 'Vou começar do zero',            subEn: "I'm starting from scratch" },
+  { id: 'algumas',  pt: 'Sei umas palavras',    en: 'I know a few words',     subPt: 'Hello, thank you, coisas assim', subEn: 'Hello, thank you, things like that' },
+  { id: 'conversa', pt: 'Já converso um pouco', en: 'I can talk a little',    subPt: 'Faço o teste de nível',          subEn: "I'll take the placement test" },
+  { id: 'nao_sei',  pt: 'Não sei dizer',        en: "I'm not sure",           subPt: 'Faço 3 perguntas rápidas',       subEn: "I'll answer 3 quick questions" },
+];
+
+function LevelStep({ value, onPick, onBack, onNext }: { value: LevelAnswer | null; onPick: (v: LevelAnswer) => void; onBack: () => void; onNext: () => void }) {
+  const insets = useSafeAreaInsets();
+  const a1 = useFadeIn(80), a2 = useFadeIn(260);
+  return (
+    <View style={{ flex: 1, backgroundColor: CREAM, paddingTop: insets.top, paddingBottom: insets.bottom }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 20, paddingTop: 8 }}>
+        <TouchableOpacity onPress={onBack} hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }} accessibilityLabel={isPt ? 'Voltar' : 'Back'}>
+          <ArrowLeft size={22} color={INK} weight="bold" />
+        </TouchableOpacity>
+        <ProgressBar value={1 / 4} />
+      </View>
+      <View style={{ flex: 1, justifyContent: 'center', paddingVertical: 16 }}>
+        <Animated.View style={[{ flexDirection: 'row', alignItems: 'flex-end', gap: 10, paddingHorizontal: 24 }, a1]}>
+          <Image source={require('@/assets/charlotte-avatar.png')} style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: INK }} />
+          <View style={{ flex: 1, backgroundColor: '#FFFFFF', borderRadius: 20, borderBottomLeftRadius: 6, paddingHorizontal: 18, paddingVertical: 16 }}>
+            <AppText display style={{ fontSize: 21, lineHeight: 26, fontWeight: '800', color: INK }}>
+              {isPt ? 'Quanto inglês você já sabe?' : 'How much English do you know?'}
+            </AppText>
+          </View>
+        </Animated.View>
+        <Animated.View style={[{ paddingHorizontal: 24, paddingTop: 24, gap: 10 }, a2]}>
+          {LEVEL_OPTIONS.map(o => {
+            const sel = o.id === value;
+            return (
+              <TouchableOpacity
+                key={o.id}
+                onPress={() => { Haptics.selectionAsync(); onPick(o.id); }}
+                activeOpacity={0.85}
+                style={{
+                  flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 15, paddingHorizontal: 18,
+                  borderRadius: 20, borderWidth: 2, borderColor: sel ? INK : 'rgba(22,19,31,0.08)', backgroundColor: sel ? INK : '#FFFFFF',
+                }}
+              >
+                <View style={{ flex: 1 }}>
+                  <AppText style={{ fontSize: 17, fontWeight: '800', color: sel ? VOLT : INK }}>{isPt ? o.pt : o.en}</AppText>
+                  <AppText style={{ fontSize: 14, color: sel ? 'rgba(255,255,255,0.75)' : MUTED, marginTop: 2 }}>{isPt ? o.subPt : o.subEn}</AppText>
+                </View>
+                {sel && <Check size={22} color={VOLT} weight="bold" />}
+              </TouchableOpacity>
+            );
+          })}
+        </Animated.View>
+      </View>
+      <View style={{ paddingHorizontal: 24, paddingTop: 8, paddingBottom: 24 }}>
+        <PrimaryButton label={isPt ? 'Continuar' : 'Continue'} onPress={onNext} dark />
+      </View>
+    </View>
+  );
+}
+
+// "Não sei dizer": 3 perguntas com áudio. Acertou 2 ou mais = N01; menos = Primeiros passos.
+// As alternativas seguem o idioma do aparelho (o áudio é sempre em inglês). A 1ª alternativa é a certa.
+const CHECK_QUESTIONS = [
+  { audio: 'Thank you!',
+    pt: ['Obrigado!', 'Por favor!', 'Desculpa!'],
+    en: ['Thanks!', 'Please!', 'Sorry!'] },
+  { audio: "What's your name?",
+    pt: ['Qual é o seu nome?', 'Onde você mora?', 'Quantos anos você tem?'],
+    en: ['Asking for your name', 'Asking where you live', 'Asking your age'] },
+  { audio: 'How are you?',
+    pt: ['Tudo bem?', 'De onde você é?', 'Que horas são?'],
+    en: ['Asking how you are', 'Asking where you are from', 'Asking the time'] },
+].map(q => {
+  const options = isPt ? q.pt : q.en;
+  return { audio: q.audio, options, answer: options[0] };
+});
+function CheckStep({ onBack, onDone }: { onBack: () => void; onDone: (correct: number) => void }) {
+  const insets = useSafeAreaInsets();
+  const [i, setI] = useState(0);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const score = useRef(0);
+  // Gera os áudios uma vez só (não a cada renderização).
+  const audios = useRef<Promise<string | null>[] | null>(null);
+  if (!audios.current) audios.current = CHECK_QUESTIONS.map(q => levelCheckAudio(q.audio));
+  const player = useRef<AudioPlayer | null>(null);
+  const q = CHECK_QUESTIONS[i];
+  const options = useRef(CHECK_QUESTIONS.map(x => [...x.options].sort(() => Math.random() - 0.5))).current;
+  // Cada toque ganha um número; áudio que chega depois de trocar de pergunta ou sair da tela não toca.
+  const playSeq = useRef(0);
+  useEffect(() => () => { playSeq.current += 1; }, []);
+  const play = useCallback(async () => {
+    const seq = ++playSeq.current;
+    setLoading(true);
+    let uri = await audios.current![i];
+    // Falhou antes (sem internet, erro do servidor): tenta gerar de novo ao tocar.
+    if (!uri && seq === playSeq.current) { audios.current![i] = levelCheckAudio(q.audio); uri = await audios.current![i]; }
+    if (seq !== playSeq.current) return;
+    setLoading(false);
+    if (!uri) return;
+    try { player.current?.remove(); const p = createAudioPlayer({ uri }); player.current = p; p.play(); } catch {}
+  }, [i]);
+  useEffect(() => { setPicked(null); play(); }, [i]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => { try { player.current?.remove(); } catch {} }, []);
+  const next = () => {
+    if (!picked) return;
+    if (picked === q.answer) score.current += 1;
+    if (i + 1 < CHECK_QUESTIONS.length) setI(i + 1);
+    else onDone(score.current);
+  };
+  return (
+    <View style={{ flex: 1, backgroundColor: CREAM, paddingTop: insets.top, paddingBottom: insets.bottom }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 20, paddingTop: 8 }}>
+        <TouchableOpacity onPress={onBack} hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }} accessibilityLabel={isPt ? 'Voltar' : 'Back'}>
+          <ArrowLeft size={22} color={INK} weight="bold" />
+        </TouchableOpacity>
+        <ProgressBar value={(i + 1) / (CHECK_QUESTIONS.length + 1)} />
+      </View>
+      <View style={{ flex: 1, justifyContent: 'center', paddingHorizontal: 24, gap: 18 }}>
+        <AppText style={{ fontSize: 13, fontWeight: '700', letterSpacing: 1.2, color: MUTED, textAlign: 'center' }}>
+          {isPt ? `PERGUNTA ${i + 1} DE ${CHECK_QUESTIONS.length}` : `QUESTION ${i + 1} OF ${CHECK_QUESTIONS.length}`}
+        </AppText>
+        <AppText display style={{ fontSize: 22, lineHeight: 27, fontWeight: '800', color: INK, textAlign: 'center' }}>
+          {isPt ? 'Ouça e escolha o que quer dizer.' : 'Listen and choose what it means.'}
+        </AppText>
+        <TouchableOpacity onPress={play} activeOpacity={0.85} accessibilityRole="button" accessibilityLabel={isPt ? 'Ouvir' : 'Listen'}
+          style={{ alignSelf: 'center', width: 84, height: 84, borderRadius: 42, backgroundColor: INK, alignItems: 'center', justifyContent: 'center' }}>
+          {loading ? <ActivityIndicator color={VOLT} /> : <SpeakerHigh size={36} color={VOLT} weight="fill" />}
+        </TouchableOpacity>
+        <View style={{ gap: 10 }}>
+          {options[i].map(o => {
+            const sel = picked === o;
+            return (
+              <TouchableOpacity key={o} onPress={() => { Haptics.selectionAsync(); setPicked(o); }} activeOpacity={0.85}
+                style={{ paddingVertical: 15, paddingHorizontal: 18, borderRadius: 18, borderWidth: 2, borderColor: sel ? INK : 'rgba(22,19,31,0.08)', backgroundColor: sel ? INK : '#FFFFFF' }}>
+                <AppText style={{ fontSize: 16, fontWeight: '700', color: sel ? VOLT : INK }}>{o}</AppText>
+              </TouchableOpacity>
+            );
+          })}
+          <TouchableOpacity onPress={() => { setPicked('?'); }} activeOpacity={0.85}
+            style={{ paddingVertical: 12, alignItems: 'center' }}>
+            <AppText style={{ fontSize: 15, fontWeight: '700', color: picked === '?' ? INK : MUTED, textDecorationLine: picked === '?' ? 'underline' : 'none' }}>
+              {isPt ? 'Não sei' : "I don't know"}
+            </AppText>
+          </TouchableOpacity>
+        </View>
+      </View>
+      <View style={{ paddingHorizontal: 24, paddingTop: 8, paddingBottom: 24 }}>
+        <PrimaryButton label={isPt ? 'Continuar' : 'Continue'} onPress={next} dark />
       </View>
     </View>
   );
@@ -367,6 +525,10 @@ function WelcomeScreen() {
   const [speaking, setSpeaking] = useState(false);
   const [played, setPlayed] = useState(false);
   const [busy, setBusy] = useState(false);
+  // Primeiros passos: resposta de "Quanto inglês você já sabe?" e acertos na checagem de 3 perguntas.
+  const askLevel = prenoviceOnboardingEnabled(profile);
+  const [levelAnswer, setLevelAnswer] = useState<LevelAnswer | null>(null);
+  const [checkScore, setCheckScore] = useState<number | null>(null);
   const playerRef = useRef<AudioPlayer | null>(null);
   const voiceUri = useRef<string | number | null>(null);
   const doneRef = useRef(false);
@@ -420,12 +582,28 @@ function WelcomeScreen() {
     stopVoice();
     const uid = profile.id;
     track('welcome_done', { accepted, minutes });
+    // Primeiros passos: "Nada" vai para o PN01 (15% ficam no grupo de controle e vão para o N01, como antes);
+    // "Não sei dizer" com menos de 2 acertos na checagem também vai para o PN01.
+    let startFromZero = false;
+    let group: 'prenovice' | 'control' | null = null;
+    if (levelAnswer === 'nada') {
+      group = profile.prenovice_group ?? (Math.random() < PRENOVICE_CONTROL_SHARE ? 'control' : 'prenovice');
+      startFromZero = group === 'prenovice';
+    } else if (levelAnswer === 'nao_sei') {
+      startFromZero = (checkScore ?? 0) < 2;
+    }
+    if (levelAnswer) track('welcome_level_result', { answer: levelAnswer, group, startFromZero, checkScore });
     try {
       await saveRhythm(uid, minutes);
       await markFirstLessonPending(uid);
       if (accepted) await acceptStreakChallenge();
       const update: Record<string, unknown> = { first_welcome_done: true };
       if (!profile.charlotte_level) update.charlotte_level = 'Novice';
+      if (levelAnswer) {
+        update.onboarding_level_answer = levelAnswer;
+        update.start_from_zero = startFromZero;
+        if (group) update.prenovice_group = group;
+      }
       // Desde 2026-10-14 o teste grátis de 7 dias é o da loja; conta nova entra na degustação.
       await supabase.from('charlotte_users').update(update).eq('id', uid);
       await refreshProfile().catch(() => {});
@@ -434,10 +612,10 @@ function WelcomeScreen() {
     }
     // Sem o aceite de IA (conta nova): o AuthGuard leva ao aviso, e dele a 1ª lição.
     const consent = await hasAiConsent(uid, profile.created_at).catch(() => false);
-    const lesson = consent ? firstLessonRoute(profile.charlotte_level) : null;
+    const lesson = consent ? firstLessonRoute(profile.charlotte_level, { startFromZero, answer: levelAnswer }) : null;
     if (lesson) router.replace(lesson as any);
     else router.replace('/(app)');
-  }, [profile?.id, profile?.charlotte_level, profile?.created_at, minutes, refreshProfile, stopVoice]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [profile?.id, profile?.charlotte_level, profile?.created_at, profile?.prenovice_group, minutes, refreshProfile, stopVoice, levelAnswer, checkScore]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const skip = useCallback(() => { track('welcome_skip', { step }); finish(false); }, [finish, step]);
 
@@ -445,13 +623,28 @@ function WelcomeScreen() {
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       if (step === 'plan') setStep('rhythm');
-      else if (step === 'rhythm') setStep('hello');
+      else if (step === 'rhythm') setStep(askLevel ? 'level' : 'hello');
+      else if (step === 'check') setStep('level');
+      else if (step === 'level') setStep('hello');
       return true;
     });
     return () => sub.remove();
-  }, [step]);
+  }, [step, askLevel]);
 
-  const dark = step !== 'rhythm';
+  // A aula do PN01 começa a baixar assim que dá para saber que o aluno vai começar do zero.
+  const prefetchPn01 = useCallback(() => {
+    const a = getAula('pre-novice-01');
+    if (a) prefetchAula(a).catch(() => {});
+  }, []);
+  const leaveLevel = useCallback(() => {
+    if (!levelAnswer) return;
+    track('welcome_level', { answer: levelAnswer });
+    if (levelAnswer === 'nao_sei') { setStep('check'); return; }
+    if (levelAnswer === 'nada') prefetchPn01();
+    setStep('rhythm');
+  }, [levelAnswer, prefetchPn01]);
+
+  const dark = step === 'hello' || step === 'plan';
   return (
     <View style={{ flex: 1, backgroundColor: dark ? INK : CREAM }}>
       <StatusBar barStyle={dark ? 'light-content' : 'dark-content'} />
@@ -461,12 +654,23 @@ function WelcomeScreen() {
           speaking={speaking}
           played={played}
           onReplay={() => { if (voiceUri.current != null) playVoice(voiceUri.current); }}
-          onNext={() => { leaveHello(); setStep('rhythm'); }}
+          onNext={() => { leaveHello(); setStep(askLevel ? 'level' : 'rhythm'); }}
           onSkip={() => { leaveHello(); skip(); }}
         />
       )}
+      {step === 'level' && (
+        <LevelStep value={levelAnswer} onPick={setLevelAnswer} onBack={() => setStep('hello')} onNext={leaveLevel} />
+      )}
+      {step === 'check' && (
+        <CheckStep onBack={() => setStep('level')} onDone={(n) => {
+          setCheckScore(n);
+          track('welcome_check', { correct: n });
+          if (n < 2) prefetchPn01();
+          setStep('rhythm');
+        }} />
+      )}
       {step === 'rhythm' && (
-        <RhythmStep value={minutes} onPick={setMinutes} onBack={() => setStep('hello')} onNext={() => setStep('plan')} />
+        <RhythmStep value={minutes} onPick={setMinutes} onBack={() => setStep(askLevel ? 'level' : 'hello')} onNext={() => setStep('plan')} />
       )}
       {step === 'plan' && (
         <PlanStep minutes={minutes} busy={busy} onBack={() => setStep('rhythm')} onAccept={() => finish(true)} />

@@ -22,6 +22,8 @@ interface TooltipState {
 interface Props {
   text: string;
   style?: any;
+  /** Toca o som da palavra (em inglês) junto com o balão da tradução. */
+  onSpeak?: (word: string) => void;
 }
 
 function parseTokens(text: string): Token[] {
@@ -115,7 +117,7 @@ function TranslatableWord({
   );
 }
 
-export function TranslatableText({ text, style }: Props) {
+export function TranslatableText({ text, style, onSpeak }: Props) {
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
 
   const tokens = parseTokens(text);
@@ -129,9 +131,11 @@ export function TranslatableText({ text, style }: Props) {
             display={token.display}
             translation={token.translation}
             textStyle={style}
-            onPress={(translation, pageX, pageY, wordWidth) =>
-              setTooltip({ translation, pageX, pageY, wordWidth })
-            }
+            onPress={(translation, pageX, pageY, wordWidth) => {
+              setTooltip({ translation, pageX, pageY, wordWidth });
+              const spoken = token.display.replace(/^[^A-Za-z']+|[^A-Za-z']+$/g, '');
+              if (onSpeak && spoken) onSpeak(spoken);
+            }}
           />
         ))}
       </View>

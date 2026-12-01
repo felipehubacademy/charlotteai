@@ -24,7 +24,7 @@ export default function AchievementsScreen() {
 
   const userId    = params.userId || profile?.id || '';
   const userLevel = params.userLevel || profile?.charlotte_level || 'Inter';
-  const catalog   = getBadgesForLevel(userLevel);
+  const catalog   = getBadgesForLevel(userLevel, userId === profile?.id && !!profile?.start_from_zero);
 
   const [earnedAt, setEarnedAt] = useState<Record<string, Date>>({});
   const [loading, setLoading]   = useState(true);

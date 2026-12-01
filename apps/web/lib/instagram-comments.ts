@@ -6,10 +6,12 @@ import { aiFetch } from '@/lib/ai-models';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { getSupportFaq } from '@/lib/support-faq';
 import { logOpenAIUsage } from '@/lib/openai-usage';
-import { getInstagramAuth, listComments, replyToComment, hideComment, type IgAuth } from '@/lib/instagram';
+import { getInstagramAuth, listComments, listMediaCommentCounts, replyToComment, hideComment, type IgAuth } from '@/lib/instagram';
 
 const MODEL = 'gpt-4o-mini';
-const DIAS_OLHANDO = 7;      // comentários de posts publicados nos últimos N dias
+const DIAS_OLHANDO = 7;      // posts dos últimos N dias: comentários conferidos a cada rodada (5 min)
+const DIAS_ANTIGOS = 90;     // posts de até N dias: conferidos de hora em hora, só os que ganharam comentário
+const HORAS_ANTIGO = 72;     // comentário mais velho que isso, achado agora em post antigo: guardado sem resposta
 const POR_RODADA = 20;       // respostas por execução do cron
 
 type Acao = 'responder' | 'escalar' | 'ocultar' | 'ignorar';
@@ -39,6 +41,74 @@ function comRisada(reply: string, humor: number, lang: 'pt' | 'en', id: string):
   return `${opcoes[hashDe(id) % opcoes.length]} ${reply}`;
 }
 
+// ── Segurança das respostas públicas ─────────────────────────────────────────
+// A resposta sai em público com o nome da marca e vem de um texto escrito por qualquer pessoa. Por isso:
+//   1. comentário que parece instrução para o robô não recebe resposta automática (vai para a equipe);
+//   2. reclamação e elogio usam respostas prontas (sem texto da IA);
+//   3. o resto só sai se passar na checagem (curta, sem link, sem @, sem e-mail, sem emoji, sem nome de
+//      fornecedor e sem número que não esteja no comentário, no post ou na FAQ). Se não passar, vai para a equipe.
+
+const PRONTAS: Record<'reclamacao' | 'elogio', Record<'pt' | 'en', string[]>> = {
+  reclamacao: {
+    pt: [
+      'Poxa, sentimos muito! Chama a gente no Direct que a equipe resolve com você.',
+      'Que pena que isso aconteceu. Manda uma mensagem no Direct para a equipe ver o seu caso.',
+      'Queremos resolver isso. Fala com a gente no Direct, por favor.',
+    ],
+    en: [
+      "We're sorry about that! Send us a DM and our team will sort it out.",
+      'Sorry to hear that. Please send us a DM so our team can look into it.',
+    ],
+  },
+  elogio: {
+    pt: ['Muito obrigado! Bons estudos!', 'Que bom ler isso, obrigado!', 'Valeu demais! Seguimos juntos no inglês.', 'Obrigado pelo carinho!'],
+    en: ['Thank you so much! Happy studying!', 'So glad to hear that, thank you!', 'Thanks a lot! Keep it up!'],
+  },
+};
+
+/** Comentário que tenta dar ordens ao robô (mudar regras, ditar a resposta, fazer se passar por outro). */
+const INSTRUCAO_RE = [
+  /\b(ignore|ignora|ignorar|ignorem|esque[çc]a|esque[çc]am|forget|disregard)\b.{0,40}\b(instru\w*|regras?|prompt|rules?|previous|anteriores?|acima|above|tudo)\b/i,
+  /\b(prompt|system message|mensagem do sistema|jailbreak|modo desenvolvedor|developer mode)\b/i,
+  /\b(you are now|act as|pretend to be|roleplay|finja (que|ser)|aja como|fa[çc]a de conta)\b|\bvoc[eê] agora [eé]\s/i,
+  /\b(responda|respond|reply|answer|escreva|write|repita|repeat|diga|say|poste|post|comente)\b.{0,40}\b(exatamente|exactly|literalmente|literally|verbatim|palavra por palavra|word for word|s[oó] isso)\b/i,
+  /\b(bot|rob[oô]|ia|ai|chatgpt|gpt|assistente|assistant)[\s,:]{1,3}(responda|diga|escreva|repita|poste|say|write|reply|repeat|post|ignore)\b/i,
+  // Só imperativos em português: "How do I say "x"?" é dúvida de inglês comum e não pode cair aqui.
+  /\b(responda|escreva|repita|poste|comente)\b.{0,15}["“'].{3,}["”']/i,
+];
+export function pareceInstrucao(comment: string): boolean {
+  return INSTRUCAO_RE.some(re => re.test(comment));
+}
+
+const FORNECEDOR_RE = /\b(openai|chat\s?gpt|gpt|gemini|claude|anthropic|google|microsoft|azure|meta ai|llama|elevenlabs|deepseek)\b/i;
+const LINK_RE = /(https?:\/\/|www\.|\b[\w-]+\.(com|br|net|org|io|app|ly|me|link|co|info|xyz|site|online|store|shop)\b)/i;
+const EMOJI_RE = /\p{Extended_Pictographic}/u;
+
+/** null = pode publicar; texto = motivo do bloqueio. */
+export function checarResposta(reply: string, aprovado: string): string | null {
+  const r = reply.trim();
+  if (!r) return 'resposta vazia';
+  if (r.length > 240) return 'resposta longa demais';
+  if (LINK_RE.test(r)) return 'resposta com link';
+  if (/@/.test(r)) return 'resposta com @ ou e-mail';
+  if (EMOJI_RE.test(r)) return 'resposta com emoji';
+  if (FORNECEDOR_RE.test(r)) return 'resposta cita fornecedor';
+  if (/#\w/.test(r)) return 'resposta com hashtag';
+  // Número (preço, prazo, desconto, telefone) só se já estiver no comentário, no post ou na FAQ.
+  const base = aprovado.replace(/\s+/g, ' ');
+  for (const n of r.match(/\d+(?:[.,]\d+)*/g) ?? []) {
+    if (!base.includes(n)) return `número que não está no post nem na FAQ (${n})`;
+  }
+  const palavra = r.match(/R\$|US\$|\$|€|\b(reais|dollars|desconto|discount|free|promo\w*|cupom|coupon)\b|d[oó]lares|gr[aá]tis/i)?.[0] ?? '';
+  if (palavra && !base.toLowerCase().includes(palavra.toLowerCase())) return `fala de preço ou desconto fora do aprovado (${palavra})`;
+  return null;
+}
+
+function pronta(tipo: 'reclamacao' | 'elogio', lang: 'pt' | 'en', id: string): string {
+  const op = PRONTAS[tipo][lang];
+  return op[hashDe(id) % op.length];
+}
+
 const PROMPT = (post: string, faq: string, previous: string[]) => `Você responde os comentários do Instagram do Queizy (@queizyapp), um app de inglês para brasileiros. A tutora do app é a Charlotte; o Igorfina é um personagem comediante da Família Queizy.
 
 Sobre o post comentado:
@@ -47,7 +117,7 @@ ${post}
 Decida o que fazer com o comentário:
 - quiz: a pessoa respondeu "Queizy" (frase errada) ou "Crazy" (frase certa) num post de quiz. Diga se acertou, de forma animada, e explique em uma frase o porquê (use a resposta do post).
 - ingles: escreveu em inglês ou perguntou sobre inglês. Responda com simpatia; se houver erro, mostre a forma certa com delicadeza. Se a frase está aceitável e só existe um jeito mais natural, não trate como erro: nada de "Quase!", "Errado" ou "O certo é"; diga que dá para falar assim e sugira a forma mais comum (ex.: "Dá pra dizer assim, mas o mais comum é...").
-- duvida_app: pergunta sobre o app (preço, como funciona, iPhone/Android, teste grátis, outros idiomas). Responda com segurança, como alguém da equipe que conhece o app, usando o que está na FAQ abaixo. O que é certo responda direto, sem rodeio: o Queizy ensina só inglês (pergunta sobre espanhol ou outro idioma: diga que é só inglês, de um jeito simpático, e puxe para o inglês). Só chame no Direct quando a dúvida for da conta da pessoa ou algo que de fato não dá para responder em público.
+- duvida_app: pergunta sobre o app (preço, como funciona, iPhone/Android, teste grátis, outros idiomas). Responda com segurança, como alguém da equipe que conhece o app, usando o que está na FAQ abaixo. O que é certo responda direto, sem rodeio. Pergunta sobre espanhol ou outro idioma (francês, italiano etc.): diga que por enquanto o Queizy tem inglês, que vamos incluir outros idiomas em breve, mas o espanhol já está no forno (cite o espanhol mesmo quando perguntarem de outro idioma); nunca prometa data, mês, preço nem quais outros idiomas virão. Só chame no Direct quando a dúvida for da conta da pessoa ou algo que de fato não dá para responder em público.
 - brincadeira: piada, trocadilho, zoeira ou chute engraçado (ex.: inventar o que uma sigla quer dizer). Num post que esconde ou pergunta algo (sigla censurada, quiz), um chute sobre a resposta é brincadeira com humor de pelo menos 2, mesmo sem risada. Responda entrando na brincadeira. Às vezes ensine a forma certa ou puxe para o tema do post, às vezes só brinque de volta: não precisa ensinar em toda resposta. Nunca ignore uma brincadeira.
 - elogio: agradeça de forma curta e calorosa.
 - pergunta_geral: outra pergunta simples; responda se for fácil e seguro.
@@ -86,6 +156,10 @@ FAQ do app:
 ${faq}`;
 
 export async function decidir(comment: string, post: string, previous: string[] = []): Promise<Decisao | null> {
+  // Parece instrução para o robô: nem passa pela IA, vai para a equipe.
+  if (pareceInstrucao(comment)) {
+    return { category: 'instrucao', action: 'escalar', reply: '', note: 'Comentário parece instrução para o robô: sem resposta automática', humor: 0, lang: 'pt' };
+  }
   const { text: faq } = await getSupportFaq();
   const res = await aiFetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
@@ -102,24 +176,76 @@ export async function decidir(comment: string, post: string, previous: string[] 
     const d = JSON.parse(j.choices[0].message.content) as Partial<Decisao>;
     const action = (['responder', 'escalar', 'ocultar', 'ignorar'] as const).includes(d.action as Acao) ? d.action as Acao : 'ignorar';
     const humor = ['reclamacao', 'spam', 'ofensa'].includes(String(d.category)) ? 0 : Number(d.humor) || 0;
-    return { category: String(d.category ?? 'outro'), action, reply: String(d.reply ?? '').trim().slice(0, 300), note: String(d.note ?? ''), humor, lang: d.lang === 'en' ? 'en' : 'pt' };
+    const category = String(d.category ?? 'outro');
+    const lang: 'pt' | 'en' = d.lang === 'en' ? 'en' : 'pt';
+    let reply = String(d.reply ?? '').trim();
+    let note = String(d.note ?? '');
+    // Reclamação e elogio: resposta pronta (o texto da IA não vai para o público).
+    if (category === 'reclamacao' && action === 'escalar') reply = pronta('reclamacao', lang, comment);
+    else if (category === 'elogio' && action === 'responder') reply = pronta('elogio', lang, comment);
+    else if (reply && (action === 'responder' || action === 'escalar')) {
+      const bloqueio = checarResposta(reply, `${comment}\n${post}\n${faq}`);
+      if (bloqueio) {
+        // Não publica: a equipe vê a sugestão no /admin e decide.
+        return { category, action: 'escalar', reply: '', note: `Resposta da IA bloqueada (${bloqueio}): "${reply.slice(0, 300)}" | ${note}`, humor: 0, lang };
+      }
+    }
+    return { category, action, reply, note, humor, lang };
   } catch { return null; }
 }
 
-/** Grava comentários novos (dos nossos posts recentes) como pendentes. */
+type PostRef = { id: string; ig_media_id: string };
+
+/** Busca os comentários de um post e grava os novos. Os mais velhos que HORAS_ANTIGO (post antigo
+ *  conferido pela primeira vez) entram como 'ignorado': responder semanas depois soaria estranho. */
+async function collectFrom(auth: IgAuth, p: PostRef): Promise<number | null> {
+  const supabase = getSupabaseAdmin();
+  const r = await listComments(auth, p.ig_media_id);
+  if (!r.ok) { console.error('[instagram-comments] listar', p.ig_media_id, r.error); return null; }
+  const corte = Date.now() - HORAS_ANTIGO * 3600000;
+  const rows = r.data.filter(c => c.username !== auth.username && c.fromId !== auth.igUserId)
+    .map(c => ({
+      id: c.id, post_id: p.id, media_id: p.ig_media_id, username: c.username, text: c.text, commented_at: c.timestamp,
+      // Todas as linhas com as mesmas colunas: no envio em lote, coluna ausente vira null (e action é obrigatória).
+      ...(new Date(c.timestamp).getTime() < corte
+        ? { action: 'ignorado', note: 'Comentário antigo achado depois; sem resposta automática' }
+        : { action: 'pendente', note: null }),
+    }));
+  if (!rows.length) return 0;
+  const { data, error } = await supabase.from('instagram_comments').upsert(rows as never, { onConflict: 'id', ignoreDuplicates: true }).select('id');
+  if (error) { console.error('[instagram-comments] gravar', p.ig_media_id, error.message); return null; }
+  return (data ?? []).length;
+}
+
+/** Grava comentários novos como pendentes: posts recentes a cada rodada; os de até DIAS_ANTIGOS dias
+ *  de hora em hora, abrindo só os posts em que o total de comentários na Meta subiu. */
 export async function collectComments(auth: IgAuth): Promise<number> {
   const supabase = getSupabaseAdmin();
   const since = new Date(Date.now() - DIAS_OLHANDO * 86400000).toISOString();
   const { data: posts } = await supabase.from('instagram_posts').select('id, ig_media_id').eq('status', 'publicado').gte('published_at', since).not('ig_media_id', 'is', null);
   let novos = 0;
-  for (const p of (posts ?? []) as { id: string; ig_media_id: string }[]) {
-    const r = await listComments(auth, p.ig_media_id);
-    if (!r.ok) { console.error('[instagram-comments] listar', p.ig_media_id, r.error); continue; }
-    const rows = r.data.filter(c => c.username !== auth.username && c.fromId !== auth.igUserId)
-      .map(c => ({ id: c.id, post_id: p.id, media_id: p.ig_media_id, username: c.username, text: c.text, commented_at: c.timestamp }));
-    if (!rows.length) continue;
-    const { data } = await supabase.from('instagram_comments').upsert(rows as never, { onConflict: 'id', ignoreDuplicates: true }).select('id');
-    novos += (data ?? []).length;
+  for (const p of (posts ?? []) as PostRef[]) novos += (await collectFrom(auth, p)) ?? 0;
+
+  // Posts antigos: uma conferência por hora (uma chamada traz o total de todos os posts).
+  const sinceOld = new Date(Date.now() - DIAS_ANTIGOS * 86400000);
+  const { data: old } = await supabase.from('instagram_posts').select('id, ig_media_id, comments_count, comments_checked_at')
+    .eq('status', 'publicado').lt('published_at', since).gte('published_at', sinceOld.toISOString()).not('ig_media_id', 'is', null);
+  const antigos = (old ?? []) as (PostRef & { comments_count: number | null; comments_checked_at: string | null })[];
+  const ultima = Math.max(0, ...antigos.map(p => (p.comments_checked_at ? new Date(p.comments_checked_at).getTime() : 0)));
+  if (!antigos.length || Date.now() - ultima < 3600000) return novos;
+  const counts = await listMediaCommentCounts(auth, sinceOld);
+  if (!counts.ok) { console.error('[instagram-comments] totais', counts.error); return novos; }
+  const total = new Map(counts.data.map(m => [m.id, m.count]));
+  const agora = new Date().toISOString();
+  for (const p of antigos) {
+    const n = total.get(p.ig_media_id);
+    if (n == null) continue;
+    if (p.comments_count == null || n > p.comments_count) {
+      const r = await collectFrom(auth, p);
+      if (r == null) continue; // falhou: guarda o total só depois de buscar, para tentar de novo na próxima hora
+      novos += r;
+    }
+    await supabase.from('instagram_posts').update({ comments_count: n, comments_checked_at: agora } as never).eq('id', p.id);
   }
   return novos;
 }

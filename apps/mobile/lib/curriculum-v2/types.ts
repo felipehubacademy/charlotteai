@@ -12,7 +12,9 @@
  */
 
 // ── Levels & blocks ───────────────────────────────────────────────
-export type Level = 'Novice' | 'Inter' | 'Advanced' | 'Igorfina';
+// PreNovice = Primeiros passos (fase de teste, chave beta aula_motion): fica no topo da trilha do Novice,
+// com aula em motion + Palavras. O nível do aluno no banco continua Novice.
+export type Level = 'Novice' | 'Inter' | 'Advanced' | 'Igorfina' | 'PreNovice';
 export type Block = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
 export type ModuleMarker = 'denso' | 'review' | 'bridge' | 'missing' | 'qform';
 
@@ -24,7 +26,8 @@ export type GrammarExType =
   | 'fix_error'
   | 'read_answer'
   | 'word_order'
-  | 'short_write';
+  | 'short_write'
+  | 'learn_card';   // Primeiros passos: cartão com as palavras novas (inglês, português e som). Não vale nota nem XP.
 
 export interface GrammarExercise {
   type:            GrammarExType;
@@ -44,6 +47,12 @@ export interface GrammarExercise {
   example_answer?: string;
   /** Texto em inglês que o botão "Ouvir" toca (exercícios sobre som; sem símbolo fonético na escrita). */
   listen?: string;
+  /** Palavra em inglês do enunciado que o aluno toca para ver a tradução (treino do toque, Primeiros passos). */
+  tap?: string;
+  /** Passo de revisão (Primeiros passos): unidade de onde vem o item, ex. "PN01". Medido à parte no /admin. */
+  review?: string;
+  /** learn_card: as palavras novas da unidade. */
+  cards?: { en: string; pt: string }[];
 }
 
 // ── Listening/Speaking ────────────────────────────────────────────

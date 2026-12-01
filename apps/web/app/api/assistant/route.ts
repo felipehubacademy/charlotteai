@@ -7,6 +7,7 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 import { grammarAnalysisService } from '@/lib/grammar-analysis';
 import { checkRateLimit } from '@/lib/rate-limit';
 import { checkPracticeTaste } from '@/lib/taste';
+import { checkAiPlan } from '@/lib/entitlement';
 import { logOpenAIUsage } from '@/lib/openai-usage';
 import { characterOf, impressionOf, applyCharacterToSystem, wholeConversationImpressionStyle, type Character, type Impression } from '@/lib/characters';
 import { pedagogicalLevel } from '@/lib/levels';
@@ -147,7 +148,7 @@ export async function POST(request: NextRequest) {
   // openai.chat.completions.create nos helpers abaixo sejam logadas
   // automaticamente pelo patch acima.
   // Com prova de login, o aluno é o da prova (o cabeçalho x-user-id dá para forjar; fica para apps antigos).
-  const userIdHeader = (await requestUserId(request)) ?? request.headers.get('x-user-id');
+  const userIdHeader = await requestUserId(request); // x-user-id não vale mais (dava para forjar)
   // Personagem do Free Chat (cabeçalho do app). Só vale no modo conversa; ver handleAssistantPOST.
   const character = characterOf(request.headers.get('x-character'));
   const impression = impressionOf(character, request.headers.get('x-impression')); // imitação desta resposta (decidida pelo app)
@@ -174,6 +175,9 @@ async function handleAssistantPOST(request: NextRequest, userId: string | null) 
 
     // ── Rate limit check ─────────────────────────────────────────────────────
     if (userId) {
+      // Sem assinatura ativa (vencida): 402 com o aviso (o app mostra no chat e abre a oferta).
+      const denied = await checkAiPlan(userId, request.headers.get('x-lang'));
+      if (denied) return denied;
       const limit = await checkRateLimit(userId, userLevel, mode);
       if (limit) {
         return NextResponse.json(limit, { status: 429 });
