@@ -41,14 +41,20 @@ export default function JaSeiScreen() {
   const q = JA_SEI_QUESTIONS[i];
 
   useEffect(() => { track('ja_sei_started', {}); }, []);
+  // Cada toque ganha um número; áudio que chega depois de trocar de pergunta ou sair da tela não toca.
+  const playSeq = useRef(0);
+  useEffect(() => () => { playSeq.current += 1; }, []);
   const play = useCallback(async () => {
+    const seq = ++playSeq.current;
     setLoading(true);
     let uri = await audios.current![i];
     // Falhou antes (sem internet, erro do servidor): tenta gerar de novo ao tocar.
-    if (!uri) { audios.current![i] = levelCheckAudio(q.audio); uri = await audios.current![i]; }
+    if (!uri && seq === playSeq.current) { audios.current![i] = levelCheckAudio(q.audio); uri = await audios.current![i]; }
+    if (seq !== playSeq.current) return;
     setLoading(false);
     if (!uri) return;
     await setAudioModeAsync({ playsInSilentMode: true }).catch(() => {});
+    if (seq !== playSeq.current) return;
     try { player.current?.remove(); const p = createAudioPlayer({ uri }); player.current = p; p.play(); } catch {}
   }, [i]);
   useEffect(() => { if (!done) { setPicked(null); play(); } }, [i]); // eslint-disable-line react-hooks/exhaustive-deps
