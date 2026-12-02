@@ -330,11 +330,26 @@ const nyFamily = () => {
       ${avatar('https://queizy.com/images/igorfina-avatar.png', 'Igorfina')}
     </tr></table>`;
 };
-const nyFeatures = () => features([
-  '<strong style="color:#16131F;">Família Queizy</strong>: a Charlotte, sua tutora, e o Igorfina, comediante e imitador, para conversar por texto e ligar quando quiser',
-  '<strong style="color:#16131F;">Trilhas únicas</strong>: a do seu nível com a Charlotte e o Manual do F#did@ com o Igorfina. E vem mais gente para a Família',
-  '<strong style="color:#16131F;">Poucos minutos por dia</strong>: um tópico da trilha e uma conversa curta já fazem o dia, com correção na hora',
-]);
+// Uma lista diferente por e-mail, cada uma com um ângulo (quem lê os vários não vê a mesma coisa repetida).
+const B = (t: string) => `<strong style="color:#16131F;">${t}</strong>`;
+const NY_FEATURES: Partial<Record<NewYearStage, string[]>> = {
+  ny_teaser: [
+    `${B('Uma meta que cabe no dia')}: um tópico da trilha e uma conversa curta, em poucos minutos`,
+    `${B('A Família Queizy junto')}: a Charlotte ensina, o Igorfina faz você rir enquanto treina`,
+    `${B('Errar sem vergonha')}: a correção chega na hora, sem ninguém olhando`,
+  ],
+  ny_open: [
+    `${B('Ligue e fale de verdade')}: com a Charlotte ou com o Igorfina, por voz, quando quiser`,
+    `${B('Sete imitações do Igorfina')}: escolha uma e a conversa inteira vira um personagem`,
+    `${B('Manual do F#did@')}: a trilha do Igorfina com o inglês de sobrevivência para o dia a dia e para viajar`,
+  ],
+  ny_newyear: [
+    `${B('Uma trilha do seu nível')}: a Charlotte monta o caminho, tópico por tópico`,
+    `${B('Vocabulário que se junta sozinho')}: as palavras das aulas e das ligações viram revisão`,
+    `${B('Evolução à vista')}: sequência de dias, XP e um resumo da Charlotte toda semana`,
+  ],
+};
+const nyFeatures = (stage: NewYearStage) => features(NY_FEATURES[stage] ?? NY_FEATURES.ny_teaser!);
 const nyPlans = () => `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="max-width:420px;margin:4px auto 18px;">
   <tr><td style="background:#F4F1EA;border:1px solid #E8E4DA;border-radius:14px;padding:14px 16px;font-size:15px;color:#16131F;line-height:1.55;">
     <strong>Anual:</strong> R$ 199,99 por ano, cerca de R$ 16,67 por mês, no cartão ou no Pix<br>
@@ -356,7 +371,7 @@ export function newYearTemplate(stage: NewYearStage, opts: { name?: string | nul
     body = `${h1('Qual é a sua meta de 2027?')}
       ${nyFamily()}
       ${p(`${ola}<br>Se o inglês está na lista de novo, a gente tem uma proposta: em 2027, ele sai do papel com <strong style="color:#16131F;">poucos minutos por dia</strong>, conversando com a Família Queizy, no seu ritmo.`)}
-      ${nyFeatures()}
+      ${nyFeatures('ny_teaser')}
       ${p('Amanhã a gente te conta como começar. Se quiser adiantar, dá para assinar hoje e entrar em 2027 já estudando.')}
       ${btn('Começar agora', go)}
       ${nyTerms()}`;
@@ -373,7 +388,7 @@ export function newYearTemplate(stage: NewYearStage, opts: { name?: string | nul
     body = `${h1('Feliz 2027!')}
       ${nyFamily()}
       ${p(`${ola}<br>Hoje é o melhor dia para começar a meta de inglês. São <strong style="color:#16131F;">poucos minutos por dia</strong>, e a Família Queizy te acompanha desde a primeira conversa.`)}
-      ${nyFeatures()}
+      ${nyFeatures('ny_newyear')}
       ${nyPlans()}
       ${btn('Começar hoje', go)}
       ${nyTerms()}`;
@@ -391,7 +406,7 @@ export function newYearTemplate(stage: NewYearStage, opts: { name?: string | nul
     body = `${h1('Ano novo, vida nova.')}
       ${nyFamily()}
       ${p(`${ola}<br>Meta de ano novo funciona quando cabe no dia. No Queizy, são <strong style="color:#16131F;">poucos minutos por dia</strong> com a Família Queizy: a Charlotte, sua tutora, e o Igorfina, comediante e imitador, cada um com a sua trilha.`)}
-      ${nyFeatures()}
+      ${nyFeatures('ny_open')}
       ${p('Assine agora e chegue à primeira semana do ano com o hábito já começando.')}
       ${nyPlans()}
       ${btn('Quero começar 2027 estudando', go)}
