@@ -318,25 +318,30 @@ export const cyberMondayTemplate = (o: { name?: string | null; unsubscribeUrl?: 
 export const cyberMondayMidnightTemplate = (o: { name?: string | null; unsubscribeUrl?: string }) => blackFridayTemplate('cyber_midnight', o);
 
 // ── 6b3. "Ano novo, vida nova" (26/12/2026 a 04/01/2027): sem desconto e sem cupom, planos no preço normal ──────────
-// Apelo: meta de ano novo, poucos minutos por dia, primeira semana do ano. Pix em destaque.
+// Apelo: meta de ano novo, poucos minutos por dia, a Família Queizy (Charlotte e Igorfina) em destaque.
+// O Pix aparece só como forma de pagamento, sem card próprio nem explicação (pedido do Felipe, 02/12).
 // O botão passa pelo contador de cliques (lib/email-tracking) e leva ao /assinar com o destaque da campanha e a UTM do envio.
 export type NewYearStage = 'ny_teaser' | 'ny_open' | 'ny_remind' | 'ny_lastday' | 'ny_newyear' | 'ny_monday';
+const nyFamily = () => {
+  const avatar = (src: string, alt: string) =>
+    `<td style="padding:0 6px;" valign="middle"><img src="${src}" alt="${alt}" width="64" height="64" style="display:block;border:0;width:64px;height:64px;border-radius:32px;" /></td>`;
+  return `<table cellpadding="0" cellspacing="0" role="presentation" style="margin:0 auto 18px;"><tr>
+      ${avatar('https://queizy.com/images/charlotte-avatar.png', 'Charlotte')}
+      ${avatar('https://queizy.com/images/igorfina-avatar.png', 'Igorfina')}
+    </tr></table>`;
+};
 const nyFeatures = () => features([
-  '<strong style="color:#16131F;">Poucos minutos por dia</strong>: um tópico da trilha e uma conversa curta já fazem o dia',
-  '<strong style="color:#16131F;">Conversa de verdade</strong> com a Charlotte, por texto ou voz, com correção na hora',
-  '<strong style="color:#16131F;">Trilha do seu nível</strong>, do básico ao avançado, no seu ritmo',
+  '<strong style="color:#16131F;">Família Queizy</strong>: a Charlotte, sua tutora, e o Igorfina, comediante e imitador, para conversar por texto e ligar quando quiser',
+  '<strong style="color:#16131F;">Trilhas únicas</strong>: a do seu nível com a Charlotte e o Manual do F#did@ com o Igorfina. E vem mais gente para a Família',
+  '<strong style="color:#16131F;">Poucos minutos por dia</strong>: um tópico da trilha e uma conversa curta já fazem o dia, com correção na hora',
 ]);
 const nyPlans = () => `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="max-width:420px;margin:4px auto 18px;">
   <tr><td style="background:#F4F1EA;border:1px solid #E8E4DA;border-radius:14px;padding:14px 16px;font-size:15px;color:#16131F;line-height:1.55;">
-    <strong>Anual:</strong> R$ 199,99 por ano, cerca de R$ 16,67 por mês<br>
+    <strong>Anual:</strong> R$ 199,99 por ano, cerca de R$ 16,67 por mês, no cartão ou no Pix<br>
     <strong>Mensal:</strong> R$ 29,99 por mês
   </td></tr>
-  <tr><td style="height:10px;line-height:10px;font-size:0;">&nbsp;</td></tr>
-  <tr><td style="background:#16131F;border-radius:14px;padding:14px 16px;font-size:15px;color:#FFFFFF;-webkit-text-fill-color:#FFFFFF;line-height:1.55;">
-    <strong style="color:#DCFF4A;-webkit-text-fill-color:#DCFF4A;">Anual no Pix:</strong> você paga uma vez, começa na hora e não precisa de cartão. Não renova sozinho e, se não gostar, tem reembolso em até 7 dias.
-  </td></tr>
 </table>`;
-const nyTerms = () => note('Assinatura pelo site, para quem ainda não assina. No cartão, Mensal ou Anual, são 7 dias grátis antes da primeira cobrança, e você cancela quando quiser. No Pix, o Anual é pago na hora, não renova sozinho e tem reembolso em até 7 dias.');
+const nyTerms = () => note('Assinatura pelo site, para quem ainda não assina. No cartão, são 7 dias grátis antes da primeira cobrança, e você cancela quando quiser.');
 
 export function newYearTemplate(stage: NewYearStage, opts: { name?: string | null; unsubscribeUrl?: string; userId?: string | null }) {
   const first = esc((opts.name ?? '').trim().split(/\s+/)[0]);
@@ -349,7 +354,8 @@ export function newYearTemplate(stage: NewYearStage, opts: { name?: string | nul
   if (stage === 'ny_teaser') {
     subject = 'Qual é a sua meta de 2027?';
     body = `${h1('Qual é a sua meta de 2027?')}
-      ${p(`${ola}<br>Se o inglês está na lista de novo, a gente tem uma proposta: em 2027, ele sai do papel com <strong style="color:#16131F;">poucos minutos por dia</strong>, conversando com a Charlotte, no seu ritmo.`)}
+      ${nyFamily()}
+      ${p(`${ola}<br>Se o inglês está na lista de novo, a gente tem uma proposta: em 2027, ele sai do papel com <strong style="color:#16131F;">poucos minutos por dia</strong>, conversando com a Família Queizy, no seu ritmo.`)}
       ${nyFeatures()}
       ${p('Amanhã a gente te conta como começar. Se quiser adiantar, dá para assinar hoje e entrar em 2027 já estudando.')}
       ${btn('Começar agora', go)}
@@ -357,14 +363,16 @@ export function newYearTemplate(stage: NewYearStage, opts: { name?: string | nul
   } else if (stage === 'ny_lastday') {
     subject = 'Último e-mail do ano: o primeiro passo de 2027';
     body = `${h1('Último do ano.')}
-      ${p(`${ola}<br>Antes da virada, uma ideia simples: amanhã, enquanto todo mundo escreve a lista de metas, você já começa a sua. Assine hoje e o seu primeiro dia de inglês em 2027 é amanhã.`)}
+      ${nyFamily()}
+      ${p(`${ola}<br>Antes da virada, uma ideia simples: amanhã, enquanto todo mundo escreve a lista de metas, você já começa a sua. Assine hoje e o seu primeiro dia de inglês em 2027 é amanhã, com a Charlotte, o Igorfina e uma trilha para cada um.`)}
       ${nyPlans()}
       ${btn('Assinar e começar amanhã', go)}
       ${nyTerms()}`;
   } else if (stage === 'ny_newyear') {
     subject = 'Ano novo, vida nova: o seu inglês começa hoje';
     body = `${h1('Feliz 2027!')}
-      ${p(`${ola}<br>Hoje é o melhor dia para começar a meta de inglês. São <strong style="color:#16131F;">poucos minutos por dia</strong>, e a Charlotte te acompanha desde a primeira conversa.`)}
+      ${nyFamily()}
+      ${p(`${ola}<br>Hoje é o melhor dia para começar a meta de inglês. São <strong style="color:#16131F;">poucos minutos por dia</strong>, e a Família Queizy te acompanha desde a primeira conversa.`)}
       ${nyFeatures()}
       ${nyPlans()}
       ${btn('Começar hoje', go)}
@@ -372,7 +380,8 @@ export function newYearTemplate(stage: NewYearStage, opts: { name?: string | nul
   } else if (stage === 'ny_monday') {
     subject = 'Primeira segunda do ano: comece hoje';
     body = `${h1('Primeira segunda do ano.')}
-      ${p(`${ola}<br>É nesta semana que a meta vira rotina. Separe poucos minutos hoje: um tópico da trilha e uma conversa curta com a Charlotte. Amanhã, de novo.`)}
+      ${nyFamily()}
+      ${p(`${ola}<br>É nesta semana que a meta vira rotina. Separe poucos minutos hoje: um tópico da trilha e uma conversa curta com a Charlotte ou com o Igorfina. Amanhã, de novo.`)}
       ${nyPlans()}
       ${btn('Começar hoje', go)}
       ${nyTerms()}`;
@@ -380,7 +389,9 @@ export function newYearTemplate(stage: NewYearStage, opts: { name?: string | nul
     // ny_open (e ny_remind, que sai só por push e não usa e-mail).
     subject = 'Ano novo, vida nova: comece 2027 falando inglês';
     body = `${h1('Ano novo, vida nova.')}
-      ${p(`${ola}<br>Meta de ano novo funciona quando cabe no dia. No Queizy, são <strong style="color:#16131F;">poucos minutos por dia</strong>: um tópico da trilha, uma conversa com a Charlotte e correção na hora.`)}
+      ${nyFamily()}
+      ${p(`${ola}<br>Meta de ano novo funciona quando cabe no dia. No Queizy, são <strong style="color:#16131F;">poucos minutos por dia</strong> com a Família Queizy: a Charlotte, sua tutora, e o Igorfina, comediante e imitador, cada um com a sua trilha.`)}
+      ${nyFeatures()}
       ${p('Assine agora e chegue à primeira semana do ano com o hábito já começando.')}
       ${nyPlans()}
       ${btn('Quero começar 2027 estudando', go)}

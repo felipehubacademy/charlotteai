@@ -148,13 +148,13 @@ const CAMPAIGNS = {
   ny_open: {
     logType: 'ny_open',
     pushTitle: 'Ano novo, vida nova',
-    pushBody: 'Comece 2027 estudando inglês: poucos minutos por dia, no seu ritmo. Toque e escolha seu plano.',
+    pushBody: 'Comece 2027 falando inglês com a Família Queizy: poucos minutos por dia. Toque e escolha seu plano.',
     template: (o: NyOpts) => newYearTemplate('ny_open', o),
   },
   ny_remind: {
     logType: 'ny_remind',
     pushTitle: 'Sua meta de 2027 começa agora',
-    pushBody: 'Faltam poucos dias para o ano novo. Que tal chegar nele já com o hábito do inglês? Toque e comece.',
+    pushBody: 'Faltam poucos dias para 2027. A Charlotte e o Igorfina te esperam para treinar inglês. Toque e comece.',
     template: (o: NyOpts) => newYearTemplate('ny_remind', o),
   },
   ny_lastday: {
