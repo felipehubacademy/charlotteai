@@ -87,16 +87,16 @@
     "at": "2026-12-01T14:06:30.562Z"
   },
   "l08": {
-    "hash": "22213917fd43",
+    "hash": "54cc0918123d",
     "speaker": "astro",
-    "text": "It's five, five, five... two, O, eight, one.",
+    "text": "It's five-five-five, two-O-eight-one.",
     "model": "eleven_multilingual_v2",
     "calls": [
       "eleven_multilingual_v2"
     ],
-    "credits": 44,
-    "usd": 0.00352,
-    "at": "2026-12-03T19:50:11.138Z"
+    "credits": 37,
+    "usd": 0.00296,
+    "at": "2026-12-03T20:05:10.262Z"
   },
   "l09": {
     "hash": "45610f7e1d91",

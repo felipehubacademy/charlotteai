@@ -154,10 +154,12 @@
       "id": "l08",
       "speaker": "astro",
       "lang": "en",
-      "text": "It's five, five, five... two, O, eight, one.",
-      "pt": "É 5, 5, 5... 2, 0, 8, 1.",
+      "text": "It's five-five-five, two-O-eight-one.",
+      "pt": "É 555-2081.",
       "voiceSettings": {
-        "speed": 0.85
+        "speed": 0.9,
+        "stability": 0.7,
+        "style": 0.2
       }
     },
     {
