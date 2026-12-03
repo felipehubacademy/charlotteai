@@ -86,16 +86,16 @@
     "at": "2026-12-01T15:25:06.332Z"
   },
   "l08": {
-    "hash": "b7f8f03fcdbe",
+    "hash": "ee425d553f41",
     "speaker": "charlotte",
     "text": "Sua vez! Escute a letra: E. Que letra é?",
-    "model": "gpt-audio-mini",
+    "model": "pedaços",
     "calls": [
-      "gpt-audio-mini"
+      "3 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00229,
-    "at": "2026-12-01T14:07:45.837Z"
+    "usd": 0.01176,
+    "at": "2026-12-03T19:02:58.094Z"
   },
   "l09": {
     "hash": "921e88043a72",
@@ -110,16 +110,16 @@
     "at": "2026-12-01T15:25:09.747Z"
   },
   "l10": {
-    "hash": "c1880ef4ee02",
+    "hash": "673485596042",
     "speaker": "charlotte",
     "text": "Sua vez de novo! Escute: G. Que letra é?",
-    "model": "gpt-audio-mini",
+    "model": "pedaços",
     "calls": [
-      "gpt-audio-mini"
+      "3 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00245,
-    "at": "2026-12-01T14:07:50.286Z"
+    "usd": 0.00558,
+    "at": "2026-12-03T19:03:05.572Z"
   },
   "l11": {
     "hash": "670381c113f1",
@@ -170,53 +170,52 @@
     "at": "2026-12-01T14:07:57.536Z"
   },
   "f2ok": {
-    "hash": "4bd97ea8dcf0",
+    "hash": "92e1febdad88",
     "speaker": "charlotte",
-    "text": "Isso! E soa \"i\".",
-    "model": "gpt-audio-mini",
+    "text": "Isso! E. Soa \"i\".",
+    "model": "pedaços",
     "calls": [
-      "gpt-audio-mini"
+      "3 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00155,
-    "at": "2026-12-01T14:07:58.772Z"
+    "usd": 0.00681,
+    "at": "2026-12-03T19:03:09.708Z"
   },
   "f2no": {
-    "hash": "af367eba7d00",
+    "hash": "a98bd12e3b27",
     "speaker": "charlotte",
-    "text": "Quase! Foi o E, que soa \"i\".",
-    "model": "gpt-audio-mini",
+    "text": "Quase! Foi o E. Soa \"i\".",
+    "model": "pedaços",
     "calls": [
-      "gpt-audio-mini"
+      "3 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00201,
-    "at": "2026-12-01T14:08:00.404Z"
+    "usd": 0.00731,
+    "at": "2026-12-03T19:03:14.602Z"
   },
   "f3ok": {
-    "hash": "0fdbaf4fa805",
+    "hash": "8b4eb36619e5",
     "speaker": "charlotte",
-    "text": "Isso! G soa \"dji\".",
-    "model": "gpt-audio-mini",
+    "text": "Isso! G. Soa \"dji\".",
+    "model": "pedaços",
     "calls": [
-      "gpt-audio-mini",
-      "gpt-audio-mini"
+      "3 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00524,
-    "at": "2026-12-01T14:08:03.865Z"
+    "usd": 0.00112,
+    "at": "2026-12-03T19:03:16.028Z"
   },
   "f3no": {
-    "hash": "839955e545d1",
+    "hash": "d55670459ee2",
     "speaker": "charlotte",
-    "text": "Quase! Foi o G, que soa \"dji\".",
-    "model": "gpt-audio-mini",
+    "text": "Quase! Foi o G. Soa \"dji\".",
+    "model": "pedaços",
     "calls": [
-      "gpt-audio-mini"
+      "3 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00205,
-    "at": "2026-12-01T14:08:05.391Z"
+    "usd": 0,
+    "at": "2026-12-03T19:03:16.205Z"
   },
   "f4ok": {
     "hash": "2dd8ff480ca7",

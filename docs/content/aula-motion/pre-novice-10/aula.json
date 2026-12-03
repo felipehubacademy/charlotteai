@@ -7,7 +7,7 @@
   "subtitle": "Primeiros passos · Aula 10",
   "source": "docs/content/aula-motion/pre-novice-roteiros-pn02-pn10.md (aprovado pelo Felipe em 01/12/2026)",
   "note": "Fonte única da aula. Texto entre chaves {assim} é inglês destacado na tela; a voz lê sem as chaves. Falas em inglês trazem a tradução em pt. Público: quem nunca estudou inglês. Esta aula CONTA como atividade da unidade.",
-  "readerNote": "This lesson is for absolute beginners: read every English word slowly and very clearly, with a short pause before and after it. Keep the Portuguese parts warm and unhurried.",
+  "readerNote": "This lesson is for absolute beginners: read every English word slowly and very clearly, with a short pause before and after it. Keep the Portuguese parts warm and unhurried. Numbers and spelled letters in curly braces are ENGLISH words: always say them in English (one, two, three; never um, dois, três).",
   "speakers": {
     "charlotte": {
       "name": "Charlotte",
@@ -136,7 +136,23 @@
     {
       "id": "l12",
       "speaker": "charlotte",
-      "text": "Números: {eleven}, {twelve}. Do treze ao dezenove, termina em {teen}: {thirteen}, {fourteen}, {fifteen}. As dezenas terminam em {ty}: {twenty}, {thirty}, {forty}, {fifty}. E cem é {one hundred}."
+      "text": "Números: {eleven}. {twelve}. Do treze ao dezenove, termina em {teen}: {thirteen}. {fourteen}. {fifteen}. As dezenas terminam em {ty}: {twenty}. {thirty}. {forty}. {fifty}. E cem é {one hundred}.",
+      "segments": [
+        "Números:",
+        "{eleven}.",
+        "{twelve}.",
+        "Do treze ao dezenove, termina em {teen}:",
+        "{thirteen}.",
+        "{fourteen}.",
+        "{fifteen}.",
+        "As dezenas terminam em {ty}:",
+        "{twenty}.",
+        "{thirty}.",
+        "{forty}.",
+        "{fifty}.",
+        "E cem é {one hundred}."
+      ],
+      "gap": 0.55
     },
     {
       "id": "l13",

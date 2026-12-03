@@ -37,6 +37,8 @@ const words = Object.fromEntries(aula.lines.map((l) => {
   return [l.id, existsSync(f) ? JSON.parse(readFileSync(f, "utf8")).words : []];
 }));
 const lineOf = (id) => aula.lines.find((l) => l.id === id);
+// tempos dos pedaços das falas montadas em voices.mjs (segments)
+const segs = Object.fromEntries(aula.lines.filter((l) => existsSync(join(OUT, "audio", `${l.id}.segs.json`))).map((l) => [l.id, JSON.parse(readFileSync(join(OUT, "audio", `${l.id}.segs.json`), "utf8"))]));
 
 // ---------- linha do tempo ----------
 const lines = {}, cps = [], r3 = (x) => Number(x.toFixed(3));
@@ -73,7 +75,7 @@ const browser = await chromium.launch({ args: ["--allow-file-access-from-files"]
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 await page.goto(pathToFileURL(join(ROOT, "scripts/aula-motion/motor/aula.html")).href, { waitUntil: "load" });
 await page.evaluate(() => document.fonts.ready);
-await page.evaluate((d) => window.setup(d), { aula, cena, lines, words, cps, beats });
+await page.evaluate((d) => window.setup(d), { aula, cena, lines, words, cps, beats, segs });
 await page.evaluate(() => document.fonts.ready);
 
 // storyboard: começo de cada cena, fim de cada fala em inglês e cada pausa

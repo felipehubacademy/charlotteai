@@ -149,11 +149,12 @@
     "text": "Hoje você aprendeu: where are you from?, I'm from Brazil, I live in, e os países Brazil, Portugal, the USA e Canada. Agora vamos praticar!",
     "model": "gpt-audio-mini",
     "calls": [
+      "gpt-audio-mini",
       "gpt-audio-mini"
     ],
     "credits": 0,
-    "usd": 0.00517,
-    "at": "2026-12-01T14:07:17.630Z"
+    "usd": 0.01151,
+    "at": "2026-12-03T18:49:53.721Z"
   },
   "f1ok": {
     "hash": "b423372e90a7",

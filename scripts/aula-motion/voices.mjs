@@ -62,8 +62,8 @@ const PRICE = {
 
 // Falas do vídeo + correções das pausas (as correções são da Charlotte).
 const items = [
-  ...aula.lines.map((l) => ({ id: l.id, speaker: l.speaker, text: spoken(l.text), tune: l.voiceSettings })),
-  ...aula.checkpoints.flatMap((c) => Object.values(c.feedback).map((f) => ({ id: f.id, speaker: "charlotte", text: spoken(f.text) }))),
+  ...aula.lines.map((l) => ({ id: l.id, speaker: l.speaker, text: spoken(l.text), raw: l.text, en: l.lang === "en", tune: l.voiceSettings, segments: l.segments, gap: l.gap })),
+  ...aula.checkpoints.flatMap((c) => Object.values(c.feedback).map((f) => ({ id: f.id, speaker: "charlotte", text: spoken(f.text), raw: f.text, segments: f.segments, gap: f.gap }))),
 ];
 
 // ---------- charlotte-voice (igual a apps/web/lib/charlotte-voice.ts) ----------
@@ -75,7 +75,7 @@ const READER_SHOTS = [
   { role: "assistant", content: 'Quase! O certo é "I have been". Agora tente de novo: what have you been doing?' },
 ];
 
-async function charlotteOnce(text, model) {
+async function charlotteOnce(text, model, extra = "") {
   const res = await fetch("https://api.openai.com/v1/chat/completions", {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, "Content-Type": "application/json" },
@@ -83,7 +83,7 @@ async function charlotteOnce(text, model) {
       model,
       modalities: ["text", "audio"],
       audio: { voice: "coral", format: "mp3" },
-      messages: [{ role: "system", content: READER_PROMPT + (aula.readerNote ? ` ${aula.readerNote}` : "") }, ...READER_SHOTS, { role: "user", content: `SCRIPT:\n${text}` }],
+      messages: [{ role: "system", content: READER_PROMPT + (aula.readerNote ? ` ${aula.readerNote}` : "") + extra }, ...READER_SHOTS, { role: "user", content: `SCRIPT:\n${text}` }],
     }),
   });
   if (!res.ok) throw new Error(`voz da Charlotte: ${res.status} ${await res.text()}`);
@@ -94,16 +94,48 @@ async function charlotteOnce(text, model) {
   return { audio: Buffer.from(a.data, "base64"), transcript: a.transcript ?? "", model, cost, tokens: j.usage?.completion_tokens ?? 0 };
 }
 
-async function charlotte(text) {
+// Conferência pelo ouvido: transcreve o áudio pedindo números e letras por extenso, na língua em que foram ditos
+// (sem isso "one" e "um" viram "1" e um número dito em português passa). Devolve os trechos em inglês que faltaram.
+const HEAR_PROMPT = "Transcreva exatamente o que foi dito, misturando português e inglês. Escreva TODOS os números e letras soletradas por extenso, na língua em que foram falados (ex.: four, quatro).";
+async function heardText(audio) {
+  const fd = new FormData();
+  fd.append("file", new Blob([audio], { type: "audio/mpeg" }), "a.mp3");
+  fd.append("model", "gpt-4o-transcribe"); fd.append("prompt", HEAR_PROMPT);
+  const r = await fetch("https://api.openai.com/v1/audio/transcriptions", { method: "POST", headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}` }, body: fd });
+  return norm((await r.json()).text || "");
+}
+const LETTER = { a: ["ay", "ei"], e: ["ee", "i"], i: ["eye", "ai"], g: ["jee", "gee", "ji"], j: ["jay"], h: ["aitch", "eitch"], r: ["ar"], w: ["double u", "double you"], y: ["why"], o: ["oh"] };
+// pedaço só em inglês: o áudio tem que ter exatamente a palavra (ou o nome da letra), uma vez só
+async function exactly(audio, word) {
+  const w = norm(word), h = await heardText(audio);
+  return h === w || (LETTER[w] || []).includes(h) || (w === "oh" && ["o", "zero"].includes(h));
+}
+async function missingEnglish(audio, want) {
+  if (!want.length) return [];
+  const fd = new FormData();
+  fd.append("file", new Blob([audio], { type: "audio/mpeg" }), "a.mp3");
+  fd.append("model", "gpt-4o-transcribe"); fd.append("prompt", HEAR_PROMPT);
+  const r = await fetch("https://api.openai.com/v1/audio/transcriptions", { method: "POST", headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}` }, body: fd });
+  const heard = norm((await r.json()).text || "").split(" ");
+  const nums = { zero: ["oh"], oh: ["o", "zero"], ok: ["okay"], brazil: ["brasil"], ty: ["tee", "tai", "ti", "t", "dee", "di"], teen: ["tin", "tim", "ting"],
+    a: ["ay", "ei"], e: ["ee", "i"], i: ["eye", "ai"], g: ["jee", "gee", "ji"], j: ["jay"], h: ["aitch", "eitch"], r: ["ar"], w: ["double"], y: ["why"] };
+  return want.filter((w) => !norm(w).split(" ").every((t) => heard.includes(t) || (nums[t] || []).some((x) => heard.includes(x))));
+}
+const englishOf = (it) => (it.en ? [it.text] : [...(it.raw || "").matchAll(/\{([^}]+)\}/g)].map((m) => m[1]));
+
+async function charlotte(text, want = [], extra = "") {
   let cost = 0;
   const calls = [];
-  // Até 2 tentativas no modelo barato, depois o conserto no modelo maior.
-  for (const model of ["gpt-audio-mini", "gpt-audio-mini", "gpt-audio-1.5"]) {
-    const r = await charlotteOnce(text, model);
+  // Até 2 tentativas no modelo barato, depois o conserto no modelo maior (mais 1 se o inglês sair em português).
+  for (const model of ["gpt-audio-mini", "gpt-audio-mini", "gpt-audio-mini", "gpt-audio-1.5", "gpt-audio-1.5"]) {
+    const r = await charlotteOnce(text, model, extra);
     cost += r.cost;
     calls.push(r.model);
-    if (norm(r.transcript) === norm(text)) return { audio: r.audio, model: r.model, calls, cost, chars: 0 };
-    console.warn(`  transcrição não bateu (${model}): "${r.transcript}"`);
+    // um pedaço só em inglês (letra solta) pode vir transcrito pelo nome ("jee"): aí vale só a conferência pelo ouvido
+    if (!extra && norm(r.transcript) !== norm(text)) { console.warn(`  transcrição não bateu (${model}): "${r.transcript}"`); continue; }
+    const miss = extra ? ((await exactly(r.audio, want[0] || text)) ? [] : [`${want[0]} (uma vez, sozinho)`]) : await missingEnglish(r.audio, want);
+    if (!miss.length) return { audio: r.audio, model: r.model, calls, cost, chars: 0 };
+    console.warn(`  inglês não saiu em inglês (${model}): ${miss.join(" | ")}`);
   }
   throw new Error(`voz da Charlotte não leu certo: "${text}"`);
 }
@@ -123,11 +155,47 @@ async function character(text, sp, tune) {
   return { audio: Buffer.from(await res.arrayBuffer()), model: sp.model, calls: [sp.model], chars, cost: chars * PRICE[sp.model].perChar };
 }
 
+// Fala em pedaços ("segments"): cada pedaço é gravado sozinho (um número, uma letra) e a fala é montada com
+// "gap" segundos de silêncio entre eles. Garante o ritmo lento e o inglês dos números e letras soltas.
+const ONLY_EN = " The SCRIPT is one English word, number or letter name: say it in English only (the letter E is 'ee', G is 'jee', I is 'eye'; numbers like one, two, three in English).";
+async function segmented(it, sp) {
+  const parts = [], segDir = join(audioDir, "seg");
+  mkdirSync(segDir, { recursive: true });
+  let cost = 0, chars = 0;
+  for (const seg of it.segments) {
+    const txt = spoken(seg), want = [...seg.matchAll(/\{([^}]+)\}/g)].map((m) => m[1]);
+    const onlyEn = /^\{[^}]+\}[.,!?:]*$/.test(seg.trim());
+    const f = join(segDir, `${hash(`${sp.engine}|${sp.voice}|${seg}|${JSON.stringify(sp.settings || null)}`)}.mp3`);
+    if (!existsSync(f)) {
+      let r;
+      if (sp.engine === "character-voice") {
+        for (let k = 0; k < 4; k++) { r = await character(txt, sp, it.tune); if (await exactly(r.audio, txt.replace(/[.,!?]/g, ""))) break; if (k === 3) throw new Error(`pedaço não saiu certo: ${seg}`); }
+      } else r = await charlotte(txt, want, onlyEn ? ONLY_EN : "");
+      writeFileSync(f, r.audio); cost += r.cost; chars += r.chars || 0;
+    }
+    parts.push(f);
+  }
+  const gap = it.gap ?? 0.6, raw = join(audioDir, `${it.id}.raw.mp3`);
+  const n = parts.length;
+  const filt = parts.map((_, i) => `[${i}:a]aresample=44100,aformat=channel_layouts=mono,silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse[s${i}]`).join(";") + ";" +
+    parts.map((_, i) => (i < n - 1 ? `[s${i}][g${i}]` : `[s${i}]`)).join("") + `concat=n=${2 * n - 1}:v=0:a=1[o]`;
+  const gaps = parts.slice(0, -1).flatMap((_, i) => ["-f", "lavfi", "-t", String(gap), "-i", "anullsrc=r=44100:cl=mono"]);
+  // a ordem dos inputs precisa casar com os rótulos: pedaços primeiro, silêncios depois
+  const gapLabels = parts.slice(0, -1).map((_, i) => `[${n + i}:a]anull[g${i}]`).join(";");
+  execFileSync("ffmpeg", ["-v", "error", "-y", ...parts.flatMap((f) => ["-i", f]), ...gaps, "-filter_complex", gapLabels + (gapLabels ? ";" : "") + filt, "-map", "[o]", raw]);
+  // início e fim de cada pedaço na fala montada (os cartões usam isso; a transcrição perde palavra solta)
+  const trimmedDur = (f) => { const o = join(segDir, "_t.wav"); execFileSync("ffmpeg", ["-v", "error", "-y", "-i", f, "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse", o]);
+    return Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", o]).toString()); };
+  let t0 = 0; const segs = it.segments.map((seg, i) => { const d = trimmedDur(parts[i]); const x = { text: seg, start: Number(t0.toFixed(3)), end: Number((t0 + d).toFixed(3)) }; t0 += d + gap; return x; });
+  writeFileSync(join(audioDir, `${it.id}.segs.json`), JSON.stringify(segs, null, 1));
+  return { audio: readFileSync(raw), model: "pedaços", calls: [`${n} pedaços`], cost, chars };
+}
+
 let spent = { usd: 0, credits: 0, made: 0, reused: 0 };
 for (const it of items) {
   const sp = aula.speakers[it.speaker];
   const file = join(audioDir, `${it.id}.mp3`);
-  const extra = sp.settings || it.tune || sp.model === "eleven_v3" ? `|${JSON.stringify([sp.settings, it.tune, sp.model])}` : "";
+  const extra = (sp.settings || it.tune || sp.model === "eleven_v3" ? `|${JSON.stringify([sp.settings, it.tune, sp.model])}` : "") + (it.segments ? `|${JSON.stringify([it.segments, it.gap ?? 0.6])}` : "");
   const key = hash(`${sp.engine}|${sp.voice}|${it.text}${extra}`);
   if (existsSync(file) && manifest[it.id]?.hash === key) {
     spent.reused++;
@@ -138,7 +206,17 @@ for (const it of items) {
     if (sp.engine === "character-voice") spent.credits += it.text.length;
     continue;
   }
-  const r = sp.engine === "character-voice" ? await character(it.text, sp, it.tune) : await charlotte(it.text);
+  let r;
+  if (it.segments) r = await segmented(it, sp);
+  else if (sp.engine === "character-voice") {
+    for (let k = 0; k < 3; k++) {
+      r = await character(it.text, sp, it.tune);
+      const miss = await missingEnglish(r.audio, englishOf(it));
+      if (!miss.length) break;
+      console.warn(`  inglês não saiu em inglês (${it.id}): ${miss.join(" | ")}`);
+      if (k === 2) throw new Error(`voz do personagem não leu em inglês: "${it.text}"`);
+    }
+  } else r = await charlotte(it.text, englishOf(it));
   // Normaliza para mp3 mono 64 kbps (leve para o app e o protótipo).
   const raw = join(audioDir, `${it.id}.raw.mp3`);
   writeFileSync(raw, r.audio);

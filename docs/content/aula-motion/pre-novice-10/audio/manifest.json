@@ -132,16 +132,16 @@
     "at": "2026-12-01T14:09:20.001Z"
   },
   "l12": {
-    "hash": "a1c459371622",
+    "hash": "17d72f73753f",
     "speaker": "charlotte",
-    "text": "Números: eleven, twelve. Do treze ao dezenove, termina em teen: thirteen, fourteen, fifteen. As dezenas terminam em ty: twenty, thirty, forty, fifty. E cem é one hundred.",
-    "model": "gpt-audio-mini",
+    "text": "Números: eleven. twelve. Do treze ao dezenove, termina em teen: thirteen. fourteen. fifteen. As dezenas terminam em ty: twenty. thirty. forty. fifty. E cem é one hundred.",
+    "model": "pedaços",
     "calls": [
-      "gpt-audio-mini"
+      "13 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00766,
-    "at": "2026-12-01T14:09:22.943Z"
+    "usd": 0.02717,
+    "at": "2026-12-03T19:04:26.195Z"
   },
   "l13": {
     "hash": "84335a1f9d77",

@@ -1,0 +1,67 @@
+[
+ {
+  "text": "Números:",
+  "start": 0,
+  "end": 0.771
+ },
+ {
+  "text": "{eleven}.",
+  "start": 1.321,
+  "end": 2.166
+ },
+ {
+  "text": "{twelve}.",
+  "start": 2.716,
+  "end": 3.38
+ },
+ {
+  "text": "Do treze ao dezenove, termina em {teen}:",
+  "start": 3.93,
+  "end": 7.354
+ },
+ {
+  "text": "{thirteen}.",
+  "start": 7.904,
+  "end": 8.941
+ },
+ {
+  "text": "{fourteen}.",
+  "start": 9.491,
+  "end": 14.616
+ },
+ {
+  "text": "{fifteen}.",
+  "start": 15.166,
+  "end": 15.992
+ },
+ {
+  "text": "As dezenas terminam em {ty}:",
+  "start": 16.542,
+  "end": 19.492
+ },
+ {
+  "text": "{twenty}.",
+  "start": 20.042,
+  "end": 20.726
+ },
+ {
+  "text": "{thirty}.",
+  "start": 21.276,
+  "end": 21.698
+ },
+ {
+  "text": "{forty}.",
+  "start": 22.248,
+  "end": 22.579
+ },
+ {
+  "text": "{fifty}.",
+  "start": 23.129,
+  "end": 23.582
+ },
+ {
+  "text": "E cem é {one hundred}.",
+  "start": 24.132,
+  "end": 25.947
+ }
+]

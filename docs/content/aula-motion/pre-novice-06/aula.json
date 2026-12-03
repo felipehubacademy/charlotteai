@@ -7,7 +7,7 @@
   "subtitle": "Primeiros passos · Aula 6",
   "source": "docs/content/aula-motion/pre-novice-roteiros-pn02-pn10.md (aprovado pelo Felipe em 01/12/2026)",
   "note": "Fonte única da aula. Texto entre chaves {assim} é inglês destacado na tela; a voz lê sem as chaves. Falas em inglês trazem a tradução em pt. Público: quem nunca estudou inglês. Esta aula CONTA como atividade da unidade.",
-  "readerNote": "This lesson is for absolute beginners: read every English word slowly and very clearly, with a short pause before and after it. Keep the Portuguese parts warm and unhurried.",
+  "readerNote": "This lesson is for absolute beginners: read every English word slowly and very clearly, with a short pause before and after it. Keep the Portuguese parts warm and unhurried. Numbers and spelled letters in curly braces are ENGLISH words: always say them in English (one, two, three; never um, dois, três).",
   "speakers": {
     "charlotte": {
       "name": "Charlotte",
@@ -106,7 +106,17 @@
     {
       "id": "l03",
       "speaker": "charlotte",
-      "text": "Vamos contar! {Zero}, {one}, {two}, {three}, {four}, {five}."
+      "text": "Vamos contar devagar. {Zero}. {One}. {Two}. {Three}. {Four}. {Five}.",
+      "segments": [
+        "Vamos contar devagar.",
+        "{Zero}.",
+        "{One}.",
+        "{Two}.",
+        "{Three}.",
+        "{Four}.",
+        "{Five}."
+      ],
+      "gap": 0.7
     },
     {
       "id": "l04",
@@ -122,7 +132,16 @@
     {
       "id": "l06",
       "speaker": "charlotte",
-      "text": "Agora: {six}, {seven}, {eight}, {nine}, {ten}."
+      "text": "Agora, de seis a dez. {Six}. {Seven}. {Eight}. {Nine}. {Ten}.",
+      "segments": [
+        "Agora, de seis a dez.",
+        "{Six}.",
+        "{Seven}.",
+        "{Eight}.",
+        "{Nine}.",
+        "{Ten}."
+      ],
+      "gap": 0.7
     },
     {
       "id": "l07",
@@ -136,7 +155,17 @@
       "speaker": "astro",
       "lang": "en",
       "text": "It's five, five, five... two, oh, eight, one.",
-      "pt": "É 5, 5, 5... 2, 0, 8, 1."
+      "pt": "É 5, 5, 5... 2, 0, 8, 1.",
+      "segments": [
+        "It's five.",
+        "five.",
+        "five.",
+        "two.",
+        "oh.",
+        "eight.",
+        "one."
+      ],
+      "gap": 0.45
     },
     {
       "id": "l09",
@@ -154,7 +183,14 @@
       "lang": "en",
       "text": "Two, oh, eight, one.",
       "pt": "2, 0, 8, 1.",
-      "checkpoint": "cp3"
+      "checkpoint": "cp3",
+      "segments": [
+        "Two.",
+        "oh.",
+        "eight.",
+        "one."
+      ],
+      "gap": 0.5
     },
     {
       "id": "l12",
@@ -165,8 +201,24 @@
     {
       "id": "l13",
       "speaker": "charlotte",
-      "text": "Hoje você aprendeu: {zero}, {one}, {two}, {three}, {four}, {five}, {six}, {seven}, {eight}, {nine}, {ten} e {what's your phone number?} Agora vamos praticar!",
-      "toCamera": true
+      "text": "Hoje você aprendeu os números: {zero}. {one}. {two}. {three}. {four}. {five}. {six}. {seven}. {eight}. {nine}. {ten}. E também: {what's your phone number?} Agora vamos praticar!",
+      "toCamera": true,
+      "segments": [
+        "Hoje você aprendeu os números:",
+        "{zero}.",
+        "{one}.",
+        "{two}.",
+        "{three}.",
+        "{four}.",
+        "{five}.",
+        "{six}.",
+        "{seven}.",
+        "{eight}.",
+        "{nine}.",
+        "{ten}.",
+        "E também: {what's your phone number?} Agora vamos praticar!"
+      ],
+      "gap": 0.5
     }
   ],
   "checkpoints": [
@@ -239,7 +291,7 @@
         },
         "no": {
           "id": "f3no",
-          "text": "Quase! Foi {two, oh, eight, one}: 2, 0, 8, 1."
+          "text": "Quase! Foi {two, oh, eight, one}."
         }
       }
     },

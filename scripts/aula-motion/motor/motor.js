@@ -12,8 +12,19 @@
   const label = (sp) => (sp === "igor" ? "Igor" : A.speakers[sp].name);
 
   // tempos de cada palavra dita, alinhados ao texto: as falas em {chaves} viram "menções" (início de cada trecho)
+  // fala montada em pedaços (voices.mjs): o tempo de cada trecho vem do início do pedaço que o contém
+  function segMentions(id) {
+    const segs = D.segs[id], line = A.lines.find((l) => l.id === id), res = []; let k = 0;
+    for (const m of line.text.matchAll(/\{([^}]+)\}/g)) {
+      while (k < segs.length && !segs[k].text.includes(m[0])) k++;
+      const sg = segs[Math.min(k, segs.length - 1)], pos = Math.max(0, sg.text.indexOf(m[0])) / Math.max(1, sg.text.length);
+      res.push({ text: m[1], key: nrm(m[1]), t: L[id].start + sg.start + (sg.end - sg.start) * pos });
+    }
+    return res;
+  }
   function mentions(id) {
     if (MENT[id]) return MENT[id];
+    if (D.segs && D.segs[id]) return (MENT[id] = segMentions(id));
     const line = A.lines.find((l) => l.id === id), ws = D.words[id] || [], dur = L[id].end - L[id].start;
     const toks = ws.map((w) => nrm(w.word));
     const res = []; let ptr = 0, chars = 0;
@@ -35,6 +46,12 @@
   function lineWords(id) {
     const line = A.lines.find((l) => l.id === id), toks = line.text.split(/\s+/), ws = D.words[id] || [];
     const s = L[id].start, dur = L[id].end - s;
+    if (D.segs && D.segs[id]) {
+      const segs = D.segs[id], per = segs.map((g) => g.text.split(/\s+/).length), tot = per.reduce((a, b) => a + b, 0);
+      // cada palavra do texto vai para o pedaço correspondente (na ordem), repartindo o tempo do pedaço
+      const times = segs.flatMap((g, i) => Array.from({ length: per[i] }, (_, j) => s + g.start + (g.end - g.start) * (j / per[i])));
+      return toks.map((_, i) => times[Math.min(Math.round(i * tot / toks.length), times.length - 1)]);
+    }
     return toks.map((_, i) => (ws.length === toks.length ? s + ws[i].start : s + dur * (i / toks.length) * 0.85));
   }
   // primeiro momento em que uma palavra (texto) é dita numa fala

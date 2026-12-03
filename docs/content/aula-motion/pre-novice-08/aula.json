@@ -7,7 +7,7 @@
   "subtitle": "Primeiros passos · Aula 8",
   "source": "docs/content/aula-motion/pre-novice-roteiros-pn02-pn10.md (aprovado pelo Felipe em 01/12/2026)",
   "note": "Fonte única da aula. Texto entre chaves {assim} é inglês destacado na tela; a voz lê sem as chaves. Falas em inglês trazem a tradução em pt. Público: quem nunca estudou inglês. Esta aula CONTA como atividade da unidade.",
-  "readerNote": "This lesson is for absolute beginners: read every English word slowly and very clearly, with a short pause before and after it. Keep the Portuguese parts warm and unhurried. Every single capital letter in curly braces or in a list (A, E, I, G, J, H, R, W, Y, O) is an ENGLISH letter name: A = 'ay', E = 'ee', I = 'eye', G = 'jee', J = 'jay', H = 'aitch', R = 'ar', W = 'double-u', Y = 'why', O = 'oh', C = 'see', L = 'el', T = 'tee'. Never read them as Portuguese letters.",
+  "readerNote": "This lesson is for absolute beginners: read every English word slowly and very clearly, with a short pause before and after it. Keep the Portuguese parts warm and unhurried. Every single capital letter in curly braces or in a list (A, E, I, G, J, H, R, W, Y, O) is an ENGLISH letter name: A = 'ay', E = 'ee', I = 'eye', G = 'jee', J = 'jay', H = 'aitch', R = 'ar', W = 'double-u', Y = 'why', O = 'oh', C = 'see', L = 'el', T = 'tee'. Never read them as Portuguese letters. Numbers and spelled letters in curly braces are ENGLISH words: always say them in English (one, two, three; never um, dois, três).",
   "speakers": {
     "charlotte": {
       "name": "Charlotte",
@@ -131,7 +131,13 @@
       "id": "l08",
       "speaker": "charlotte",
       "text": "Sua vez! Escute a letra: {E}. Que letra é?",
-      "checkpoint": "cp2"
+      "checkpoint": "cp2",
+      "segments": [
+        "Sua vez! Escute a letra:",
+        "{E}.",
+        "Que letra é?"
+      ],
+      "gap": 0.5
     },
     {
       "id": "l09",
@@ -142,7 +148,13 @@
       "id": "l10",
       "speaker": "charlotte",
       "text": "Sua vez de novo! Escute: {G}. Que letra é?",
-      "checkpoint": "cp3"
+      "checkpoint": "cp3",
+      "segments": [
+        "Sua vez de novo! Escute:",
+        "{G}.",
+        "Que letra é?"
+      ],
+      "gap": 0.5
     },
     {
       "id": "l11",
@@ -199,11 +211,23 @@
       "feedback": {
         "ok": {
           "id": "f2ok",
-          "text": "Isso! {E} soa \"i\"."
+          "text": "Isso! {E}. Soa \"i\".",
+          "segments": [
+            "Isso!",
+            "{E}.",
+            "Soa \"i\"."
+          ],
+          "gap": 0.35
         },
         "no": {
           "id": "f2no",
-          "text": "Quase! Foi o {E}, que soa \"i\"."
+          "text": "Quase! Foi o {E}. Soa \"i\".",
+          "segments": [
+            "Quase! Foi o",
+            "{E}.",
+            "Soa \"i\"."
+          ],
+          "gap": 0.35
         }
       }
     },
@@ -223,11 +247,23 @@
       "feedback": {
         "ok": {
           "id": "f3ok",
-          "text": "Isso! {G} soa \"dji\"."
+          "text": "Isso! {G}. Soa \"dji\".",
+          "segments": [
+            "Isso!",
+            "{G}.",
+            "Soa \"dji\"."
+          ],
+          "gap": 0.35
         },
         "no": {
           "id": "f3no",
-          "text": "Quase! Foi o {G}, que soa \"dji\"."
+          "text": "Quase! Foi o {G}. Soa \"dji\".",
+          "segments": [
+            "Quase! Foi o",
+            "{G}.",
+            "Soa \"dji\"."
+          ],
+          "gap": 0.35
         }
       }
     },
