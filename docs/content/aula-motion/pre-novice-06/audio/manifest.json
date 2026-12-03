@@ -38,16 +38,16 @@
     "at": "2026-12-03T19:01:34.924Z"
   },
   "l04": {
-    "hash": "1d3e43a56c36",
+    "hash": "b430116d9157",
     "speaker": "charlotte",
-    "text": "Em three e four, o r não é o r de \"rato\": a língua não encosta em nada. Three. Four.",
-    "model": "gpt-audio-mini",
+    "text": "Repare no som do r: Three. Four. O r do inglês não é o r de \"rato\": a língua não encosta em nada. Three. Four.",
+    "model": "pedaços",
     "calls": [
-      "gpt-audio-mini"
+      "6 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00408,
-    "at": "2026-12-01T14:06:24.092Z"
+    "usd": 0.02652,
+    "at": "2026-12-03T20:16:54.686Z"
   },
   "l05": {
     "hash": "54ba840f2222",
@@ -156,8 +156,8 @@
       "13 pedaços"
     ],
     "credits": 0,
-    "usd": 0.03522,
-    "at": "2026-12-03T19:02:48.832Z"
+    "usd": 0.00087,
+    "at": "2026-12-03T20:12:31.420Z"
   },
   "f1ok": {
     "hash": "2d34f8261e11",

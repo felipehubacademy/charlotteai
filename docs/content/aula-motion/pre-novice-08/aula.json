@@ -211,23 +211,21 @@
       "feedback": {
         "ok": {
           "id": "f2ok",
-          "text": "Isso! {E}. Soa \"i\".",
+          "text": "Isso! A letra é {E}.",
           "segments": [
-            "Isso!",
-            "{E}.",
-            "Soa \"i\"."
+            "Isso! A letra é",
+            "{E}."
           ],
-          "gap": 0.35
+          "gap": 0.3
         },
         "no": {
           "id": "f2no",
-          "text": "Quase! Foi o {E}. Soa \"i\".",
+          "text": "Quase! A letra é {E}.",
           "segments": [
-            "Quase! Foi o",
-            "{E}.",
-            "Soa \"i\"."
+            "Quase! A letra é",
+            "{E}."
           ],
-          "gap": 0.35
+          "gap": 0.3
         }
       }
     },
@@ -247,23 +245,21 @@
       "feedback": {
         "ok": {
           "id": "f3ok",
-          "text": "Isso! {G}. Soa \"dji\".",
+          "text": "Isso! A letra é {G}.",
           "segments": [
-            "Isso!",
-            "{G}.",
-            "Soa \"dji\"."
+            "Isso! A letra é",
+            "{G}."
           ],
-          "gap": 0.35
+          "gap": 0.3
         },
         "no": {
           "id": "f3no",
-          "text": "Quase! Foi o {G}. Soa \"dji\".",
+          "text": "Quase! A letra é {G}.",
           "segments": [
-            "Quase! Foi o",
-            "{G}.",
-            "Soa \"dji\"."
+            "Quase! A letra é",
+            "{G}."
           ],
-          "gap": 0.35
+          "gap": 0.3
         }
       }
     },

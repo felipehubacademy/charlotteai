@@ -93,7 +93,7 @@
     ],
     "credits": 20,
     "usd": 0.0016,
-    "at": "2026-12-01T14:09:14.547Z"
+    "at": "2026-12-03T20:17:15.221Z"
   },
   "l09": {
     "hash": "d068d51b9bf7",
@@ -140,20 +140,20 @@
       "13 pedaços"
     ],
     "credits": 0,
-    "usd": 0.02717,
-    "at": "2026-12-03T19:04:26.195Z"
+    "usd": 0.00098,
+    "at": "2026-12-03T20:12:50.863Z"
   },
   "l13": {
-    "hash": "84335a1f9d77",
+    "hash": "0f2f398ba018",
     "speaker": "charlotte",
     "text": "Em thirteen, a força fica no fim. Em thirty, no começo. Thirteen. Thirty.",
-    "model": "gpt-audio-mini",
+    "model": "pedaços",
     "calls": [
-      "gpt-audio-mini"
+      "7 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00354,
-    "at": "2026-12-01T14:09:24.607Z"
+    "usd": 0.01472,
+    "at": "2026-12-03T20:17:34.932Z"
   },
   "l14": {
     "hash": "539465a8d3bf",

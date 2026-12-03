@@ -27,41 +27,41 @@
  {
   "text": "{fourteen}.",
   "start": 9.491,
-  "end": 14.616
+  "end": 10.392
  },
  {
   "text": "{fifteen}.",
-  "start": 15.166,
-  "end": 15.992
+  "start": 10.942,
+  "end": 11.767
  },
  {
   "text": "As dezenas terminam em {ty}:",
-  "start": 16.542,
-  "end": 19.492
+  "start": 12.317,
+  "end": 15.267
  },
  {
   "text": "{twenty}.",
-  "start": 20.042,
-  "end": 20.726
+  "start": 15.817,
+  "end": 16.501
  },
  {
   "text": "{thirty}.",
-  "start": 21.276,
-  "end": 21.698
+  "start": 17.051,
+  "end": 17.473
  },
  {
   "text": "{forty}.",
-  "start": 22.248,
-  "end": 22.579
+  "start": 18.023,
+  "end": 18.355
  },
  {
   "text": "{fifty}.",
-  "start": 23.129,
-  "end": 23.582
+  "start": 18.905,
+  "end": 19.358
  },
  {
   "text": "E cem é {one hundred}.",
-  "start": 24.132,
-  "end": 25.947
+  "start": 19.908,
+  "end": 21.722
  }
 ]

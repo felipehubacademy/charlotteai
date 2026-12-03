@@ -157,7 +157,17 @@
     {
       "id": "l13",
       "speaker": "charlotte",
-      "text": "Em {thirteen}, a força fica no fim. Em {thirty}, no começo. {Thirteen}. {Thirty}."
+      "text": "Em {thirteen}, a força fica no fim. Em {thirty}, no começo. {Thirteen}. {Thirty}.",
+      "segments": [
+        "Em",
+        "{thirteen},",
+        "a força fica no fim. Em",
+        "{thirty},",
+        "no começo.",
+        "{Thirteen}.",
+        "{Thirty}."
+      ],
+      "gap": 0.35
     },
     {
       "id": "l14",

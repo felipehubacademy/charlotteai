@@ -1,17 +1,12 @@
 [
  {
-  "text": "Isso!",
+  "text": "Isso! A letra é",
   "start": 0,
-  "end": 0.495
+  "end": 1.41
  },
  {
   "text": "{E}.",
-  "start": 0.845,
-  "end": 1.282
- },
- {
-  "text": "Soa \"i\".",
-  "start": 1.632,
-  "end": 3.134
+  "start": 1.71,
+  "end": 2.146
  }
 ]

@@ -121,7 +121,16 @@
     {
       "id": "l04",
       "speaker": "charlotte",
-      "text": "Em {three} e {four}, o r não é o r de \"rato\": a língua não encosta em nada. {Three}. {Four}."
+      "text": "Repare no som do r: {Three}. {Four}. O r do inglês não é o r de \"rato\": a língua não encosta em nada. {Three}. {Four}.",
+      "segments": [
+        "Repare no som do r:",
+        "{Three}.",
+        "{Four}.",
+        "O r do inglês não é o r de \"rato\": a língua não encosta em nada.",
+        "{Three}.",
+        "{Four}."
+      ],
+      "gap": 0.5
     },
     {
       "id": "l05",

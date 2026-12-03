@@ -157,28 +157,28 @@
     "at": "2026-12-03T18:49:53.721Z"
   },
   "f1ok": {
-    "hash": "b423372e90a7",
+    "hash": "9d80e743bfbd",
     "speaker": "charlotte",
-    "text": "Isso! Seven, sete.",
-    "model": "gpt-audio-mini",
+    "text": "Isso! Seven. Sete.",
+    "model": "pedaços",
     "calls": [
-      "gpt-audio-mini"
+      "3 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00159,
-    "at": "2026-12-01T14:07:19.231Z"
+    "usd": 0.01047,
+    "at": "2026-12-03T20:17:05.002Z"
   },
   "f1no": {
-    "hash": "736eac7729e6",
+    "hash": "f76d52875901",
     "speaker": "charlotte",
-    "text": "Quase! Seven é sete.",
-    "model": "gpt-audio-mini",
+    "text": "Quase! Seven. É sete.",
+    "model": "pedaços",
     "calls": [
-      "gpt-audio-mini"
+      "3 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00173,
-    "at": "2026-12-01T14:07:20.734Z"
+    "usd": 0.01615,
+    "at": "2026-12-03T20:17:13.064Z"
   },
   "f2ok": {
     "hash": "3add63bc717e",
