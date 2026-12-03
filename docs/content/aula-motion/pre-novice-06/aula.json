@@ -31,7 +31,7 @@
     {
       "id": "zero",
       "en": "zero",
-      "pt": "zero (no telefone: oh)"
+      "pt": "zero (no telefone: O)"
     },
     {
       "id": "one",
@@ -154,23 +154,16 @@
       "id": "l08",
       "speaker": "astro",
       "lang": "en",
-      "text": "It's five, five, five... two, oh, eight, one.",
+      "text": "It's five, five, five... two, O, eight, one.",
       "pt": "É 5, 5, 5... 2, 0, 8, 1.",
-      "segments": [
-        "It's five.",
-        "five.",
-        "five.",
-        "two.",
-        "oh.",
-        "eight.",
-        "one."
-      ],
-      "gap": 0.45
+      "voiceSettings": {
+        "speed": 0.85
+      }
     },
     {
       "id": "l09",
       "speaker": "charlotte",
-      "text": "Telefone se diz número por número. E o zero, no telefone, muitas vezes vira {oh}, como a letra o."
+      "text": "Telefone se diz número por número. E o zero, no telefone, muitas vezes vira {O}, como a letra."
     },
     {
       "id": "l10",
@@ -181,16 +174,12 @@
       "id": "l11",
       "speaker": "astro",
       "lang": "en",
-      "text": "Two, oh, eight, one.",
+      "text": "Two, O, eight, one.",
       "pt": "2, 0, 8, 1.",
       "checkpoint": "cp3",
-      "segments": [
-        "Two.",
-        "oh.",
-        "eight.",
-        "one."
-      ],
-      "gap": 0.5
+      "voiceSettings": {
+        "speed": 0.85
+      }
     },
     {
       "id": "l12",
@@ -281,17 +270,18 @@
       ],
       "answer": "2-0-8-1",
       "speak": [
+        "two o eight one",
         "two oh eight one",
         "two zero eight one"
       ],
       "feedback": {
         "ok": {
           "id": "f3ok",
-          "text": "Isso! {Two, oh, eight, one}."
+          "text": "Isso! {Two, O, eight, one}."
         },
         "no": {
           "id": "f3no",
-          "text": "Quase! Foi {two, oh, eight, one}."
+          "text": "Quase! Foi {two, O, eight, one}."
         }
       }
     },

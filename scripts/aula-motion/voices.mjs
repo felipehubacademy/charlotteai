@@ -117,7 +117,7 @@ async function missingEnglish(audio, want) {
   fd.append("model", "gpt-4o-transcribe"); fd.append("prompt", HEAR_PROMPT);
   const r = await fetch("https://api.openai.com/v1/audio/transcriptions", { method: "POST", headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}` }, body: fd });
   const heard = norm((await r.json()).text || "").split(" ");
-  const nums = { zero: ["oh"], oh: ["o", "zero"], ok: ["okay"], brazil: ["brasil"], ty: ["tee", "tai", "ti", "t", "dee", "di"], teen: ["tin", "tim", "ting"],
+  const nums = { zero: ["oh"], oh: ["o", "zero"], o: ["oh", "ou", "zero"], ok: ["okay"], brazil: ["brasil"], ty: ["tee", "tai", "ti", "t", "dee", "di"], teen: ["tin", "tim", "ting"],
     a: ["ay", "ei"], e: ["ee", "i"], i: ["eye", "ai"], g: ["jee", "gee", "ji"], j: ["jay"], h: ["aitch", "eitch"], r: ["ar"], w: ["double"], y: ["why"] };
   return want.filter((w) => !norm(w).split(" ").every((t) => heard.includes(t) || (nums[t] || []).some((x) => heard.includes(x))));
 }

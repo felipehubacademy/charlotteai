@@ -132,7 +132,7 @@ const AULA = {
     {
       "id": "zero",
       "en": "zero",
-      "pt": "zero (no telefone: oh)"
+      "pt": "zero (no telefone: O)"
     },
     {
       "id": "one",
@@ -255,23 +255,16 @@ const AULA = {
       "id": "l08",
       "speaker": "astro",
       "lang": "en",
-      "text": "It's five, five, five... two, oh, eight, one.",
+      "text": "It's five, five, five... two, O, eight, one.",
       "pt": "É 5, 5, 5... 2, 0, 8, 1.",
-      "segments": [
-        "It's five.",
-        "five.",
-        "five.",
-        "two.",
-        "oh.",
-        "eight.",
-        "one."
-      ],
-      "gap": 0.45
+      "voiceSettings": {
+        "speed": 0.85
+      }
     },
     {
       "id": "l09",
       "speaker": "charlotte",
-      "text": "Telefone se diz número por número. E o zero, no telefone, muitas vezes vira {oh}, como a letra o."
+      "text": "Telefone se diz número por número. E o zero, no telefone, muitas vezes vira {O}, como a letra."
     },
     {
       "id": "l10",
@@ -282,16 +275,12 @@ const AULA = {
       "id": "l11",
       "speaker": "astro",
       "lang": "en",
-      "text": "Two, oh, eight, one.",
+      "text": "Two, O, eight, one.",
       "pt": "2, 0, 8, 1.",
       "checkpoint": "cp3",
-      "segments": [
-        "Two.",
-        "oh.",
-        "eight.",
-        "one."
-      ],
-      "gap": 0.5
+      "voiceSettings": {
+        "speed": 0.85
+      }
     },
     {
       "id": "l12",
@@ -382,17 +371,18 @@ const AULA = {
       ],
       "answer": "2-0-8-1",
       "speak": [
+        "two o eight one",
         "two oh eight one",
         "two zero eight one"
       ],
       "feedback": {
         "ok": {
           "id": "f3ok",
-          "text": "Isso! {Two, oh, eight, one}."
+          "text": "Isso! {Two, O, eight, one}."
         },
         "no": {
           "id": "f3no",
-          "text": "Quase! Foi {two, oh, eight, one}."
+          "text": "Quase! Foi {two, O, eight, one}."
         }
       }
     },
@@ -427,7 +417,7 @@ const AULA = {
 const TIMES = {
   "id": "pre-novice-06",
   "format": "1280x720",
-  "duration": 115.244,
+  "duration": 111.196,
   "checkpoints": [
     {
       "id": "cp1",
@@ -443,15 +433,15 @@ const TIMES = {
     },
     {
       "id": "cp3",
-      "showAt": 77.804,
-      "at": 81.158,
-      "revealEnd": 82.758
+      "showAt": 75.231,
+      "at": 77.11,
+      "revealEnd": 78.71
     },
     {
       "id": "cp4",
-      "showAt": 84.558,
-      "at": 88.808,
-      "revealEnd": 90.408
+      "showAt": 80.51,
+      "at": 84.76,
+      "revealEnd": 86.36
     }
   ],
   "cues": [
@@ -493,32 +483,32 @@ const TIMES = {
     {
       "id": "l08",
       "start": 57.348,
-      "end": 63.454
+      "end": 61.431
     },
     {
       "id": "l09",
-      "start": 64.104,
-      "end": 71.554
+      "start": 62.081,
+      "end": 68.981
     },
     {
       "id": "l10",
-      "start": 72.454,
-      "end": 77.454
+      "start": 69.881,
+      "end": 74.881
     },
     {
       "id": "l11",
-      "start": 77.504,
-      "end": 81.158
+      "start": 74.931,
+      "end": 77.11
     },
     {
       "id": "l12",
-      "start": 84.258,
-      "end": 88.808
+      "start": 80.21,
+      "end": 84.76
     },
     {
       "id": "l13",
-      "start": 91.658,
-      "end": 112.044
+      "start": 87.61,
+      "end": 107.996
     }
   ]
 };

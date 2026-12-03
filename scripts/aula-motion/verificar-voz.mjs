@@ -24,7 +24,7 @@ for (const dir of process.argv.slice(2)) {
     const r = await fetch("https://api.openai.com/v1/audio/transcriptions", { method: "POST", headers: { Authorization: `Bearer ${KEY}` }, body: fd });
     const heard = nrm((await r.json()).text || "");
     const H = heard.split(" "), alias = { zero: ["oh"], oh: ["o", "zero"], ok: ["okay"], brazil: ["brasil"], juazeiro: ["*"],
-      a: ["ay", "ei"], e: ["ee", "i"], i: ["eye", "ai"], g: ["jee", "gee", "ji"], j: ["jay"], h: ["aitch", "eitch"], r: ["ar"], w: ["double"], y: ["why"], o: ["oh", "ou"] };
+      a: ["ay", "ei"], e: ["ee", "i"], i: ["eye", "ai"], g: ["jee", "gee", "ji"], j: ["jay"], h: ["aitch", "eitch"], r: ["ar"], w: ["double"], y: ["why"], o: ["oh", "ou", "zero"] };
     const miss = want.filter((w) => !nrm(w).split(" ").every((tok) => H.includes(tok) || (alias[tok] || []).some((x) => x === "*" || H.includes(x))));
     if (miss.length) { bad++; console.log(`${aula.id} ${it.id}: faltou em inglês: ${miss.join(" | ")}\n    ouvido: ${heard}`); }
   }

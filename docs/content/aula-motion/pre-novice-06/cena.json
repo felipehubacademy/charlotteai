@@ -135,8 +135,9 @@
       "heading": "Telefone",
       "cards": [
         {
-          "en": "oh",
-          "pt": "zero, no telefone"
+          "en": "O",
+          "pt": "zero, no telefone",
+          "size": 110
         }
       ],
       "tips": [
