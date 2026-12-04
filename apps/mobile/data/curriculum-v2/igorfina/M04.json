@@ -321,10 +321,10 @@
             "bad",
             "sorry",
             "wrong",
-            "fault"
+            "good"
           ],
           "answer": "bad",
-          "explanation": "\"My bad\" = foi mal. Pedido de desculpas informal, para coisa pequena."
+          "explanation": "\"My bad\" = foi mal. Pedido de desculpas informal, para coisa pequena. \"My fault\" (minha culpa) também existe, mas é mais sério."
         },
         {
           "type": "word_bank",

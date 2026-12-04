@@ -27,3 +27,26 @@ Números sem a equipe (institucional, fora do ranking, e-mails da equipe).
 
 - **Novice N01, "_____ to meet you!"**: "Happy" passa a ser aceito (Accepts), com a explicação de que soa menos natural que "Nice". Motivo: "Happy to meet you" é inglês usado; 2 alunos reprovados.
 - **Igorfina F01, "_____! Can you help me?"**: "Sorry" passa a ser aceito (Accepts), com a explicação de que funciona como "desculpe incomodar". Motivo: coerência com outro exercício da trilha que aceita "Sorry" para chamar a atenção; 4 alunos reprovados.
+
+## 04/12/2026 (feita à mão; a rotina do dia travou)
+
+1. **Novice M01 / N03, gramática 10 (read_answer "De onde Anna é?")**
+   - Antes: "De onde Anna é?".
+   - Depois: "De onde Anna é? (responda em inglês)".
+   - Motivo: enunciado em português leva o aluno a responder em português ("Itália"), e o gabarito é "Italy".
+
+2. **Novice M01 / N05, gramática 5 (fill_gap "Goodbye! Have a _____ day.")**
+   - Antes: aceitava nice / great / good / wonderful / lovely.
+   - Depois: aceita também "happy"; a explicação diz que "Have a happy day" também vale, mas soa menos natural no dia a dia (prefira "nice").
+   - Motivo: falha da correção. "Have a happy day" é inglês correto.
+
+3. **Igorfina M04 / F17, gramática 3 (word_bank "Oops, my _____! I hit your water bottle.")**
+   - Antes: opções bad / sorry / wrong / fault.
+   - Depois: opções bad / sorry / wrong / good; a explicação diz que "My fault" (minha culpa) também existe, mas é mais sério.
+   - Motivo: falha da correção. "My fault" é inglês correto e era reprovado.
+
+4. **Correção de respostas digitadas (lib/grammarAnswer.ts)**
+   - Depois: "ser" vale como "see", como já vale "tô" por "to".
+   - Motivo: o teclado em português troca "See" por "Ser" ("Ser you next week").
+
+Ficam como estão (erro real de iniciante, 3 a 5 alunos cada): Are, Is, are, is, from, This, How, Take, "My name is Ana." e hand.

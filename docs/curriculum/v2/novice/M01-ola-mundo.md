@@ -417,7 +417,7 @@ Charlotte fala via ElevenLabs (Rachel). Aluno repete; Azure Speech avalia pronú
 
 10. **read_answer**
     **Passage**: "I have two friends abroad. Anna is from Italy and she lives in Rome. Lucas is from Brazil but lives in Lisbon."
-    **Question**: De onde Anna é?
+    **Question**: De onde Anna é? (responda em inglês)
     **Answer**: Italy
     **Explanation**: O texto diz "Anna is from Italy". Note que ela MORA em Roma, mas é DE Itália.
 
@@ -700,8 +700,8 @@ Charlotte fala via ElevenLabs (Rachel). Aluno repete; Azure Speech avalia pronú
 5. **fill_gap** — "Goodbye! Have a _____ day."
    **Hint**: Adjetivo positivo
    **Answer**: nice
-   **Accepts**: great / good / wonderful / lovely
-   **Explanation**: "Have a nice day!" é a despedida mais comum. "Great", "good" e "wonderful" também funcionam.
+   **Accepts**: great / good / wonderful / lovely / happy
+   **Explanation**: "Have a nice day!" é a despedida mais comum. "Great", "good" e "wonderful" também funcionam. "Have a happy day" também vale, mas soa menos natural no dia a dia: prefira "nice".
 
 6. **fill_gap** — "_____ you next week!"
    **Hint**: Despedida com referência temporal
