@@ -41,7 +41,7 @@ export function formatCoupons(rows: CouponRow[]): string {
       const price = priceFor(plan, c.discount_pct);
       const parts = [
         `${c.code}: ${c.discount_pct}% de desconto no ${name}, ${cycles(plan, c.duration_cycles)}: ${brl(price)} em vez de ${brl(full)}${plan === 'annual' ? ' por ano' : ' por mês'}`,
-        c.duration_cycles != null ? `depois volta ao preço normal (${brl(full)})` : null,
+        c.duration_cycles != null ? `depois volta ao preço normal (${brl(full)}; quem assinou pelo link de um parceiro do Queizy continua com o desconto do parceiro)` : null,
         c.no_trial ? 'pagamento na hora, sem os 7 dias grátis' : null,
         c.expires_at ? `vale até ${lastMinute(c.expires_at)} (horário de Brasília)` : null,
       ].filter(Boolean);
