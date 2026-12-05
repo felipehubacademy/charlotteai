@@ -5,6 +5,7 @@ import { aiFetch } from '@/lib/ai-models';
 // da whitelist — Fase 1) ou escalar para um humano.
 import { cancelSiteSubscription } from '@/lib/site-subscription';
 import { getSupportFaq } from './support-faq';
+import { getActiveCouponsText } from './support-coupons';
 import { logOpenAIUsage } from './openai-usage';
 import glossary from './app-ui-glossary.json';
 import { resolveSupportEmailFix, type SupportFixResult } from './email-fix';
@@ -201,7 +202,8 @@ export async function runSupportAgent(input: {
     return { intent: 'outro', reply: '', lang: guessLang(input.userText, input.lang ?? 'pt'), needsHuman: true, reason: 'OPENAI_API_KEY ausente', autoSend: false };
   }
 
-  const { text: faq } = await getSupportFaq();
+  const [{ text: faqText }, coupons] = await Promise.all([getSupportFaq(), getActiveCouponsText()]);
+  const faq = coupons ? `${faqText}\n\n${coupons}` : faqText;
   const messages = [
     { role: 'system', content: systemPrompt(input.context, faq, input.channel, { firstName: input.firstName, firstReply: input.firstReply }, input.lang ?? 'pt') },
     ...(input.history ?? []).slice(-8),
