@@ -1,12 +1,12 @@
 // lib/support-coupons.ts — cupons do site que estão valendo agora, em texto para a IA do suporte.
 // A FAQ diz onde usar cupom; aqui vão o desconto e o preço final de cada um, calculados como no checkout
-// (priceFor). Só entra cupom ativo e dentro das datas. Cache curto: cupom novo aparece em até 5 minutos.
+// (priceFor). Só entra cupom ativo, dentro das datas e com usos sobrando. Cache curto: cupom novo aparece em até 5 minutos.
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { priceFor, ASAAS_PRICES } from '@/lib/asaas';
 
 type CouponRow = {
   code: string; discount_pct: number; plans: string[] | null; starts_at: string | null; expires_at: string | null;
-  duration_cycles: number | null; no_trial: boolean | null;
+  duration_cycles: number | null; no_trial: boolean | null; max_uses: number | null;
 };
 
 const TTL = 5 * 60000;
@@ -59,12 +59,24 @@ export async function getActiveCouponsText(): Promise<string> {
   try {
     const now = new Date().toISOString();
     const { data, error } = await getSupabaseAdmin().from('coupons')
-      .select('code, discount_pct, plans, starts_at, expires_at, duration_cycles, no_trial')
+      .select('code, discount_pct, plans, starts_at, expires_at, duration_cycles, no_trial, max_uses')
       .eq('active', true)
       .or(`starts_at.is.null,starts_at.lte.${now}`)
       .or(`expires_at.is.null,expires_at.gt.${now}`)
       .order('code');
-    if (!error) text = formatCoupons((data ?? []) as CouponRow[]);
+    if (!error) {
+      const rows: CouponRow[] = [];
+      for (const c of (data ?? []) as CouponRow[]) {
+        if (c.max_uses != null) {
+          // Cupom com limite: esgotado (pagos >= limite) não entra. Sem conseguir contar, também não.
+          const { count, error: e } = await getSupabaseAdmin().from('asaas_checkouts')
+            .select('id', { count: 'exact', head: true }).eq('coupon_code', c.code).eq('status', 'paid');
+          if (e || (count ?? 0) >= c.max_uses) continue;
+        }
+        rows.push(c);
+      }
+      text = formatCoupons(rows);
+    }
   } catch { /* sem cupons no texto: a IA segue a FAQ e escala */ }
   cache = { at: Date.now(), text };
   return text;
