@@ -3,6 +3,7 @@
 // (priceFor). Só entra cupom ativo, dentro das datas e com usos sobrando. Cache curto: cupom novo aparece em até 5 minutos.
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { priceFor, ASAAS_PRICES } from '@/lib/asaas';
+import { readAll } from '@/lib/db-batch';
 
 type CouponRow = {
   code: string; discount_pct: number; plans: string[] | null; starts_at: string | null; expires_at: string | null;
@@ -58,15 +59,16 @@ export async function getActiveCouponsText(): Promise<string> {
   let text = '';
   try {
     const now = new Date().toISOString();
-    const { data, error } = await getSupabaseAdmin().from('coupons')
+    // Todas as páginas (a API para em 1.000 linhas); erro de leitura cai no catch e a IA segue sem cupons.
+    const data = await readAll<CouponRow>('support-coupons', () => getSupabaseAdmin().from('coupons')
       .select('code, discount_pct, plans, starts_at, expires_at, duration_cycles, no_trial, max_uses')
       .eq('active', true)
       .or(`starts_at.is.null,starts_at.lte.${now}`)
       .or(`expires_at.is.null,expires_at.gt.${now}`)
-      .order('code');
-    if (!error) {
+      .order('code'));
+    {
       const rows: CouponRow[] = [];
-      for (const c of (data ?? []) as CouponRow[]) {
+      for (const c of data) {
         if (c.max_uses != null) {
           // Cupom com limite: esgotado (pagos >= limite) não entra. Sem conseguir contar, também não.
           const { count, error: e } = await getSupabaseAdmin().from('asaas_checkouts')
