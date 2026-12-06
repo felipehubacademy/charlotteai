@@ -454,7 +454,7 @@ async function readAllRetry<T = any>(label: string, build: () => any): Promise<T
       return await dbReadAll<T>(label, build, last ? pushQueryFailed : undefined);
     } catch (e) {
       if (last) throw e;
-      console.warn(`⚠️ [Expo] leitura falhou (${label}), nova tentativa ${attempt + 1} de ${RETRY_WAIT_MS.length}:`, e instanceof Error ? e.message : e);
+      console.warn(`[Expo] leitura falhou (${label}), nova tentativa ${attempt + 1} de ${RETRY_WAIT_MS.length}:`, e instanceof Error ? e.message : e);
       await new Promise(r => setTimeout(r, RETRY_WAIT_MS[attempt]));
     }
   }
