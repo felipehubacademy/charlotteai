@@ -443,6 +443,23 @@ async function pushQueryFailed(label: string, message: string): Promise<void> {
 const readAll = <T = any>(label: string, build: () => any) => dbReadAll<T>(label, build, pushQueryFailed);
 const readIn = <T = any>(label: string, ids: readonly string[], build: (chunk: string[]) => any) => dbReadIn<T>(label, ids, build, pushQueryFailed);
 
+// Leitura pesada com novas tentativas: o banco ocupado na virada da hora já estourou o limite de 8 s da API
+// (engajamento das 12h de 06/12/2026). Até 2 novas tentativas, com pausa; a gestão só é avisada se a
+// última também falhar.
+const RETRY_WAIT_MS = [3000, 8000];
+async function readAllRetry<T = any>(label: string, build: () => any): Promise<T[]> {
+  for (let attempt = 0; ; attempt++) {
+    const last = attempt >= RETRY_WAIT_MS.length;
+    try {
+      return await dbReadAll<T>(label, build, last ? pushQueryFailed : undefined);
+    } catch (e) {
+      if (last) throw e;
+      console.warn(`⚠️ [Expo] leitura falhou (${label}), nova tentativa ${attempt + 1} de ${RETRY_WAIT_MS.length}:`, e instanceof Error ? e.message : e);
+      await new Promise(r => setTimeout(r, RETRY_WAIT_MS[attempt]));
+    }
+  }
+}
+
 // Fatia da base nesta chamada (scheduler): com base grande, cada rodada de hora em hora é dividida em
 // várias chamadas, cada uma com seus 120 s. A fatia sai de um hash do id do aluno (public.push_shard_of).
 export type PushShard = { i: number; n: number };
@@ -1907,7 +1924,7 @@ export async function sendEngagementPushes(supabase: any, shard: PushShard = ALL
     //    dentro da janela das 9h às 21h no fuso deles, com sequência viva, XP, práticas de hoje, da semana
     //    e das 3 semanas antes, hora mais comum de prática e se já receberam push de engajamento hoje.
     //    Antes baixava todos os alunos e 4 semanas de práticas a cada hora.
-    const rows = await readAll<any>('candidatos do engajamento', () => supabase
+    const rows = await readAllRetry<any>('candidatos do engajamento', () => supabase
       .rpc('push_engagement_candidates', { p_types: [...ENGAGEMENT_TYPES], ...shardArgs(shard), p_now: now.toISOString() })
       .order('id'));
 
