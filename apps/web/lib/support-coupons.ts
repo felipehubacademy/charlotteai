@@ -42,7 +42,8 @@ export function formatCoupons(rows: CouponRow[]): string {
       const parts = [
         `${c.code}: ${c.discount_pct}% de desconto no ${name}, ${cycles(plan, c.duration_cycles)}: ${brl(price)} em vez de ${brl(full)}${plan === 'annual' ? ' por ano' : ' por mês'}`,
         c.duration_cycles != null ? `depois volta ao preço normal (${brl(full)}; quem assinou pelo link de um parceiro do Queizy continua com o desconto do parceiro)` : null,
-        c.no_trial ? 'pagamento na hora, sem os 7 dias grátis' : null,
+        // Sem o teste grátis da assinatura, mas o direito de desistir em 7 dias vale igual (pelo reembolso).
+        c.no_trial ? 'pagamento na hora; quem desistir em até 7 dias pede o reembolso' : null,
         c.expires_at ? `vale até ${lastMinute(c.expires_at)} (horário de Brasília)` : null,
       ].filter(Boolean);
       lines.push(`- ${parts.join('; ')}.`);
