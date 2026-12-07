@@ -15,8 +15,14 @@ const HOUR = 3600000;
 const STAGE_AFTER_H: Record<1 | 2 | 3, number> = { 1: 3, 2: 24, 3: 72 };
 const MAX_AGE_H = 7 * 24;            // checkout mais velho que isso não entra
 export const RECOVERY_COUPON = 'VOLTA';
+// Cartão pelo site (checkout direto): o Asaas já aceitou o cartão, mas a cobrança pode ficar horas em análise
+// antes de confirmar (caso de 07/12: 12 h). Enquanto nenhum destes avisos chegar, não é carrinho abandonado.
+const CARD_FAILED_EVENTS = [
+  'PAYMENT_CREDIT_CARD_CAPTURE_REFUSED', 'PAYMENT_CREDIT_CARD_INVALID', 'PAYMENT_REPROVED_BY_RISK_ANALYSIS',
+  'PAYMENT_OVERDUE', 'PAYMENT_DELETED', 'SUBSCRIPTION_DELETED', 'SUBSCRIPTION_INACTIVATED',
+];
 
-type Row = { id: string; user_id: string; plan: 'monthly' | 'annual'; method: string | null; trial_days: number; status: string; created_at: string; recovery_stage: number };
+type Row = { id: string; user_id: string; plan: 'monthly' | 'annual'; method: string | null; trial_days: number; status: string; created_at: string; recovery_stage: number; channel: string | null; asaas_subscription_id: string | null };
 type User = { id: string; name: string | null; email: string | null; subscription_status: string | null; subscription_expires_at: string | null; is_institutional: boolean | null; marketing_opt_out: boolean | null; email_bounced: boolean | null };
 
 export async function runCartRecovery(opts: { dryRun?: boolean; onlyEmail?: string | null } = {}) {
@@ -26,7 +32,7 @@ export async function runCartRecovery(opts: { dryRun?: boolean; onlyEmail?: stri
   // Em páginas (o .limit(2000) não valia: máximo de 1.000 linhas por leitura). Cortado, um checkout pago mais
   // antigo ficava de fora e a pessoa que já assinou podia receber o lembrete.
   const rows = await readAll<Row>('checkouts da semana', () => supabase.from('asaas_checkouts')
-    .select('id, user_id, plan, method, trial_days, status, created_at, recovery_stage')
+    .select('id, user_id, plan, method, trial_days, status, created_at, recovery_stage, channel, asaas_subscription_id')
     .gte('created_at', since).order('created_at', { ascending: false }).order('id', { ascending: false }));
 
   // Por pessoa, só o checkout mais recente conta; se ela pagou qualquer um, nada de lembrete.
@@ -35,6 +41,16 @@ export async function runCartRecovery(opts: { dryRun?: boolean; onlyEmail?: stri
   for (const r of rows) if (!latest.has(r.user_id)) latest.set(r.user_id, r);
   const pending = [...latest.values()].filter(r => r.status !== 'paid' && !paidUsers.has(r.user_id) && r.recovery_stage < 3);
   if (!pending.length) return { checked: rows.length, sent: 0, items: [] as unknown[] };
+
+  // Assinaturas de cartão do checkout direto que o Asaas já recusou, apagou ou deu como vencidas.
+  const cardSubs = pending.filter(isDirectCard).map(r => r.asaas_subscription_id!);
+  const failedSubs = new Set<string>();
+  if (cardSubs.length) {
+    const evs = await readAll<{ id: string; pay_sub: string | null; sub_id: string | null }>('recusas do cartão', () => (supabase as any).from('asaas_events')
+      .select('id, pay_sub:payload->payment->>subscription, sub_id:payload->subscription->>id')
+      .in('event', CARD_FAILED_EVENTS).gte('created_at', since).order('id'));
+    for (const e of evs) for (const s of [e.pay_sub, e.sub_id]) if (s) failedSubs.add(s);
+  }
 
   const us = await readIn<User>('contas dos checkouts', pending.map(r => r.user_id), chunk => supabase.from('charlotte_users')
     .select('id, name, email, subscription_status, subscription_expires_at, is_institutional, marketing_opt_out, email_bounced')
@@ -62,7 +78,8 @@ export async function runCartRecovery(opts: { dryRun?: boolean; onlyEmail?: stri
       : u.marketing_opt_out ? 'descadastrado'
       : u.email_bounced ? 'e-mail volta'
       : u.is_institutional ? 'institucional'
-      : active ? 'já tem acesso' : null;
+      : active ? 'já tem acesso'
+      : isDirectCard(r) && !failedSubs.has(r.asaas_subscription_id!) ? 'cartão em análise' : null;
     if (skip) { items.push({ checkout: r.id, email: u?.email ?? null, stage: next, action: `pulado: ${skip}` }); continue; }
     // Atrasado (ex.: o cron ficou parado): pula para a etapa devida, sem mandar as anteriores.
     const due = ([3, 2, 1] as const).find(s => s >= next && ageH >= STAGE_AFTER_H[s]) ?? next;
@@ -79,4 +96,9 @@ export async function runCartRecovery(opts: { dryRun?: boolean; onlyEmail?: stri
     if (ok) sent++;
   }
   return { checked: rows.length, sent, items };
+}
+
+// Cartão enviado pelo checkout direto: a linha só é criada depois que o Asaas aceita o cartão.
+function isDirectCard(r: Row): boolean {
+  return r.channel === 'direct' && !!r.asaas_subscription_id && !(r.method ?? '').includes('pix');
 }
