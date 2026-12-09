@@ -76,8 +76,8 @@
    **Answer**: I'm twelve years old.
    **Explanation**: 12 = "twelve", não "tween". "Tween" é gíria para "pré-adolescente" — não é número. Os números 11 e 12 têm formato único.
 
-9. **fix_error** — "She is sixt years old."
-   **Hint**: 16 em inglês
+9. **fix_error** — "She is sixt (16) years old."
+   **Hint**: 16 em inglês (six + teen)
    **Answer**: She is sixteen years old.
    **Explanation**: 16 = "sixteen" (six + teen). "Sixt" não existe como palavra independente.
 
@@ -204,10 +204,10 @@ Charlotte fala via ElevenLabs (Rachel). Aluno repete; Azure Speech avalia pronú
 
 ### 1. Grammar (10 exercises)
 
-1. **multiple_choice** — "_____ minutes left!"
+1. **multiple_choice** — "_____ (30) minutes left!"
    **Options**: thirty / thirteen / thirsty
    **Answer**: thirty
-   **Explanation**: "Thirty" = 30. "Thirteen" = 13. "Thirsty" = com sede (totalmente diferente). Atenção: stress muda — "THIR-teen" vs "THIR-ty".
+   **Explanation**: "Thirty" = 30. "Thirteen" = 13. "Thirsty" = com sede (totalmente diferente). Dica para não confundir: -ty (30, 40, 50) tem força no começo, "THIR-ty"; -teen (13, 14, 15) tem força no fim, "thir-TEEN".
 
 2. **multiple_choice** — "I am _____ years old."
    **Options**: twenty-five / twenty five / twentyfive
@@ -260,10 +260,10 @@ Charlotte fala via ElevenLabs (Rachel). Aluno repete; Azure Speech avalia pronú
 ### 2. Listening/Speaking (5 phrases)
 
 1. **"I am twenty-five years old."** — idade adulta padrão
-2. **"She is fifty."** — resposta curta de idade
+2. **"She is fifty."** — 50 = FIF-ty, força no começo (15 é fif-TEEN, força no fim)
 3. **"It's one hundred dollars."** — preço alto
-4. **"The temperature is thirty degrees."** — clima
-5. **"He is thirty-three."** — idade comum, número composto
+4. **"The temperature is thirty degrees."** — clima · 30 = THIR-ty, força no começo
+5. **"He is thirty-three."** — 33 = THIR-ty THREE, com a língua entre os dentes no "th"
 
 ### 3. Role-play
 
@@ -385,7 +385,8 @@ Charlotte fala via ElevenLabs (Rachel). Aluno repete; Azure Speech avalia pronú
 3. **word_bank** — "He is from the _____."
    **Choices**: United States / America / USA / States
    **Answer**: United States
-   **Explanation**: "The United States" leva "the" antes. "USA" também funciona como abreviação. "America" é coloquial. "States" é gíria entre americanos.
+   **Accepts**: USA
+   **Explanation**: "The United States" leva "the" antes, e "the USA" também está certo. "America" é coloquial e vai sem "the": "He is from America". "States" é gíria entre americanos.
 
 4. **word_bank** — "We are from _____."
    **Choices**: Argentina / Argentinian / Argentineous / Argentine
@@ -560,7 +561,7 @@ Charlotte fala via ElevenLabs (Rachel). Aluno repete; Azure Speech avalia pronú
    **Answer**: French
    **Explanation**: "French" = francês/francesa (nacionalidade e também o idioma). "France" = França. "He is French" / "He is from France".
 
-5. **fill_gap** — "My friend is _____."
+5. **fill_gap** — "My friend is from Italy. She is _____."
    **Hint**: Nacionalidade de alguém da Itália
    **Answer**: Italian
    **Explanation**: "Italian" = italiano/a. Funciona como nacionalidade e como idioma. "Italy" = país.
