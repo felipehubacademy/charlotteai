@@ -50,3 +50,28 @@ Números sem a equipe (institucional, fora do ranking, e-mails da equipe).
    - Motivo: o teclado em português troca "See" por "Ser" ("Ser you next week").
 
 Ficam como estão (erro real de iniciante, 3 a 5 alunos cada): Are, Is, are, is, from, This, How, Take, "My name is Ana." e hand.
+
+## 09/12/2026 (decisão do Felipe, a partir do e-mail do dia)
+
+1. **Novice M02 / N02, gramática 1 (multiple_choice "_____ minutes left!")**
+   - Antes: "_____ minutes left!", sem o número.
+   - Depois: "_____ (30) minutes left!", e a explicação ensina a diferença de força: "THIR-ty" x "thir-TEEN".
+   - Motivo: enunciado ambíguo. "Thirteen minutes left!" também é inglês correto (8 reprovações, 7 alunos).
+
+2. **Novice M02 / N03, gramática 3 (word_bank "He is from the _____.")**
+   - Depois: "USA" também vale (Accepts). A explicação diz que "America" vai sem "the" ("He is from America").
+   - Motivo: falha da correção. "from the USA" é inglês correto (7 alunos reprovados). "America" continua errado nesta frase porque "the America" não existe.
+
+3. **Novice M02 / N04, gramática 5 (fill_gap "My friend is _____.")**
+   - Depois: "My friend is from Italy. She is _____."
+   - Motivo: enunciado ambíguo. Sem o país na frase, alunos responderam a própria nacionalidade ("Brazilian", 5 alunos).
+
+4. **Novice M02 / N01, gramática 9 (fix_error "She is sixt years old.")**
+   - Depois: "She is sixt (16) years old.", com a dica "16 em inglês (six + teen)".
+   - Motivo: alunos corrigiam para "six" (4 alunos).
+
+5. **Novice M02 / N02, fala ("She is fifty.", "He is thirty-three.", "The temperature is thirty degrees.")**
+   - Depois: o "Focus" da frase ensina onde vai a força: "50 = FIF-ty, força no começo (15 é fif-TEEN)"; "33 = THIR-ty THREE, língua entre os dentes no th".
+   - Motivo: o reconhecimento entendeu "She is 15" (17 vezes) e "He is 23". A correção continua igual: aceitar 15 por 50 seria aprovar o erro. Algarismo certo ("She is 50") já passava.
+
+Fica como está: **Inter M01, fala "I was studying at 8pm."**. Quando o reconhecimento entende "I was study at 8 p.m", a nota é 83% e o aluno passa (4 de 4 vezes). As reprovações da frase foram áudio vazio (microfone), não o "-ing".
