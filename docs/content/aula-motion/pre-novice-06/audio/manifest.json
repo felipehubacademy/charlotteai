@@ -1,32 +1,30 @@
 {
   "l01": {
-    "hash": "f35288a6a167",
+    "hash": "768107ebbd75",
     "speaker": "charlotte",
     "text": "Oi! Hoje você aprende os números de zero a dez, e como dizer um telefone. Primeiro, uma revisão.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00348,
-    "at": "2026-12-01T14:06:10.536Z"
+    "usd": 0.00144,
+    "at": "2026-12-09T11:36:47.776Z"
   },
   "l02": {
-    "hash": "336a6c2e1253",
+    "hash": "864f252ce01b",
     "speaker": "charlotte",
     "text": "Como se pergunta \"tudo bem?\" em inglês?",
-    "model": "gpt-audio-1.5",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini",
-      "gpt-audio-mini",
-      "gpt-audio-1.5"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.02284,
-    "at": "2026-12-01T14:06:18.913Z"
+    "usd": 0.00059,
+    "at": "2026-12-09T11:36:49.592Z"
   },
   "l03": {
-    "hash": "4456abbd32a3",
+    "hash": "5c1c4f0b32fd",
     "speaker": "charlotte",
     "text": "Vamos contar devagar. Zero. One. Two. Three. Four. Five.",
     "model": "pedaços",
@@ -34,35 +32,35 @@
       "7 pedaços"
     ],
     "credits": 0,
-    "usd": 0.01373,
-    "at": "2026-12-03T19:01:34.924Z"
+    "usd": 0.00075,
+    "at": "2026-12-09T11:37:02.142Z"
   },
   "l04": {
-    "hash": "b430116d9157",
+    "hash": "5defbdd15041",
     "speaker": "charlotte",
-    "text": "Repare no som do r: Three. Four. O r do inglês não é o r de \"rato\": a língua não encosta em nada. Three. Four.",
+    "text": "Escute com atenção: Three. Four. Em inglês, nessas duas palavras, a língua não encosta em nada. Three. Four.",
     "model": "pedaços",
     "calls": [
       "6 pedaços"
     ],
     "credits": 0,
-    "usd": 0.02652,
-    "at": "2026-12-03T20:16:54.686Z"
+    "usd": 0.00121,
+    "at": "2026-12-09T11:37:06.677Z"
   },
   "l05": {
-    "hash": "54ba840f2222",
+    "hash": "60aa0ba565e9",
     "speaker": "charlotte",
     "text": "Sua vez! Escute: four. Que número eu disse?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.0024,
-    "at": "2026-12-01T14:06:25.877Z"
+    "usd": 0.00065,
+    "at": "2026-12-09T11:37:08.686Z"
   },
   "l06": {
-    "hash": "1e6c7d6768e8",
+    "hash": "eb0aad5d2824",
     "speaker": "charlotte",
     "text": "Agora, de seis a dez. Six. Seven. Eight. Nine. Ten.",
     "model": "pedaços",
@@ -70,21 +68,20 @@
       "6 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00616,
-    "at": "2026-12-03T19:01:49.436Z"
+    "usd": 0.00069,
+    "at": "2026-12-09T11:37:19.744Z"
   },
   "l07": {
-    "hash": "ea33f4d11f9a",
+    "hash": "33987c494938",
     "speaker": "charlotte",
     "text": "What's your phone number?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini",
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00512,
-    "at": "2026-12-01T14:06:30.562Z"
+    "usd": 0.00038,
+    "at": "2026-12-09T11:37:22.023Z"
   },
   "l08": {
     "hash": "54cc0918123d",
@@ -99,28 +96,28 @@
     "at": "2026-12-03T20:05:10.262Z"
   },
   "l09": {
-    "hash": "45610f7e1d91",
+    "hash": "7cad72c9dd30",
     "speaker": "charlotte",
     "text": "Telefone se diz número por número. E o zero, no telefone, muitas vezes vira O, como a letra.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.0034,
-    "at": "2026-12-03T19:51:07.314Z"
+    "usd": 0.00138,
+    "at": "2026-12-09T11:37:25.176Z"
   },
   "l10": {
-    "hash": "4e8668f3b989",
+    "hash": "3627029a56f0",
     "speaker": "charlotte",
     "text": "Sua vez! Escute o final do número do Astro. Qual é?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00244,
-    "at": "2026-12-01T15:54:33.565Z"
+    "usd": 0.00077,
+    "at": "2026-12-09T11:37:27.117Z"
   },
   "l11": {
     "hash": "3e791fb65c46",
@@ -135,20 +132,19 @@
     "at": "2026-12-03T19:53:05.530Z"
   },
   "l12": {
-    "hash": "36bdd37e27d9",
+    "hash": "5f76193680e5",
     "speaker": "charlotte",
     "text": "Agora é você quem pergunta. Pergunte o telefone do Astro!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini",
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00479,
-    "at": "2026-12-01T14:06:38.794Z"
+    "usd": 0.00086,
+    "at": "2026-12-09T11:37:29.357Z"
   },
   "l13": {
-    "hash": "cb193355f94a",
+    "hash": "19e6358458fd",
     "speaker": "charlotte",
     "text": "Hoje você aprendeu os números: zero. one. two. three. four. five. six. seven. eight. nine. ten. E também: what's your phone number? Agora vamos praticar!",
     "model": "pedaços",
@@ -156,103 +152,103 @@
       "13 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00087,
-    "at": "2026-12-03T20:12:31.420Z"
+    "usd": 0.00212,
+    "at": "2026-12-09T11:37:51.070Z"
   },
   "f1ok": {
-    "hash": "2d34f8261e11",
+    "hash": "cb15a302db66",
     "speaker": "charlotte",
     "text": "Isso! How are you?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00135,
-    "at": "2026-12-01T14:06:42.926Z"
+    "usd": 0.00027,
+    "at": "2026-12-09T11:37:53.471Z"
   },
   "f1no": {
-    "hash": "4fed723b237f",
+    "hash": "e9e91991b1fc",
     "speaker": "charlotte",
     "text": "Quase! Tudo bem é: How are you?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00177,
-    "at": "2026-12-01T14:06:44.870Z"
+    "usd": 0.00047,
+    "at": "2026-12-09T11:37:55.885Z"
   },
   "f2ok": {
-    "hash": "201704ed181b",
+    "hash": "126c3c5f98c8",
     "speaker": "charlotte",
     "text": "Isso! Four, quatro.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00151,
-    "at": "2026-12-01T14:06:46.655Z"
+    "usd": 0.00028,
+    "at": "2026-12-09T11:37:58.636Z"
   },
   "f2no": {
-    "hash": "eda9a21cca04",
+    "hash": "39886707dd90",
     "speaker": "charlotte",
     "text": "Quase! Foi four: quatro.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00149,
-    "at": "2026-12-01T14:06:47.974Z"
+    "usd": 0.00036,
+    "at": "2026-12-09T11:38:01.194Z"
   },
   "f3ok": {
-    "hash": "3b08bda6bf4d",
+    "hash": "2f66dfa3901e",
     "speaker": "charlotte",
     "text": "Isso! Two, O, eight, one.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00179,
-    "at": "2026-12-03T19:51:10.838Z"
+    "usd": 0.00038,
+    "at": "2026-12-09T11:38:04.008Z"
   },
   "f3no": {
-    "hash": "cb044d29c847",
+    "hash": "41b2ae0fa80f",
     "speaker": "charlotte",
     "text": "Quase! Foi two, O, eight, one.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00223,
-    "at": "2026-12-03T19:51:13.200Z"
+    "usd": 0.00045,
+    "at": "2026-12-09T11:38:06.909Z"
   },
   "f4ok": {
-    "hash": "f39d2a7852d9",
+    "hash": "cd7d5d2b6fcd",
     "speaker": "charlotte",
     "text": "Isso! What's your phone number?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00143,
-    "at": "2026-12-01T14:06:54.411Z"
+    "usd": 0.00047,
+    "at": "2026-12-09T11:38:09.598Z"
   },
   "f4no": {
-    "hash": "a623762659ba",
+    "hash": "9e0bc7dcbb05",
     "speaker": "charlotte",
     "text": "Quase! Para pedir o telefone: What's your phone number?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00242,
-    "at": "2026-12-01T14:06:56.014Z"
+    "usd": 0.00082,
+    "at": "2026-12-09T11:38:12.411Z"
   }
 }

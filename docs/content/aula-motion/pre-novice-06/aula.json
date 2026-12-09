@@ -7,11 +7,11 @@
   "subtitle": "Primeiros passos · Aula 6",
   "source": "docs/content/aula-motion/pre-novice-roteiros-pn02-pn10.md (aprovado pelo Felipe em 01/12/2026)",
   "note": "Fonte única da aula. Texto entre chaves {assim} é inglês destacado na tela; a voz lê sem as chaves. Falas em inglês trazem a tradução em pt. Público: quem nunca estudou inglês. Esta aula CONTA como atividade da unidade.",
-  "readerNote": "This lesson is for absolute beginners: read every English word slowly and very clearly, with a short pause before and after it. Keep the Portuguese parts warm and unhurried. Numbers and spelled letters in curly braces are ENGLISH words: always say them in English (one, two, three; never um, dois, três).",
+  "readerNote": "Read naturally, at a normal conversational pace. Numbers and spelled letters in curly braces are English words: always say them in English.",
   "speakers": {
     "charlotte": {
       "name": "Charlotte",
-      "engine": "charlotte-voice",
+      "engine": "charlotte-tts",
       "voice": "coral"
     },
     "astro": {
@@ -121,12 +121,12 @@
     {
       "id": "l04",
       "speaker": "charlotte",
-      "text": "Repare no som do r: {Three}. {Four}. O r do inglês não é o r de \"rato\": a língua não encosta em nada. {Three}. {Four}.",
+      "text": "Escute com atenção: {Three}. {Four}. Em inglês, nessas duas palavras, a língua não encosta em nada. {Three}. {Four}.",
       "segments": [
-        "Repare no som do r:",
+        "Escute com atenção:",
         "{Three}.",
         "{Four}.",
-        "O r do inglês não é o r de \"rato\": a língua não encosta em nada.",
+        "Em inglês, nessas duas palavras, a língua não encosta em nada.",
         "{Three}.",
         "{Four}."
       ],

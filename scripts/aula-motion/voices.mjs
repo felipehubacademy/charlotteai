@@ -123,6 +123,34 @@ async function missingEnglish(audio, want) {
 }
 const englishOf = (it) => (it.en ? [it.text] : [...(it.raw || "").matchAll(/\{([^}]+)\}/g)].map((m) => m[1]));
 
+// ---------- charlotte-tts: motor de leitura (mesma voz coral); lê o texto como está, sem interpretar ----------
+const TTS_INSTR = "Professora brasileira, voz calorosa e animada, ritmo normal de conversa (nem lento, nem arrastado). Leia o texto exatamente como está, sem acrescentar, repetir ou comentar nada. Português com pronúncia brasileira natural: não exagere nenhum som (nunca enrole o r). Palavras em inglês com pronúncia americana natural, no mesmo ritmo, e sempre em inglês (números e letras também: one, two, three; nunca um, dois).";
+async function ttsOnce(text, extra = "") {
+  const res = await fetch("https://api.openai.com/v1/audio/speech", {
+    method: "POST", headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ model: "gpt-4o-mini-tts", voice: "coral", input: text, instructions: TTS_INSTR + extra, response_format: "mp3" }),
+  });
+  if (!res.ok) throw new Error(`motor de leitura: ${res.status} ${await res.text()}`);
+  return Buffer.from(await res.arrayBuffer());
+}
+async function charlotteTts(text, want = [], onlyEn = false) {
+  for (let k = 0; k < 4; k++) {
+    const audio = await ttsOnce(text, onlyEn ? " This text is one English word or letter name: say it once, in English only." : "");
+    const ok = onlyEn ? await exactly(audio, want[0] || text) : !(await missingEnglish(audio, want)).length;
+    // a fala inteira também precisa bater palavra por palavra com o texto
+    if (ok && (onlyEn || await sameWords(audio, text))) return { audio, model: "gpt-4o-mini-tts", calls: ["gpt-4o-mini-tts"], cost: text.length * 0.000015, chars: 0 };
+    console.warn(`  leitura não bateu (tentativa ${k + 1}): ${text}`);
+  }
+  throw new Error(`motor de leitura não leu certo: "${text}"`);
+}
+async function sameWords(audio, text) {
+  const h = (await heardText(audio)).split(" "), w = norm(text).split(" ");
+  // tolerância pequena para grafias da transcrição; acusa palavra repetida ou sobrando
+  const extra = h.length - w.length;
+  const dup = h.some((x, i) => i > 0 && x === h[i - 1] && !(w.includes(x) && w.some((y, j) => j > 0 && y === x && w[j - 1] === x)));
+  return !dup && extra <= Math.max(1, Math.floor(w.length / 12));
+}
+
 async function charlotte(text, want = [], extra = "") {
   let cost = 0;
   const calls = [];
@@ -170,7 +198,8 @@ async function segmented(it, sp) {
       let r;
       if (sp.engine === "character-voice") {
         for (let k = 0; k < 4; k++) { r = await character(txt, sp, it.tune); if (await exactly(r.audio, txt.replace(/[.,!?]/g, ""))) break; if (k === 3) throw new Error(`pedaço não saiu certo: ${seg}`); }
-      } else r = await charlotte(txt, want, onlyEn ? ONLY_EN : "");
+      } else if (sp.engine === "charlotte-tts") r = await charlotteTts(txt, onlyEn ? [txt.replace(/[.,!?:]/g, "")] : want, onlyEn);
+      else r = await charlotte(txt, want, onlyEn ? ONLY_EN : "");
       writeFileSync(f, r.audio); cost += r.cost; chars += r.chars || 0;
     }
     parts.push(f);
@@ -216,7 +245,8 @@ for (const it of items) {
       console.warn(`  inglês não saiu em inglês (${it.id}): ${miss.join(" | ")}`);
       if (k === 2) throw new Error(`voz do personagem não leu em inglês: "${it.text}"`);
     }
-  } else r = await charlotte(it.text, englishOf(it));
+  } else if (sp.engine === "charlotte-tts") r = await charlotteTts(it.text, englishOf(it));
+  else r = await charlotte(it.text, englishOf(it));
   // Normaliza para mp3 mono 64 kbps (leve para o app e o protótipo).
   const raw = join(audioDir, `${it.id}.raw.mp3`);
   writeFileSync(raw, r.audio);
