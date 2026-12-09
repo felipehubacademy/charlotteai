@@ -28,7 +28,7 @@ O X fecha o aviso; ele volta em alguns dias até você atualizar. Sua conta, seu
   { section: 'Sobre o app', question: 'Dá para usar no computador?', answer:
 `Não. O Queizy é um app de celular (iPhone e Android) e não tem versão para computador nem para usar pelo navegador. Pelo computador, dá para assinar no site, em queizy.com/assinar: a assinatura vale no app do celular, entrando com o mesmo e-mail.` },
   { section: 'Sobre o app', question: 'Tem vídeo mostrando como o app funciona?', answer:
-`Ainda não temos um vídeo mostrando o app por dentro. O jeito mais fácil de conhecer é experimentar: ao criar a conta no app, você usa de graça por 5 dias (veja "Quais são os planos e preços?"). No Instagram @queizyapp tem dicas de inglês com a Família Queizy.` },
+`Ainda não temos um vídeo mostrando o app por dentro. O jeito mais fácil de conhecer é experimentar: ao criar a conta no app, você usa de graça por 5 dias (veja a pergunta sobre planos e preços). No Instagram @queizyapp tem dicas de inglês com a Família Queizy.` },
 
   // ── Guia do app (onde fica cada coisa) ───────────────────────────────────
   { section: 'Guia do app', question: 'Como navegar no app (barra de baixo)?', answer:
