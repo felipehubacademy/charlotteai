@@ -1,108 +1,108 @@
 {
   "id": "pre-novice-09",
   "format": "1280x720",
-  "duration": 94.727,
+  "duration": 109.477,
   "checkpoints": [
     {
       "id": "cp1",
-      "showAt": 11.25,
-      "at": 14.25,
-      "revealEnd": 15.85
+      "showAt": 11.356,
+      "at": 16.624,
+      "revealEnd": 18.224
     },
     {
       "id": "cp2",
-      "showAt": 33.1,
-      "at": 35.85,
-      "revealEnd": 37.45
+      "showAt": 38.002,
+      "at": 41.35,
+      "revealEnd": 42.95
     },
     {
       "id": "cp3",
-      "showAt": 66.027,
-      "at": 70.527,
-      "revealEnd": 72.127
+      "showAt": 73.493,
+      "at": 78.713,
+      "revealEnd": 80.313
     },
     {
       "id": "cp4",
-      "showAt": 73.027,
-      "at": 78.377,
-      "revealEnd": 79.977
+      "showAt": 81.213,
+      "at": 88.065,
+      "revealEnd": 89.665
     }
   ],
   "cues": [
     {
       "id": "l01",
       "start": 2.8,
-      "end": 10.9
+      "end": 11.006
     },
     {
       "id": "l02",
-      "start": 10.95,
-      "end": 14.25
+      "start": 11.056,
+      "end": 16.624
     },
     {
       "id": "l03",
-      "start": 17.1,
-      "end": 26.3
+      "start": 19.474,
+      "end": 30.392
     },
     {
       "id": "l04",
-      "start": 26.35,
-      "end": 31.9
+      "start": 30.442,
+      "end": 36.802
     },
     {
       "id": "l05",
-      "start": 32.8,
-      "end": 35.85
+      "start": 37.702,
+      "end": 41.35
     },
     {
       "id": "l06",
-      "start": 38.95,
-      "end": 41.022
+      "start": 44.45,
+      "end": 46.522
     },
     {
       "id": "l07",
-      "start": 41.072,
-      "end": 42.922
+      "start": 46.572,
+      "end": 49.636
     },
     {
       "id": "l08",
-      "start": 42.972,
-      "end": 45.044
+      "start": 49.686,
+      "end": 51.758
     },
     {
       "id": "l09",
-      "start": 45.094,
-      "end": 47.594
+      "start": 51.808,
+      "end": 53.96
     },
     {
       "id": "l10",
-      "start": 47.644,
-      "end": 48.88
+      "start": 54.01,
+      "end": 55.246
     },
     {
       "id": "l11",
-      "start": 48.93,
-      "end": 50.877
+      "start": 55.296,
+      "end": 57.243
     },
     {
       "id": "l12",
-      "start": 51.527,
-      "end": 64.827
+      "start": 57.893,
+      "end": 72.293
     },
     {
       "id": "l13",
-      "start": 65.727,
-      "end": 70.527
+      "start": 73.193,
+      "end": 78.713
     },
     {
       "id": "l14",
-      "start": 72.727,
-      "end": 78.377
+      "start": 80.913,
+      "end": 88.065
     },
     {
       "id": "l15",
-      "start": 81.227,
-      "end": 91.527
+      "start": 90.915,
+      "end": 106.277
     }
   ]
 }

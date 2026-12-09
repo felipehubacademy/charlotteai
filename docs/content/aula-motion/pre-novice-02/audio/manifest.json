@@ -1,29 +1,27 @@
 {
   "l01": {
-    "hash": "cd322e17c024",
+    "hash": "07e56d9e9d94",
     "speaker": "charlotte",
     "text": "Oi de novo! Hoje você vai aprender a pedir e a agradecer. Primeiro, uma revisão rápida.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini",
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00652,
-    "at": "2026-12-01T13:47:27.843Z"
+    "usd": 0.0013,
+    "at": "2026-12-09T11:45:58.400Z"
   },
   "l02": {
-    "hash": "3db93c6fc497",
+    "hash": "f056ba674d56",
     "speaker": "charlotte",
     "text": "O Igor está indo embora. Como se diz \"tchau\" em inglês?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini",
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00577,
-    "at": "2026-12-01T13:47:31.763Z"
+    "usd": 0.00082,
+    "at": "2026-12-09T11:46:00.531Z"
   },
   "l03": {
     "hash": "8ed91725b026",
@@ -50,52 +48,52 @@
     "at": "2026-12-01T13:47:32.969Z"
   },
   "l05": {
-    "hash": "b0b2920796f6",
+    "hash": "3fdadb5e8f3a",
     "speaker": "charlotte",
     "text": "You're welcome!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00087,
-    "at": "2026-12-01T13:47:34.487Z"
+    "usd": 0.00022,
+    "at": "2026-12-09T11:46:03.701Z"
   },
   "l06": {
-    "hash": "f17f8bfbff54",
+    "hash": "aad03d9285c9",
     "speaker": "charlotte",
     "text": "Please é \"por favor\". Thank you é \"obrigado\" ou \"obrigada\", igual para todo mundo. Thanks é o jeito curto. E para responder: you're welcome, \"de nada\".",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00573,
-    "at": "2026-12-01T13:47:37.252Z"
+    "usd": 0.00227,
+    "at": "2026-12-09T11:46:07.713Z"
   },
   "l07": {
-    "hash": "713f2c5af2da",
+    "hash": "e7fcf0faf365",
     "speaker": "charlotte",
     "text": "Em thank you, a ponta da língua encosta de leve nos dentes. Se sair um t, todo mundo entende. Thank you.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00388,
-    "at": "2026-12-01T13:47:39.698Z"
+    "usd": 0.00156,
+    "at": "2026-12-09T11:46:11.857Z"
   },
   "l08": {
-    "hash": "c6bcc7fe4481",
+    "hash": "be34d2a7a994",
     "speaker": "charlotte",
     "text": "Sua vez! Eu te dou um café. O que você diz?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.0023,
-    "at": "2026-12-01T13:47:41.617Z"
+    "usd": 0.00065,
+    "at": "2026-12-09T11:46:13.909Z"
   },
   "l09": {
     "hash": "44e4fbeae316",
@@ -110,16 +108,16 @@
     "at": "2026-12-01T13:47:42.254Z"
   },
   "l10": {
-    "hash": "c2b84b200aba",
+    "hash": "78187a5e97ec",
     "speaker": "charlotte",
     "text": "It's OK.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00093,
-    "at": "2026-12-01T13:47:43.464Z"
+    "usd": 0.00012,
+    "at": "2026-12-09T11:46:16.084Z"
   },
   "l11": {
     "hash": "cf6ca33d4dc3",
@@ -134,114 +132,111 @@
     "at": "2026-12-01T13:47:43.918Z"
   },
   "l12": {
-    "hash": "ff73a3bd9849",
+    "hash": "22db7aeba7ff",
     "speaker": "charlotte",
     "text": "Sorry é \"desculpa\", depois que algo aconteceu. Excuse me é \"com licença\", antes: para passar ou chamar alguém. Excuse me.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00473,
-    "at": "2026-12-01T13:47:46.128Z"
+    "usd": 0.00181,
+    "at": "2026-12-09T12:23:16.904Z"
   },
   "l13": {
-    "hash": "0c44275eb54c",
+    "hash": "f8600bb81c02",
     "speaker": "charlotte",
     "text": "Agora é com você! Tem gente na sua frente e você quer passar. Diga em inglês!",
-    "model": "gpt-audio-1.5",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini",
-      "gpt-audio-mini",
-      "gpt-audio-1.5"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.01984,
-    "at": "2026-12-01T13:47:53.563Z"
+    "usd": 0.00115,
+    "at": "2026-12-09T12:23:19.301Z"
   },
   "l14": {
-    "hash": "948b29f26440",
+    "hash": "653cc578e64f",
     "speaker": "charlotte",
-    "text": "Hoje você aprendeu: please, thank you, thanks, you're welcome, sorry e excuse me. Agora vamos praticar!",
-    "model": "gpt-audio-mini",
+    "text": "Hoje você aprendeu: please. thank you. thanks. you're welcome. sorry. excuse me. Agora vamos praticar!",
+    "model": "pedaços",
     "calls": [
-      "gpt-audio-mini"
+      "8 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00416,
-    "at": "2026-12-01T13:47:56.024Z"
+    "usd": 0.00142,
+    "at": "2026-12-09T11:46:35.418Z"
   },
   "f1ok": {
-    "hash": "5f3712efc9f0",
+    "hash": "41e59fa9cff3",
     "speaker": "charlotte",
     "text": "Isso! Bye!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00097,
-    "at": "2026-12-01T13:47:57.578Z"
+    "usd": 0.00015,
+    "at": "2026-12-09T11:46:37.791Z"
   },
   "f1no": {
-    "hash": "7523145f6f8a",
+    "hash": "6808466f4d8d",
     "speaker": "charlotte",
     "text": "Quase! Tchau é: Bye!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00177,
-    "at": "2026-12-01T13:47:59.006Z"
+    "usd": 0.0003,
+    "at": "2026-12-09T11:46:40.285Z"
   },
   "f2ok": {
-    "hash": "552232b0f79d",
+    "hash": "fdebc0cbec5c",
     "speaker": "charlotte",
     "text": "Isso! Thank you!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini",
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.0026,
-    "at": "2026-12-01T13:48:01.792Z"
+    "usd": 0.00024,
+    "at": "2026-12-09T11:46:42.447Z"
   },
   "f2no": {
-    "hash": "b98a3893d8d7",
+    "hash": "d0a78b81dc70",
     "speaker": "charlotte",
     "text": "Quase! Para agradecer: Thank you!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00175,
-    "at": "2026-12-01T13:48:03.404Z"
+    "usd": 0.00049,
+    "at": "2026-12-09T11:46:44.950Z"
   },
   "f3ok": {
-    "hash": "b9608020f261",
+    "hash": "5a922ebca668",
     "speaker": "charlotte",
     "text": "Isso! Excuse me, com licença.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00197,
-    "at": "2026-12-01T13:48:04.868Z"
+    "usd": 0.00044,
+    "at": "2026-12-09T11:46:47.787Z"
   },
   "f3no": {
-    "hash": "7b9c5958ed58",
+    "hash": "5b110e2e73ff",
     "speaker": "charlotte",
     "text": "Quase! Para pedir passagem: Excuse me!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00203,
-    "at": "2026-12-01T13:48:06.328Z"
+    "usd": 0.00057,
+    "at": "2026-12-09T11:46:50.245Z"
   }
 }

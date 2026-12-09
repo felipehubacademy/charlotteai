@@ -1,67 +1,67 @@
 [
  {
-  "text": "Números:",
+  "text": "Agora, números maiores.",
   "start": 0,
-  "end": 0.771
+  "end": 2.686
  },
  {
-  "text": "{eleven}.",
-  "start": 1.321,
-  "end": 2.166
+  "text": "{Eleven}.",
+  "start": 3.286,
+  "end": 3.814
  },
  {
-  "text": "{twelve}.",
-  "start": 2.716,
-  "end": 3.38
+  "text": "{Twelve}.",
+  "start": 4.414,
+  "end": 4.835
  },
  {
-  "text": "Do treze ao dezenove, termina em {teen}:",
-  "start": 3.93,
-  "end": 7.354
+  "text": "Do treze ao dezenove, todos terminam em {teen}.",
+  "start": 5.435,
+  "end": 9.071
  },
  {
-  "text": "{thirteen}.",
-  "start": 7.904,
-  "end": 8.941
+  "text": "{Thirteen}.",
+  "start": 9.671,
+  "end": 10.436
  },
  {
-  "text": "{fourteen}.",
-  "start": 9.491,
-  "end": 10.392
+  "text": "{Fourteen}.",
+  "start": 11.036,
+  "end": 11.865
  },
  {
-  "text": "{fifteen}.",
-  "start": 10.942,
-  "end": 11.767
+  "text": "{Fifteen}.",
+  "start": 12.465,
+  "end": 13.072
  },
  {
-  "text": "As dezenas terminam em {ty}:",
-  "start": 12.317,
-  "end": 15.267
+  "text": "As dezenas terminam em {ty}.",
+  "start": 13.672,
+  "end": 16.353
  },
  {
-  "text": "{twenty}.",
-  "start": 15.817,
-  "end": 16.501
+  "text": "{Twenty}.",
+  "start": 16.953,
+  "end": 17.529
  },
  {
-  "text": "{thirty}.",
-  "start": 17.051,
-  "end": 17.473
+  "text": "{Thirty}.",
+  "start": 18.129,
+  "end": 18.433
  },
  {
-  "text": "{forty}.",
-  "start": 18.023,
-  "end": 18.355
+  "text": "{Forty}.",
+  "start": 19.033,
+  "end": 19.36
  },
  {
-  "text": "{fifty}.",
-  "start": 18.905,
-  "end": 19.358
+  "text": "{Fifty}.",
+  "start": 19.96,
+  "end": 20.474
  },
  {
   "text": "E cem é {one hundred}.",
-  "start": 19.908,
-  "end": 21.722
+  "start": 21.074,
+  "end": 22.847
  }
 ]

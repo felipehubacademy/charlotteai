@@ -7,11 +7,11 @@
   "subtitle": "Primeiros passos · Aula 7",
   "source": "docs/content/aula-motion/pre-novice-roteiros-pn02-pn10.md (aprovado pelo Felipe em 01/12/2026)",
   "note": "Fonte única da aula. Texto entre chaves {assim} é inglês destacado na tela; a voz lê sem as chaves. Falas em inglês trazem a tradução em pt. Público: quem nunca estudou inglês. Esta aula CONTA como atividade da unidade.",
-  "readerNote": "This lesson is for absolute beginners: read every English word slowly and very clearly, with a short pause before and after it. Keep the Portuguese parts warm and unhurried. Numbers and spelled letters in curly braces are ENGLISH words: always say them in English (one, two, three; never um, dois, três).",
+  "readerNote": "Read naturally, at a normal conversational pace. Numbers and spelled letters in curly braces are English words: always say them in English.",
   "speakers": {
     "charlotte": {
       "name": "Charlotte",
-      "engine": "charlotte-voice",
+      "engine": "charlotte-tts",
       "voice": "coral"
     },
     "cariri": {
@@ -143,8 +143,20 @@
     {
       "id": "l13",
       "speaker": "charlotte",
-      "text": "Hoje você aprendeu: {where are you from?}, {I'm from Brazil}, {I live in}, e os países {Brazil}, {Portugal}, {the USA} e {Canada}. Agora vamos praticar!",
-      "toCamera": true
+      "text": "Hoje você aprendeu: {where are you from?} {I'm from Brazil}. {I live in}. {Brazil}. {Portugal}. {the USA}. {Canada}. Agora vamos praticar!",
+      "toCamera": true,
+      "segments": [
+        "Hoje você aprendeu:",
+        "{where are you from?}",
+        "{I'm from Brazil}.",
+        "{I live in}.",
+        "{Brazil}.",
+        "{Portugal}.",
+        "{the USA}.",
+        "{Canada}.",
+        "Agora vamos praticar!"
+      ],
+      "gap": 0.6
     }
   ],
   "checkpoints": [

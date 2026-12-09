@@ -1,39 +1,39 @@
 {
   "l01": {
-    "hash": "905ff152cf80",
+    "hash": "6309abaa4259",
     "speaker": "charlotte",
     "text": "Oi! Hoje é a sua primeira conversa completa em inglês. Antes, uma revisão rápida.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00326,
-    "at": "2026-12-01T13:49:20.036Z"
+    "usd": 0.00121,
+    "at": "2026-12-09T11:49:46.526Z"
   },
   "l02": {
-    "hash": "08070e2fb322",
+    "hash": "30482c4af4f4",
     "speaker": "charlotte",
     "text": "Se eu falar rápido demais, o que você me pede?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00183,
-    "at": "2026-12-01T15:24:55.697Z"
+    "usd": 0.00069,
+    "at": "2026-12-09T11:49:48.403Z"
   },
   "l03": {
-    "hash": "0c3344c238dd",
+    "hash": "bf53fec74f68",
     "speaker": "charlotte",
     "text": "Hi! How are you?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00129,
-    "at": "2026-12-01T13:49:23.028Z"
+    "usd": 0.00024,
+    "at": "2026-12-09T11:49:50.690Z"
   },
   "l04": {
     "hash": "19e763ae061e",
@@ -48,161 +48,159 @@
     "at": "2026-12-01T13:51:42.104Z"
   },
   "l05": {
-    "hash": "9c1ee768f91a",
+    "hash": "5092605ff66e",
     "speaker": "charlotte",
     "text": "I'm good, thanks!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
+    ],
+    "credits": 0,
+    "usd": 0.00026,
+    "at": "2026-12-09T11:49:53.478Z"
+  },
+  "l06": {
+    "hash": "f24608ca34f2",
+    "speaker": "charlotte",
+    "text": "How are you? é \"tudo bem?\". Para responder: I'm good ou I'm fine. Ótimo? I'm great. Cansado? I'm tired. Feliz? I'm happy. E devolva a pergunta: And you?",
+    "model": "gpt-4o-mini-tts",
+    "calls": [
+      "gpt-4o-mini-tts"
+    ],
+    "credits": 0,
+    "usd": 0.00228,
+    "at": "2026-12-09T11:49:58.300Z"
+  },
+  "l07": {
+    "hash": "ef68febe38f1",
+    "speaker": "charlotte",
+    "text": "Repare no fim: good termina no d, sem \"gudi\". E I'm termina de boca fechada: I'm.",
+    "model": "gpt-4o-mini-tts",
+    "calls": [
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
     "usd": 0.00121,
-    "at": "2026-12-01T13:49:25.176Z"
-  },
-  "l06": {
-    "hash": "574c8161c682",
-    "speaker": "charlotte",
-    "text": "How are you? é \"tudo bem?\". Para responder: I'm good ou I'm fine. Ótimo? I'm great. Cansado? I'm tired. Feliz? I'm happy. E devolva a pergunta: And you?",
-    "model": "gpt-audio-mini",
-    "calls": [
-      "gpt-audio-mini"
-    ],
-    "credits": 0,
-    "usd": 0.00666,
-    "at": "2026-12-01T13:49:28.012Z"
-  },
-  "l07": {
-    "hash": "c7936a345fbc",
-    "speaker": "charlotte",
-    "text": "Repare no fim: good termina no d, sem \"gudi\". E I'm termina de boca fechada: I'm.",
-    "model": "gpt-audio-mini",
-    "calls": [
-      "gpt-audio-mini"
-    ],
-    "credits": 0,
-    "usd": 0.00358,
-    "at": "2026-12-01T13:49:30.136Z"
+    "at": "2026-12-09T11:50:01.325Z"
   },
   "l08": {
-    "hash": "f5bbb43058a7",
+    "hash": "8662099a4e66",
     "speaker": "charlotte",
     "text": "Sua vez! Você levantou peso a manhã toda. Como você está?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00244,
-    "at": "2026-12-01T15:54:21.614Z"
+    "usd": 0.00086,
+    "at": "2026-12-09T11:50:03.551Z"
   },
   "l09": {
-    "hash": "81efdb061295",
+    "hash": "3c21b0241b61",
     "speaker": "charlotte",
     "text": "Agora, a nossa conversa. Eu pergunto: Hi! How are you? Responda e pergunte de volta!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini",
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00651,
-    "at": "2026-12-01T15:54:26.098Z"
+    "usd": 0.00126,
+    "at": "2026-12-09T11:50:06.815Z"
   },
   "l10": {
-    "hash": "ad8173fae9f1",
+    "hash": "ac657e43d5e2",
     "speaker": "charlotte",
     "text": "I'm great, thanks! Você acabou de ter a sua primeira conversa em inglês!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00274,
-    "at": "2026-12-01T13:49:35.348Z"
+    "usd": 0.00108,
+    "at": "2026-12-09T11:50:09.471Z"
   },
   "l11": {
-    "hash": "e9aeb0e9587d",
+    "hash": "c30e743ef6f7",
     "speaker": "charlotte",
-    "text": "Hoje você aprendeu: how are you?, I'm good, I'm fine, I'm great, I'm tired, I'm happy e and you?. Você terminou os cinco primeiros passos! Agora vamos praticar!",
-    "model": "gpt-audio-mini",
+    "text": "Hoje você aprendeu: how are you? I'm good. I'm fine. I'm great. I'm tired. I'm happy. and you? Você terminou os cinco primeiros passos! Agora vamos praticar!",
+    "model": "pedaços",
     "calls": [
-      "gpt-audio-mini"
+      "9 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00617,
-    "at": "2026-12-01T15:54:28.707Z"
+    "usd": 0.00224,
+    "at": "2026-12-09T11:50:24.110Z"
   },
   "f1ok": {
-    "hash": "97b5e0d1531f",
+    "hash": "39b5e449e4c0",
     "speaker": "charlotte",
     "text": "Isso! Slowly, please!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini",
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00526,
-    "at": "2026-12-01T13:49:41.009Z"
+    "usd": 0.00032,
+    "at": "2026-12-09T11:50:26.513Z"
   },
   "f1no": {
-    "hash": "c1841e0bd571",
+    "hash": "786e6eb82511",
     "speaker": "charlotte",
     "text": "Quase! Para pedir devagar: Slowly, please!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00225,
-    "at": "2026-12-03T20:12:28.316Z"
+    "usd": 0.00063,
+    "at": "2026-12-09T11:50:29.444Z"
   },
   "f2ok": {
-    "hash": "e5ba7d39c680",
+    "hash": "fef251ace7e8",
     "speaker": "charlotte",
     "text": "Isso! I'm tired!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00131,
-    "at": "2026-12-01T13:49:43.832Z"
+    "usd": 0.00024,
+    "at": "2026-12-09T11:50:31.567Z"
   },
   "f2no": {
-    "hash": "2012ce7cfba0",
+    "hash": "93e12433d0c6",
     "speaker": "charlotte",
     "text": "Quase! Cansado é: I'm tired!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00193,
-    "at": "2026-12-01T13:49:45.584Z"
+    "usd": 0.00042,
+    "at": "2026-12-09T11:50:33.686Z"
   },
   "f3ok": {
-    "hash": "779b19281e73",
+    "hash": "2171c109cb0c",
     "speaker": "charlotte",
     "text": "Perfeito! Você respondeu e perguntou de volta.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00181,
-    "at": "2026-12-01T15:54:30.162Z"
+    "usd": 0.00069,
+    "at": "2026-12-09T11:50:35.659Z"
   },
   "f3no": {
-    "hash": "8455b817c3dc",
+    "hash": "10eed9078cd6",
     "speaker": "charlotte",
     "text": "Quase! Responda assim: I'm good! And you?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00242,
-    "at": "2026-12-01T15:54:31.935Z"
+    "usd": 0.00061,
+    "at": "2026-12-09T12:23:30.142Z"
   }
 }

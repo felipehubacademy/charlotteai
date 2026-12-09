@@ -1,37 +1,22 @@
 [
  {
-  "text": "Em",
+  "text": "Em {thirteen}, a força fica no fim.",
   "start": 0,
-  "end": 0.424
+  "end": 3.301
  },
  {
-  "text": "{thirteen},",
-  "start": 0.774,
-  "end": 1.551
- },
- {
-  "text": "a força fica no fim. Em",
-  "start": 1.901,
-  "end": 5.335
- },
- {
-  "text": "{thirty},",
-  "start": 5.685,
-  "end": 6.525
- },
- {
-  "text": "no começo.",
-  "start": 6.875,
-  "end": 7.981
+  "text": "Em {thirty}, a força fica no começo.",
+  "start": 3.901,
+  "end": 7.169
  },
  {
   "text": "{Thirteen}.",
-  "start": 8.331,
-  "end": 8.942
+  "start": 7.769,
+  "end": 8.534
  },
  {
   "text": "{Thirty}.",
-  "start": 9.292,
-  "end": 9.605
+  "start": 9.134,
+  "end": 9.437
  }
 ]

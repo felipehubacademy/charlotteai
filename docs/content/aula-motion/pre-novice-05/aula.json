@@ -7,11 +7,11 @@
   "subtitle": "Primeiros passos · Aula 5",
   "source": "docs/content/aula-motion/pre-novice-roteiros-pn02-pn10.md (aprovado pelo Felipe em 01/12/2026)",
   "note": "Fonte única da aula. Texto entre chaves {assim} é inglês destacado na tela; a voz lê sem as chaves. Falas em inglês trazem a tradução em pt. Público: quem nunca estudou inglês. Esta aula CONTA como atividade da unidade.",
-  "readerNote": "This lesson is for absolute beginners: read every English word slowly and very clearly, with a short pause before and after it. Keep the Portuguese parts warm and unhurried.",
+  "readerNote": "Read naturally, at a normal conversational pace. Numbers and spelled letters in curly braces are English words: always say them in English.",
   "speakers": {
     "charlotte": {
       "name": "Charlotte",
-      "engine": "charlotte-voice",
+      "engine": "charlotte-tts",
       "voice": "coral"
     },
     "olimpia": {
@@ -131,8 +131,20 @@
     {
       "id": "l11",
       "speaker": "charlotte",
-      "text": "Hoje você aprendeu: {how are you?}, {I'm good}, {I'm fine}, {I'm great}, {I'm tired}, {I'm happy} e {and you?}. Você terminou os cinco primeiros passos! Agora vamos praticar!",
-      "toCamera": true
+      "text": "Hoje você aprendeu: {how are you?} {I'm good}. {I'm fine}. {I'm great}. {I'm tired}. {I'm happy}. {and you?} Você terminou os cinco primeiros passos! Agora vamos praticar!",
+      "toCamera": true,
+      "segments": [
+        "Hoje você aprendeu:",
+        "{how are you?}",
+        "{I'm good}.",
+        "{I'm fine}.",
+        "{I'm great}.",
+        "{I'm tired}.",
+        "{I'm happy}.",
+        "{and you?}",
+        "Você terminou os cinco primeiros passos! Agora vamos praticar!"
+      ],
+      "gap": 0.6
     }
   ],
   "checkpoints": [

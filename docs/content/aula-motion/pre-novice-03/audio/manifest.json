@@ -1,39 +1,39 @@
 {
   "l01": {
-    "hash": "76cef763ff66",
+    "hash": "e16969f6b551",
     "speaker": "charlotte",
     "text": "Oi! Hoje você vai aprender a dizer o seu nome. Antes, uma revisão rápida.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00266,
-    "at": "2026-12-01T13:48:08.283Z"
+    "usd": 0.0011,
+    "at": "2026-12-09T11:47:08.015Z"
   },
   "l02": {
-    "hash": "c284a8c167d4",
+    "hash": "b2fd84003326",
     "speaker": "charlotte",
     "text": "Eu te dou um café. O que você diz?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00173,
-    "at": "2026-12-01T16:12:19.585Z"
+    "usd": 0.00051,
+    "at": "2026-12-09T11:47:10.036Z"
   },
   "l03": {
-    "hash": "4475cacecd72",
+    "hash": "6da529de2555",
     "speaker": "charlotte",
     "text": "Hi! I'm Charlotte. And you?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00165,
-    "at": "2026-12-01T13:48:11.063Z"
+    "usd": 0.00041,
+    "at": "2026-12-09T11:47:12.818Z"
   },
   "l04": {
     "hash": "b225f84ce03e",
@@ -48,16 +48,16 @@
     "at": "2026-12-01T13:48:11.757Z"
   },
   "l05": {
-    "hash": "0a0776a41b59",
+    "hash": "0bed3be937b0",
     "speaker": "charlotte",
     "text": "Nice to meet you!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00111,
-    "at": "2026-12-01T13:48:13.107Z"
+    "usd": 0.00026,
+    "at": "2026-12-09T11:47:15.364Z"
   },
   "l06": {
     "hash": "311786c23508",
@@ -72,148 +72,147 @@
     "at": "2026-12-01T13:48:13.608Z"
   },
   "l07": {
-    "hash": "8e9721710cda",
+    "hash": "e0aac74734e0",
     "speaker": "charlotte",
-    "text": "Para dizer o seu nome: I'm e o nome, ou my name is e o nome. Para perguntar o nome de alguém: What's your name?",
-    "model": "gpt-audio-mini",
+    "text": "Para dizer o seu nome, use I'm e o seu nome. Ou my name is e o seu nome. Para perguntar o nome de alguém: What's your name?",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00407,
-    "at": "2026-12-01T13:48:15.639Z"
+    "usd": 0.00185,
+    "at": "2026-12-09T12:23:23.718Z"
   },
   "l08": {
-    "hash": "548184e725d5",
+    "hash": "aa24abad639a",
     "speaker": "charlotte",
     "text": "Quando conhece alguém, diga nice to meet you: \"prazer\". E and you? devolve a pergunta: \"e você?\".",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00346,
-    "at": "2026-12-01T13:48:17.705Z"
+    "usd": 0.00146,
+    "at": "2026-12-09T11:47:22.395Z"
   },
   "l09": {
-    "hash": "617b13537872",
+    "hash": "313d570fb40b",
     "speaker": "charlotte",
     "text": "Sua vez! O Presidente diz: Nice to meet you! O que você responde?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00268,
-    "at": "2026-12-01T13:48:19.431Z"
+    "usd": 0.00098,
+    "at": "2026-12-09T11:47:25.242Z"
   },
   "l10": {
-    "hash": "b24541a802c8",
+    "hash": "797c24360d3c",
     "speaker": "charlotte",
     "text": "Agora escute a diferença. Em is, de my name is, o i é curtinho. Em meet, de nice to meet you, o som é mais longo, como num sorriso. Is. Meet.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00621,
-    "at": "2026-12-01T15:23:54.371Z"
+    "usd": 0.00212,
+    "at": "2026-12-09T11:47:29.959Z"
   },
   "l11": {
-    "hash": "28bb7923d408",
+    "hash": "9c92457516cc",
     "speaker": "charlotte",
     "text": "Agora é você quem pergunta. Pergunte o nome do Presidente!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.0023,
-    "at": "2026-12-01T13:48:23.355Z"
+    "usd": 0.00087,
+    "at": "2026-12-09T11:47:31.875Z"
   },
   "l12": {
-    "hash": "e9aceb941f0b",
+    "hash": "659bc36bd4db",
     "speaker": "charlotte",
-    "text": "Hoje você aprendeu: I'm, my name is, what's your name?, nice to meet you e and you?. Agora vamos praticar!",
-    "model": "gpt-audio-mini",
+    "text": "Hoje você aprendeu: I'm. my name is. what's your name? nice to meet you. and you? Agora vamos praticar!",
+    "model": "pedaços",
     "calls": [
-      "gpt-audio-mini"
+      "7 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00424,
-    "at": "2026-12-01T13:48:25.561Z"
+    "usd": 0.00146,
+    "at": "2026-12-09T11:47:44.555Z"
   },
   "f1ok": {
-    "hash": "552232b0f79d",
+    "hash": "fdebc0cbec5c",
     "speaker": "charlotte",
     "text": "Isso! Thank you!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00127,
-    "at": "2026-12-01T13:48:26.741Z"
+    "usd": 0.00024,
+    "at": "2026-12-09T11:47:46.649Z"
   },
   "f1no": {
-    "hash": "b98a3893d8d7",
+    "hash": "d0a78b81dc70",
     "speaker": "charlotte",
     "text": "Quase! Para agradecer: Thank you!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00183,
-    "at": "2026-12-01T13:48:28.177Z"
+    "usd": 0.00049,
+    "at": "2026-12-09T11:47:49.359Z"
   },
   "f2ok": {
-    "hash": "85f043187442",
+    "hash": "d81b31a3253f",
     "speaker": "charlotte",
     "text": "Isso! Nice to meet you!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00149,
-    "at": "2026-12-01T13:48:29.733Z"
+    "usd": 0.00034,
+    "at": "2026-12-09T11:47:51.992Z"
   },
   "f2no": {
-    "hash": "63c903f07936",
+    "hash": "5a77ddc2c7c9",
     "speaker": "charlotte",
     "text": "Quase! Responda igual: Nice to meet you!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini",
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00337,
-    "at": "2026-12-01T13:48:32.264Z"
+    "usd": 0.0006,
+    "at": "2026-12-09T11:47:54.802Z"
   },
   "f3ok": {
-    "hash": "080581c76044",
+    "hash": "c6a3107bf413",
     "speaker": "charlotte",
     "text": "Isso! What's your name?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00133,
-    "at": "2026-12-01T13:48:33.863Z"
+    "usd": 0.00034,
+    "at": "2026-12-09T11:47:56.971Z"
   },
   "f3no": {
-    "hash": "8ca3d7c9bd15",
+    "hash": "c0f09df61d4e",
     "speaker": "charlotte",
     "text": "Quase! Para perguntar o nome: What's your name?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00217,
-    "at": "2026-12-01T13:48:35.411Z"
+    "usd": 0.00071,
+    "at": "2026-12-09T11:47:59.667Z"
   }
 }

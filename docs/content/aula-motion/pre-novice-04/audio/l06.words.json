@@ -1,15 +1,15 @@
 {
- "text": "Slowly, please.",
+ "text": "Slowly. Please.",
  "words": [
   {
    "word": "Slowly",
    "start": 0,
-   "end": 0.8600000143051147
+   "end": 0.6399999856948853
   },
   {
-   "word": "please",
-   "start": 1.5199999809265137,
-   "end": 1.8200000524520874
+   "word": "Please",
+   "start": 1.6200000047683716,
+   "end": 1.7599999904632568
   }
  ]
 }

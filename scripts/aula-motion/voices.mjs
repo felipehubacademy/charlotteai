@@ -144,11 +144,16 @@ async function charlotteTts(text, want = [], onlyEn = false) {
   throw new Error(`motor de leitura não leu certo: "${text}"`);
 }
 async function sameWords(audio, text) {
-  const h = (await heardText(audio)).split(" "), w = norm(text).split(" ");
-  // tolerância pequena para grafias da transcrição; acusa palavra repetida ou sobrando
-  const extra = h.length - w.length;
-  const dup = h.some((x, i) => i > 0 && x === h[i - 1] && !(w.includes(x) && w.some((y, j) => j > 0 && y === x && w[j - 1] === x)));
-  return !dup && extra <= Math.max(1, Math.floor(w.length / 12));
+  const h = (await heardText(audio)).split(" ").filter(Boolean), w = norm(text).split(" ").filter(Boolean);
+  const EQ = { ok: ["okay"], o: ["oh", "zero"], para: ["pra"], está: ["tá"], quase: ["quasi"], im: ["i"], brazil: ["brasil"] };
+  const eq = (a, b) => a === b || (EQ[a] || []).includes(b) || (EQ[b] || []).includes(a);
+  // maior sequência em comum: nada pode faltar nem sobrar além de uma folga pequena (grafia da transcrição)
+  const L = Array.from({ length: w.length + 1 }, () => new Array(h.length + 1).fill(0));
+  for (let i = 1; i <= w.length; i++) for (let j = 1; j <= h.length; j++) L[i][j] = eq(w[i - 1], h[j - 1]) ? L[i - 1][j - 1] + 1 : Math.max(L[i - 1][j], L[i][j - 1]);
+  const lcs = L[w.length][h.length], tol = Math.max(1, Math.floor(w.length / 10));
+  const ok = w.length - lcs <= tol && h.length - lcs <= tol;
+  if (!ok) console.warn(`    ouvido: ${h.join(" ")}`);
+  return ok;
 }
 
 async function charlotte(text, want = [], extra = "") {

@@ -1,66 +1,63 @@
 {
   "l01": {
-    "hash": "ce60d35772e6",
+    "hash": "acc7bf310449",
     "speaker": "charlotte",
     "text": "Oi! Hoje você aprende a apresentar a sua família e a dizer o nome das coisas. Antes, uma revisão.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00392,
-    "at": "2026-12-01T14:11:50.669Z"
+    "usd": 0.00146,
+    "at": "2026-12-09T11:54:01.955Z"
   },
   "l02": {
-    "hash": "43245f958094",
+    "hash": "5f0542682732",
     "speaker": "charlotte",
     "text": "Como se pergunta \"como se escreve?\"?",
-    "model": "gpt-audio-1.5",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini",
-      "gpt-audio-mini",
-      "gpt-audio-1.5"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.02224,
-    "at": "2026-12-01T14:08:19.912Z"
+    "usd": 0.00054,
+    "at": "2026-12-09T11:54:04.040Z"
   },
   "l03": {
-    "hash": "90315e6c8bdc",
+    "hash": "90fd3aa86602",
     "speaker": "charlotte",
     "text": "Família: mom, mãe. Dad, pai. Brother, irmão. Sister, irmã. E friend: amigo ou amiga.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini",
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00963,
-    "at": "2026-12-01T14:08:25.098Z"
+    "usd": 0.00126,
+    "at": "2026-12-09T11:54:07.988Z"
   },
   "l04": {
-    "hash": "0b3a203bbd86",
+    "hash": "a2f66f37e54d",
     "speaker": "charlotte",
     "text": "Para apresentar alguém: This is my mom. This is my friend.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00266,
-    "at": "2026-12-01T14:08:26.808Z"
+    "usd": 0.00087,
+    "at": "2026-12-09T11:54:11.405Z"
   },
   "l05": {
-    "hash": "71c52d20ff78",
+    "hash": "1452e4bf5b46",
     "speaker": "charlotte",
     "text": "Sua vez! Como se diz \"irmã\"?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00149,
-    "at": "2026-12-01T14:08:28.267Z"
+    "usd": 0.00042,
+    "at": "2026-12-09T11:54:13.201Z"
   },
   "l06": {
     "hash": "f247d80e9857",
@@ -75,16 +72,16 @@
     "at": "2026-12-01T14:08:28.851Z"
   },
   "l07": {
-    "hash": "549ec3bdbb1a",
+    "hash": "204300fc6a01",
     "speaker": "charlotte",
     "text": "What's this?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00093,
-    "at": "2026-12-01T14:08:30.090Z"
+    "usd": 0.00018,
+    "at": "2026-12-09T11:54:15.521Z"
   },
   "l08": {
     "hash": "311d533dd7fc",
@@ -99,16 +96,16 @@
     "at": "2026-12-01T14:08:30.609Z"
   },
   "l09": {
-    "hash": "cd666204b98e",
+    "hash": "9fea8c22d686",
     "speaker": "charlotte",
     "text": "And this?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00121,
-    "at": "2026-12-01T14:08:32.008Z"
+    "usd": 0.00014,
+    "at": "2026-12-09T11:54:18.464Z"
   },
   "l10": {
     "hash": "9eba226455b0",
@@ -135,147 +132,147 @@
     "at": "2026-12-01T14:08:33.034Z"
   },
   "l12": {
-    "hash": "c05efeed4f3d",
+    "hash": "b698a77dbe16",
     "speaker": "charlotte",
     "text": "What's this? é \"o que é isso?\". Responda It's a e a coisa: It's a phone. It's a bag. It's a key. Mais de uma? Keys, bags: termina no som de z, sem \"i\" no fim.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00666,
-    "at": "2026-12-01T14:08:36.315Z"
+    "usd": 0.00237,
+    "at": "2026-12-09T11:54:23.359Z"
   },
   "l13": {
-    "hash": "173e47907172",
+    "hash": "e4eab118b2ef",
     "speaker": "charlotte",
     "text": "Sua vez! O Jalim mostra a chave. O que ele diz?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00234,
-    "at": "2026-12-01T14:08:37.742Z"
+    "usd": 0.00071,
+    "at": "2026-12-09T11:54:25.748Z"
   },
   "l14": {
-    "hash": "4d5494f3cab1",
+    "hash": "b3823dfcf2f9",
     "speaker": "charlotte",
     "text": "Agora é você quem pergunta. Aponte para uma coisa e pergunte o que é!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.0028,
-    "at": "2026-12-01T14:08:39.291Z"
+    "usd": 0.00104,
+    "at": "2026-12-09T11:54:28.212Z"
   },
   "l15": {
-    "hash": "0aa52897d33a",
+    "hash": "decc168712bc",
     "speaker": "charlotte",
-    "text": "Hoje você aprendeu: mom, dad, brother, sister, friend, this is my, what's this? e it's a. Agora vamos praticar!",
-    "model": "gpt-audio-mini",
+    "text": "Hoje você aprendeu: mom. dad. brother. sister. friend. this is my. what's this? it's a. Agora vamos praticar!",
+    "model": "pedaços",
     "calls": [
-      "gpt-audio-mini"
+      "10 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00499,
-    "at": "2026-12-01T14:08:41.837Z"
+    "usd": 0.0015,
+    "at": "2026-12-09T11:54:45.603Z"
   },
   "f1ok": {
-    "hash": "2dd8ff480ca7",
+    "hash": "6c513f17bb55",
     "speaker": "charlotte",
     "text": "Isso! How do you spell it?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00157,
-    "at": "2026-12-01T14:08:52.327Z"
+    "usd": 0.00039,
+    "at": "2026-12-09T11:54:48.369Z"
   },
   "f1no": {
-    "hash": "4dbe2804b845",
+    "hash": "d3e99c90d0f5",
     "speaker": "charlotte",
     "text": "Quase! É: How do you spell it?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00171,
-    "at": "2026-12-01T14:08:53.955Z"
+    "usd": 0.00045,
+    "at": "2026-12-09T11:54:50.818Z"
   },
   "f2ok": {
-    "hash": "8123992a18f0",
+    "hash": "0858db508a4a",
     "speaker": "charlotte",
     "text": "Isso! Sister, irmã.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00125,
-    "at": "2026-12-01T14:08:55.128Z"
+    "usd": 0.00028,
+    "at": "2026-12-09T11:54:53.448Z"
   },
   "f2no": {
-    "hash": "b2e694c7ba28",
+    "hash": "87c357e1fa00",
     "speaker": "charlotte",
     "text": "Quase! Irmã é: sister.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00175,
-    "at": "2026-12-01T14:08:56.671Z"
+    "usd": 0.00033,
+    "at": "2026-12-09T11:54:55.912Z"
   },
   "f3ok": {
-    "hash": "5de43a319469",
+    "hash": "ab0e373f541e",
     "speaker": "charlotte",
     "text": "Isso! It's a key!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00113,
-    "at": "2026-12-01T14:08:57.945Z"
+    "usd": 0.00026,
+    "at": "2026-12-09T11:54:58.195Z"
   },
   "f3no": {
-    "hash": "71435e88eaad",
+    "hash": "3b6bc42d0770",
     "speaker": "charlotte",
-    "text": "Quase! Chave é: It's a key!",
-    "model": "gpt-audio-mini",
+    "text": "Quase! Para dizer chave: It's a key!",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00177,
-    "at": "2026-12-01T14:08:59.906Z"
+    "usd": 0.00054,
+    "at": "2026-12-09T12:26:55.694Z"
   },
   "f4ok": {
-    "hash": "fbb1056dec29",
+    "hash": "7fc7a9dec752",
     "speaker": "charlotte",
     "text": "Isso! What's this?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00133,
-    "at": "2026-12-01T14:09:01.209Z"
+    "usd": 0.00027,
+    "at": "2026-12-09T11:55:03.153Z"
   },
   "f4no": {
-    "hash": "866c3c9e2e99",
+    "hash": "ed22a0067df9",
     "speaker": "charlotte",
     "text": "Quase! Para perguntar: What's this?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00187,
-    "at": "2026-12-01T14:09:02.995Z"
+    "usd": 0.00052,
+    "at": "2026-12-09T11:55:05.795Z"
   }
 }

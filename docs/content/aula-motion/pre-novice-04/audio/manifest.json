@@ -1,27 +1,27 @@
 {
   "l01": {
-    "hash": "990f7064e510",
+    "hash": "24108522af34",
     "speaker": "charlotte",
     "text": "Oi! Hoje você aprende o que dizer quando não entender. Comigo, isso vale sempre. Primeiro, uma revisão.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00352,
-    "at": "2026-12-01T13:48:37.631Z"
+    "usd": 0.00154,
+    "at": "2026-12-09T12:23:26.914Z"
   },
   "l02": {
-    "hash": "b7701e56adeb",
+    "hash": "2f9cf09bc929",
     "speaker": "charlotte",
     "text": "Você conheceu alguém. Como se diz \"prazer\"?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00201,
-    "at": "2026-12-01T13:48:39.128Z"
+    "usd": 0.00065,
+    "at": "2026-12-09T11:48:23.880Z"
   },
   "l03": {
     "hash": "d4c260611572",
@@ -36,18 +36,16 @@
     "at": "2026-12-01T13:48:39.903Z"
   },
   "l04": {
-    "hash": "e5365968edd8",
+    "hash": "f55ffc7951a9",
     "speaker": "charlotte",
     "text": "Sorry?",
-    "model": "gpt-audio-1.5",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini",
-      "gpt-audio-mini",
-      "gpt-audio-1.5"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00773,
-    "at": "2026-12-01T13:51:41.411Z"
+    "usd": 0.00009,
+    "at": "2026-12-09T11:48:26.838Z"
   },
   "l05": {
     "hash": "41871fb10016",
@@ -62,17 +60,16 @@
     "at": "2026-12-01T13:48:42.075Z"
   },
   "l06": {
-    "hash": "399f9b8b479e",
+    "hash": "e928ac0034aa",
     "speaker": "charlotte",
     "text": "Slowly, please.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini",
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.0044,
-    "at": "2026-12-01T13:48:45.166Z"
+    "usd": 0.00022,
+    "at": "2026-12-09T11:48:29.183Z"
   },
   "l07": {
     "hash": "ad846e7fa69a",
@@ -87,52 +84,52 @@
     "at": "2026-12-01T13:48:45.703Z"
   },
   "l08": {
-    "hash": "ec0d8c8e4bab",
+    "hash": "61363c263e55",
     "speaker": "charlotte",
     "text": "Yes!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00063,
-    "at": "2026-12-01T13:48:46.807Z"
+    "usd": 0.00006,
+    "at": "2026-12-09T11:48:31.505Z"
   },
   "l09": {
-    "hash": "c73e7385052c",
+    "hash": "764fd5da02e4",
     "speaker": "charlotte",
     "text": "Não entendeu? Tudo bem. Diga Sorry?, com a voz subindo no fim, para mostrar que não entendeu. Para ouvir de novo: Again, please. Mais devagar: Slowly, please.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00557,
-    "at": "2026-12-01T16:07:27.988Z"
+    "usd": 0.00237,
+    "at": "2026-12-09T11:48:39.553Z"
   },
   "l10": {
-    "hash": "dca548b6f71c",
+    "hash": "8682c2e01131",
     "speaker": "charlotte",
     "text": "Escute a diferença. Com a voz descendo, Sorry. quer dizer \"desculpa\". Com a voz subindo, Sorry? quer dizer que você não entendeu.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00501,
-    "at": "2026-12-01T15:54:16.992Z"
+    "usd": 0.00194,
+    "at": "2026-12-09T11:48:43.934Z"
   },
   "l11": {
-    "hash": "1af5ac2b69a2",
+    "hash": "29b79fd1abcb",
     "speaker": "charlotte",
     "text": "Sua vez! O Igor falou rápido demais. O que você pede?",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00258,
-    "at": "2026-12-01T13:48:57.911Z"
+    "usd": 0.0008,
+    "at": "2026-12-09T11:48:46.381Z"
   },
   "l12": {
     "hash": "80290a07aac8",
@@ -147,124 +144,123 @@
     "at": "2026-12-01T13:48:58.675Z"
   },
   "l13": {
-    "hash": "81a60a54abec",
+    "hash": "90101f244753",
     "speaker": "charlotte",
     "text": "I don't know!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00137,
-    "at": "2026-12-01T13:49:00.271Z"
+    "usd": 0.00019,
+    "at": "2026-12-09T11:48:48.492Z"
   },
   "l14": {
-    "hash": "74389cb836fa",
+    "hash": "00a1c7973000",
     "speaker": "charlotte",
     "text": "I don't understand: \"não entendi\". I don't know: \"não sei\". Um é sobre ouvir. O outro é sobre saber.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00418,
-    "at": "2026-12-01T13:49:02.152Z"
+    "usd": 0.0015,
+    "at": "2026-12-09T11:48:52.381Z"
   },
   "l15": {
-    "hash": "814e72b427d5",
+    "hash": "6dc95ec6e692",
     "speaker": "charlotte",
     "text": "Agora é com você! Você não entendeu o que eu disse. Peça para eu repetir!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00266,
-    "at": "2026-12-01T13:49:03.870Z"
+    "usd": 0.0011,
+    "at": "2026-12-09T11:48:54.856Z"
   },
   "l16": {
-    "hash": "cc44c45f4cd3",
+    "hash": "ef5c96a2419b",
     "speaker": "charlotte",
-    "text": "Hoje você aprendeu: Sorry?, again, please, slowly, please, I don't understand e I don't know. Quando não entender, use essas frases. Agora vamos praticar!",
-    "model": "gpt-audio-mini",
+    "text": "Hoje você aprendeu: Sorry? again, please. slowly, please. I don't understand. I don't know. Quando não entender, use essas frases. Agora vamos praticar!",
+    "model": "pedaços",
     "calls": [
-      "gpt-audio-mini"
+      "7 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00561,
-    "at": "2026-12-01T15:54:19.786Z"
+    "usd": 0.00219,
+    "at": "2026-12-09T11:49:07.502Z"
   },
   "f1ok": {
-    "hash": "85f043187442",
+    "hash": "d81b31a3253f",
     "speaker": "charlotte",
     "text": "Isso! Nice to meet you!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00139,
-    "at": "2026-12-01T13:49:07.804Z"
+    "usd": 0.00034,
+    "at": "2026-12-09T11:49:09.852Z"
   },
   "f1no": {
-    "hash": "a680d15a8d32",
+    "hash": "e9a2a2e43639",
     "speaker": "charlotte",
     "text": "Quase! Prazer é: Nice to meet you!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini",
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00467,
-    "at": "2026-12-01T13:49:11.179Z"
+    "usd": 0.00051,
+    "at": "2026-12-09T11:49:12.420Z"
   },
   "f2ok": {
-    "hash": "97b5e0d1531f",
+    "hash": "39b5e449e4c0",
     "speaker": "charlotte",
     "text": "Isso! Slowly, please!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00183,
-    "at": "2026-12-01T13:49:12.765Z"
+    "usd": 0.00032,
+    "at": "2026-12-09T11:49:14.917Z"
   },
   "f2no": {
-    "hash": "c1841e0bd571",
+    "hash": "786e6eb82511",
     "speaker": "charlotte",
     "text": "Quase! Para pedir devagar: Slowly, please!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00233,
-    "at": "2026-12-01T13:49:14.425Z"
+    "usd": 0.00063,
+    "at": "2026-12-09T11:49:17.490Z"
   },
   "f3ok": {
-    "hash": "e07bbbda510b",
+    "hash": "a5a4cd743b72",
     "speaker": "charlotte",
     "text": "Isso! Again, please! Eu repito, sem problema.",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00256,
-    "at": "2026-12-01T13:49:16.233Z"
+    "usd": 0.00068,
+    "at": "2026-12-09T11:49:20.470Z"
   },
   "f3no": {
-    "hash": "d38f66660bc2",
+    "hash": "759b33a20bbf",
     "speaker": "charlotte",
     "text": "Quase! Para pedir de novo: Again, please!",
-    "model": "gpt-audio-mini",
+    "model": "gpt-4o-mini-tts",
     "calls": [
-      "gpt-audio-mini"
+      "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00201,
-    "at": "2026-12-01T13:49:17.691Z"
+    "usd": 0.00061,
+    "at": "2026-12-09T11:49:22.867Z"
   }
 }

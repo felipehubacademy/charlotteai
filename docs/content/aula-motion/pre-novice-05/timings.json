@@ -1,82 +1,82 @@
 {
   "id": "pre-novice-05",
   "format": "1280x720",
-  "duration": 85.697,
+  "duration": 100.316,
   "checkpoints": [
     {
       "id": "cp1",
-      "showAt": 9.95,
-      "at": 13.3,
-      "revealEnd": 14.9
+      "showAt": 11.26,
+      "at": 15.616,
+      "revealEnd": 17.216
     },
     {
       "id": "cp2",
-      "showAt": 46.747,
-      "at": 51.497,
-      "revealEnd": 53.097
+      "showAt": 53.199,
+      "at": 59.115,
+      "revealEnd": 60.715
     },
     {
       "id": "cp3",
-      "showAt": 54.897,
-      "at": 61.247,
-      "revealEnd": 62.847
+      "showAt": 62.515,
+      "at": 69.631,
+      "revealEnd": 71.231
     }
   ],
   "cues": [
     {
       "id": "l01",
       "start": 2.8,
-      "end": 9.6
+      "end": 10.91
     },
     {
       "id": "l02",
-      "start": 9.65,
-      "end": 13.3
+      "start": 10.96,
+      "end": 15.616
     },
     {
       "id": "l03",
-      "start": 16.4,
-      "end": 18.95
+      "start": 18.716,
+      "end": 21.276
     },
     {
       "id": "l04",
-      "start": 19,
-      "end": 20.747
+      "start": 21.326,
+      "end": 23.073
     },
     {
       "id": "l05",
-      "start": 20.797,
-      "end": 23.397
+      "start": 23.123,
+      "end": 25.979
     },
     {
       "id": "l06",
-      "start": 24.047,
-      "end": 37.597
+      "start": 26.629,
+      "end": 42.397
     },
     {
       "id": "l07",
-      "start": 38.247,
-      "end": 45.547
+      "start": 43.047,
+      "end": 51.999
     },
     {
       "id": "l08",
-      "start": 46.447,
-      "end": 51.497
+      "start": 52.899,
+      "end": 59.115
     },
     {
       "id": "l09",
-      "start": 54.597,
-      "end": 61.247
+      "start": 62.215,
+      "end": 69.631
     },
     {
       "id": "l10",
-      "start": 63.447,
-      "end": 69.097
+      "start": 71.831,
+      "end": 78.287
     },
     {
       "id": "l11",
-      "start": 69.747,
-      "end": 82.497
+      "start": 78.937,
+      "end": 97.116
     }
   ]
 }

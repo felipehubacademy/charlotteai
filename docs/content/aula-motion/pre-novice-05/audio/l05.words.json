@@ -1,20 +1,20 @@
 {
- "text": "I'm good, thanks.",
+ "text": "I'm good. Thanks.",
  "words": [
   {
    "word": "I'm",
    "start": 0,
-   "end": 0.4399999976158142
+   "end": 0.5
   },
   {
    "word": "good",
-   "start": 0.4399999976158142,
-   "end": 0.8999999761581421
+   "start": 0.5,
+   "end": 0.9200000166893005
   },
   {
-   "word": "thanks",
+   "word": "Thanks",
    "start": 1.399999976158142,
-   "end": 1.7200000286102295
+   "end": 1.840000033378601
   }
  ]
 }
