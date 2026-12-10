@@ -470,10 +470,20 @@ interface TrailContentProps {
   /** Degustação: terminou o tópico do dia. O pai pode mostrar algo antes da oferta (convite do teste de nível)
    *  e chamar openOffer depois; devolve true se cuidou disso, false para a oferta abrir direto. */
   onTasteTopicDone?:  (openOffer: () => void) => boolean;
+  /** Primeiro tópico da trilha (cartão "Comece aqui" da tela inicial): atividades, estado e como abrir a próxima. */
+  onFirstTopic?:      (t: FirstTopic | null) => void;
+}
+
+export interface FirstTopic {
+  title: string;
+  steps: { key: string; type: NodeType | 'aula'; label: string; state: LessonState }[];
+  done: boolean;
+  /** Abre a próxima atividade em aberto do primeiro tópico. */
+  start: () => void;
 }
 
 // ── Main ──────────────────────────────────────────────────────────────────────
-export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY, onTrailFinished, onTasteTopicDone }: TrailContentProps) {
+export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY, onTrailFinished, onTasteTopicDone, onFirstTopic }: TrailContentProps) {
   const track   = extraTrack(level);
   const isPt    = systemIsPt; // chrome da trilha: idioma do aparelho (o conteúdo dos exercícios não muda)
   const accent  = LEVEL_COLOR[level];
@@ -785,6 +795,44 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
       }
     }
   }, [level, isTaster, openPaywall, track, tasteRank, freeUnits, tasteDone, tasteNext]);
+
+  // "Comece aqui": o primeiro tópico (o 1º dos Primeiros passos para quem começa do zero, senão o 1º da trilha).
+  const onFirstTopicRef = useRef(onFirstTopic);
+  onFirstTopicRef.current = onFirstTopic;
+  useEffect(() => {
+    const cb = onFirstTopicRef.current;
+    if (!cb) return;
+    const pre = preNovice[0];
+    if (pre) {
+      const unitId = pre.lessons[0]?.v2UnitId;
+      const aula = pre.aula;
+      const steps: FirstTopic['steps'] = [
+        ...(aula ? [{ key: 'aula', type: 'aula' as const, label: isPt ? 'Aula' : 'Lesson', state: (aula.done ? 'done' : 'next') as LessonState }] : []),
+        ...pre.lessons.map(l => ({ key: l.key, type: l.type, label: l.label, state: l.state })),
+      ];
+      cb({
+        title: pre.title, steps, done: pre.state === 'done',
+        start: () => {
+          if (aula && !aula.done) { router.push({ pathname: '/(app)/aula' as any, params: { id: aula.id } }); return; }
+          const next = pre.lessons.find(l => l.state === 'next');
+          if (next) startPreNovice(next);
+          else if (unitId) startPreNovice(pre.lessons[0]);
+        },
+      });
+      return;
+    }
+    const first = moduleData[0];
+    if (!first || v2Progress.loading) { cb(null); return; }
+    cb({
+      title: first.title,
+      steps: first.lessons.map(l => ({ key: l.key, type: l.type, label: l.label, state: l.state })),
+      done: first.state === 'done',
+      start: () => {
+        const next = first.lessons.find(l => l.state === 'next');
+        if (next) handleStartLesson(next);
+      },
+    });
+  }, [preNovice, moduleData, v2Progress.loading, isPt, startPreNovice, handleStartLesson]);
 
   // Ref pra scroll-to-active module
   const activeRef = useRef<View | null>(null);

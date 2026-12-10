@@ -38,7 +38,8 @@ import { splashGate } from '@/lib/splashGate';
 import { getAppVersionFields } from '@/lib/appVersion';
 import { voiceSFX } from '@/lib/voiceSFX';
 import { ArrowDown, ArrowUp } from 'phosphor-react-native';
-import { TrailContent } from '@/components/trail/TrailContent';
+import { TrailContent, type FirstTopic } from '@/components/trail/TrailContent';
+import { StartHereCard } from '@/components/trail/StartHereCard';
 import { TasteCallCard } from '@/components/trail/TasteCallCard';
 import { TasteTomorrowCard } from '@/components/trail/TasteTomorrowCard';
 import { useStreak } from '@/components/streak/StreakProvider';
@@ -235,6 +236,21 @@ export default function HomeTab() {
 
   // Uma coisa de cada vez (todos): 1ª abertura = só a Família; o convite do teste de nível vem depois da 1ª atividade.
   const [tasterDone, setTasterDone] = useState<number | null>(null);
+  // "Comece aqui": o primeiro tópico como caminho, até ele ser concluído ou o aluno fechar o cartão.
+  const [firstTopic, setFirstTopic] = useState<FirstTopic | null>(null);
+  const [startHereDismissed, setStartHereDismissed] = useState<boolean | null>(null);
+  const startHereKey = `start_here_dismissed_${userId}`;
+  useEffect(() => {
+    if (!userId) return;
+    SecureStore.getItemAsync(startHereKey).then(v => setStartHereDismissed(v === '1')).catch(() => setStartHereDismissed(false));
+  }, [startHereKey, userId]);
+  const dismissStartHere = useCallback(() => {
+    setStartHereDismissed(true);
+    SecureStore.setItemAsync(startHereKey, '1').catch(() => {});
+    track('start_here_dismiss', {});
+  }, [startHereKey]);
+  const showStartHere = startHereDismissed === false && currentLevel === 'Novice' && trailLevel === currentLevel
+    && !!firstTopic && !firstTopic.done;
   // Primeiros passos: quem começa do zero não recebe convite ao teste de nível, e o tópico do dia tem 2
   // atividades (aula e Palavras), não 4.
   const startFromZero = !!profile?.start_from_zero;
@@ -804,6 +820,8 @@ export default function HomeTab() {
             {levelBlock}
           </View>
         )}
+        {/* Comece aqui: o 1º tópico em forma de caminho, com a Charlotte (some ao concluir o tópico ou ao fechar). */}
+        {showStartHere && <StartHereCard topic={firstTopic!} onDismiss={dismissStartHere} />}
         {/* Degustação sem nenhuma atividade concluída (passada a 1ª meia hora): a ligação como alternativa. */}
         {isTaster && tasterDone === 0 && !!profile?.created_at && Date.now() - new Date(profile.created_at).getTime() > 30 * 60000 && <TasteCallCard />}
         {/* Faltou ontem e a proteção da semana segurou: avisa e pede a prática de hoje. */}
@@ -824,6 +842,7 @@ export default function HomeTab() {
             if (y > 0) activeTopicYRef.current = y + (scrollLevel ? topBlockHRef.current : 0);
           }}
           onTasteTopicDone={handleTasteTopicDone}
+          onFirstTopic={setFirstTopic}
           onTrailFinished={(finished) => {
             trailFinishedRef.current = finished;
             // Limpa o Y do (ex-)modulo ativo ao finalizar — assim mesmo que o
