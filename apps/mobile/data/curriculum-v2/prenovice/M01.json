@@ -1140,24 +1140,20 @@
         },
         {
           "type": "learn_card",
-          "sentence": "As letras que mais confundem",
+          "sentence": "As vogais que mais confundem",
           "explanation": "Toque em cada linha para ouvir. Em inglês, o E tem som de í e o I tem som de ai.",
           "cards": [
             {
-              "en": "A, E, I",
-              "pt": "ei, í, ai"
+              "en": "A",
+              "pt": "ei"
             },
             {
-              "en": "G, J",
-              "pt": "dji, djei"
+              "en": "E",
+              "pt": "í"
             },
             {
-              "en": "H, R",
-              "pt": "eitch, ar"
-            },
-            {
-              "en": "W, Y",
-              "pt": "dâbliu, uai"
+              "en": "I",
+              "pt": "ai"
             },
             {
               "en": "How do you spell it?",
@@ -1191,12 +1187,12 @@
           "type": "multiple_choice",
           "sentence": "Qual letra você ouviu?",
           "options": [
-            "G",
-            "J"
+            "E",
+            "I"
           ],
-          "answer": "G",
-          "explanation": "G soa como dji. J soa como djei.",
-          "listen": "G"
+          "answer": "E",
+          "explanation": "E soa como í. I soa como ai.",
+          "listen": "E"
         },
         {
           "type": "multiple_choice",
