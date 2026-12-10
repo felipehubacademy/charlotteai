@@ -100,7 +100,8 @@
       "footer": "Agora vamos <span>praticar!</span>"
     },
     {
-      "type": "end"
+      "type": "end",
+      "s": "Pratique o que aprendeu na trilha."
     }
   ]
 }

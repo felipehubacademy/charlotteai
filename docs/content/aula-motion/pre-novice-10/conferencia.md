@@ -17,3 +17,4 @@ Revisor independente: 1 quadro por segundo, transcrição do áudio final compar
 | 20–33 s | Zoom nas falas da Charlotte cortava o rosto do Allday | Zoom menor nas falas em inglês |
 | 78 s | "Em thirteen, a força fica no fim": thirteen curto, quase engolido | Fala refeita: "Thirteen." dito sozinho, depois a explicação em português |
 | Palavras soltas | Fim de cada palavra cortado seco | Pequena cauda no fim de cada pedaço |
+| 60–62 s e 68–70 s | "twelve" e "fifteen" acesos durante a frase seguinte | Apagam no fim da palavra |

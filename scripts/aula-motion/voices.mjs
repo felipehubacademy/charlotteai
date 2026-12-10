@@ -130,7 +130,8 @@ async function exactly(audio, word) {
     if (inner.length) { console.warn(`    letra ${w} com mais de um som`); return false; }
     const hl = await heardLetter(audio); if (!LETTER_EN[w].includes(hl)) { console.warn(`    letra ${w} ouvida como: ${hl}`); return false; } return true; }
   const h = await heardText(audio);
-  const ALIAS = { canada: ["canadá"], brazil: ["brasil"], portugal: ["portugal"] };
+  // sem "brasil"/"canadá": essa grafia é justamente o sinal de pronúncia em português
+  const ALIAS = {};
   return h === w || (LETTER[w] || []).includes(h) || (ALIAS[w] || []).includes(h) || (w === "oh" && ["o", "zero"].includes(h));
 }
 async function missingEnglish(audio, want) {
@@ -234,7 +235,7 @@ async function segmented(it, sp) {
   }
   const gap = it.gap ?? 0.6, raw = join(audioDir, `${it.id}.raw.mp3`);
   const n = parts.length;
-  const filt = parts.map((_, i) => `[${i}:a]aresample=44100,aformat=channel_layouts=mono,silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-55dB,areverse,apad=pad_dur=0.08[s${i}]`).join(";") + ";" +
+  const filt = parts.map((_, i) => `[${i}:a]aresample=44100,aformat=channel_layouts=mono,silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-55dB,areverse,afade=t=in:st=0:d=0.015,loudnorm=I=-25:TP=-3:LRA=11,aresample=44100,apad=pad_dur=0.08[s${i}]`).join(";") + ";" +
     parts.map((_, i) => (i < n - 1 ? `[s${i}][g${i}]` : `[s${i}]`)).join("") + `concat=n=${2 * n - 1}:v=0:a=1[o]`;
   const gaps = parts.slice(0, -1).flatMap((_, i) => ["-f", "lavfi", "-t", String(gap), "-i", "anullsrc=r=44100:cl=mono"]);
   // a ordem dos inputs precisa casar com os rótulos: pedaços primeiro, silêncios depois

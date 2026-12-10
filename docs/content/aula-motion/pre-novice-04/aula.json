@@ -120,7 +120,15 @@
     {
       "id": "l10",
       "speaker": "charlotte",
-      "text": "Escute a diferença. Com a voz descendo, \"Sorry.\" quer dizer \"desculpa\". Com a voz subindo, {Sorry?} quer dizer que você não entendeu."
+      "text": "Escute a diferença. Com a voz descendo, Sorry. quer dizer \"desculpa\". Com a voz subindo, {Sorry?} quer dizer que você não entendeu.",
+      "segments": [
+        "Escute a diferença. Com a voz descendo,",
+        "Sorry.",
+        "quer dizer \"desculpa\". Com a voz subindo,",
+        "{Sorry?}",
+        "quer dizer que você não entendeu."
+      ],
+      "gap": 0.35
     },
     {
       "id": "l11",
@@ -201,11 +209,11 @@
       "mode": "tap",
       "question": "O Igor falou rápido demais. O que você pede?",
       "options": [
-        "Slowly, please!",
+        "Slowly, please.",
         "Thank you!",
         "Nice to meet you!"
       ],
-      "answer": "Slowly, please!",
+      "answer": "Slowly, please.",
       "speak": [
         "slowly please",
         "slowly",
@@ -215,11 +223,11 @@
       "feedback": {
         "ok": {
           "id": "f2ok",
-          "text": "Isso! {Slowly, please!}"
+          "text": "Isso! {Slowly, please.}"
         },
         "no": {
           "id": "f2no",
-          "text": "Quase! Para pedir devagar: {Slowly, please!}"
+          "text": "Quase! Para pedir devagar: {Slowly, please.}"
         }
       }
     },
@@ -228,11 +236,11 @@
       "mode": "speak",
       "question": "Você não entendeu o que eu disse. Peça para eu repetir! Toque no microfone e fale.",
       "options": [
-        "Again, please!",
+        "Again, please.",
         "Bye!",
         "Yes!"
       ],
-      "answer": "Again, please!",
+      "answer": "Again, please.",
       "speak": [
         "again please",
         "again",
@@ -243,11 +251,11 @@
       "feedback": {
         "ok": {
           "id": "f3ok",
-          "text": "Isso! {Again, please!} Eu repito, sem problema."
+          "text": "Isso! {Again, please.} Eu repito, sem problema."
         },
         "no": {
           "id": "f3no",
-          "text": "Quase! Para pedir de novo: {Again, please!}"
+          "text": "Quase! Para pedir de novo: {Again, please.}"
         }
       }
     }

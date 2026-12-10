@@ -72,16 +72,16 @@
     "at": "2026-12-01T14:07:41.756Z"
   },
   "l07": {
-    "hash": "4b8f2b8bf794",
+    "hash": "fa0ed1da28a3",
     "speaker": "charlotte",
-    "text": "How do you spell it? é \"como se escreve?\". Repare nas letras dos nossos nomes. A. Em inglês, o A soa \"ei\". E. O E soa \"i\". I. E o I soa \"ai\". Igor começa com I.",
+    "text": "How do you spell it? é \"como se escreve?\". Repare nas letras dos nossos nomes. A. Em inglês, o A soa \"ei\". E. O E soa \"i\". I. E o I soa \"ai\". O nome Igor começa com essa letra: I.",
     "model": "pedaços",
     "calls": [
-      "7 pedaços"
+      "8 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00009,
-    "at": "2026-12-10T15:06:18.404Z"
+    "usd": 0.00075,
+    "at": "2026-12-10T16:06:52.407Z"
   },
   "l08": {
     "hash": "f8e50a549c84",
@@ -93,7 +93,7 @@
     ],
     "credits": 0,
     "usd": 0,
-    "at": "2026-12-10T15:06:18.580Z"
+    "at": "2026-12-10T16:06:52.613Z"
   },
   "l10": {
     "hash": "46aa98eab5a9",
@@ -105,7 +105,7 @@
     ],
     "credits": 0,
     "usd": 0,
-    "at": "2026-12-10T15:06:18.757Z"
+    "at": "2026-12-10T16:06:52.814Z"
   },
   "l11": {
     "hash": "1ae657ff88da",
@@ -129,7 +129,7 @@
     ],
     "credits": 0,
     "usd": 0,
-    "at": "2026-12-10T15:06:19.123Z"
+    "at": "2026-12-10T16:06:53.238Z"
   },
   "f1ok": {
     "hash": "9a2b3391eb8d",
@@ -165,7 +165,7 @@
     ],
     "credits": 0,
     "usd": 0,
-    "at": "2026-12-10T15:06:19.250Z"
+    "at": "2026-12-10T16:06:53.380Z"
   },
   "f2no": {
     "hash": "78f03e8f99d8",
@@ -177,7 +177,7 @@
     ],
     "credits": 0,
     "usd": 0,
-    "at": "2026-12-10T15:06:19.378Z"
+    "at": "2026-12-10T16:06:53.524Z"
   },
   "f3ok": {
     "hash": "f58548059914",
@@ -189,7 +189,7 @@
     ],
     "credits": 0,
     "usd": 0,
-    "at": "2026-12-10T15:06:19.506Z"
+    "at": "2026-12-10T16:06:53.670Z"
   },
   "f3no": {
     "hash": "99f29aef2b5c",
@@ -201,7 +201,7 @@
     ],
     "credits": 0,
     "usd": 0,
-    "at": "2026-12-10T15:06:19.635Z"
+    "at": "2026-12-10T16:06:53.817Z"
   },
   "f4ok": {
     "hash": "d81b31a3253f",

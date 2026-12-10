@@ -15,3 +15,7 @@ Revisor independente: 1 quadro por segundo, transcrição do áudio final compar
 | Revisão final | Maiúsculas diferentes entre os cartões da aula e os da revisão; revisão sem o "=" | Mesmo padrão nos dois lugares, com "=" |
 | Troca de falas | Balão anterior por cima do novo por meio segundo | Balão anterior sai antes do novo entrar |
 | Pausas | Zoom forte cortava o outro personagem ao meio | Zoom menor nas falas e pausas da Charlotte |
+| 19–23 s | mom, dad e brother acendiam 0,85 s antes da palavra | Acendem na palavra |
+| 52–53 s | Balão cobria o celular | Enquadramento mais aberto |
+| 73–79 s | Pergunta da pausa 3 cobria a bolsa | Enquadramento mais aberto, bolsa acima da pergunta |
+| 29–31 s | "friend" aceso durante "Para apresentar alguém" | Apaga no fim da frase |

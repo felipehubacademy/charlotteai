@@ -108,16 +108,16 @@
     "at": "2026-12-09T11:48:39.553Z"
   },
   "l10": {
-    "hash": "fee1b1bf860c",
+    "hash": "d053699aa904",
     "speaker": "charlotte",
-    "text": "Escute a diferença. Com a voz descendo, \"Sorry.\" quer dizer \"desculpa\". Com a voz subindo, Sorry? quer dizer que você não entendeu.",
-    "model": "gpt-4o-mini-tts",
+    "text": "Escute a diferença. Com a voz descendo, Sorry. quer dizer \"desculpa\". Com a voz subindo, Sorry? quer dizer que você não entendeu.",
+    "model": "pedaços",
     "calls": [
-      "gpt-4o-mini-tts"
+      "5 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00197,
-    "at": "2026-12-10T14:34:40.074Z"
+    "usd": 0,
+    "at": "2026-12-10T16:06:23.727Z"
   },
   "l11": {
     "hash": "29b79fd1abcb",
@@ -188,8 +188,8 @@
       "7 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00021,
-    "at": "2026-12-10T15:11:55.141Z"
+    "usd": 0,
+    "at": "2026-12-10T16:06:24.244Z"
   },
   "f1ok": {
     "hash": "d81b31a3253f",
@@ -216,51 +216,51 @@
     "at": "2026-12-09T11:49:12.420Z"
   },
   "f2ok": {
-    "hash": "39b5e449e4c0",
+    "hash": "4aaf71d3883d",
     "speaker": "charlotte",
-    "text": "Isso! Slowly, please!",
+    "text": "Isso! Slowly, please.",
     "model": "gpt-4o-mini-tts",
     "calls": [
       "gpt-4o-mini-tts"
     ],
     "credits": 0,
     "usd": 0.00032,
-    "at": "2026-12-09T11:49:14.917Z"
+    "at": "2026-12-10T15:43:28.749Z"
   },
   "f2no": {
-    "hash": "786e6eb82511",
+    "hash": "d2cd9c17e63c",
     "speaker": "charlotte",
-    "text": "Quase! Para pedir devagar: Slowly, please!",
+    "text": "Quase! Para pedir devagar: Slowly, please.",
     "model": "gpt-4o-mini-tts",
     "calls": [
       "gpt-4o-mini-tts"
     ],
     "credits": 0,
     "usd": 0.00063,
-    "at": "2026-12-09T11:49:17.490Z"
+    "at": "2026-12-10T15:43:34.178Z"
   },
   "f3ok": {
-    "hash": "a5a4cd743b72",
+    "hash": "03af574463cc",
     "speaker": "charlotte",
-    "text": "Isso! Again, please! Eu repito, sem problema.",
+    "text": "Isso! Again, please. Eu repito, sem problema.",
     "model": "gpt-4o-mini-tts",
     "calls": [
       "gpt-4o-mini-tts"
     ],
     "credits": 0,
     "usd": 0.00068,
-    "at": "2026-12-09T11:49:20.470Z"
+    "at": "2026-12-10T15:43:36.827Z"
   },
   "f3no": {
-    "hash": "759b33a20bbf",
+    "hash": "35a359675f12",
     "speaker": "charlotte",
-    "text": "Quase! Para pedir de novo: Again, please!",
+    "text": "Quase! Para pedir de novo: Again, please.",
     "model": "gpt-4o-mini-tts",
     "calls": [
       "gpt-4o-mini-tts"
     ],
     "credits": 0,
     "usd": 0.00061,
-    "at": "2026-12-09T11:49:22.867Z"
+    "at": "2026-12-10T15:43:39.499Z"
   }
 }

@@ -55,11 +55,26 @@
     }
     return toks.map((_, i) => (ws.length === toks.length ? s + ws[i].start : s + dur * (i / toks.length) * 0.85));
   }
+  // fim da frase (., ?, !) em que cai o momento x, dentro das falas da cena
+  function sentEnd(ids, x) {
+    for (const id of ids) {
+      if (!L[id] || x < L[id].start - .1 || x > L[id].end + .1) continue;
+      const toks = A.lines.find((l) => l.id === id).text.split(/\s+/), tw = lineWords(id);
+      let k = tw.findIndex((w) => w >= x - .15); if (k < 0) return L[id].end;
+      for (; k < toks.length; k++) if (/[.?!]["”}]*$/.test(toks[k].replace(/[}]/g, ""))) return k + 1 < toks.length ? tw[k + 1] : L[id].end;
+      return L[id].end;
+    }
+    return x + 1.6;
+  }
   // primeiro momento em que uma palavra (texto) é dita numa fala
   function wordAt(id, txt) {
     const ws = D.words[id] || [], k = nrm(txt);
     const j = ws.findIndex((w) => (k.length > 2 ? nrm(w.word).startsWith(k) : nrm(w.word) === k));
-    return j >= 0 ? L[id].start + ws[j].start : L[id].start;
+    if (j >= 0) return L[id].start + ws[j].start;
+    // a transcrição grafou diferente ("goodie" por "gudi"): usa a posição da palavra no texto
+    const toks = A.lines.find((l) => l.id === id).text.split(/\s+/), ti = toks.findIndex((x) => nrm(x).startsWith(k));
+    if (ti < 0 || !ws.length) return L[id].start;
+    return L[id].start + ws[Math.min(ws.length - 1, Math.round(ti * ws.length / toks.length))].start;
   }
 
   window.setup = (d) => {
@@ -137,12 +152,18 @@
     }
     b.bubbles.forEach((bb, j) => {
       const nx = b.bubbles[j + 1];
-      const until = nx ? L[nx.id].start - .4 : b.next;
+      const until = Math.min(nx ? L[nx.id].start - .4 : b.next, qFrom(L[bb.id].start));
       bubble(bb.el, t, L[bb.id].start, until, lineWords(bb.id), H[bb.speaker], c);
     });
+    // o balão sai quando entra o painel da pausa (senão fica atrás dele)
+    function qFrom(x) {
+      // balão que começa com o painel já na tela não aparece; senão sai quando o painel entra
+      if (D.cps.some((cp) => x >= cp.showAt - .3 && x < cp.revealEnd + .45)) return x - 1;
+      const q = D.cps.find((cp) => cp.showAt > x - .3); return q ? q.showAt - .15 : 1e9;
+    }
     const askFrom = (a) => wordAt(a.line, a.from || a.text.split(/\s+/)[0]);
     b.asks.forEach((a, j) => {
-      const from = askFrom(a), until = b.asks[j + 1] ? askFrom(b.asks[j + 1]) - .12 : b.next;
+      const from = askFrom(a), until = Math.min(b.asks[j + 1] ? askFrom(b.asks[j + 1]) - .12 : b.next, qFrom(from));
       const ws = a.text.split(/\s+/).map((_, k) => from + k * .28);
       bubble(a.el, t, from, until, ws, H[a.speaker], c, a.side ? "side" : "below");
     });
@@ -152,10 +173,10 @@
   RT.cards = (b, i, t) => {
     const el = $("L-" + i); blobT(el, t, i % 2 ? -1 : 1);
     const ms = b.lines.flatMap((id) => mentions(id));
-    const hits = b.cards.map((c) => ms.filter((m) => [c.en, ...(c.alias || [])].some((x) => nrm(x) === m.key)).map((m) => m.t));
+    const hits = b.cards.map((c) => ms.filter((m) => [c.en, ...(c.alias || [])].some((x) => nrm(x) === m.key)).map((m) => m.t + (c.shift || 0)));
     // momento em que cada cartão aparece: 1ª menção (ou "at" explícito)
     const first = b.cards.map((c, j) => (c.at ? wordAt(c.at[0], c.at[1]) : hits[j][0] ?? L[b.lines[0]].start + .3 + j * .4));
-    const allM = ms.map((m) => m.t).sort((x, y) => x - y);
+    const allM = hits.flat().sort((x, y) => x - y);
     const head = el.querySelector(".mh");
     if (head) { const k = out(prog(t, b.at + .3, b.at + .8)); head.style.opacity = k; head.style.transform = `translateX(-50%) translateY(${(1 - k) * 14}px)`; }
     b.cards.forEach((c, j) => {
@@ -163,7 +184,7 @@
       const rep = hits[j].slice(1).reduce((s, x) => Math.max(s, 1 + .08 * Math.sin(Math.PI * prog(t, x - .05, x + .45))), 1);
       e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 40}px) scale(${rep})`;
       // aceso enquanto é a palavra da vez (da menção até a próxima menção de qualquer cartão)
-      const on = hits[j].some((x) => { const nx = allM.find((y) => y > x + .05); return t >= x - .05 && t < (nx ?? x + 1.6) - .05; });
+      const on = hits[j].some((x) => { const nx = allM.find((y) => y > x + .05); return t >= x - .05 && t < Math.min(nx ?? 1e9, sentEnd(b.lines, x)) - .05; });
       e.classList.toggle("on", on);
       const p = e.querySelector(".p"); if (p) p.style.opacity = out(prog(t, a + .35, a + .75));
     });
@@ -229,12 +250,14 @@
 
   // ---------- pergunta (substitui a do piloto): opções em ordem fixa embaralhada e entrando juntas ----------
   function question(t) {
-    const idx = D.cps.findIndex((c) => t >= Math.min(c.showAt, c.turnAt) - .2 && t < c.revealEnd + .45), cp = D.cps[idx];
+    const idx = D.cps.findIndex((c) => t >= (c.saysTurn ? Math.min(c.showAt, c.turnAt) : c.showAt) - .2 && t < c.revealEnd + .45), cp = D.cps[idx];
     $("q").style.opacity = 0; $("turn").style.opacity = 0;
     if (!cp) return;
     if (qFor !== cp.id) {
       qFor = cp.id;
-      const others = cp.options.filter((o) => o !== cp.answer), pos = [1, 2, 0, 2, 1, 0][idx % 6] % cp.options.length;
+      // posição da resposta: varia e nunca repete a da pausa anterior (vale também para pausas com 2 opções)
+      const P = []; D.cps.forEach((c, q) => { let p = [1, 2, 0, 2, 1, 0][q % 6] % c.options.length; if (q && p === P[q - 1]) p = (p + 1) % c.options.length; P.push(p); });
+      const others = cp.options.filter((o) => o !== cp.answer), pos = P[idx];
       const opts = [...others]; opts.splice(pos, 0, cp.answer);
       $("q").querySelector(".h").innerHTML = (cp.mode === "speak" ? MIC : "") + `<span>${cp.question.replace(/"([^"]+)"/g, "“$1”")}</span>`;
       $("q").querySelector(".opts").innerHTML = opts.map((o) => `<div class="o" data-ok="${o === cp.answer ? 1 : 0}"><span>${o}</span></div>`).join("");
@@ -249,6 +272,7 @@
       if (!rev && t >= cp.at + .1) o.style.opacity = ok * .4;
     });
     // "Sua vez!" entra quando a Charlotte diz "Sua vez", antes da pergunta
-    const tk = out(prog(t, cp.turnAt, cp.turnAt + .3)) * (1 - prog(t, cp.revealEnd + .1, cp.revealEnd + .4));
+    const tIn = cp.saysTurn ? cp.turnAt : cp.showAt;
+    const tk = out(prog(t, tIn, tIn + .3)) * (1 - prog(t, cp.revealEnd + .1, cp.revealEnd + .4));
     $("turn").style.opacity = tk; $("turn").style.transform = `rotate(-4deg) translateY(${(1 - tk) * -16}px)`;
   }

@@ -57,12 +57,16 @@ beats.forEach((b, i) => {
     else if (j === 0) s = b.at + (b.type === "image" ? 1.0 : .75);
     else s = t + (l.lang === "en" && lineOf(prevLine).lang === "en" ? .45 : .6);
     t = put(id, s);
+    const before = prevLine;
     prevLine = id;
     if (l.checkpoint) {
       const cp = aula.checkpoints.find((c) => c.id === l.checkpoint);
       const at = lines[id].end + .6;
       const sw = cena.show?.[id];
-      cps.push({ ...cp, showAt: r3(sw !== undefined ? wAt(id, sw) : lines[id].start + .3), turnAt: r3(lines[id].start), at: r3(at), revealEnd: r3(at + 1.6) });
+      // a pergunta pode estar na fala anterior ("Sua vez! Escute o Astro." e depois o áudio do Astro)
+      const turn = (x) => x && /sua vez/i.test(lineOf(x).text);
+      const askId = turn(id) ? id : turn(before) ? before : id;
+      cps.push({ ...cp, showAt: r3(sw !== undefined ? wAt(id, sw) : lines[askId].start + .3), turnAt: r3(lines[askId].start), saysTurn: turn(askId), at: r3(at), revealEnd: r3(at + 1.6) });
       t = at + 1.6;
     }
   });

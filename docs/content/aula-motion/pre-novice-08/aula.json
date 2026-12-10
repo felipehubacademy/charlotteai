@@ -93,7 +93,7 @@
     {
       "id": "l07",
       "speaker": "charlotte",
-      "text": "{How do you spell it?} é \"como se escreve?\". Repare nas letras dos nossos nomes. {A}. Em inglês, o A soa \"ei\". {E}. O E soa \"i\". {I}. E o I soa \"ai\". Igor começa com I.",
+      "text": "{How do you spell it?} é \"como se escreve?\". Repare nas letras dos nossos nomes. {A}. Em inglês, o A soa \"ei\". {E}. O E soa \"i\". {I}. E o I soa \"ai\". O nome Igor começa com essa letra: {I}.",
       "segments": [
         "{How do you spell it?} é \"como se escreve?\". Repare nas letras dos nossos nomes.",
         "{A}.",
@@ -101,7 +101,8 @@
         "{E}.",
         "O E soa \"i\".",
         "{I}.",
-        "E o I soa \"ai\". Igor começa com I."
+        "E o I soa \"ai\". O nome Igor começa com essa letra:",
+        "{I}."
       ],
       "gap": 0.7
     },

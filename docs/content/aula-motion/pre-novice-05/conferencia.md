@@ -15,3 +15,5 @@ Revisor independente: 1 quadro por segundo, transcrição do áudio final compar
 | 43–47 s | Dica "good, gudi" entrava antes da fala | Entra quando ela diz "gudi" |
 | 62–79 s | Conversa final voltava para a rua com o Igor, que não está na aula | Conversa na academia, câmera na Charlotte |
 | 18–23 s | Zoom do diálogo cortava a Charlotte e a coroa do Mister Olimpia | Zoom menor nos diálogos |
+| 43–47 s | Dica "gudi" ainda entrava cedo (a transcrição escreveu "goodie") | Motor acha a palavra pela posição no texto; entra no "gudi" |
+| 66–71 s | Balão atrás do cartão da pausa | Balão sai quando a pausa entra |

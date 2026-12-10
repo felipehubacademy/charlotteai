@@ -114,7 +114,18 @@
     {
       "id": "l08",
       "speaker": "charlotte",
-      "text": "Em inglês, {Brazil} é com z, e a força fica no fim: {Brazil}. Se você é de outro país, troque só o nome: {I'm from Portugal}. {I'm from the USA}. {I'm from Canada}."
+      "text": "Em inglês, {Brazil} é com z, e a força fica no fim: {Brazil}. Se você é de outro país, troque só o nome: {I'm from Portugal}. {I'm from the USA}. {I'm from Canada}.",
+      "segments": [
+        "Em inglês,",
+        "{Brazil}",
+        "é com z, e a força fica no fim:",
+        "{Brazil}.",
+        "Se você é de outro país, troque só o nome:",
+        "{I'm from Portugal}.",
+        "{I'm from the USA}.",
+        "{I'm from Canada}."
+      ],
+      "gap": 0.35
     },
     {
       "id": "l09",

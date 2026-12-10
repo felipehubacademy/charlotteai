@@ -15,3 +15,7 @@ Revisor independente: 1 quadro por segundo, transcrição do áudio final compar
 | 56–61 s | Cartão "Sorry?" acendia no "Sorry." de "desculpa" | Acende no "Sorry?" certo (busca pela posição na frase) |
 | 39–65 s | Fileira de 3 cartões maior que a tela | Fonte automática menor e bloco com margem |
 | 101–117 s | Revisão com "again, please" e "slowly, please" em minúscula e traduções curtas | Mesmo texto e mesmas traduções dos cartões da aula |
+| 52–61 s | "Slowly, please." ficava aceso durante a explicação de "desculpa" | Apaga no fim da frase |
+| 61 s | "Sorry?" com a voz quase sem subir | Gravado sozinho, com a voz subindo |
+| 24 s | Balão "Sorry?" 0,6 s antes da voz | Silêncio do início cortado |
+| Pausas 2 e 3 | "Slowly, please!" e "Again, please!" com "!" e cartões com "." | Mesma pontuação nos dois |

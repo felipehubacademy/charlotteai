@@ -14,3 +14,4 @@ Revisor independente: 1 quadro por segundo, transcrição do áudio final compar
 | 43–50 s | Cartão "nice to meet you" em minúscula, diferente dos outros | "Nice to meet you" |
 
 **Mantido de propósito:** a cena do café com o Igor na pausa 1 é a revisão da aula anterior, onde ele aparece. A transição em círculo aos 18 s é o padrão do motor.
+| 64–73 s | Cartões "is" e "meet" apagavam logo, durante a explicação | Ficam acesos até o fim da frase |

@@ -84,16 +84,16 @@
     "at": "2026-12-09T11:51:11.101Z"
   },
   "l08": {
-    "hash": "7a499b7e6bfb",
+    "hash": "bc44ec179bf2",
     "speaker": "charlotte",
     "text": "Em inglês, Brazil é com z, e a força fica no fim: Brazil. Se você é de outro país, troque só o nome: I'm from Portugal. I'm from the USA. I'm from Canada.",
-    "model": "gpt-4o-mini-tts",
+    "model": "pedaços",
     "calls": [
-      "gpt-4o-mini-tts"
+      "8 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00231,
-    "at": "2026-12-09T11:51:15.655Z"
+    "usd": 0,
+    "at": "2026-12-10T16:06:27.375Z"
   },
   "l09": {
     "hash": "bbf280a75915",
@@ -153,7 +153,7 @@
     ],
     "credits": 0,
     "usd": 0,
-    "at": "2026-12-10T15:02:30.776Z"
+    "at": "2026-12-10T16:06:27.905Z"
   },
   "f1ok": {
     "hash": "e00c1b19ad7c",
@@ -165,7 +165,7 @@
     ],
     "credits": 0,
     "usd": 0,
-    "at": "2026-12-10T15:02:30.937Z"
+    "at": "2026-12-10T16:06:28.078Z"
   },
   "f1no": {
     "hash": "1c7a0ec41cb7",
@@ -177,7 +177,7 @@
     ],
     "credits": 0,
     "usd": 0,
-    "at": "2026-12-10T15:02:31.101Z"
+    "at": "2026-12-10T16:06:28.268Z"
   },
   "f2ok": {
     "hash": "a027d2b3088c",

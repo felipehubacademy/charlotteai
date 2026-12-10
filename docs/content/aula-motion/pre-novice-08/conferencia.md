@@ -21,3 +21,6 @@ Revisor independente: 1 quadro por segundo, transcrição do áudio final compar
 | Cartões | Aspas retas | Aspas curvas |
 
 **Mantido de propósito:** a frase "How do you spell it?" não tem pausa própria nesta aula, porque a pausa 1 é a revisão da aula anterior e as outras cobram as letras. Ela é cobrada na revisão da PN09 e no exercício da trilha.
+| 57 s | "Igor começa com I" com o I em português | "O nome Igor começa com essa letra: I", em inglês |
+| 43 e 91 s | A mais baixo que E e I; I com ataque brusco | Volume igual entre os pedaços e entrada suave |
+| Final | "Pratique as palavras da aula" (a aula ensina letras) | "Pratique o que aprendeu na trilha." |

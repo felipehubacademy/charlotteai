@@ -18,3 +18,4 @@ Revisor independente: 1 quadro por segundo, transcrição do áudio final compar
 | 55–58 s | Etiqueta "Sua vez!" só aparecia com a pergunta | Aparece quando a Charlotte diz "Sua vez" |
 
 **Mantido de propósito:** "Eu te dou um café" com a Charlotte entregando ao Igor (a cena mostra o gesto, a fala convida o aluno a responder). O selo "Charlotte, sua tutora" sai junto com a tela final, como nas outras aulas.
+| 13–16 s | Etiqueta "Sua vez!" entrava sem ela dizer "sua vez" | Entra com a pergunta |

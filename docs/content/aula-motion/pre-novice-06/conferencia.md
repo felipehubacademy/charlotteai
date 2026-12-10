@@ -13,3 +13,5 @@ Revisor independente: 1 quadro por segundo, transcrição do áudio final compar
 | Troca de falas | Balão anterior por cima do novo por meio segundo | Balão anterior sai antes do novo entrar |
 | Pausas | Zoom forte cortava o outro personagem ao meio | Zoom menor nas falas e pausas da Charlotte |
 | l05 | Cena da rua com o Igor de boné, que não participa da aula | Cena da própria aula, câmera na Charlotte |
+| 77–83 s | "Sua vez!" e a pergunta só apareciam depois do áudio do Astro | Aparecem quando ela diz "Sua vez" |
+| 29–31 s | "five" aceso durante "Escute com atenção" | Apaga no fim da palavra |

@@ -16,3 +16,6 @@ Revisor independente: 1 quadro por segundo, transcrição do áudio final compar
 | 26–38 s | Três cartões encostados nas bordas da tela | Bloco com margem e fonte menor |
 | 17 s e 26 s | Transição em círculo entre duas cenas da mesma praça | Sem círculo quando a imagem é a mesma |
 | Pausas | Logo sobre a testa do Cariri | Mais espaço acima das cabeças |
+| Pausas 2 e 3 | Resposta em 1º lugar nas duas (a pausa 2 tem só 2 opções) | Posição nunca repete a da pausa anterior |
+| 40 e 43 s | "Brazil" com som de "Brasil" | Gravado sozinho; o verificador não aceita mais a grafia "Brasil" |
+| 77–81 s | Balão atrás do cartão da pausa | Balão sai quando a pausa entra |
