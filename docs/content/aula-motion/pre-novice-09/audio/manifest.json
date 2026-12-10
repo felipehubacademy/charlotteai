@@ -12,16 +12,16 @@
     "at": "2026-12-09T11:54:01.955Z"
   },
   "l02": {
-    "hash": "5f0542682732",
+    "hash": "515026a27c20",
     "speaker": "charlotte",
-    "text": "Como se pergunta \"como se escreve?\"?",
+    "text": "Como se pergunta, em inglês, \"como se escreve?\"",
     "model": "gpt-4o-mini-tts",
     "calls": [
       "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00054,
-    "at": "2026-12-09T11:54:04.040Z"
+    "usd": 0.00071,
+    "at": "2026-12-10T14:34:52.189Z"
   },
   "l03": {
     "hash": "90fd3aa86602",
@@ -84,16 +84,16 @@
     "at": "2026-12-09T11:54:15.521Z"
   },
   "l08": {
-    "hash": "311d533dd7fc",
+    "hash": "9eba226455b0",
     "speaker": "jalim",
-    "text": "It's a phone! My phone!",
+    "text": "It's a bag.",
     "model": "eleven_multilingual_v2",
     "calls": [
       "eleven_multilingual_v2"
     ],
-    "credits": 23,
-    "usd": 0.00184,
-    "at": "2026-12-01T14:08:30.609Z"
+    "credits": 11,
+    "usd": 0.00088,
+    "at": "2026-12-10T14:34:53.428Z"
   },
   "l09": {
     "hash": "9fea8c22d686",
@@ -108,16 +108,16 @@
     "at": "2026-12-09T11:54:18.464Z"
   },
   "l10": {
-    "hash": "9eba226455b0",
+    "hash": "311d533dd7fc",
     "speaker": "jalim",
-    "text": "It's a bag.",
+    "text": "It's a phone! My phone!",
     "model": "eleven_multilingual_v2",
     "calls": [
       "eleven_multilingual_v2"
     ],
-    "credits": 11,
-    "usd": 0.00088,
-    "at": "2026-12-01T14:08:32.465Z"
+    "credits": 23,
+    "usd": 0.00184,
+    "at": "2026-12-10T14:34:54.415Z"
   },
   "l11": {
     "hash": "6cb451677015",
@@ -144,16 +144,16 @@
     "at": "2026-12-09T11:54:23.359Z"
   },
   "l13": {
-    "hash": "e4eab118b2ef",
+    "hash": "c9618b634455",
     "speaker": "charlotte",
-    "text": "Sua vez! O Jalim mostra a chave. O que ele diz?",
+    "text": "Sua vez! O Jalim mostra a bolsa. O que ele diz?",
     "model": "gpt-4o-mini-tts",
     "calls": [
       "gpt-4o-mini-tts"
     ],
     "credits": 0,
     "usd": 0.00071,
-    "at": "2026-12-09T11:54:25.748Z"
+    "at": "2026-12-10T14:34:56.450Z"
   },
   "l14": {
     "hash": "b3823dfcf2f9",
@@ -168,16 +168,16 @@
     "at": "2026-12-09T11:54:28.212Z"
   },
   "l15": {
-    "hash": "decc168712bc",
+    "hash": "06f03e42cbe8",
     "speaker": "charlotte",
-    "text": "Hoje você aprendeu: mom. dad. brother. sister. friend. this is my. what's this? it's a. Agora vamos praticar!",
+    "text": "Hoje você aprendeu: mom. dad. brother. sister. friend. This is my. What's this? It's a. Agora vamos praticar!",
     "model": "pedaços",
     "calls": [
       "10 pedaços"
     ],
     "credits": 0,
-    "usd": 0.0015,
-    "at": "2026-12-09T11:54:45.603Z"
+    "usd": 0,
+    "at": "2026-12-10T15:02:33.399Z"
   },
   "f1ok": {
     "hash": "6c513f17bb55",
@@ -228,28 +228,28 @@
     "at": "2026-12-09T11:54:55.912Z"
   },
   "f3ok": {
-    "hash": "ab0e373f541e",
+    "hash": "62ac35266a45",
     "speaker": "charlotte",
-    "text": "Isso! It's a key!",
+    "text": "Isso! It's a bag!",
     "model": "gpt-4o-mini-tts",
     "calls": [
       "gpt-4o-mini-tts"
     ],
     "credits": 0,
     "usd": 0.00026,
-    "at": "2026-12-09T11:54:58.195Z"
+    "at": "2026-12-10T14:34:58.776Z"
   },
   "f3no": {
-    "hash": "3b6bc42d0770",
+    "hash": "f7bd35b6e4ba",
     "speaker": "charlotte",
-    "text": "Quase! Para dizer chave: It's a key!",
+    "text": "Quase! Para dizer bolsa: It's a bag!",
     "model": "gpt-4o-mini-tts",
     "calls": [
       "gpt-4o-mini-tts"
     ],
     "credits": 0,
     "usd": 0.00054,
-    "at": "2026-12-09T12:26:55.694Z"
+    "at": "2026-12-10T14:35:01.707Z"
   },
   "f4ok": {
     "hash": "7fc7a9dec752",

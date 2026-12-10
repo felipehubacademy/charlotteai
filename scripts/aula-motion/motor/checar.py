@@ -7,6 +7,10 @@ def strip_lead(s): return re.sub(r"^(sua vez( de novo)?!|agora é com você!|ago
 for id_ in sys.argv[1:]:
     D=f"docs/content/aula-motion/{id_}"; a=json.load(open(f"{D}/aula.json")); c=json.load(open(f"{D}/cena.json"))
     L={l["id"]:l for l in a["lines"]}; out=[]
+    import os
+    for l in a["lines"]:
+        f=f"{D}/audio/{l['id']}" + (".segs.json" if l.get("segments") else ".words.json")
+        if not os.path.exists(f): out.append(f"TEMPOS faltando: {f} (rode palavras.mjs)")
     ment=lambda i: [m for m in re.findall(r"\{([^}]+)\}",L[i]["text"])]
     for l in a["lines"]:
         if l.get("checkpoint"):
@@ -22,6 +26,10 @@ for id_ in sys.argv[1:]:
             for card in b["cards"]:
                 keys=[n(card["en"])]+[n(x) for x in card.get("alias",[])]
                 if not any(k in ms for k in keys): out.append(f"CARTÃO sem fala: '{card['en']}' ({b['lines']})")
+        for tp in b.get("tips",[]):
+            if n(tp["at"][1]) not in n(L[tp["at"][0]]["text"]).split(" "): out.append(f"DICA ancorada em palavra que não está na fala: {tp['at']}")
+        for card in b.get("cards",[]):
+            if card.get("at") and n(card["at"][1]) not in n(L[card["at"][0]]["text"]).split(" "): out.append(f"CARTÃO ancorado em palavra que não está na fala: {card['at']}")
         if b["type"]=="review":
             ms=[n(m) for m in ment(b["line"])]
             for k in a["keys"]:

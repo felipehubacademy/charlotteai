@@ -30,7 +30,7 @@
   "beats": [
     {
       "type": "image",
-      "img": "rua",
+      "img": "balcao",
       "title": true,
       "lines": [
         "l01",
@@ -62,17 +62,17 @@
         },
         {
           "en": "A",
-          "pt": "soa \"ei\"",
+          "pt": "soa “ei”",
           "size": 100
         },
         {
           "en": "E",
-          "pt": "soa \"i\"",
+          "pt": "soa “i”",
           "size": 100
         },
         {
           "en": "I",
-          "pt": "soa \"ai\"",
+          "pt": "soa “ai”",
           "size": 100
         }
       ]
@@ -84,45 +84,6 @@
         "l08"
       ],
       "focus": "charlotte"
-    },
-    {
-      "type": "cards",
-      "lines": [
-        "l09"
-      ],
-      "heading": "Mais letras",
-      "cards": [
-        {
-          "en": "G",
-          "pt": "soa \"dji\"",
-          "size": 100
-        },
-        {
-          "en": "J",
-          "pt": "soa \"djei\"",
-          "size": 100
-        },
-        {
-          "en": "H",
-          "pt": "soa \"eitch\"",
-          "size": 100
-        },
-        {
-          "en": "R",
-          "pt": "soa \"ar\"",
-          "size": 100
-        },
-        {
-          "en": "W",
-          "pt": "soa \"dâbliu\"",
-          "size": 100
-        },
-        {
-          "en": "Y",
-          "pt": "soa \"uai\"",
-          "size": 100
-        }
-      ]
     },
     {
       "type": "image",

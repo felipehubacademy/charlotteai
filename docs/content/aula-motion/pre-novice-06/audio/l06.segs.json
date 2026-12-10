@@ -2,31 +2,31 @@
  {
   "text": "Agora, de seis a dez.",
   "start": 0,
-  "end": 2.37
+  "end": 2.47
  },
  {
   "text": "{Six}.",
-  "start": 3.07,
-  "end": 3.712
+  "start": 3.17,
+  "end": 3.926
  },
  {
   "text": "{Seven}.",
-  "start": 4.412,
-  "end": 5.007
+  "start": 4.626,
+  "end": 5.32
  },
  {
   "text": "{Eight}.",
-  "start": 5.707,
-  "end": 6.102
+  "start": 6.02,
+  "end": 6.548
  },
  {
   "text": "{Nine}.",
-  "start": 6.802,
-  "end": 7.385
+  "start": 7.248,
+  "end": 7.936
  },
  {
   "text": "{Ten}.",
-  "start": 8.085,
-  "end": 8.488
+  "start": 8.636,
+  "end": 9.134
  }
 ]

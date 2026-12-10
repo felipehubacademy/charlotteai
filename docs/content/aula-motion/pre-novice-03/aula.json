@@ -35,22 +35,22 @@
     },
     {
       "id": "my-name-is",
-      "en": "my name is",
+      "en": "My name is",
       "pt": "meu nome é"
     },
     {
       "id": "whats-your-name",
-      "en": "what's your name?",
+      "en": "What's your name?",
       "pt": "qual é o seu nome?"
     },
     {
       "id": "nice-to-meet-you",
-      "en": "nice to meet you",
+      "en": "Nice to meet you",
       "pt": "prazer"
     },
     {
       "id": "and-you",
-      "en": "and you?",
+      "en": "And you?",
       "pt": "e você?"
     }
   ],
@@ -125,15 +125,15 @@
     {
       "id": "l12",
       "speaker": "charlotte",
-      "text": "Hoje você aprendeu: {I'm}. {my name is}. {what's your name?} {nice to meet you}. {and you?} Agora vamos praticar!",
+      "text": "Hoje você aprendeu: {I'm}. {My name is}. {What's your name?} {Nice to meet you}. {And you?} Agora vamos praticar!",
       "toCamera": true,
       "segments": [
         "Hoje você aprendeu:",
         "{I'm}.",
-        "{my name is}.",
-        "{what's your name?}",
-        "{nice to meet you}.",
-        "{and you?}",
+        "{My name is}.",
+        "{What's your name?}",
+        "{Nice to meet you}.",
+        "{And you?}",
         "Agora vamos praticar!"
       ],
       "gap": 0.6

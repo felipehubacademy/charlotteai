@@ -46,7 +46,7 @@
   "beats": [
     {
       "type": "image",
-      "img": "rua",
+      "img": "evento",
       "title": true,
       "lines": [
         "l01"
@@ -84,7 +84,7 @@
           "pt": "eu sou"
         },
         {
-          "en": "my name is",
+          "en": "My name is",
           "pt": "meu nome é"
         },
         {
@@ -92,11 +92,11 @@
           "pt": "qual é o seu nome?"
         },
         {
-          "en": "nice to meet you",
+          "en": "Nice to meet you",
           "pt": "prazer"
         },
         {
-          "en": "and you?",
+          "en": "And you?",
           "pt": "e você?"
         }
       ]
@@ -125,11 +125,13 @@
       "cards": [
         {
           "en": "is",
-          "pt": "curtinho (my name is)"
+          "pt": "som curto · my name is",
+          "plain": true
         },
         {
           "en": "meet",
-          "pt": "mais longo (nice to meet you)"
+          "pt": "som longo · nice to meet you",
+          "plain": true
         }
       ]
     },

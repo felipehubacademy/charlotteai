@@ -108,16 +108,16 @@
     "at": "2026-12-09T11:48:39.553Z"
   },
   "l10": {
-    "hash": "8682c2e01131",
+    "hash": "fee1b1bf860c",
     "speaker": "charlotte",
-    "text": "Escute a diferença. Com a voz descendo, Sorry. quer dizer \"desculpa\". Com a voz subindo, Sorry? quer dizer que você não entendeu.",
+    "text": "Escute a diferença. Com a voz descendo, \"Sorry.\" quer dizer \"desculpa\". Com a voz subindo, Sorry? quer dizer que você não entendeu.",
     "model": "gpt-4o-mini-tts",
     "calls": [
       "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00194,
-    "at": "2026-12-09T11:48:43.934Z"
+    "usd": 0.00197,
+    "at": "2026-12-10T14:34:40.074Z"
   },
   "l11": {
     "hash": "29b79fd1abcb",
@@ -180,16 +180,16 @@
     "at": "2026-12-09T11:48:54.856Z"
   },
   "l16": {
-    "hash": "ef5c96a2419b",
+    "hash": "d5fce74d571e",
     "speaker": "charlotte",
-    "text": "Hoje você aprendeu: Sorry? again, please. slowly, please. I don't understand. I don't know. Quando não entender, use essas frases. Agora vamos praticar!",
+    "text": "Hoje você aprendeu: Sorry? Again, please. Slowly, please. I don't understand. I don't know. Quando não entender, use essas frases. Agora vamos praticar!",
     "model": "pedaços",
     "calls": [
       "7 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00219,
-    "at": "2026-12-09T11:49:07.502Z"
+    "usd": 0.00021,
+    "at": "2026-12-10T15:11:55.141Z"
   },
   "f1ok": {
     "hash": "d81b31a3253f",

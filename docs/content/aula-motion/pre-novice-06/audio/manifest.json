@@ -32,8 +32,8 @@
       "7 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00075,
-    "at": "2026-12-09T11:37:02.142Z"
+    "usd": 0,
+    "at": "2026-12-10T15:02:29.020Z"
   },
   "l04": {
     "hash": "5defbdd15041",
@@ -44,8 +44,8 @@
       "6 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00121,
-    "at": "2026-12-09T11:37:06.677Z"
+    "usd": 0,
+    "at": "2026-12-10T15:02:29.346Z"
   },
   "l05": {
     "hash": "60aa0ba565e9",
@@ -68,8 +68,8 @@
       "6 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00069,
-    "at": "2026-12-09T11:37:19.744Z"
+    "usd": 0,
+    "at": "2026-12-10T15:02:29.647Z"
   },
   "l07": {
     "hash": "33987c494938",
@@ -144,16 +144,16 @@
     "at": "2026-12-09T11:37:29.357Z"
   },
   "l13": {
-    "hash": "19e6358458fd",
+    "hash": "68a5c66dcc3b",
     "speaker": "charlotte",
-    "text": "Hoje você aprendeu os números: zero. one. two. three. four. five. six. seven. eight. nine. ten. E também: what's your phone number? Agora vamos praticar!",
+    "text": "Hoje você aprendeu os números: zero. one. two. three. four. five. six. seven. eight. nine. ten. E também: What's your phone number? Agora vamos praticar!",
     "model": "pedaços",
     "calls": [
       "13 pedaços"
     ],
     "credits": 0,
     "usd": 0,
-    "at": "2026-12-09T11:50:54.998Z"
+    "at": "2026-12-10T15:02:30.274Z"
   },
   "f1ok": {
     "hash": "cb15a302db66",

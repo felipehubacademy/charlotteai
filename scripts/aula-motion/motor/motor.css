@@ -16,3 +16,7 @@
   .mc.dense { gap: 18px 22px; }
   .mc.dense .mcard { min-width: 190px; padding: 14px 22px 16px; border-radius: 26px; }
   .mc.dense .mcard .p { font-size: 24px; margin-top: 6px; }
+  #logo { filter: drop-shadow(0 1px 6px rgba(22,19,31,.55)); }
+  .mcard.plain .p::before { content: none; }
+  .rv .p::before { content: "= "; opacity: .6; }
+  .mc { max-width: 1180px; }

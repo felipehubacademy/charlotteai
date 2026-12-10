@@ -2,66 +2,66 @@
  {
   "text": "Hoje você aprendeu os números:",
   "start": 0,
-  "end": 2.181
+  "end": 2.27
  },
  {
   "text": "{zero}.",
-  "start": 2.681,
-  "end": 3.297
+  "start": 2.77,
+  "end": 3.485
  },
  {
   "text": "{one}.",
-  "start": 3.797,
-  "end": 4.264
+  "start": 3.985,
+  "end": 4.548
  },
  {
   "text": "{two}.",
-  "start": 4.764,
-  "end": 5.131
+  "start": 5.048,
+  "end": 5.506
  },
  {
   "text": "{three}.",
-  "start": 5.631,
-  "end": 6.114
+  "start": 6.006,
+  "end": 6.599
  },
  {
   "text": "{four}.",
-  "start": 6.614,
-  "end": 7.077
+  "start": 7.099,
+  "end": 7.666
  },
  {
   "text": "{five}.",
-  "start": 7.577,
-  "end": 7.975
+  "start": 8.166,
+  "end": 8.76
  },
  {
   "text": "{six}.",
-  "start": 8.475,
-  "end": 9.07
+  "start": 9.26,
+  "end": 9.968
  },
  {
   "text": "{seven}.",
-  "start": 9.57,
-  "end": 10.1
+  "start": 10.468,
+  "end": 11.1
  },
  {
   "text": "{eight}.",
-  "start": 10.6,
-  "end": 10.93
+  "start": 11.6,
+  "end": 12.036
  },
  {
   "text": "{nine}.",
-  "start": 11.43,
-  "end": 12.134
+  "start": 12.536,
+  "end": 13.381
  },
  {
   "text": "{ten}.",
-  "start": 12.634,
-  "end": 13.139
+  "start": 13.881,
+  "end": 14.48
  },
  {
-  "text": "E também: {what's your phone number?} Agora vamos praticar!",
-  "start": 13.639,
-  "end": 17.786
+  "text": "E também: {What's your phone number?} Agora vamos praticar!",
+  "start": 14.98,
+  "end": 19.169
  }
 ]

@@ -72,16 +72,16 @@
     "at": "2026-12-09T11:49:58.300Z"
   },
   "l07": {
-    "hash": "ef68febe38f1",
+    "hash": "c8f2984515c5",
     "speaker": "charlotte",
-    "text": "Repare no fim: good termina no d, sem \"gudi\". E I'm termina de boca fechada: I'm.",
+    "text": "Repare no fim: good termina no d, e não \"gudi\". E I'm termina de boca fechada: I'm.",
     "model": "gpt-4o-mini-tts",
     "calls": [
       "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00121,
-    "at": "2026-12-09T11:50:01.325Z"
+    "usd": 0.00125,
+    "at": "2026-12-10T14:32:25.997Z"
   },
   "l08": {
     "hash": "8662099a4e66",
@@ -120,16 +120,16 @@
     "at": "2026-12-09T11:50:09.471Z"
   },
   "l11": {
-    "hash": "c30e743ef6f7",
+    "hash": "b11419c25504",
     "speaker": "charlotte",
-    "text": "Hoje você aprendeu: how are you? I'm good. I'm fine. I'm great. I'm tired. I'm happy. and you? Você terminou os cinco primeiros passos! Agora vamos praticar!",
+    "text": "Hoje você aprendeu: How are you? I'm good. I'm fine. I'm great. I'm tired. I'm happy. And you? Você terminou os cinco primeiros passos! Agora vamos praticar!",
     "model": "pedaços",
     "calls": [
       "9 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00224,
-    "at": "2026-12-09T11:50:24.110Z"
+    "usd": 0,
+    "at": "2026-12-10T15:02:28.634Z"
   },
   "f1ok": {
     "hash": "39b5e449e4c0",

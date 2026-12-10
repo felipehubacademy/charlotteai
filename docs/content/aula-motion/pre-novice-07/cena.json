@@ -30,7 +30,7 @@
   "beats": [
     {
       "type": "image",
-      "img": "rua",
+      "img": "praca",
       "title": true,
       "lines": [
         "l01",
@@ -80,7 +80,7 @@
       "lines": [
         "l08"
       ],
-      "heading": "Outros países",
+      "heading": "Países",
       "cards": [
         {
           "en": "Brazil",

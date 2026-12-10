@@ -30,7 +30,7 @@
   "beats": [
     {
       "type": "image",
-      "img": "rua",
+      "img": "quadra",
       "title": true,
       "lines": [
         "l01",
@@ -84,7 +84,7 @@
     },
     {
       "type": "image",
-      "img": "rua",
+      "img": "quadra",
       "lines": [
         "l05"
       ],
@@ -158,7 +158,7 @@
         "l10",
         "l11"
       ],
-      "focus": "astro",
+      "focus": "charlotte",
       "hide": [
         "l11"
       ]

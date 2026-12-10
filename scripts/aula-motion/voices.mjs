@@ -15,7 +15,8 @@
 //   no modelo multilingual v2). Cada caractere conta: mantenha as falas dos personagens curtas.
 
 import { createHash } from "node:crypto";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -106,9 +107,31 @@ async function heardText(audio) {
 }
 const LETTER = { a: ["ay", "ei"], e: ["ee", "i"], i: ["eye", "ai"], g: ["jee", "gee", "ji"], j: ["jay"], h: ["aitch", "eitch"], r: ["ar"], w: ["double u", "double you"], y: ["why"], o: ["oh"] };
 // pedaço só em inglês: o áudio tem que ter exatamente a palavra (ou o nome da letra), uma vez só
+// letra solta: transcrição forçada em inglês, com o nome da letra por extenso ("ee", não "e", que também é português)
+const LETTER_EN = { a: ["ay", "a"], e: ["ee"], i: ["eye", "i"], o: ["oh", "o"] };
+async function heardLetter(audio) {
+  const fd = new FormData();
+  fd.append("file", new Blob([audio], { type: "audio/mpeg" }), "a.mp3");
+  fd.append("model", "gpt-4o-transcribe"); fd.append("language", "en");
+  fd.append("prompt", "A single English letter name, written phonetically: ay, bee, see, dee, ee, eff, jee, aitch, eye.");
+  const r = await fetch("https://api.openai.com/v1/audio/transcriptions", { method: "POST", headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}` }, body: fd });
+  return norm((await r.json()).text || "");
+}
 async function exactly(audio, word) {
-  const w = norm(word), h = await heardText(audio);
-  return h === w || (LETTER[w] || []).includes(h) || (w === "oh" && ["o", "zero"].includes(h));
+  const w = norm(word);
+  if (LETTER_EN[w]) {
+    // um som só: nada depois da letra (já veio "I... m")
+    const tmp = join(tmpdir(), `letra-${process.pid}.mp3`); writeFileSync(tmp, audio);
+    const sd = spawnSync("ffmpeg", ["-i", tmp, "-af", "silencedetect=n=-40dB:d=0.15", "-f", "null", "-"], { encoding: "utf8" }).stderr;
+    const dur = Number((sd.match(/Duration: (\d+):(\d+):([\d.]+)/) || []).slice(1).reduce((t, x) => t * 60 + Number(x), 0));
+    // silêncio que começa depois de algum som e termina antes do fim = veio outro som depois
+    const st = [...sd.matchAll(/silence_start: ([\d.]+)/g)].map((m) => Number(m[1])), en = [...sd.matchAll(/silence_end: ([\d.]+)/g)].map((m) => Number(m[1]));
+    const inner = st.filter((t, k) => t > 0.05 && en[k] !== undefined && en[k] < dur - 0.05);
+    if (inner.length) { console.warn(`    letra ${w} com mais de um som`); return false; }
+    const hl = await heardLetter(audio); if (!LETTER_EN[w].includes(hl)) { console.warn(`    letra ${w} ouvida como: ${hl}`); return false; } return true; }
+  const h = await heardText(audio);
+  const ALIAS = { canada: ["canadá"], brazil: ["brasil"], portugal: ["portugal"] };
+  return h === w || (LETTER[w] || []).includes(h) || (ALIAS[w] || []).includes(h) || (w === "oh" && ["o", "zero"].includes(h));
 }
 async function missingEnglish(audio, want) {
   if (!want.length) return [];
@@ -211,14 +234,14 @@ async function segmented(it, sp) {
   }
   const gap = it.gap ?? 0.6, raw = join(audioDir, `${it.id}.raw.mp3`);
   const n = parts.length;
-  const filt = parts.map((_, i) => `[${i}:a]aresample=44100,aformat=channel_layouts=mono,silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse[s${i}]`).join(";") + ";" +
+  const filt = parts.map((_, i) => `[${i}:a]aresample=44100,aformat=channel_layouts=mono,silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-55dB,areverse,apad=pad_dur=0.08[s${i}]`).join(";") + ";" +
     parts.map((_, i) => (i < n - 1 ? `[s${i}][g${i}]` : `[s${i}]`)).join("") + `concat=n=${2 * n - 1}:v=0:a=1[o]`;
   const gaps = parts.slice(0, -1).flatMap((_, i) => ["-f", "lavfi", "-t", String(gap), "-i", "anullsrc=r=44100:cl=mono"]);
   // a ordem dos inputs precisa casar com os rótulos: pedaços primeiro, silêncios depois
   const gapLabels = parts.slice(0, -1).map((_, i) => `[${n + i}:a]anull[g${i}]`).join(";");
   execFileSync("ffmpeg", ["-v", "error", "-y", ...parts.flatMap((f) => ["-i", f]), ...gaps, "-filter_complex", gapLabels + (gapLabels ? ";" : "") + filt, "-map", "[o]", raw]);
   // início e fim de cada pedaço na fala montada (os cartões usam isso; a transcrição perde palavra solta)
-  const trimmedDur = (f) => { const o = join(segDir, "_t.wav"); execFileSync("ffmpeg", ["-v", "error", "-y", "-i", f, "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse", o]);
+  const trimmedDur = (f) => { const o = join(segDir, "_t.wav"); execFileSync("ffmpeg", ["-v", "error", "-y", "-i", f, "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-55dB,areverse,apad=pad_dur=0.08", o]);
     return Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", o]).toString()); };
   let t0 = 0; const segs = it.segments.map((seg, i) => { const d = trimmedDur(parts[i]); const x = { text: seg, start: Number(t0.toFixed(3)), end: Number((t0 + d).toFixed(3)) }; t0 += d + gap; return x; });
   writeFileSync(join(audioDir, `${it.id}.segs.json`), JSON.stringify(segs, null, 1));

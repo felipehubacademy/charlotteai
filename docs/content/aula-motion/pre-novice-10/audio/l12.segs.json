@@ -2,66 +2,66 @@
  {
   "text": "Agora, números maiores.",
   "start": 0,
-  "end": 2.686
+  "end": 2.78
  },
  {
   "text": "{Eleven}.",
-  "start": 3.286,
-  "end": 3.814
+  "start": 3.38,
+  "end": 4
  },
  {
   "text": "{Twelve}.",
-  "start": 4.414,
-  "end": 4.835
+  "start": 4.6,
+  "end": 5.232
  },
  {
   "text": "Do treze ao dezenove, todos terminam em {teen}.",
-  "start": 5.435,
-  "end": 9.071
+  "start": 5.832,
+  "end": 9.559
  },
  {
   "text": "{Thirteen}.",
-  "start": 9.671,
-  "end": 10.436
+  "start": 10.159,
+  "end": 11.047
  },
  {
   "text": "{Fourteen}.",
-  "start": 11.036,
-  "end": 11.865
+  "start": 11.647,
+  "end": 12.627
  },
  {
   "text": "{Fifteen}.",
-  "start": 12.465,
-  "end": 13.072
+  "start": 13.227,
+  "end": 13.946
  },
  {
   "text": "As dezenas terminam em {ty}.",
-  "start": 13.672,
-  "end": 16.353
+  "start": 14.546,
+  "end": 17.329
  },
  {
   "text": "{Twenty}.",
-  "start": 16.953,
-  "end": 17.529
+  "start": 17.929,
+  "end": 18.622
  },
  {
   "text": "{Thirty}.",
-  "start": 18.129,
-  "end": 18.433
+  "start": 19.222,
+  "end": 19.633
  },
  {
   "text": "{Forty}.",
-  "start": 19.033,
-  "end": 19.36
+  "start": 20.233,
+  "end": 20.675
  },
  {
   "text": "{Fifty}.",
-  "start": 19.96,
-  "end": 20.474
+  "start": 21.275,
+  "end": 21.908
  },
  {
   "text": "E cem é {one hundred}.",
-  "start": 21.074,
-  "end": 22.847
+  "start": 22.508,
+  "end": 24.421
  }
 ]

@@ -53,8 +53,9 @@ for (const dir of process.argv.slice(2)) {
     // pedaços: uma palavra curta não pode durar mais que ~1,3 s (sinal de repetição ou enrolação)
     const sf = join(dir, "audio", `${it.id}.segs.json`);
     if (existsSync(sf)) for (const s of JSON.parse(readFileSync(sf, "utf8"))) {
-      const d = s.end - s.start, single = /^\{[^}]+\}[.,!?:]*$/.test(s.text.trim());
-      if (single && d > 1.3) { problems++; console.log(`${aula.id} ${it.id}: pedaço "${s.text}" dura ${d.toFixed(2)} s (palavra repetida?)`); }
+      // limite pelo tamanho: ~0,45 s por palavra, mínimo 1,3 s
+      const inner = (s.text.trim().match(/^\{([^}]+)\}[.,!?:]*$/) || [])[1], d = s.end - s.start;
+      if (inner && d > Math.max(1.3, inner.split(/\s+/).length * 0.45 + 0.3)) { problems++; console.log(`${aula.id} ${it.id}: pedaço "${s.text}" dura ${d.toFixed(2)} s (palavra repetida?)`); }
     }
   }
   console.log(`== ${aula.id} conferida`);

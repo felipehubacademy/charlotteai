@@ -34,6 +34,7 @@
       chars += line.text.slice(last, m.index).replace(/[{}]/g, "").length; last = m.index + m[0].length;
       const first = nrm(m[1]).split(" ")[0];
       let at = null;
+      ptr = Math.max(ptr, Math.floor(toks.length * (chars / plainLen)) - 2);
       for (let j = ptr; j < Math.min(toks.length, ptr + 14); j++) if (toks[j] === first || (first.length > 2 && toks[j].startsWith(first))) { at = j; break; }
       const t = at !== null ? L[id].start + ws[at].start : L[id].start + dur * (chars / plainLen);
       if (at !== null) ptr = at + 1;
@@ -88,11 +89,11 @@
         });
       } else if (b.type === "cards") {
         const n = b.cards.length, long = Math.max(...b.cards.map((c) => c.en.length));
-                const size = n <= 2 ? (long > 10 ? 76 : 120) : n <= 3 ? (long > 12 ? 50 : long > 8 ? 64 : 84) : (long > 14 ? 40 : long > 9 ? 48 : 58);
+                const size = n <= 2 ? (long > 10 ? 76 : 120) : n <= 3 ? (long > 14 ? 40 : long > 12 ? 50 : long > 8 ? 64 : 84) : (long > 14 ? 40 : long > 9 ? 48 : 58);
         el.innerHTML = `<div class="blobs">${BLOBS[i % 3]}</div><canvas class="grain" width="640" height="360"></canvas>` +
           (b.heading ? `<div class="mh">${ESC(b.heading)}</div>` : "") +
           `<div class="mc${n > 6 ? " dense" : ""}" style="width:${n <= 3 ? "max-content" : n === 4 ? "860px" : "1180px"};top:${b.heading ? 150 : 110}px">` +
-          b.cards.map((c, j) => `<div class="mcard" id="mc-${i}-${j}"><div class="e" style="font-size:${c.size || size}px">${ESC(c.en)}</div>${c.pt ? `<div class="p">${ESC(c.pt)}</div>` : ""}</div>`).join("") + `</div>` +
+          b.cards.map((c, j) => `<div class="mcard${c.plain ? " plain" : ""}" id="mc-${i}-${j}"><div class="e" style="font-size:${c.size || size}px">${ESC(c.en)}</div>${c.pt ? `<div class="p">${ESC(c.pt)}</div>` : ""}</div>`).join("") + `</div>` +
           (b.tips || []).map((tp, j) => `<div class="mtip" id="mt-${i}-${j}" style="top:${tp.top || 560 + j * 60}px">${tp.html}</div>`).join("");
       } else if (b.type === "review") {
         el.innerHTML = `<div class="blobs">${BLOBS[0]}</div><canvas class="grain" width="640" height="360"></canvas><div id="rv-h">${ESC(b.heading || "Hoje você aprendeu")}</div><div id="rv-wrap">` +
@@ -116,12 +117,13 @@
   RT.image = (b, i, t) => {
     const el = $("L-" + i), im = CENA.images[b.img], H = im.heads;
     const wide = { x: 640, y: 360, s: 1.04 };
-    const near = (sp, s = 1.34) => (H[sp] ? { x: H[sp][0], y: H[sp][1] + 110, s } : wide);
+    const near = (sp, s = 1.34) => (H[sp] ? { x: H[sp][0], y: H[sp][1] + 80, s } : wide);
     const keys = [[b.at, b.start || wide]];
     for (const id of b.lines) {
       const l = A.lines.find((x) => x.id === id);
       const who = l.lang === "en" ? l.speaker : (b.focus || (l.toCamera ? "charlotte" : null));
-      if (who && H[who]) keys.push([L[id].start - .5, near(who, l.lang === "en" ? 1.34 : 1.45), l.lang === "en" ? .8 : 1.6]);
+      if (CENA.cams && CENA.cams[id]) keys.push([L[id].start - .5, CENA.cams[id], 1.0]);
+      else if (who && H[who]) keys.push([L[id].start - .5, near(who, l.lang === "en" ? 1.18 : 1.22), l.lang === "en" ? .8 : 1.6]);
     }
     if (b.end) keys.push([b.endAt, b.end, 4]);
     const c = camAt(t, keys);
@@ -135,7 +137,7 @@
     }
     b.bubbles.forEach((bb, j) => {
       const nx = b.bubbles[j + 1];
-      const until = nx ? L[nx.id].start - .12 : b.next;
+      const until = nx ? L[nx.id].start - .4 : b.next;
       bubble(bb.el, t, L[bb.id].start, until, lineWords(bb.id), H[bb.speaker], c);
     });
     const askFrom = (a) => wordAt(a.line, a.from || a.text.split(/\s+/)[0]);
@@ -178,7 +180,7 @@
   RT.review = (b, i, t) => {
     const el = $("L-" + i); blobT(el, t);
     const id = b.line, ms = mentions(id);
-    $("rv-h").style.opacity = out(prog(t, L[id].start - .1, L[id].start + .4));
+    $("rv-h").style.opacity = out(prog(t, b.at + .2, b.at + .6));
     const tt = A.keys.map((k) => ms.find((m) => m.key === nrm(k.en) || (nrm(k.en).length > 2 && m.key.length > 2 && (m.key.startsWith(nrm(k.en)) || nrm(k.en).startsWith(m.key))))?.t ?? L[id].start);
     A.keys.forEach((k, j) => {
       const e = $("rv-" + j), a = tt[j], kk = out(prog(t, a - .2, a + .2));
@@ -186,7 +188,12 @@
       const nx = tt.filter((x) => x > a + .05).sort((x, y) => x - y)[0];
       e.classList.toggle("on", t >= a - .1 && t < (nx ?? a + 1.2) - .1);
     });
-    const go = $("rv-go"); if (go) { const a = tt.reduce((x, y) => Math.max(x, y), 0) + 1.0, gk = out(prog(t, a, a + .35)); go.style.opacity = gk; go.style.transform = `translateX(-50%) translateY(${(1 - gk) * 16}px)`; }
+    const go = $("rv-go");
+    if (go) {
+      const sg = D.segs && D.segs[id];
+      const a = sg ? L[id].start + sg[sg.length - 1].start + (/agora vamos/i.test(sg[sg.length - 1].text) ? (sg[sg.length - 1].end - sg[sg.length - 1].start) * Math.max(0, sg[sg.length - 1].text.toLowerCase().indexOf("agora vamos")) / sg[sg.length - 1].text.length : 0) : wordAt(id, "agora");
+      const gk = out(prog(t, a - .1, a + .3)); go.style.opacity = gk; go.style.transform = `translateX(-50%) translateY(${(1 - gk) * 16}px)`;
+    }
   };
 
   RT.end = (b, i, t) => {
@@ -206,7 +213,8 @@
   window.seek = (t) => {
     let i = 0; for (let j = 0; j < SEQ.length; j++) if (t >= SEQ[j].at) i = j;
     const cur = SEQ[i], prev = SEQ[i - 1];
-    const k = i > 0 ? ease(prog(t, cur.at, cur.at + .7)) : 1;
+    const sameImg = i > 0 && BEATS[i].img && BEATS[i].img === BEATS[i - 1].img;
+    const k = i > 0 && !sameImg ? ease(prog(t, cur.at, cur.at + .7)) : 1;
     document.querySelectorAll(".layer").forEach((e) => { e.style.display = "none"; e.style.clipPath = "none"; e.style.zIndex = 0; });
     if (prev && k < 1) { $("L-" + prev.id).style.display = "block"; $("L-" + prev.id).style.zIndex = 1; R[prev.id](t); }
     const el = $("L-" + cur.id);
@@ -218,3 +226,29 @@
     const isEnd = BEATS[i].type === "end";
     $("logo").style.opacity = isEnd ? 1 - k : 1;
   };
+
+  // ---------- pergunta (substitui a do piloto): opções em ordem fixa embaralhada e entrando juntas ----------
+  function question(t) {
+    const idx = D.cps.findIndex((c) => t >= Math.min(c.showAt, c.turnAt) - .2 && t < c.revealEnd + .45), cp = D.cps[idx];
+    $("q").style.opacity = 0; $("turn").style.opacity = 0;
+    if (!cp) return;
+    if (qFor !== cp.id) {
+      qFor = cp.id;
+      const others = cp.options.filter((o) => o !== cp.answer), pos = [1, 2, 0, 2, 1, 0][idx % 6] % cp.options.length;
+      const opts = [...others]; opts.splice(pos, 0, cp.answer);
+      $("q").querySelector(".h").innerHTML = (cp.mode === "speak" ? MIC : "") + `<span>${cp.question.replace(/"([^"]+)"/g, "“$1”")}</span>`;
+      $("q").querySelector(".opts").innerHTML = opts.map((o) => `<div class="o" data-ok="${o === cp.answer ? 1 : 0}"><span>${o}</span></div>`).join("");
+    }
+    const k = out(prog(t, cp.showAt - .2, cp.showAt + .25)) * (1 - prog(t, cp.revealEnd + .1, cp.revealEnd + .4));
+    $("q").style.opacity = k; $("q").style.transform = `translateX(-50%) translateY(${(1 - k) * 30}px)`;
+    $("q").querySelectorAll(".o").forEach((o) => {
+      const ok = out(prog(t, cp.showAt + .15, cp.showAt + .5)); o.style.opacity = ok; o.style.transform = `translateY(${(1 - ok) * 12}px)`;
+      const rev = o.dataset.ok === "1" && t >= cp.at + .1;
+      o.classList.toggle("ok", rev);
+      if (rev && !o.querySelector("svg")) o.insertAdjacentHTML("afterbegin", CHECK); if (!rev) o.querySelector("svg")?.remove();
+      if (!rev && t >= cp.at + .1) o.style.opacity = ok * .4;
+    });
+    // "Sua vez!" entra quando a Charlotte diz "Sua vez", antes da pergunta
+    const tk = out(prog(t, cp.turnAt, cp.turnAt + .3)) * (1 - prog(t, cp.revealEnd + .1, cp.revealEnd + .4));
+    $("turn").style.opacity = tk; $("turn").style.transform = `rotate(-4deg) translateY(${(1 - tk) * -16}px)`;
+  }

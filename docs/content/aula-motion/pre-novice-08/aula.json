@@ -24,66 +24,36 @@
   "keys": [
     {
       "id": "how-do-you-spell-it",
-      "en": "how do you spell it?",
+      "en": "How do you spell it?",
       "pt": "como se escreve?"
     },
     {
       "id": "letra-a",
       "en": "A",
-      "pt": "soa \"ei\""
+      "pt": "soa “ei”"
     },
     {
       "id": "letra-e",
       "en": "E",
-      "pt": "soa \"i\""
+      "pt": "soa “i”"
     },
     {
       "id": "letra-i",
       "en": "I",
-      "pt": "soa \"ai\""
-    },
-    {
-      "id": "letra-g",
-      "en": "G",
-      "pt": "soa \"dji\""
-    },
-    {
-      "id": "letra-j",
-      "en": "J",
-      "pt": "soa \"djei\""
-    },
-    {
-      "id": "letra-h",
-      "en": "H",
-      "pt": "soa \"eitch\""
-    },
-    {
-      "id": "letra-r",
-      "en": "R",
-      "pt": "soa \"ar\""
-    },
-    {
-      "id": "letra-w",
-      "en": "W",
-      "pt": "soa \"dâbliu\""
-    },
-    {
-      "id": "letra-y",
-      "en": "Y",
-      "pt": "soa \"uai\""
+      "pt": "soa “ai”"
     }
   ],
   "lines": [
     {
       "id": "l01",
       "speaker": "charlotte",
-      "text": "Oi! Hoje você aprende a soletrar. Algumas letras vão te enganar! Antes, uma revisão.",
+      "text": "Oi! Hoje você aprende a perguntar como se escreve, e três letras que enganam! Antes, uma revisão.",
       "toCamera": true
     },
     {
       "id": "l02",
       "speaker": "charlotte",
-      "text": "Como se pergunta \"de onde você é?\"?",
+      "text": "Como se pergunta, em inglês, \"de onde você é?\"",
       "checkpoint": "cp1",
       "toCamera": true
     },
@@ -98,8 +68,7 @@
       "id": "l04",
       "speaker": "igor",
       "lang": "en",
-      "text": "Igor.",
-      "pt": "Igor."
+      "text": "Igor."
     },
     {
       "id": "l05",
@@ -112,8 +81,7 @@
       "id": "l06",
       "speaker": "igor",
       "lang": "en",
-      "text": "I, G, O, R.",
-      "pt": "I, G, O, R."
+      "text": "I, G, O, R."
     },
     {
       "id": "l06b",
@@ -150,47 +118,37 @@
       "gap": 0.5
     },
     {
-      "id": "l09",
-      "speaker": "charlotte",
-      "text": "Mais letras: {G} é \"dji\", a segunda letra de Igor. {H} é \"eitch\" e {R} é \"ar\", as duas estão em Charlotte. {J} é \"djei\", como em Juliana. {W} é \"dâbliu\", como em Wesley. E {Y} é \"uai\", como em Yasmin."
-    },
-    {
       "id": "l10",
       "speaker": "charlotte",
-      "text": "Sua vez de novo! Escute: {G}. Que letra é?",
+      "text": "Agora escute outra letra: {I}. Que letra é?",
       "checkpoint": "cp3",
       "segments": [
-        "Sua vez de novo! Escute:",
-        "{G}.",
+        "Agora escute outra letra:",
+        "{I}.",
         "Que letra é?"
       ],
-      "gap": 0.5
+      "gap": 0.6
     },
     {
       "id": "l11",
       "speaker": "charlotte",
-      "text": "Agora você ouviu um nome e não sabe escrever. Pergunte como se escreve!",
+      "text": "Agora se apresente em inglês: {My name is} e o seu nome.",
       "checkpoint": "cp4",
       "toCamera": true
     },
     {
       "id": "l12",
       "speaker": "charlotte",
-      "text": "Hoje você aprendeu: {how do you spell it?} {A}. {E}. {I}. {G}. {J}. {H}. {R}. {W}. {Y}. No exercício, você vai soletrar o seu nome. Agora vamos praticar!",
+      "text": "Hoje você aprendeu a pergunta: {How do you spell it?} E as letras: {A}. {E}. {I}. Agora vamos praticar!",
       "toCamera": true,
       "segments": [
-        "Hoje você aprendeu:",
-        "{how do you spell it?}",
+        "Hoje você aprendeu a pergunta:",
+        "{How do you spell it?}",
+        "E as letras:",
         "{A}.",
         "{E}.",
         "{I}.",
-        "{G}.",
-        "{J}.",
-        "{H}.",
-        "{R}.",
-        "{W}.",
-        "{Y}.",
-        "No exercício, você vai soletrar o seu nome. Agora vamos praticar!"
+        "Agora vamos praticar!"
       ],
       "gap": 0.6
     }
@@ -199,7 +157,7 @@
     {
       "id": "cp1",
       "mode": "tap",
-      "question": "Como se pergunta \"de onde você é?\"?",
+      "question": "Como se pergunta, em inglês, \"de onde você é?\"",
       "options": [
         "Where are you from?",
         "What's your name?",
@@ -257,32 +215,32 @@
     {
       "id": "cp3",
       "mode": "tap",
-      "question": "Escute: … Que letra é?",
+      "question": "Agora escute outra letra: … Que letra é?",
       "options": [
-        "G",
-        "J",
-        "H"
+        "I",
+        "E",
+        "A"
       ],
-      "answer": "G",
+      "answer": "I",
       "speak": [
-        "letter g"
+        "letter i"
       ],
       "feedback": {
         "ok": {
           "id": "f3ok",
-          "text": "Isso! A letra é {G}.",
+          "text": "Isso! A letra é {I}.",
           "segments": [
             "Isso! A letra é",
-            "{G}."
+            "{I}."
           ],
           "gap": 0.3
         },
         "no": {
           "id": "f3no",
-          "text": "Quase! A letra é {G}.",
+          "text": "Quase! A letra é {I}.",
           "segments": [
             "Quase! A letra é",
-            "{G}."
+            "{I}."
           ],
           "gap": 0.3
         }
@@ -291,25 +249,26 @@
     {
       "id": "cp4",
       "mode": "speak",
-      "question": "Agora você ouviu um nome e não sabe escrever. Pergunte como se escreve! Toque no microfone e fale.",
+      "question": "Agora se apresente em inglês: “My name is” e o seu nome. Toque no microfone e fale.",
       "options": [
-        "How do you spell it?",
-        "Where are you from?",
-        "Thank you!"
+        "My name is ...",
+        "Thank you!",
+        "How are you?"
       ],
-      "answer": "How do you spell it?",
+      "answer": "My name is ...",
       "speak": [
-        "how do you spell",
-        "spell it"
+        "my name is",
+        "i'm",
+        "i am"
       ],
       "feedback": {
         "ok": {
           "id": "f4ok",
-          "text": "Isso! {How do you spell it?}"
+          "text": "Isso! {Nice to meet you!}"
         },
         "no": {
           "id": "f4no",
-          "text": "Quase! Para perguntar: {How do you spell it?}"
+          "text": "Quase! Diga: {My name is} e o seu nome."
         }
       }
     }

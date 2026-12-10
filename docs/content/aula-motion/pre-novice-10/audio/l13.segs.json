@@ -1,22 +1,37 @@
 [
  {
-  "text": "Em {thirteen}, a força fica no fim.",
+  "text": "Repare onde fica a força.",
   "start": 0,
-  "end": 3.301
- },
- {
-  "text": "Em {thirty}, a força fica no começo.",
-  "start": 3.901,
-  "end": 7.169
+  "end": 2.506
  },
  {
   "text": "{Thirteen}.",
-  "start": 7.769,
-  "end": 8.534
+  "start": 3.106,
+  "end": 3.994
+ },
+ {
+  "text": "Aqui, a força fica no fim.",
+  "start": 4.594,
+  "end": 6.96
  },
  {
   "text": "{Thirty}.",
-  "start": 9.134,
-  "end": 9.437
+  "start": 7.56,
+  "end": 7.97
+ },
+ {
+  "text": "Aqui, a força fica no começo.",
+  "start": 8.57,
+  "end": 11.752
+ },
+ {
+  "text": "{Thirteen}.",
+  "start": 12.352,
+  "end": 13.24
+ },
+ {
+  "text": "{Thirty}.",
+  "start": 13.84,
+  "end": 14.251
  }
 ]

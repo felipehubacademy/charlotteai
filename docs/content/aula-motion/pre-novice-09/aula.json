@@ -55,17 +55,17 @@
     },
     {
       "id": "this-is-my...",
-      "en": "this is my...",
+      "en": "This is my...",
       "pt": "este é meu, esta é minha"
     },
     {
       "id": "whats-this",
-      "en": "what's this?",
+      "en": "What's this?",
       "pt": "o que é isso?"
     },
     {
       "id": "its-a...",
-      "en": "it's a...",
+      "en": "It's a...",
       "pt": "é um, é uma"
     }
   ],
@@ -79,7 +79,7 @@
     {
       "id": "l02",
       "speaker": "charlotte",
-      "text": "Como se pergunta \"como se escreve?\"?",
+      "text": "Como se pergunta, em inglês, \"como se escreve?\"",
       "checkpoint": "cp1",
       "toCamera": true
     },
@@ -117,8 +117,8 @@
       "id": "l08",
       "speaker": "jalim",
       "lang": "en",
-      "text": "It's a phone! My phone!",
-      "pt": "É um celular! Meu celular!"
+      "text": "It's a bag.",
+      "pt": "É uma bolsa."
     },
     {
       "id": "l09",
@@ -131,8 +131,8 @@
       "id": "l10",
       "speaker": "jalim",
       "lang": "en",
-      "text": "It's a bag.",
-      "pt": "É uma bolsa."
+      "text": "It's a phone! My phone!",
+      "pt": "É um celular! Meu celular!"
     },
     {
       "id": "l11",
@@ -149,7 +149,7 @@
     {
       "id": "l13",
       "speaker": "charlotte",
-      "text": "Sua vez! O Jalim mostra a chave. O que ele diz?",
+      "text": "Sua vez! O Jalim mostra a bolsa. O que ele diz?",
       "checkpoint": "cp3"
     },
     {
@@ -161,7 +161,7 @@
     {
       "id": "l15",
       "speaker": "charlotte",
-      "text": "Hoje você aprendeu: {mom}. {dad}. {brother}. {sister}. {friend}. {this is my}. {what's this?} {it's a}. Agora vamos praticar!",
+      "text": "Hoje você aprendeu: {mom}. {dad}. {brother}. {sister}. {friend}. {This is my}. {What's this?} {It's a}. Agora vamos praticar!",
       "toCamera": true,
       "segments": [
         "Hoje você aprendeu:",
@@ -170,9 +170,9 @@
         "{brother}.",
         "{sister}.",
         "{friend}.",
-        "{this is my}.",
-        "{what's this?}",
-        "{it's a}.",
+        "{This is my}.",
+        "{What's this?}",
+        "{It's a}.",
         "Agora vamos praticar!"
       ],
       "gap": 0.6
@@ -182,7 +182,7 @@
     {
       "id": "cp1",
       "mode": "tap",
-      "question": "Como se pergunta \"como se escreve?\"?",
+      "question": "Como se pergunta, em inglês, \"como se escreve?\"",
       "options": [
         "How do you spell it?",
         "Where are you from?",
@@ -230,25 +230,25 @@
     {
       "id": "cp3",
       "mode": "tap",
-      "question": "O Jalim mostra a chave. O que ele diz?",
+      "question": "O Jalim mostra a bolsa. O que ele diz?",
       "options": [
-        "It's a key!",
         "It's a bag!",
+        "It's a key!",
         "It's a phone!"
       ],
-      "answer": "It's a key!",
+      "answer": "It's a bag!",
       "speak": [
-        "it's a key",
-        "a key"
+        "it's a bag",
+        "a bag"
       ],
       "feedback": {
         "ok": {
           "id": "f3ok",
-          "text": "Isso! {It's a key!}"
+          "text": "Isso! {It's a bag!}"
         },
         "no": {
           "id": "f3no",
-          "text": "Quase! Para dizer chave: {It's a key!}"
+          "text": "Quase! Para dizer bolsa: {It's a bag!}"
         }
       }
     },

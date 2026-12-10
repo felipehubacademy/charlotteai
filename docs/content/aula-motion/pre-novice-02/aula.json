@@ -45,12 +45,12 @@
     {
       "id": "sorry",
       "en": "sorry",
-      "pt": "desculpa"
+      "pt": "desculpa (depois)"
     },
     {
       "id": "excuse-me",
       "en": "excuse me",
-      "pt": "com licença"
+      "pt": "com licença (antes)"
     }
   ],
   "lines": [
@@ -100,7 +100,7 @@
     {
       "id": "l08",
       "speaker": "charlotte",
-      "text": "Sua vez! Eu te dou um café. O que você diz?",
+      "text": "Sua vez! Eu te dou um café: {Coffee?} O que você diz?",
       "checkpoint": "cp2"
     },
     {
@@ -185,7 +185,7 @@
     {
       "id": "cp2",
       "mode": "tap",
-      "question": "Eu te dou um café. O que você diz?",
+      "question": "Eu te dou um café: \"Coffee?\" O que você diz?",
       "options": [
         "Thank you!",
         "Please!",
@@ -215,15 +215,13 @@
       "question": "Tem gente na sua frente e você quer passar. Diga em inglês! Toque no microfone e fale.",
       "options": [
         "Excuse me!",
-        "Thank you!",
-        "You're welcome!"
+        "Sorry!",
+        "Thank you!"
       ],
       "answer": "Excuse me!",
       "speak": [
         "excuse me",
-        "excuse me please",
-        "sorry",
-        "sorry excuse me"
+        "excuse me please"
       ],
       "feedback": {
         "ok": {

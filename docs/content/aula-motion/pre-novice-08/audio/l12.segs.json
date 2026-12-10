@@ -1,62 +1,37 @@
 [
  {
-  "text": "Hoje você aprendeu:",
+  "text": "Hoje você aprendeu a pergunta:",
   "start": 0,
-  "end": 1.574
+  "end": 2.405
  },
  {
-  "text": "{how do you spell it?}",
-  "start": 2.174,
-  "end": 4.263
+  "text": "{How do you spell it?}",
+  "start": 3.005,
+  "end": 4.692
+ },
+ {
+  "text": "E as letras:",
+  "start": 5.292,
+  "end": 6.547
  },
  {
   "text": "{A}.",
-  "start": 4.863,
-  "end": 5.143
+  "start": 7.147,
+  "end": 7.619
  },
  {
   "text": "{E}.",
-  "start": 5.743,
-  "end": 6.104
+  "start": 8.219,
+  "end": 8.57
  },
  {
   "text": "{I}.",
-  "start": 6.704,
-  "end": 6.986
+  "start": 9.17,
+  "end": 9.705
  },
  {
-  "text": "{G}.",
-  "start": 7.586,
-  "end": 8.134
- },
- {
-  "text": "{J}.",
-  "start": 8.734,
-  "end": 9.256
- },
- {
-  "text": "{H}.",
-  "start": 9.856,
-  "end": 10.295
- },
- {
-  "text": "{R}.",
-  "start": 10.895,
-  "end": 11.248
- },
- {
-  "text": "{W}.",
-  "start": 11.848,
-  "end": 12.495
- },
- {
-  "text": "{Y}.",
-  "start": 13.095,
-  "end": 13.674
- },
- {
-  "text": "No exercício, você vai soletrar o seu nome. Agora vamos praticar!",
-  "start": 14.274,
-  "end": 19.216
+  "text": "Agora vamos praticar!",
+  "start": 10.305,
+  "end": 11.963
  }
 ]

@@ -31,61 +31,61 @@
     {
       "id": "zero",
       "en": "zero",
-      "pt": "zero (no telefone: O)"
+      "pt": "0"
     },
     {
       "id": "one",
       "en": "one",
-      "pt": "um"
+      "pt": "1"
     },
     {
       "id": "two",
       "en": "two",
-      "pt": "dois"
+      "pt": "2"
     },
     {
       "id": "three",
       "en": "three",
-      "pt": "três"
+      "pt": "3"
     },
     {
       "id": "four",
       "en": "four",
-      "pt": "quatro"
+      "pt": "4"
     },
     {
       "id": "five",
       "en": "five",
-      "pt": "cinco"
+      "pt": "5"
     },
     {
       "id": "six",
       "en": "six",
-      "pt": "seis"
+      "pt": "6"
     },
     {
       "id": "seven",
       "en": "seven",
-      "pt": "sete"
+      "pt": "7"
     },
     {
       "id": "eight",
       "en": "eight",
-      "pt": "oito"
+      "pt": "8"
     },
     {
       "id": "nine",
       "en": "nine",
-      "pt": "nove"
+      "pt": "9"
     },
     {
       "id": "ten",
       "en": "ten",
-      "pt": "dez"
+      "pt": "10"
     },
     {
       "id": "whats-your-phone-number",
-      "en": "what's your phone number?",
+      "en": "What's your phone number?",
       "pt": "qual é o seu telefone?"
     }
   ],
@@ -201,7 +201,7 @@
     {
       "id": "l13",
       "speaker": "charlotte",
-      "text": "Hoje você aprendeu os números: {zero}. {one}. {two}. {three}. {four}. {five}. {six}. {seven}. {eight}. {nine}. {ten}. E também: {what's your phone number?} Agora vamos praticar!",
+      "text": "Hoje você aprendeu os números: {zero}. {one}. {two}. {three}. {four}. {five}. {six}. {seven}. {eight}. {nine}. {ten}. E também: {What's your phone number?} Agora vamos praticar!",
       "toCamera": true,
       "segments": [
         "Hoje você aprendeu os números:",
@@ -216,7 +216,7 @@
         "{eight}.",
         "{nine}.",
         "{ten}.",
-        "E também: {what's your phone number?} Agora vamos praticar!"
+        "E também: {What's your phone number?} Agora vamos praticar!"
       ],
       "gap": 0.5
     }

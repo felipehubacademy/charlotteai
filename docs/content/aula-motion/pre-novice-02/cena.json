@@ -103,7 +103,7 @@
         },
         {
           "en": "thanks",
-          "pt": "jeito curto"
+          "pt": "obrigado (curto)"
         },
         {
           "en": "you're welcome",
@@ -141,7 +141,7 @@
         "text": "Coffee?",
         "pt": "Café?",
         "line": "l08",
-        "from": "café"
+        "from": "coffee"
       }
     },
     {

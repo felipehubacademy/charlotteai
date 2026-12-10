@@ -30,7 +30,7 @@
   "keys": [
     {
       "id": "where-are-you-from",
-      "en": "where are you from?",
+      "en": "Where are you from?",
       "pt": "de onde você é?"
     },
     {
@@ -103,8 +103,8 @@
       "id": "l06",
       "speaker": "cariri",
       "lang": "en",
-      "text": "I live in Juazeiro.",
-      "pt": "Eu moro em Juazeiro."
+      "text": "I live in Recife.",
+      "pt": "Eu moro em Recife."
     },
     {
       "id": "l07",
@@ -143,11 +143,11 @@
     {
       "id": "l13",
       "speaker": "charlotte",
-      "text": "Hoje você aprendeu: {where are you from?} {I'm from Brazil}. {I live in}. {Brazil}. {Portugal}. {the USA}. {Canada}. Agora vamos praticar!",
+      "text": "Hoje você aprendeu: {Where are you from?} {I'm from Brazil}. {I live in}. {Brazil}. {Portugal}. {the USA}. {Canada}. Agora vamos praticar!",
       "toCamera": true,
       "segments": [
         "Hoje você aprendeu:",
-        "{where are you from?}",
+        "{Where are you from?}",
         "{I'm from Brazil}.",
         "{I live in}.",
         "{Brazil}.",

@@ -108,16 +108,16 @@
     "at": "2026-12-09T11:55:34.853Z"
   },
   "l10": {
-    "hash": "66f0a7f73bbe",
+    "hash": "e8d7df9bb53c",
     "speaker": "charlotte",
-    "text": "Para pedir: Can I have e a coisa, e please: Can I have water, please? Para perguntar o preço: How much is it?",
+    "text": "Para pedir, diga Can I have, depois a coisa, e no fim please: Can I have water, please? Para perguntar o preço: How much is it?",
     "model": "gpt-4o-mini-tts",
     "calls": [
       "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00163,
-    "at": "2026-12-09T11:55:38.773Z"
+    "usd": 0.00191,
+    "at": "2026-12-10T14:35:06.945Z"
   },
   "l11": {
     "hash": "1ac15871433d",
@@ -140,20 +140,20 @@
       "13 pedaços"
     ],
     "credits": 0,
-    "usd": 0.0027,
-    "at": "2026-12-09T11:56:07.090Z"
+    "usd": 0,
+    "at": "2026-12-10T15:02:34.105Z"
   },
   "l13": {
-    "hash": "d13497f71398",
+    "hash": "e4543d9ee371",
     "speaker": "charlotte",
-    "text": "Em thirteen, a força fica no fim. Em thirty, a força fica no começo. Thirteen. Thirty.",
+    "text": "Repare onde fica a força. Thirteen. Aqui, a força fica no fim. Thirty. Aqui, a força fica no começo. Thirteen. Thirty.",
     "model": "pedaços",
     "calls": [
-      "4 pedaços"
+      "7 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00101,
-    "at": "2026-12-09T11:56:12.431Z"
+    "usd": 0,
+    "at": "2026-12-10T15:02:34.491Z"
   },
   "l14": {
     "hash": "6e227559dd4b",
@@ -180,16 +180,16 @@
     "at": "2026-12-09T11:56:17.795Z"
   },
   "l16": {
-    "hash": "d3716df2f1d8",
+    "hash": "b921d0d17de0",
     "speaker": "charlotte",
-    "text": "Hoje você aprendeu: water. coffee. bread. can I have. how much is it? one hundred. Você terminou os Primeiros passos! Agora vamos praticar!",
+    "text": "Hoje você aprendeu: water. coffee. bread. Can I have. How much is it? one hundred. Você terminou os Primeiros passos! Agora vamos praticar!",
     "model": "pedaços",
     "calls": [
       "8 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00198,
-    "at": "2026-12-09T11:56:34.403Z"
+    "usd": 0,
+    "at": "2026-12-10T15:02:34.922Z"
   },
   "f1ok": {
     "hash": "ba8a943bf8c6",

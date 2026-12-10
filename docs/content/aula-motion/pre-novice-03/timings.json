@@ -1,7 +1,7 @@
 {
   "id": "pre-novice-03",
   "format": "1280x720",
-  "duration": 102.862,
+  "duration": 102.636,
   "checkpoints": [
     {
       "id": "cp1",
@@ -81,7 +81,7 @@
     {
       "id": "l12",
       "start": 86.15,
-      "end": 99.662
+      "end": 99.436
     }
   ]
 }

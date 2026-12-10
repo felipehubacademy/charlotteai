@@ -29,23 +29,23 @@
     },
     {
       "id": "again-please",
-      "en": "again, please",
+      "en": "Again, please.",
       "pt": "de novo, por favor"
     },
     {
       "id": "slowly-please",
-      "en": "slowly, please",
+      "en": "Slowly, please.",
       "pt": "devagar, por favor"
     },
     {
       "id": "i-dont-understand",
       "en": "I don't understand",
-      "pt": "não entendi"
+      "pt": "não entendi (ouvir)"
     },
     {
       "id": "i-dont-know",
       "en": "I don't know",
-      "pt": "não sei"
+      "pt": "não sei (saber)"
     }
   ],
   "lines": [
@@ -120,7 +120,7 @@
     {
       "id": "l10",
       "speaker": "charlotte",
-      "text": "Escute a diferença. Com a voz descendo, {Sorry.} quer dizer \"desculpa\". Com a voz subindo, {Sorry?} quer dizer que você não entendeu."
+      "text": "Escute a diferença. Com a voz descendo, \"Sorry.\" quer dizer \"desculpa\". Com a voz subindo, {Sorry?} quer dizer que você não entendeu."
     },
     {
       "id": "l11",
@@ -157,13 +157,13 @@
     {
       "id": "l16",
       "speaker": "charlotte",
-      "text": "Hoje você aprendeu: {Sorry?} {again, please}. {slowly, please}. {I don't understand}. {I don't know}. Quando não entender, use essas frases. Agora vamos praticar!",
+      "text": "Hoje você aprendeu: {Sorry?} {Again, please}. {Slowly, please}. {I don't understand}. {I don't know}. Quando não entender, use essas frases. Agora vamos praticar!",
       "toCamera": true,
       "segments": [
         "Hoje você aprendeu:",
         "{Sorry?}",
-        "{again, please}.",
-        "{slowly, please}.",
+        "{Again, please}.",
+        "{Slowly, please}.",
         "{I don't understand}.",
         "{I don't know}.",
         "Quando não entender, use essas frases. Agora vamos praticar!"
@@ -237,7 +237,6 @@
         "again please",
         "again",
         "sorry",
-        "slowly please",
         "one more time",
         "repeat please"
       ],

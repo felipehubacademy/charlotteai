@@ -84,16 +84,16 @@
     "at": "2026-12-09T11:46:11.857Z"
   },
   "l08": {
-    "hash": "be34d2a7a994",
+    "hash": "5f2ae78d3a4e",
     "speaker": "charlotte",
-    "text": "Sua vez! Eu te dou um café. O que você diz?",
+    "text": "Sua vez! Eu te dou um café: Coffee? O que você diz?",
     "model": "gpt-4o-mini-tts",
     "calls": [
       "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00065,
-    "at": "2026-12-09T11:46:13.909Z"
+    "usd": 0.00077,
+    "at": "2026-12-10T14:31:51.985Z"
   },
   "l09": {
     "hash": "44e4fbeae316",
@@ -164,8 +164,8 @@
       "8 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00142,
-    "at": "2026-12-09T11:46:35.418Z"
+    "usd": 0,
+    "at": "2026-12-10T15:02:27.213Z"
   },
   "f1ok": {
     "hash": "41e59fa9cff3",

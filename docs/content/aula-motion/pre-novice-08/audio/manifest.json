@@ -1,27 +1,27 @@
 {
   "l01": {
-    "hash": "b10c0b8cd314",
+    "hash": "7c2a94829128",
     "speaker": "charlotte",
-    "text": "Oi! Hoje você aprende a soletrar. Algumas letras vão te enganar! Antes, uma revisão.",
+    "text": "Oi! Hoje você aprende a perguntar como se escreve, e três letras que enganam! Antes, uma revisão.",
     "model": "gpt-4o-mini-tts",
     "calls": [
       "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00126,
-    "at": "2026-12-09T11:52:25.076Z"
+    "usd": 0.00146,
+    "at": "2026-12-10T15:04:32.480Z"
   },
   "l02": {
-    "hash": "f949054719da",
+    "hash": "0d84e00dff72",
     "speaker": "charlotte",
-    "text": "Como se pergunta \"de onde você é?\"?",
+    "text": "Como se pergunta, em inglês, \"de onde você é?\"",
     "model": "gpt-4o-mini-tts",
     "calls": [
       "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00052,
-    "at": "2026-12-09T11:52:26.964Z"
+    "usd": 0.00069,
+    "at": "2026-12-10T14:34:48.175Z"
   },
   "l03": {
     "hash": "26db87ba25eb",
@@ -80,8 +80,8 @@
       "7 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00231,
-    "at": "2026-12-09T11:52:49.644Z"
+    "usd": 0.00009,
+    "at": "2026-12-10T15:06:18.404Z"
   },
   "l08": {
     "hash": "f8e50a549c84",
@@ -92,56 +92,44 @@
       "3 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00054,
-    "at": "2026-12-09T11:52:53.717Z"
-  },
-  "l09": {
-    "hash": "979d2770c13f",
-    "speaker": "charlotte",
-    "text": "Mais letras: G é \"dji\", a segunda letra de Igor. H é \"eitch\" e R é \"ar\", as duas estão em Charlotte. J é \"djei\", como em Juliana. W é \"dâbliu\", como em Wesley. E Y é \"uai\", como em Yasmin.",
-    "model": "gpt-4o-mini-tts",
-    "calls": [
-      "gpt-4o-mini-tts"
-    ],
-    "credits": 0,
-    "usd": 0.00282,
-    "at": "2026-12-09T11:52:59.369Z"
+    "usd": 0,
+    "at": "2026-12-10T15:06:18.580Z"
   },
   "l10": {
-    "hash": "144a9912eea2",
+    "hash": "46aa98eab5a9",
     "speaker": "charlotte",
-    "text": "Sua vez de novo! Escute: G. Que letra é?",
+    "text": "Agora escute outra letra: I. Que letra é?",
     "model": "pedaços",
     "calls": [
       "3 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00039,
-    "at": "2026-12-09T11:53:02.584Z"
+    "usd": 0,
+    "at": "2026-12-10T15:06:18.757Z"
   },
   "l11": {
-    "hash": "12e04ef4af83",
+    "hash": "1ae657ff88da",
     "speaker": "charlotte",
-    "text": "Agora você ouviu um nome e não sabe escrever. Pergunte como se escreve!",
+    "text": "Agora se apresente em inglês: My name is e o seu nome.",
     "model": "gpt-4o-mini-tts",
     "calls": [
       "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00106,
-    "at": "2026-12-09T11:53:05.677Z"
+    "usd": 0.00081,
+    "at": "2026-12-10T15:04:44.488Z"
   },
   "l12": {
-    "hash": "4fceea824a48",
+    "hash": "02e493db899c",
     "speaker": "charlotte",
-    "text": "Hoje você aprendeu: how do you spell it? A. E. I. G. J. H. R. W. Y. No exercício, você vai soletrar o seu nome. Agora vamos praticar!",
+    "text": "Hoje você aprendeu a pergunta: How do you spell it? E as letras: A. E. I. Agora vamos praticar!",
     "model": "pedaços",
     "calls": [
-      "12 pedaços"
+      "7 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00171,
-    "at": "2026-12-09T11:53:24.815Z"
+    "usd": 0,
+    "at": "2026-12-10T15:06:19.123Z"
   },
   "f1ok": {
     "hash": "9a2b3391eb8d",
@@ -176,8 +164,8 @@
       "2 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00022,
-    "at": "2026-12-09T11:53:32.307Z"
+    "usd": 0,
+    "at": "2026-12-10T15:06:19.250Z"
   },
   "f2no": {
     "hash": "78f03e8f99d8",
@@ -188,56 +176,56 @@
       "2 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00024,
-    "at": "2026-12-09T11:53:34.127Z"
+    "usd": 0,
+    "at": "2026-12-10T15:06:19.378Z"
   },
   "f3ok": {
-    "hash": "bdd06d988cd3",
+    "hash": "f58548059914",
     "speaker": "charlotte",
-    "text": "Isso! A letra é G.",
+    "text": "Isso! A letra é I.",
     "model": "pedaços",
     "calls": [
       "2 pedaços"
     ],
     "credits": 0,
     "usd": 0,
-    "at": "2026-12-09T11:53:34.259Z"
+    "at": "2026-12-10T15:06:19.506Z"
   },
   "f3no": {
-    "hash": "ad0492b490c9",
+    "hash": "99f29aef2b5c",
     "speaker": "charlotte",
-    "text": "Quase! A letra é G.",
+    "text": "Quase! A letra é I.",
     "model": "pedaços",
     "calls": [
       "2 pedaços"
     ],
     "credits": 0,
     "usd": 0,
-    "at": "2026-12-09T11:53:34.393Z"
+    "at": "2026-12-10T15:06:19.635Z"
   },
   "f4ok": {
-    "hash": "6c513f17bb55",
+    "hash": "d81b31a3253f",
     "speaker": "charlotte",
-    "text": "Isso! How do you spell it?",
+    "text": "Isso! Nice to meet you!",
     "model": "gpt-4o-mini-tts",
     "calls": [
       "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00039,
-    "at": "2026-12-09T11:53:37.383Z"
+    "usd": 0.00034,
+    "at": "2026-12-10T14:29:15.474Z"
   },
   "f4no": {
-    "hash": "bf3b6f04b011",
+    "hash": "a8d24c63310f",
     "speaker": "charlotte",
-    "text": "Quase! Para perguntar: How do you spell it?",
+    "text": "Quase! Diga: My name is e o seu nome.",
     "model": "gpt-4o-mini-tts",
     "calls": [
       "gpt-4o-mini-tts"
     ],
     "credits": 0,
-    "usd": 0.00065,
-    "at": "2026-12-09T11:53:40.142Z"
+    "usd": 0.00056,
+    "at": "2026-12-10T14:29:18.252Z"
   },
   "l06b": {
     "hash": "86772fa0fb5a",

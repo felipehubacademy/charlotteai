@@ -45,18 +45,18 @@
     },
     {
       "id": "can-i-have...",
-      "en": "can I have",
+      "en": "Can I have...?",
       "pt": "pode me dar...?"
     },
     {
       "id": "how-much-is-it",
-      "en": "how much is it?",
+      "en": "How much is it?",
       "pt": "quanto é?"
     },
     {
       "id": "one-hundred",
       "en": "one hundred",
-      "pt": "cem"
+      "pt": "100"
     }
   ],
   "lines": [
@@ -125,7 +125,7 @@
     {
       "id": "l10",
       "speaker": "charlotte",
-      "text": "Para pedir: {Can I have} e a coisa, e {please}: {Can I have water, please?} Para perguntar o preço: {How much is it?}"
+      "text": "Para pedir, diga {Can I have}, depois a coisa, e no fim {please}: {Can I have water, please?} Para perguntar o preço: {How much is it?}"
     },
     {
       "id": "l11",
@@ -157,10 +157,13 @@
     {
       "id": "l13",
       "speaker": "charlotte",
-      "text": "Em {thirteen}, a força fica no fim. Em {thirty}, a força fica no começo. {Thirteen}. {Thirty}.",
+      "text": "Repare onde fica a força. {Thirteen}. Aqui, a força fica no fim. {Thirty}. Aqui, a força fica no começo. {Thirteen}. {Thirty}.",
       "segments": [
-        "Em {thirteen}, a força fica no fim.",
-        "Em {thirty}, a força fica no começo.",
+        "Repare onde fica a força.",
+        "{Thirteen}.",
+        "Aqui, a força fica no fim.",
+        "{Thirty}.",
+        "Aqui, a força fica no começo.",
         "{Thirteen}.",
         "{Thirty}."
       ],
@@ -181,15 +184,15 @@
     {
       "id": "l16",
       "speaker": "charlotte",
-      "text": "Hoje você aprendeu: {water}. {coffee}. {bread}. {can I have}. {how much is it?} {one hundred}. Você terminou os Primeiros passos! Agora vamos praticar!",
+      "text": "Hoje você aprendeu: {water}. {coffee}. {bread}. {Can I have}. {How much is it?} {one hundred}. Você terminou os Primeiros passos! Agora vamos praticar!",
       "toCamera": true,
       "segments": [
         "Hoje você aprendeu:",
         "{water}.",
         "{coffee}.",
         "{bread}.",
-        "{can I have}.",
-        "{how much is it?}",
+        "{Can I have}.",
+        "{How much is it?}",
         "{one hundred}.",
         "Você terminou os Primeiros passos! Agora vamos praticar!"
       ],

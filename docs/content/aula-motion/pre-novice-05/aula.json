@@ -30,7 +30,7 @@
   "keys": [
     {
       "id": "how-are-you",
-      "en": "how are you?",
+      "en": "How are you?",
       "pt": "tudo bem?"
     },
     {
@@ -60,7 +60,7 @@
     },
     {
       "id": "and-you",
-      "en": "and you?",
+      "en": "And you?",
       "pt": "e você?"
     }
   ],
@@ -107,7 +107,7 @@
     {
       "id": "l07",
       "speaker": "charlotte",
-      "text": "Repare no fim: {good} termina no d, sem \"gudi\". E {I'm} termina de boca fechada: {I'm}."
+      "text": "Repare no fim: {good} termina no d, e não \"gudi\". E {I'm} termina de boca fechada: {I'm}."
     },
     {
       "id": "l08",
@@ -131,17 +131,17 @@
     {
       "id": "l11",
       "speaker": "charlotte",
-      "text": "Hoje você aprendeu: {how are you?} {I'm good}. {I'm fine}. {I'm great}. {I'm tired}. {I'm happy}. {and you?} Você terminou os cinco primeiros passos! Agora vamos praticar!",
+      "text": "Hoje você aprendeu: {How are you?} {I'm good}. {I'm fine}. {I'm great}. {I'm tired}. {I'm happy}. {And you?} Você terminou os cinco primeiros passos! Agora vamos praticar!",
       "toCamera": true,
       "segments": [
         "Hoje você aprendeu:",
-        "{how are you?}",
+        "{How are you?}",
         "{I'm good}.",
         "{I'm fine}.",
         "{I'm great}.",
         "{I'm tired}.",
         "{I'm happy}.",
-        "{and you?}",
+        "{And you?}",
         "Você terminou os cinco primeiros passos! Agora vamos praticar!"
       ],
       "gap": 0.6

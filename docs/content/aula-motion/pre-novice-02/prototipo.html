@@ -146,12 +146,12 @@ const AULA = {
     {
       "id": "sorry",
       "en": "sorry",
-      "pt": "desculpa"
+      "pt": "desculpa (depois)"
     },
     {
       "id": "excuse-me",
       "en": "excuse me",
-      "pt": "com licença"
+      "pt": "com licença (antes)"
     }
   ],
   "lines": [
@@ -201,7 +201,7 @@ const AULA = {
     {
       "id": "l08",
       "speaker": "charlotte",
-      "text": "Sua vez! Eu te dou um café. O que você diz?",
+      "text": "Sua vez! Eu te dou um café: {Coffee?} O que você diz?",
       "checkpoint": "cp2"
     },
     {
@@ -286,7 +286,7 @@ const AULA = {
     {
       "id": "cp2",
       "mode": "tap",
-      "question": "Eu te dou um café. O que você diz?",
+      "question": "Eu te dou um café: \"Coffee?\" O que você diz?",
       "options": [
         "Thank you!",
         "Please!",
@@ -316,15 +316,13 @@ const AULA = {
       "question": "Tem gente na sua frente e você quer passar. Diga em inglês! Toque no microfone e fale.",
       "options": [
         "Excuse me!",
-        "Thank you!",
-        "You're welcome!"
+        "Sorry!",
+        "Thank you!"
       ],
       "answer": "Excuse me!",
       "speak": [
         "excuse me",
-        "excuse me please",
-        "sorry",
-        "sorry excuse me"
+        "excuse me please"
       ],
       "feedback": {
         "ok": {
@@ -342,7 +340,7 @@ const AULA = {
 const TIMES = {
   "id": "pre-novice-02",
   "format": "1280x720",
-  "duration": 108.047,
+  "duration": 108.635,
   "checkpoints": [
     {
       "id": "cp1",
@@ -352,15 +350,15 @@ const TIMES = {
     },
     {
       "id": "cp2",
-      "showAt": 59.341,
-      "at": 61.346,
-      "revealEnd": 62.946
+      "showAt": 57.901,
+      "at": 60.889,
+      "revealEnd": 62.489
     },
     {
       "id": "cp3",
-      "showAt": 84.783,
-      "at": 90.455,
-      "revealEnd": 92.055
+      "showAt": 84.326,
+      "at": 89.998,
+      "revealEnd": 91.598
     }
   ],
   "cues": [
@@ -402,37 +400,37 @@ const TIMES = {
     {
       "id": "l08",
       "start": 54.841,
-      "end": 61.346
+      "end": 60.889
     },
     {
       "id": "l09",
-      "start": 64.446,
-      "end": 65.635
+      "start": 63.989,
+      "end": 65.178
     },
     {
       "id": "l10",
-      "start": 65.685,
-      "end": 68.197
+      "start": 65.228,
+      "end": 67.74
     },
     {
       "id": "l11",
-      "start": 68.247,
-      "end": 69.729
+      "start": 67.79,
+      "end": 69.272
     },
     {
       "id": "l12",
-      "start": 70.379,
-      "end": 81.443
+      "start": 69.922,
+      "end": 80.986
     },
     {
       "id": "l13",
-      "start": 82.343,
-      "end": 90.455
+      "start": 81.886,
+      "end": 89.998
     },
     {
       "id": "l14",
-      "start": 93.305,
-      "end": 104.847
+      "start": 92.848,
+      "end": 105.435
     }
   ]
 };

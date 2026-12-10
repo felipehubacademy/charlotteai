@@ -60,16 +60,16 @@
     "at": "2026-12-09T11:51:06.980Z"
   },
   "l06": {
-    "hash": "a0dc4b1d7747",
+    "hash": "56d3ed95071a",
     "speaker": "cariri",
-    "text": "I live in Juazeiro.",
+    "text": "I live in Recife.",
     "model": "eleven_multilingual_v2",
     "calls": [
       "eleven_multilingual_v2"
     ],
-    "credits": 19,
-    "usd": 0.00152,
-    "at": "2026-12-01T14:07:03.097Z"
+    "credits": 17,
+    "usd": 0.00136,
+    "at": "2026-12-10T14:34:41.763Z"
   },
   "l07": {
     "hash": "0a1f9390a1f0",
@@ -144,16 +144,16 @@
     "at": "2026-12-09T11:51:26.946Z"
   },
   "l13": {
-    "hash": "dababf7e73e5",
+    "hash": "7b3ca6700046",
     "speaker": "charlotte",
-    "text": "Hoje você aprendeu: where are you from? I'm from Brazil. I live in. Brazil. Portugal. the USA. Canada. Agora vamos praticar!",
+    "text": "Hoje você aprendeu: Where are you from? I'm from Brazil. I live in. Brazil. Portugal. the USA. Canada. Agora vamos praticar!",
     "model": "pedaços",
     "calls": [
       "9 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00174,
-    "at": "2026-12-09T11:51:43.365Z"
+    "usd": 0,
+    "at": "2026-12-10T15:02:30.776Z"
   },
   "f1ok": {
     "hash": "e00c1b19ad7c",
@@ -164,8 +164,8 @@
       "3 pedaços"
     ],
     "credits": 0,
-    "usd": 0.00024,
-    "at": "2026-12-09T12:23:35.650Z"
+    "usd": 0,
+    "at": "2026-12-10T15:02:30.937Z"
   },
   "f1no": {
     "hash": "1c7a0ec41cb7",
@@ -176,8 +176,8 @@
       "3 pedaços"
     ],
     "credits": 0,
-    "usd": 0.0002,
-    "at": "2026-12-09T12:23:38.604Z"
+    "usd": 0,
+    "at": "2026-12-10T15:02:31.101Z"
   },
   "f2ok": {
     "hash": "a027d2b3088c",

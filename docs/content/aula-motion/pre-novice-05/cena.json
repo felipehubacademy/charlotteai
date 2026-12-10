@@ -30,7 +30,7 @@
   "beats": [
     {
       "type": "image",
-      "img": "rua",
+      "img": "academia",
       "title": true,
       "lines": [
         "l01",
@@ -93,11 +93,13 @@
       "cards": [
         {
           "en": "good",
-          "pt": "termina no d"
+          "pt": "termina no d",
+          "plain": true
         },
         {
           "en": "I'm",
-          "pt": "boca fechada no fim"
+          "pt": "boca fechada no fim",
+          "plain": true
         }
       ],
       "tips": [
@@ -105,7 +107,7 @@
           "html": "<b>good</b>, <s>gudi</s>",
           "at": [
             "l07",
-            "sem"
+            "gudi"
           ],
           "top": 520
         }
@@ -121,7 +123,7 @@
     },
     {
       "type": "image",
-      "img": "rua",
+      "img": "academia",
       "lines": [
         "l09",
         "l10"
