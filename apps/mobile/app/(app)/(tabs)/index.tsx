@@ -39,7 +39,6 @@ import { getAppVersionFields } from '@/lib/appVersion';
 import { voiceSFX } from '@/lib/voiceSFX';
 import { ArrowDown, ArrowUp } from 'phosphor-react-native';
 import { TrailContent, type FirstTopic } from '@/components/trail/TrailContent';
-import { StartHereCard } from '@/components/trail/StartHereCard';
 import { TasteCallCard } from '@/components/trail/TasteCallCard';
 import { TasteTomorrowCard } from '@/components/trail/TasteTomorrowCard';
 import { useStreak } from '@/components/streak/StreakProvider';
@@ -249,8 +248,9 @@ export default function HomeTab() {
     SecureStore.setItemAsync(startHereKey, '1').catch(() => {});
     track('start_here_dismiss', {});
   }, [startHereKey]);
-  const showStartHere = startHereDismissed === false && currentLevel === 'Novice' && trailLevel === currentLevel
-    && !!firstTopic && !firstTopic.done;
+  // Aluno no 1º tópico: a tela inicial fica só com o essencial e a trilha mostra o balão "Comece por aqui".
+  const onFirstTopicNow = currentLevel === 'Novice' && trailLevel === currentLevel && !!firstTopic && !firstTopic.done;
+  const showStartHere = startHereDismissed === false && onFirstTopicNow;
   // Primeiros passos: quem começa do zero não recebe convite ao teste de nível, e o tópico do dia tem 2
   // atividades (aula e Palavras), não 4.
   const startFromZero = !!profile?.start_from_zero;
@@ -774,7 +774,7 @@ export default function HomeTab() {
             flush
           />
           {/* Trilhas extras da Família Queizy (influenciadores): linha fina no próprio cartão. */}
-          <ExtraTracksRow />
+          {!onFirstTopicNow && <ExtraTracksRow />}
         </View>
       </View>
     </>
@@ -820,14 +820,12 @@ export default function HomeTab() {
             {levelBlock}
           </View>
         )}
-        {/* Comece aqui: o 1º tópico em forma de caminho, com a Charlotte (some ao concluir o tópico ou ao fechar). */}
-        {showStartHere && <StartHereCard topic={firstTopic!} onDismiss={dismissStartHere} />}
         {/* Degustação sem nenhuma atividade concluída (passada a 1ª meia hora): a ligação como alternativa. */}
         {isTaster && tasterDone === 0 && !!profile?.created_at && Date.now() - new Date(profile.created_at).getTime() > 30 * 60000 && <TasteCallCard />}
         {/* Faltou ontem e a proteção da semana segurou: avisa e pede a prática de hoje. */}
-        {protectedYesterday(streakStatus) && !streakStatus!.practiced_today && <StreakProtectedCard streak={streakStatus!.streak} protectedDay={streakStatus!.protected_day!} />}
+        {!onFirstTopicNow && protectedYesterday(streakStatus) && !streakStatus!.practiced_today && <StreakProtectedCard streak={streakStatus!.streak} protectedDay={streakStatus!.protected_day!} />}
         {/* Palavras do Vocabulário vencidas (3 ou mais): revisão rápida direto daqui. */}
-        {!isTaster && <VocabReviewCard userId={userId} />}
+        {!isTaster && !onFirstTopicNow && <VocabReviewCard userId={userId} />}
         {/* Degustação com o tópico grátis de hoje feito (4 atividades por tópico) e mais dias pela frente: volte amanhã. */}
         {isTaster && tasterDone !== null && !!profile?.created_at && tasterDone >= activitiesPerTasteUnit * tasteFreeUnits(profile.created_at)
           && tasteDayNumber(profile.created_at) < TASTE_DAYS && <TasteTomorrowCard />}
@@ -843,6 +841,7 @@ export default function HomeTab() {
           }}
           onTasteTopicDone={handleTasteTopicDone}
           onFirstTopic={setFirstTopic}
+          onStartHereClose={showStartHere ? dismissStartHere : undefined}
           onTrailFinished={(finished) => {
             trailFinishedRef.current = finished;
             // Limpa o Y do (ex-)modulo ativo ao finalizar — assim mesmo que o

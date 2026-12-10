@@ -28,6 +28,8 @@ import { extraTrack, unitImpression } from '@/lib/tracks';
 import { track as trackEvent } from '@/lib/analytics';
 import { TASTE_DAYS, tasteDayNumber, tasteFreeUnits } from '@/lib/tasteDays';
 import { ImpressionTag } from '@/components/trail/ImpressionTag';
+import { TooltipBalloon } from '@/components/ui/TooltipBalloon';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import { aulaForUnit, aulaForPreNovice, aulaLength, AULA_BETA_KEY } from '@/lib/aulas';
 import { PRE_NOVICE_BLOCK1, PRE_NOVICE_MODULE, isBlock1, preNoviceActivities, preNoviceUnits } from '@/lib/prenovice';
 import { LEVEL_ACCENT_BG } from '@/lib/levelColors';
@@ -325,10 +327,28 @@ function AulaRow({ aula, isPt, locked }: { aula: { id: string; length: string; d
   );
 }
 
+// ── Comece aqui: balão padrão do app apontando para a 1ª atividade em aberto ───
+// Fica no fluxo da lista (não flutua), então acompanha a rolagem sem medir posição.
+function StartHereTip({ isPt, onClose }: { isPt: boolean; onClose: () => void }) {
+  return (
+    <Animated.View entering={FadeIn.delay(400).duration(350)} style={{ height: 46, marginTop: 6 }} pointerEvents="box-none">
+      <TooltipBalloon
+        text={isPt ? 'Comece por aqui' : 'Start here'}
+        anchor={{ x: 0, y: 55, width: 32 }}
+        width={156}
+        arrowDirection="down"
+        onClose={onClose}
+      />
+    </Animated.View>
+  );
+}
+
 // ── Module card ───────────────────────────────────────────────────────────────
 function ModuleCard({
-  data, accent, expanded, onToggle, onStartLesson, isPt, isCurrentModule, onRef, onLayoutY, host, tagBg,
+  data, accent, expanded, onToggle, onStartLesson, isPt, isCurrentModule, onRef, onLayoutY, host, tagBg, onStartHereClose,
 }: {
+  /** "Comece aqui": mostra o balão em cima da 1ª atividade em aberto deste tópico. */
+  onStartHereClose?: () => void;
   host?:          CharacterId;   // anfitrião da trilha extra (para o selo de imitação)
   tagBg?:         string;
   data:           ModuleData;
@@ -436,10 +456,17 @@ function ModuleCard({
           borderTopWidth: 1, borderTopColor: C.border,
           paddingTop: 6,
         }}>
+          {onStartHereClose && data.aula && !data.aula.done && (
+            <StartHereTip isPt={isPt} onClose={onStartHereClose} />
+          )}
           {data.aula && (
             <AulaRow aula={data.aula} isPt={isPt} />
           )}
           {data.lessons.map((l, i) => (
+            <React.Fragment key={l.key}>
+            {onStartHereClose && !(data.aula && !data.aula.done) && i === data.lessons.findIndex(x => x.state === 'next') && (
+              <StartHereTip isPt={isPt} onClose={onStartHereClose} />
+            )}
             <LessonRow
               key={l.key}
               lesson={l}
@@ -448,6 +475,7 @@ function ModuleCard({
               isPt={isPt}
               isPrimary={i === data.lessons.findIndex(x => x.state === 'next')}
             />
+            </React.Fragment>
           ))}
         </View>
       )}
@@ -470,20 +498,18 @@ interface TrailContentProps {
   /** Degustação: terminou o tópico do dia. O pai pode mostrar algo antes da oferta (convite do teste de nível)
    *  e chamar openOffer depois; devolve true se cuidou disso, false para a oferta abrir direto. */
   onTasteTopicDone?:  (openOffer: () => void) => boolean;
-  /** Primeiro tópico da trilha (cartão "Comece aqui" da tela inicial): atividades, estado e como abrir a próxima. */
+  /** Primeiro tópico da trilha: avisa a tela inicial se ele já foi concluído (null enquanto carrega). */
   onFirstTopic?:      (t: FirstTopic | null) => void;
+  /** "Comece aqui": balão na 1ª atividade em aberto do 1º tópico; o X chama esta função. */
+  onStartHereClose?:  () => void;
 }
 
 export interface FirstTopic {
-  title: string;
-  steps: { key: string; type: NodeType | 'aula'; label: string; state: LessonState }[];
   done: boolean;
-  /** Abre a próxima atividade em aberto do primeiro tópico. */
-  start: () => void;
 }
 
 // ── Main ──────────────────────────────────────────────────────────────────────
-export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY, onTrailFinished, onTasteTopicDone, onFirstTopic }: TrailContentProps) {
+export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY, onTrailFinished, onTasteTopicDone, onFirstTopic, onStartHereClose }: TrailContentProps) {
   const track   = extraTrack(level);
   const isPt    = systemIsPt; // chrome da trilha: idioma do aparelho (o conteúdo dos exercícios não muda)
   const accent  = LEVEL_COLOR[level];
@@ -797,42 +823,14 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
   }, [level, isTaster, openPaywall, track, tasteRank, freeUnits, tasteDone, tasteNext]);
 
   // "Comece aqui": o primeiro tópico (o 1º dos Primeiros passos para quem começa do zero, senão o 1º da trilha).
+  const firstTopicDone = preNovice[0] ? preNovice[0].state === 'done'
+    : moduleData[0] && !v2Progress.loading ? moduleData[0].state === 'done' : null;
   const onFirstTopicRef = useRef(onFirstTopic);
   onFirstTopicRef.current = onFirstTopic;
   useEffect(() => {
-    const cb = onFirstTopicRef.current;
-    if (!cb) return;
-    const pre = preNovice[0];
-    if (pre) {
-      const unitId = pre.lessons[0]?.v2UnitId;
-      const aula = pre.aula;
-      const steps: FirstTopic['steps'] = [
-        ...(aula ? [{ key: 'aula', type: 'aula' as const, label: isPt ? 'Aula' : 'Lesson', state: (aula.done ? 'done' : 'next') as LessonState }] : []),
-        ...pre.lessons.map(l => ({ key: l.key, type: l.type, label: l.label, state: l.state })),
-      ];
-      cb({
-        title: pre.title, steps, done: pre.state === 'done',
-        start: () => {
-          if (aula && !aula.done) { router.push({ pathname: '/(app)/aula' as any, params: { id: aula.id } }); return; }
-          const next = pre.lessons.find(l => l.state === 'next');
-          if (next) startPreNovice(next);
-          else if (unitId) startPreNovice(pre.lessons[0]);
-        },
-      });
-      return;
-    }
-    const first = moduleData[0];
-    if (!first || v2Progress.loading) { cb(null); return; }
-    cb({
-      title: first.title,
-      steps: first.lessons.map(l => ({ key: l.key, type: l.type, label: l.label, state: l.state })),
-      done: first.state === 'done',
-      start: () => {
-        const next = first.lessons.find(l => l.state === 'next');
-        if (next) handleStartLesson(next);
-      },
-    });
-  }, [preNovice, moduleData, v2Progress.loading, isPt, startPreNovice, handleStartLesson]);
+    onFirstTopicRef.current?.(firstTopicDone === null ? null : { done: firstTopicDone });
+  }, [firstTopicDone]);
+  const startHereClose = onStartHereClose && firstTopicDone === false ? onStartHereClose : undefined;
 
   // Ref pra scroll-to-active module
   const activeRef = useRef<View | null>(null);
@@ -884,6 +882,7 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
             onStartLesson={startPreNovice}
             isPt={isPt}
             isCurrentModule={m.chipLabel === preActiveId}
+            onStartHereClose={m === preNovice[0] ? startHereClose : undefined}
           />
         );
         const block1 = preNovice.filter(m => isBlock1(m.chipLabel!));
@@ -982,6 +981,7 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
               onStartLesson={handleStartLesson}
               isPt={isPt}
               isCurrentModule={i === activeIdx}
+              onStartHereClose={i === 0 && preNovice.length === 0 ? startHereClose : undefined}
               onRef={i === activeIdx ? (r) => {
                 activeRef.current = r;
                 // Dispatch SO se for um node novo (primeira attach pra esse
