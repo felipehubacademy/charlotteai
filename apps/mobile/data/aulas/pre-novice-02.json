@@ -1,0 +1,399 @@
+{
+  "_fonte": "Gerado de docs/content/aula-motion/pre-novice-02 (aula.json + timings.json) por scripts/aula-motion/app-json.mjs. Refez a aula? Gere de novo e publique os arquivos com nova versão (scripts/aula-motion/publicar.mjs).",
+  "id": "pre-novice-02",
+  "version": "v1",
+  "title": "Por favor e obrigado",
+  "level": "PreNovice",
+  "moduleId": "M01",
+  "unitId": "PN02",
+  "duration": 108.635,
+  "speakers": {
+    "charlotte": "Charlotte",
+    "igor": "Igorfina"
+  },
+  "cues": [
+    {
+      "id": "l01",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Oi de novo! Hoje você vai aprender a pedir e a agradecer. Primeiro, uma revisão rápida.",
+      "pt": null,
+      "start": 2.8,
+      "end": 12.448,
+      "words": [
+        2.8,
+        3.56,
+        3.86,
+        5.46,
+        5.46,
+        5.82,
+        6.08,
+        6.36,
+        7.08,
+        7.08,
+        7.8,
+        8.16,
+        9.66,
+        10.56,
+        10.72,
+        11.16
+      ]
+    },
+    {
+      "id": "l02",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "O Igor está indo embora. Como se diz \"tchau\" em inglês?",
+      "pt": null,
+      "start": 13.348,
+      "end": 19.3,
+      "words": [
+        13.35,
+        14.05,
+        14.39,
+        14.73,
+        15.03,
+        16.03,
+        16.29,
+        16.77,
+        16.77,
+        17.29,
+        17.61
+      ]
+    },
+    {
+      "id": "l03",
+      "speaker": "igor",
+      "lang": "en",
+      "text": "Coffee, please.",
+      "pt": "Um café, por favor.",
+      "start": 22.4,
+      "end": 23.822,
+      "words": [
+        22.4,
+        23.12
+      ]
+    },
+    {
+      "id": "l04",
+      "speaker": "igor",
+      "lang": "en",
+      "text": "Thank you!",
+      "pt": "Obrigado!",
+      "start": 23.872,
+      "end": 24.969,
+      "words": [
+        23.87,
+        24.23
+      ]
+    },
+    {
+      "id": "l05",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "You're welcome!",
+      "pt": "De nada!",
+      "start": 25.019,
+      "end": 27.971,
+      "words": [
+        25.02,
+        25.54
+      ]
+    },
+    {
+      "id": "l06",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "{Please} é \"por favor\". {Thank you} é \"obrigado\" ou \"obrigada\", igual para todo mundo. {Thanks} é o jeito curto. E para responder: {you're welcome}, \"de nada\".",
+      "pt": null,
+      "start": 28.621,
+      "end": 42.275,
+      "words": [
+        28.62,
+        29.22,
+        29.82,
+        30.24,
+        31.56,
+        31.64,
+        31.8,
+        32.36,
+        32.96,
+        33.3,
+        34.62,
+        34.64,
+        34.92,
+        35.22,
+        36.3,
+        36.64,
+        37.1,
+        37.48,
+        37.52,
+        38.02,
+        38.64,
+        38.82,
+        40.14,
+        40.22,
+        41.26,
+        41.3
+      ]
+    },
+    {
+      "id": "l07",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Em {thank you}, a ponta da língua encosta de leve nos dentes. Se sair um t, todo mundo entende. {Thank you}.",
+      "pt": null,
+      "start": 42.325,
+      "end": 53.941,
+      "words": [
+        42.33,
+        42.87,
+        43.72,
+        44.71,
+        45.03,
+        45.47,
+        46.18,
+        46.18,
+        46.88,
+        47.34,
+        47.61,
+        47.94,
+        49.36,
+        49.36,
+        49.77,
+        50.29,
+        51.1,
+        51.22,
+        51.52,
+        52.68,
+        52.9
+      ]
+    },
+    {
+      "id": "l08",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Sua vez! Eu te dou um café: {Coffee?} O que você diz?",
+      "pt": null,
+      "start": 54.841,
+      "end": 60.889,
+      "words": [
+        54.84,
+        55.44,
+        56.32,
+        56.46,
+        56.66,
+        56.78,
+        57.18,
+        57.9,
+        59.1,
+        59.3,
+        59.46,
+        59.78
+      ]
+    },
+    {
+      "id": "l09",
+      "speaker": "igor",
+      "lang": "en",
+      "text": "Sorry!",
+      "pt": "Desculpa!",
+      "start": 63.989,
+      "end": 65.178,
+      "words": [
+        63.99
+      ]
+    },
+    {
+      "id": "l10",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "It's OK.",
+      "pt": "Tudo bem.",
+      "start": 65.228,
+      "end": 67.74,
+      "words": [
+        65.23,
+        66.13
+      ]
+    },
+    {
+      "id": "l11",
+      "speaker": "igor",
+      "lang": "en",
+      "text": "Excuse me.",
+      "pt": "Com licença.",
+      "start": 67.79,
+      "end": 69.272,
+      "words": [
+        67.79,
+        68.23
+      ]
+    },
+    {
+      "id": "l12",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "{Sorry} é \"desculpa\", depois que algo aconteceu. {Excuse me} é \"com licença\", antes: para passar ou chamar alguém. {Excuse me}.",
+      "pt": null,
+      "start": 69.922,
+      "end": 80.986,
+      "words": [
+        69.92,
+        70.54,
+        70.96,
+        72.76,
+        72.76,
+        73.08,
+        73.32,
+        74.78,
+        74.84,
+        75.24,
+        75.66,
+        75.92,
+        77.24,
+        77.32,
+        77.64,
+        78.06,
+        78.48,
+        78.76,
+        79.74,
+        80.02
+      ]
+    },
+    {
+      "id": "l13",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Agora é com você! Tem gente na sua frente e você quer passar. Diga em inglês!",
+      "pt": null,
+      "start": 81.886,
+      "end": 89.998,
+      "words": [
+        81.89,
+        82.51,
+        82.79,
+        83.13,
+        84.33,
+        84.49,
+        84.85,
+        85.07,
+        85.59,
+        85.61,
+        86.29,
+        86.63,
+        86.93,
+        88.37,
+        88.41,
+        88.83
+      ]
+    },
+    {
+      "id": "l14",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Hoje você aprendeu: {please}. {thank you}. {thanks}. {you're welcome}. {sorry}. {excuse me}. Agora vamos praticar!",
+      "pt": null,
+      "start": 92.848,
+      "end": 105.435,
+      "words": [
+        92.85,
+        93.27,
+        93.83,
+        95.09,
+        95.55,
+        96.43,
+        97.59,
+        101.07,
+        101.37,
+        102.21,
+        102.69,
+        103.21
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "at": 19.3,
+      "mode": "tap",
+      "question": "O Igor está indo embora. Como se diz \"tchau\" em inglês?",
+      "options": [
+        "Bye!",
+        "Yes!",
+        "Hello!"
+      ],
+      "answer": "Bye!",
+      "speak": [
+        "bye",
+        "bye bye",
+        "goodbye",
+        "bye igor"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f1ok",
+          "text": "Isso! {Bye!}"
+        },
+        "no": {
+          "id": "f1no",
+          "text": "Quase! Tchau é: {Bye!}"
+        }
+      }
+    },
+    {
+      "id": "cp2",
+      "at": 60.889,
+      "mode": "tap",
+      "question": "Eu te dou um café: \"Coffee?\" O que você diz?",
+      "options": [
+        "Thank you!",
+        "Please!",
+        "Sorry!"
+      ],
+      "answer": "Thank you!",
+      "speak": [
+        "thank you",
+        "thanks",
+        "thank you charlotte",
+        "thanks charlotte"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f2ok",
+          "text": "Isso! {Thank you!}"
+        },
+        "no": {
+          "id": "f2no",
+          "text": "Quase! Para agradecer: {Thank you!}"
+        }
+      }
+    },
+    {
+      "id": "cp3",
+      "at": 89.998,
+      "mode": "speak",
+      "question": "Tem gente na sua frente e você quer passar. Diga em inglês! Toque no microfone e fale.",
+      "options": [
+        "Excuse me!",
+        "Sorry!",
+        "Thank you!"
+      ],
+      "answer": "Excuse me!",
+      "speak": [
+        "excuse me",
+        "excuse me please"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f3ok",
+          "text": "Isso! {Excuse me}, com licença."
+        },
+        "no": {
+          "id": "f3no",
+          "text": "Quase! Para pedir passagem: {Excuse me!}"
+        }
+      }
+    }
+  ]
+}

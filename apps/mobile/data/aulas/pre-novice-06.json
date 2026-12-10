@@ -1,0 +1,399 @@
+{
+  "_fonte": "Gerado de docs/content/aula-motion/pre-novice-06 (aula.json + timings.json) por scripts/aula-motion/app-json.mjs. Refez a aula? Gere de novo e publique os arquivos com nova versão (scripts/aula-motion/publicar.mjs).",
+  "id": "pre-novice-06",
+  "version": "v1",
+  "title": "Números e telefone",
+  "level": "PreNovice",
+  "moduleId": "M01",
+  "unitId": "PN06",
+  "duration": 119.401,
+  "speakers": {
+    "charlotte": "Charlotte",
+    "astro": "Astro do basquete"
+  },
+  "cues": [
+    {
+      "id": "l01",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Oi! Hoje você aprende os números de zero a dez, e como dizer um telefone. Primeiro, uma revisão.",
+      "pt": null,
+      "start": 2.8,
+      "end": 11.558,
+      "words": [
+        2.8,
+        4.42,
+        4.42,
+        4.78,
+        5.16,
+        5.52,
+        5.68,
+        6.1,
+        6.26,
+        6.4,
+        6.72,
+        7.26,
+        7.56,
+        7.86,
+        8.14,
+        9.46,
+        10.14,
+        10.32
+      ]
+    },
+    {
+      "id": "l02",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Como se pergunta \"tudo bem?\" em inglês?",
+      "pt": null,
+      "start": 11.608,
+      "end": 16.168,
+      "words": [
+        11.61,
+        12.01,
+        12.35,
+        13.09,
+        13.85,
+        14.35,
+        14.91
+      ]
+    },
+    {
+      "id": "l03",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Vamos contar devagar. {Zero}. {One}. {Two}. {Three}. {Four}. {Five}.",
+      "pt": null,
+      "start": 19.018,
+      "end": 29.216,
+      "words": [
+        19.02,
+        19.52,
+        20.06
+      ]
+    },
+    {
+      "id": "l04",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Escute com atenção: {Three}. {Four}. Em inglês, nessas duas palavras, a língua não encosta em nada. {Three}. {Four}.",
+      "pt": null,
+      "start": 29.266,
+      "end": 41.063,
+      "words": [
+        29.27,
+        29.83,
+        30.15,
+        31.61,
+        31.99,
+        32.89,
+        33.03,
+        34.31,
+        34.55,
+        34.93,
+        35.99,
+        36.37,
+        36.49,
+        36.93,
+        37.47,
+        37.97,
+        38.59,
+        39.69
+      ]
+    },
+    {
+      "id": "l05",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Sua vez! Escute: four. Que número eu disse?",
+      "pt": null,
+      "start": 41.963,
+      "end": 47.58,
+      "words": [
+        41.96,
+        42.5,
+        43.68,
+        45,
+        45.8,
+        45.8,
+        46.1,
+        46.48
+      ]
+    },
+    {
+      "id": "l06",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Agora, de seis a dez. {Six}. {Seven}. {Eight}. {Nine}. {Ten}.",
+      "pt": null,
+      "start": 50.43,
+      "end": 60.164,
+      "words": [
+        50.43,
+        51.33,
+        51.85,
+        51.95,
+        52.77
+      ]
+    },
+    {
+      "id": "l07",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "What's your phone number?",
+      "pt": "Qual é o seu telefone?",
+      "start": 61.064,
+      "end": 63.312,
+      "words": [
+        61.06,
+        61.54,
+        61.8,
+        62.04
+      ]
+    },
+    {
+      "id": "l08",
+      "speaker": "astro",
+      "lang": "en",
+      "text": "It's five-five-five, two-O-eight-one.",
+      "pt": "É 555-2081.",
+      "start": 63.362,
+      "end": 66.377,
+      "words": [
+        63.36,
+        63.66,
+        64.76
+      ]
+    },
+    {
+      "id": "l09",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Telefone se diz número por número. E o zero, no telefone, muitas vezes vira {O}, como a letra.",
+      "pt": null,
+      "start": 67.027,
+      "end": 76.627,
+      "words": [
+        67.03,
+        67.85,
+        68.77,
+        68.77,
+        69.31,
+        69.73,
+        70.05,
+        70.71,
+        71.21,
+        71.75,
+        71.89,
+        73.17,
+        73.43,
+        73.83,
+        74.49,
+        74.75,
+        75.27,
+        75.69
+      ]
+    },
+    {
+      "id": "l10",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Sua vez! Escute o final do número do Astro. Qual é?",
+      "pt": null,
+      "start": 77.527,
+      "end": 82.637,
+      "words": [
+        77.53,
+        78.03,
+        79.37,
+        79.43,
+        79.61,
+        79.93,
+        80.21,
+        80.51,
+        80.93,
+        81.59,
+        81.63
+      ]
+    },
+    {
+      "id": "l11",
+      "speaker": "astro",
+      "lang": "en",
+      "text": "Two, O, eight, one.",
+      "pt": "2, 0, 8, 1.",
+      "start": 82.687,
+      "end": 84.866,
+      "words": [
+        82.69,
+        83.11,
+        83.33,
+        83.71
+      ]
+    },
+    {
+      "id": "l12",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Agora é você quem pergunta. Pergunte o telefone do Astro!",
+      "pt": null,
+      "start": 87.966,
+      "end": 93.583,
+      "words": [
+        87.97,
+        88.59,
+        88.85,
+        89.35,
+        89.69,
+        91.09,
+        91.37,
+        91.59,
+        92.01,
+        92.21
+      ]
+    },
+    {
+      "id": "l13",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Hoje você aprendeu os números: {zero}. {one}. {two}. {three}. {four}. {five}. {six}. {seven}. {eight}. {nine}. {ten}. E também: {What's your phone number?} Agora vamos praticar!",
+      "pt": null,
+      "start": 96.433,
+      "end": 116.201,
+      "words": [
+        96.43,
+        96.81,
+        97.25,
+        97.81,
+        99.05,
+        99.05,
+        100.59,
+        101.27,
+        102.33,
+        103.55,
+        104.43,
+        105.47,
+        106.49,
+        107.35,
+        108.51,
+        109.63,
+        109.63,
+        110.19,
+        110.63,
+        111.55,
+        111.77,
+        111.97,
+        113.09,
+        113.33,
+        113.67
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "at": 16.168,
+      "mode": "tap",
+      "question": "Como se pergunta \"tudo bem?\" em inglês?",
+      "options": [
+        "How are you?",
+        "Thank you!",
+        "Excuse me!"
+      ],
+      "answer": "How are you?",
+      "speak": [
+        "how are you"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f1ok",
+          "text": "Isso! {How are you?}"
+        },
+        "no": {
+          "id": "f1no",
+          "text": "Quase! Tudo bem é: {How are you?}"
+        }
+      }
+    },
+    {
+      "id": "cp2",
+      "at": 47.58,
+      "mode": "tap",
+      "question": "Escute: … Que número eu disse?",
+      "options": [
+        "4",
+        "2",
+        "5"
+      ],
+      "answer": "4",
+      "speak": [
+        "four"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f2ok",
+          "text": "Isso! {Four}, quatro."
+        },
+        "no": {
+          "id": "f2no",
+          "text": "Quase! Foi {four}: quatro."
+        }
+      }
+    },
+    {
+      "id": "cp3",
+      "at": 84.866,
+      "mode": "tap",
+      "question": "Escute o final do número do Astro. Qual é?",
+      "options": [
+        "2-0-8-1",
+        "2-8-0-1",
+        "3-0-8-1"
+      ],
+      "answer": "2-0-8-1",
+      "speak": [
+        "two o eight one",
+        "two oh eight one",
+        "two zero eight one"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f3ok",
+          "text": "Isso! {Two, O, eight, one}."
+        },
+        "no": {
+          "id": "f3no",
+          "text": "Quase! Foi {two, O, eight, one}."
+        }
+      }
+    },
+    {
+      "id": "cp4",
+      "at": 93.583,
+      "mode": "speak",
+      "question": "Agora é você quem pergunta. Pergunte o telefone do Astro! Toque no microfone e fale.",
+      "options": [
+        "What's your phone number?",
+        "How are you?",
+        "Nice to meet you!"
+      ],
+      "answer": "What's your phone number?",
+      "speak": [
+        "phone number",
+        "your number",
+        "what's your number"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f4ok",
+          "text": "Isso! {What's your phone number?}"
+        },
+        "no": {
+          "id": "f4no",
+          "text": "Quase! Para pedir o telefone: {What's your phone number?}"
+        }
+      }
+    }
+  ]
+}

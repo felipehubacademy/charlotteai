@@ -1,0 +1,458 @@
+{
+  "_fonte": "Gerado de docs/content/aula-motion/pre-novice-10 (aula.json + timings.json) por scripts/aula-motion/app-json.mjs. Refez a aula? Gere de novo e publique os arquivos com nova versão (scripts/aula-motion/publicar.mjs).",
+  "id": "pre-novice-10",
+  "version": "v1",
+  "title": "Comer, beber e pagar",
+  "level": "PreNovice",
+  "moduleId": "M01",
+  "unitId": "PN10",
+  "duration": 130.228,
+  "speakers": {
+    "charlotte": "Charlotte",
+    "allday": "Allday Negin"
+  },
+  "cues": [
+    {
+      "id": "l01",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Oi! Última aula dos Primeiros passos: pedir comida e pagar. Antes, uma revisão.",
+      "pt": null,
+      "start": 2.8,
+      "end": 11.51,
+      "words": [
+        2.8,
+        4.5,
+        4.64,
+        4.98,
+        5.26,
+        5.78,
+        6.96,
+        7.2,
+        7.62,
+        8.16,
+        9.52,
+        10.24,
+        10.38
+      ]
+    },
+    {
+      "id": "l02",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Como se diz \"irmão\"?",
+      "pt": null,
+      "start": 11.56,
+      "end": 14.824,
+      "words": [
+        11.56,
+        12.2,
+        12.52,
+        12.84
+      ]
+    },
+    {
+      "id": "l03",
+      "speaker": "allday",
+      "lang": "en",
+      "text": "Can I have water, please?",
+      "pt": "Pode me dar uma água, por favor?",
+      "start": 17.924,
+      "end": 20.084,
+      "words": [
+        17.92,
+        18.16,
+        18.34,
+        18.52,
+        19.08
+      ]
+    },
+    {
+      "id": "l04",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "OK!",
+      "pt": "Claro!",
+      "start": 20.134,
+      "end": 21.734,
+      "words": [
+        20.13
+      ]
+    },
+    {
+      "id": "l05",
+      "speaker": "allday",
+      "lang": "en",
+      "text": "And bread, please.",
+      "pt": "E pão, por favor.",
+      "start": 21.784,
+      "end": 23.624,
+      "words": [
+        21.78,
+        22.24,
+        22.82
+      ]
+    },
+    {
+      "id": "l06",
+      "speaker": "allday",
+      "lang": "en",
+      "text": "How much is it?",
+      "pt": "Quanto é?",
+      "start": 23.674,
+      "end": 25.114,
+      "words": [
+        23.67,
+        23.95,
+        24.17,
+        24.39
+      ]
+    },
+    {
+      "id": "l07",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "It's thirteen.",
+      "pt": "São treze.",
+      "start": 25.164,
+      "end": 28.564,
+      "words": [
+        25.16,
+        25.8
+      ]
+    },
+    {
+      "id": "l08",
+      "speaker": "allday",
+      "lang": "en",
+      "text": "Thirteen? Or thirty?",
+      "pt": "Treze? Ou trinta?",
+      "start": 28.614,
+      "end": 31.094,
+      "words": [
+        28.61,
+        29.35,
+        30.09
+      ]
+    },
+    {
+      "id": "l09",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "Thirteen!",
+      "pt": "Treze!",
+      "start": 31.144,
+      "end": 33.448,
+      "words": [
+        31.14
+      ]
+    },
+    {
+      "id": "l10",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Para pedir, diga {Can I have}, depois a coisa, e no fim {please}: {Can I have water, please?} Para perguntar o preço: {How much is it?}",
+      "pt": null,
+      "start": 34.098,
+      "end": 45.354,
+      "words": [
+        34.1,
+        34.4,
+        35.58,
+        36.04,
+        36.08,
+        36.22,
+        37.54,
+        37.7,
+        37.88,
+        38.64,
+        38.7,
+        39.16,
+        39.38,
+        39.86,
+        40.3,
+        40.48,
+        40.66,
+        41.24,
+        42.26,
+        42.36,
+        42.86,
+        43.34,
+        43.86,
+        44.02,
+        44.26,
+        44.44
+      ]
+    },
+    {
+      "id": "l11",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Sua vez! O Allday quer um café. O que ele diz?",
+      "pt": null,
+      "start": 46.254,
+      "end": 51.366,
+      "words": [
+        46.25,
+        46.81,
+        47.73,
+        48.27,
+        48.53,
+        48.87,
+        49.65,
+        49.75,
+        49.87,
+        50.15
+      ]
+    },
+    {
+      "id": "l12",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Agora, números maiores. {Eleven}. {Twelve}. Do treze ao dezenove, todos terminam em {teen}. {Thirteen}. {Fourteen}. {Fifteen}. As dezenas terminam em {ty}. {Twenty}. {Thirty}. {Forty}. {Fifty}. E cem é {one hundred}.",
+      "pt": null,
+      "start": 54.216,
+      "end": 79.235,
+      "words": [
+        54.22,
+        55.52,
+        56,
+        58,
+        58.6,
+        59.76,
+        59.92,
+        60.36,
+        60.74,
+        61.98,
+        62.1,
+        62.64,
+        62.92,
+        63.52,
+        65.2,
+        66.66,
+        68.02,
+        68.2,
+        68.78,
+        69.52,
+        70.02,
+        71.14,
+        72.16,
+        73.2,
+        73.8,
+        74.7,
+        75.58,
+        76.14,
+        76.42
+      ]
+    },
+    {
+      "id": "l13",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Repare onde fica a força. {Thirteen}. Aqui, a força fica no fim. {Thirty}. Aqui, a força fica no começo. {Thirteen}. {Thirty}.",
+      "pt": null,
+      "start": 79.885,
+      "end": 94.736,
+      "words": [
+        79.89,
+        80.46,
+        81.11,
+        81.56,
+        82.18,
+        83.68,
+        84.89,
+        85.19,
+        85.83,
+        85.83,
+        86.23,
+        86.52,
+        87.46,
+        88.74,
+        89.49,
+        90.19,
+        90.19,
+        90.78,
+        91.2,
+        92.27,
+        93.89
+      ]
+    },
+    {
+      "id": "l14",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Sua vez! Escute: {It's fifty.} Quanto é?",
+      "pt": null,
+      "start": 95.636,
+      "end": 100.196,
+      "words": [
+        95.64,
+        96.1,
+        97.04,
+        97.94,
+        98.08,
+        99,
+        99.24
+      ]
+    },
+    {
+      "id": "l15",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Agora é você quem pergunta. Pergunte o preço!",
+      "pt": null,
+      "start": 102.396,
+      "end": 107.196,
+      "words": [
+        102.4,
+        103.02,
+        103.34,
+        103.8,
+        104.12,
+        105.48,
+        105.72,
+        106.2
+      ]
+    },
+    {
+      "id": "l16",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Hoje você aprendeu: {water}. {coffee}. {bread}. {Can I have}. {How much is it?} {one hundred}. Você terminou os Primeiros passos! Agora vamos praticar!",
+      "pt": null,
+      "start": 110.046,
+      "end": 127.028,
+      "words": [
+        110.05,
+        110.87,
+        111.33,
+        111.99,
+        113.19,
+        114.25,
+        115.31,
+        116.19,
+        116.73,
+        118.19,
+        118.19,
+        118.63,
+        118.93,
+        119.73,
+        120.19,
+        120.57,
+        121.59,
+        122.33,
+        122.73,
+        123.25,
+        124.61,
+        125.29,
+        125.71
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "at": 14.824,
+      "mode": "tap",
+      "question": "Como se diz \"irmão\"?",
+      "options": [
+        "brother",
+        "sister",
+        "dad"
+      ],
+      "answer": "brother",
+      "speak": [
+        "brother"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f1ok",
+          "text": "Isso! {Brother}, irmão."
+        },
+        "no": {
+          "id": "f1no",
+          "text": "Quase! Irmão é: {brother}."
+        }
+      }
+    },
+    {
+      "id": "cp2",
+      "at": 51.366,
+      "mode": "tap",
+      "question": "O Allday quer um café. O que ele diz?",
+      "options": [
+        "Can I have coffee, please?",
+        "How much is it?",
+        "What's this?"
+      ],
+      "answer": "Can I have coffee, please?",
+      "speak": [
+        "can i have coffee",
+        "coffee please",
+        "can i have a coffee"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f2ok",
+          "text": "Isso! {Can I have coffee, please?}"
+        },
+        "no": {
+          "id": "f2no",
+          "text": "Quase! Para pedir: {Can I have coffee, please?}"
+        }
+      }
+    },
+    {
+      "id": "cp3",
+      "at": 100.196,
+      "mode": "tap",
+      "question": "Escute: … Quanto é?",
+      "options": [
+        "50",
+        "15",
+        "5"
+      ],
+      "answer": "50",
+      "speak": [
+        "fifty"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f3ok",
+          "text": "Isso! {Fifty}, cinquenta."
+        },
+        "no": {
+          "id": "f3no",
+          "text": "Quase! {Fifty} é cinquenta. Quinze é {fifteen}."
+        }
+      }
+    },
+    {
+      "id": "cp4",
+      "at": 107.196,
+      "mode": "speak",
+      "question": "Agora é você quem pergunta. Pergunte o preço! Toque no microfone e fale.",
+      "options": [
+        "How much is it?",
+        "Can I have water?",
+        "Thank you!"
+      ],
+      "answer": "How much is it?",
+      "speak": [
+        "how much",
+        "how much is it",
+        "how much is this"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f4ok",
+          "text": "Isso! {How much is it?}"
+        },
+        "no": {
+          "id": "f4no",
+          "text": "Quase! Para perguntar o preço: {How much is it?}"
+        }
+      }
+    }
+  ]
+}

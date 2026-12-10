@@ -1,0 +1,436 @@
+{
+  "_fonte": "Gerado de docs/content/aula-motion/pre-novice-04 (aula.json + timings.json) por scripts/aula-motion/app-json.mjs. Refez a aula? Gere de novo e publique os arquivos com nova versão (scripts/aula-motion/publicar.mjs).",
+  "id": "pre-novice-04",
+  "version": "v1",
+  "title": "Não entendi!",
+  "level": "PreNovice",
+  "moduleId": "M01",
+  "unitId": "PN04",
+  "duration": 121.602,
+  "speakers": {
+    "charlotte": "Charlotte",
+    "igor": "Igorfina"
+  },
+  "cues": [
+    {
+      "id": "l01",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Oi! Hoje você aprende o que dizer quando não entender. Comigo, isso vale sempre. Primeiro, uma revisão.",
+      "pt": null,
+      "start": 2.8,
+      "end": 12.758,
+      "words": [
+        2.8,
+        4.34,
+        4.34,
+        4.7,
+        5.14,
+        5.3,
+        5.58,
+        5.84,
+        6.2,
+        6.54,
+        8.08,
+        8.84,
+        9.04,
+        9.28,
+        10.56,
+        11.3,
+        11.54
+      ]
+    },
+    {
+      "id": "l02",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Você conheceu alguém. Como se diz \"prazer\"?",
+      "pt": null,
+      "start": 12.808,
+      "end": 17.728,
+      "words": [
+        12.81,
+        13.35,
+        13.95,
+        14.67,
+        15.59,
+        16.09,
+        16.67
+      ]
+    },
+    {
+      "id": "l03",
+      "speaker": "igor",
+      "lang": "en",
+      "text": "Hey Charlotte, do you wanna grab a coffee later at that new place downtown?",
+      "pt": "Ei, Charlotte, quer tomar um café mais tarde naquele lugar novo do centro?",
+      "start": 20.828,
+      "end": 24.2,
+      "words": [
+        20.83,
+        21.01,
+        21.49,
+        21.51,
+        21.63,
+        21.73,
+        21.79,
+        21.91,
+        22.05,
+        22.27,
+        22.51,
+        22.61,
+        22.75,
+        22.91,
+        23.09
+      ]
+    },
+    {
+      "id": "l04",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "Sorry?",
+      "pt": "Não entendi.",
+      "start": 24.25,
+      "end": 26.284,
+      "words": [
+        24.25
+      ]
+    },
+    {
+      "id": "l05",
+      "speaker": "igor",
+      "lang": "en",
+      "text": "Do you wanna grab a coffee later at that new place downtown?",
+      "pt": "Quer tomar um café mais tarde naquele lugar novo do centro?",
+      "start": 26.334,
+      "end": 29.335,
+      "words": [
+        26.33,
+        26.49,
+        26.63,
+        26.75,
+        26.79,
+        26.97,
+        27.09,
+        27.39,
+        27.67,
+        27.79,
+        27.91,
+        28.07,
+        28.25
+      ]
+    },
+    {
+      "id": "l06",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "Slowly, please.",
+      "pt": "Devagar, por favor.",
+      "start": 29.385,
+      "end": 31.753,
+      "words": [
+        29.39,
+        31.01
+      ]
+    },
+    {
+      "id": "l07",
+      "speaker": "igor",
+      "lang": "en",
+      "text": "Coffee... later?",
+      "pt": "Café... mais tarde?",
+      "start": 31.803,
+      "end": 33.643,
+      "words": [
+        31.8,
+        32.5
+      ]
+    },
+    {
+      "id": "l08",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "Yes!",
+      "pt": "Sim!",
+      "start": 33.693,
+      "end": 36.957,
+      "words": [
+        33.69
+      ]
+    },
+    {
+      "id": "l09",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Não entendeu? Tudo bem. Diga {Sorry?}, com a voz subindo no fim, para mostrar que não entendeu. Para ouvir de novo: {Again, please}. Mais devagar: {Slowly, please}.",
+      "pt": null,
+      "start": 37.607,
+      "end": 51.261,
+      "words": [
+        37.61,
+        38.71,
+        39.83,
+        39.97,
+        40.89,
+        41.05,
+        41.79,
+        42.37,
+        42.73,
+        42.73,
+        43.07,
+        43.57,
+        43.57,
+        44.03,
+        44.35,
+        44.55,
+        44.73,
+        45.85,
+        45.85,
+        46.13,
+        46.25,
+        46.99,
+        47.29,
+        48.51,
+        48.67,
+        49.57,
+        49.97
+      ]
+    },
+    {
+      "id": "l10",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Escute a diferença. Com a voz descendo, Sorry. quer dizer \"desculpa\". Com a voz subindo, {Sorry?} quer dizer que você não entendeu.",
+      "pt": null,
+      "start": 51.311,
+      "end": 64.319
+    },
+    {
+      "id": "l11",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Sua vez! O Igor falou rápido demais. O que você pede?",
+      "pt": null,
+      "start": 65.219,
+      "end": 70.931,
+      "words": [
+        65.22,
+        65.86,
+        66.7,
+        66.72,
+        67,
+        67.36,
+        67.82,
+        69.08,
+        69.14,
+        69.36,
+        69.82
+      ]
+    },
+    {
+      "id": "l12",
+      "speaker": "igor",
+      "lang": "en",
+      "text": "Charlotte, what's the capital of Australia?",
+      "pt": "Charlotte, qual é a capital da Austrália?",
+      "start": 74.031,
+      "end": 76.753,
+      "words": [
+        74.03,
+        74.73,
+        74.83,
+        74.95,
+        75.27,
+        75.49
+      ]
+    },
+    {
+      "id": "l13",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "I don't know!",
+      "pt": "Não sei!",
+      "start": 76.803,
+      "end": 79.107,
+      "words": [
+        76.8,
+        77.6,
+        77.96
+      ]
+    },
+    {
+      "id": "l14",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "{I don't understand}: \"não entendi\". {I don't know}: \"não sei\". Um é sobre ouvir. O outro é sobre saber.",
+      "pt": null,
+      "start": 79.757,
+      "end": 90.509,
+      "words": [
+        79.76,
+        80.08,
+        80.42,
+        82.04,
+        82.14,
+        83.76,
+        83.76,
+        84.1,
+        85.44,
+        85.44,
+        86.28,
+        86.3,
+        86.62,
+        86.86,
+        87.92,
+        88.42,
+        88.42,
+        88.9,
+        89.12
+      ]
+    },
+    {
+      "id": "l15",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Agora é com você! Você não entendeu o que eu disse. Peça para eu repetir!",
+      "pt": null,
+      "start": 91.409,
+      "end": 98.321,
+      "words": [
+        91.41,
+        91.99,
+        92.31,
+        92.57,
+        93.81,
+        93.99,
+        94.43,
+        94.81,
+        95.01,
+        95.03,
+        95.47,
+        96.53,
+        96.59,
+        96.81,
+        97.07
+      ]
+    },
+    {
+      "id": "l16",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Hoje você aprendeu: {Sorry?} {Again, please}. {Slowly, please}. {I don't understand}. {I don't know}. Quando não entender, use essas frases. Agora vamos praticar!",
+      "pt": null,
+      "start": 101.171,
+      "end": 118.402,
+      "words": [
+        101.17,
+        101.51,
+        101.99,
+        103.25,
+        104.37,
+        105.19,
+        106.65,
+        107.57,
+        108.65,
+        108.81,
+        109.11,
+        110.49,
+        110.73,
+        111.09,
+        112.31,
+        112.31,
+        112.71,
+        113.93,
+        113.97,
+        114.41,
+        115.63,
+        116.27,
+        116.75
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "at": 17.728,
+      "mode": "tap",
+      "question": "Você conheceu alguém. Como se diz \"prazer\"?",
+      "options": [
+        "Nice to meet you!",
+        "Thank you!",
+        "Excuse me!"
+      ],
+      "answer": "Nice to meet you!",
+      "speak": [
+        "nice to meet you"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f1ok",
+          "text": "Isso! {Nice to meet you!}"
+        },
+        "no": {
+          "id": "f1no",
+          "text": "Quase! Prazer é: {Nice to meet you!}"
+        }
+      }
+    },
+    {
+      "id": "cp2",
+      "at": 70.931,
+      "mode": "tap",
+      "question": "O Igor falou rápido demais. O que você pede?",
+      "options": [
+        "Slowly, please.",
+        "Thank you!",
+        "Nice to meet you!"
+      ],
+      "answer": "Slowly, please.",
+      "speak": [
+        "slowly please",
+        "slowly",
+        "slow please",
+        "slower please"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f2ok",
+          "text": "Isso! {Slowly, please.}"
+        },
+        "no": {
+          "id": "f2no",
+          "text": "Quase! Para pedir devagar: {Slowly, please.}"
+        }
+      }
+    },
+    {
+      "id": "cp3",
+      "at": 98.321,
+      "mode": "speak",
+      "question": "Você não entendeu o que eu disse. Peça para eu repetir! Toque no microfone e fale.",
+      "options": [
+        "Again, please.",
+        "Bye!",
+        "Yes!"
+      ],
+      "answer": "Again, please.",
+      "speak": [
+        "again please",
+        "again",
+        "sorry",
+        "one more time",
+        "repeat please"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f3ok",
+          "text": "Isso! {Again, please.} Eu repito, sem problema."
+        },
+        "no": {
+          "id": "f3no",
+          "text": "Quase! Para pedir de novo: {Again, please.}"
+        }
+      }
+    }
+  ]
+}

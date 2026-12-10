@@ -1,0 +1,370 @@
+{
+  "_fonte": "Gerado de docs/content/aula-motion/pre-novice-05 (aula.json + timings.json) por scripts/aula-motion/app-json.mjs. Refez a aula? Gere de novo e publique os arquivos com nova versão (scripts/aula-motion/publicar.mjs).",
+  "id": "pre-novice-05",
+  "version": "v1",
+  "title": "Tudo bem?",
+  "level": "PreNovice",
+  "moduleId": "M01",
+  "unitId": "PN05",
+  "duration": 102.489,
+  "speakers": {
+    "charlotte": "Charlotte",
+    "olimpia": "Mister Olimpia"
+  },
+  "cues": [
+    {
+      "id": "l01",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Oi! Hoje é a sua primeira conversa completa em inglês. Antes, uma revisão rápida.",
+      "pt": null,
+      "start": 2.8,
+      "end": 10.91,
+      "words": [
+        2.8,
+        4.06,
+        4.08,
+        4.5,
+        4.7,
+        4.92,
+        5.52,
+        6.18,
+        6.78,
+        7.32,
+        8.6,
+        9.12,
+        9.3,
+        9.76
+      ]
+    },
+    {
+      "id": "l02",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Se eu falar rápido demais, o que você me pede?",
+      "pt": null,
+      "start": 10.96,
+      "end": 15.616,
+      "words": [
+        10.96,
+        11.28,
+        11.58,
+        11.98,
+        12.36,
+        13.38,
+        13.54,
+        13.7,
+        13.98,
+        14.36
+      ]
+    },
+    {
+      "id": "l03",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "Hi! How are you?",
+      "pt": "Oi! Tudo bem?",
+      "start": 18.716,
+      "end": 21.276,
+      "words": [
+        18.72,
+        19.58,
+        19.94,
+        20.16
+      ]
+    },
+    {
+      "id": "l04",
+      "speaker": "olimpia",
+      "lang": "en",
+      "text": "I'm great! And you?",
+      "pt": "Estou ótimo! E você?",
+      "start": 21.326,
+      "end": 23.073,
+      "words": [
+        21.33,
+        21.71,
+        22.09,
+        22.25
+      ]
+    },
+    {
+      "id": "l05",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "I'm good, thanks!",
+      "pt": "Estou bem, obrigada!",
+      "start": 23.123,
+      "end": 25.979,
+      "words": [
+        23.12,
+        23.62,
+        24.52
+      ]
+    },
+    {
+      "id": "l06",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "{How are you?} é \"tudo bem?\". Para responder: {I'm good} ou {I'm fine}. Ótimo? {I'm great}. Cansado? {I'm tired}. Feliz? {I'm happy}. E devolva a pergunta: {And you?}",
+      "pt": null,
+      "start": 26.629,
+      "end": 42.397,
+      "words": [
+        26.63,
+        27.07,
+        27.57,
+        28.47,
+        28.79,
+        28.99,
+        29.87,
+        29.97,
+        30.85,
+        31.11,
+        31.75,
+        31.99,
+        32.29,
+        33.29,
+        33.87,
+        34.09,
+        35.27,
+        36.11,
+        36.67,
+        37.57,
+        38.13,
+        38.75,
+        39.31,
+        39.45,
+        39.95,
+        40.23,
+        41.15,
+        41.31
+      ]
+    },
+    {
+      "id": "l07",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Repare no fim: {good} termina no d, e não \"gudi\". E {I'm} termina de boca fechada: {I'm}.",
+      "pt": null,
+      "start": 43.047,
+      "end": 52.767,
+      "words": [
+        43.05,
+        44.23,
+        45.03,
+        45.61,
+        45.93,
+        46.61,
+        46.85,
+        47.03,
+        47.53,
+        47.71,
+        49.01,
+        49.19,
+        49.39,
+        50.11,
+        50.47,
+        50.51,
+        51.75
+      ]
+    },
+    {
+      "id": "l08",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Sua vez! Você levantou peso a manhã toda. Como você está?",
+      "pt": null,
+      "start": 53.667,
+      "end": 59.883,
+      "words": [
+        53.67,
+        54.27,
+        55.65,
+        55.65,
+        56.25,
+        56.57,
+        57.01,
+        58.13,
+        58.23,
+        58.57
+      ]
+    },
+    {
+      "id": "l09",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Agora, a nossa conversa. Eu pergunto: {Hi! How are you?} Responda e pergunte de volta!",
+      "pt": null,
+      "start": 62.983,
+      "end": 70.399,
+      "words": [
+        62.98,
+        63.94,
+        63.94,
+        64.3,
+        65.24,
+        65.34,
+        66.38,
+        66.62,
+        67.02,
+        67.2,
+        68.08,
+        68.42,
+        68.76,
+        69.12,
+        69.48
+      ]
+    },
+    {
+      "id": "l10",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "{I'm great, thanks!} Você acabou de ter a sua primeira conversa em inglês!",
+      "pt": null,
+      "start": 72.599,
+      "end": 79.055,
+      "words": [
+        72.6,
+        72.86,
+        73.04,
+        74,
+        74.82,
+        75.44,
+        75.76,
+        76.14,
+        76.14,
+        76.32,
+        76.72,
+        77.02,
+        77.64,
+        77.94
+      ]
+    },
+    {
+      "id": "l11",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Hoje você aprendeu: {How are you?} {I'm good}. {I'm fine}. {I'm great}. {I'm tired}. {I'm happy}. {And you?} Você terminou os cinco primeiros passos! Agora vamos praticar!",
+      "pt": null,
+      "start": 79.705,
+      "end": 99.289,
+      "words": [
+        79.71,
+        80.07,
+        80.48,
+        81.67,
+        81.98,
+        82.52,
+        82.82,
+        83.74,
+        84.8,
+        85.09,
+        86.24,
+        86.71,
+        88.13,
+        88.64,
+        89.21,
+        90.05,
+        90.55,
+        91.31,
+        92.68,
+        92.68,
+        93.36,
+        93.68,
+        94.05,
+        94.68,
+        95.92,
+        96.49,
+        96.78
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "at": 15.616,
+      "mode": "tap",
+      "question": "Se eu falar rápido demais, o que você me pede?",
+      "options": [
+        "Slowly, please!",
+        "Bye!",
+        "Yes!"
+      ],
+      "answer": "Slowly, please!",
+      "speak": [
+        "slowly please",
+        "slowly",
+        "again please"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f1ok",
+          "text": "Isso! {Slowly, please!}"
+        },
+        "no": {
+          "id": "f1no",
+          "text": "Quase! Para pedir devagar: {Slowly, please!}"
+        }
+      }
+    },
+    {
+      "id": "cp2",
+      "at": 59.883,
+      "mode": "tap",
+      "question": "Você levantou peso a manhã toda. Como você está?",
+      "options": [
+        "I'm tired!",
+        "I'm happy!",
+        "Thank you!"
+      ],
+      "answer": "I'm tired!",
+      "speak": [
+        "i'm tired",
+        "tired",
+        "i am tired"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f2ok",
+          "text": "Isso! {I'm tired!}"
+        },
+        "no": {
+          "id": "f2no",
+          "text": "Quase! Cansado é: {I'm tired!}"
+        }
+      }
+    },
+    {
+      "id": "cp3",
+      "at": 70.399,
+      "mode": "speak",
+      "question": "Eu pergunto: \"Hi! How are you?\" Responda e pergunte de volta! Toque no microfone e fale.",
+      "options": [
+        "I'm good! And you?",
+        "Excuse me!",
+        "Bye!"
+      ],
+      "answer": "I'm good! And you?",
+      "speak": [
+        "and you",
+        "i'm good",
+        "i'm fine",
+        "i'm great",
+        "good",
+        "fine",
+        "great"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f3ok",
+          "text": "Perfeito! Você respondeu e perguntou de volta."
+        },
+        "no": {
+          "id": "f3no",
+          "text": "Quase! Responda assim: {I'm good! And you?}"
+        }
+      }
+    }
+  ]
+}
