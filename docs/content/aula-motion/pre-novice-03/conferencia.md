@@ -15,3 +15,4 @@ Revisor independente: 1 quadro por segundo, transcrição do áudio final compar
 
 **Mantido de propósito:** a cena do café com o Igor na pausa 1 é a revisão da aula anterior, onde ele aparece. A transição em círculo aos 18 s é o padrão do motor.
 | 64–73 s | Cartões "is" e "meet" apagavam logo, durante a explicação | Ficam acesos até o fim da frase |
+| 0–2 s | Título da abertura por cima do rosto da Charlotte (em quase todas as aulas) | Título no terço de baixo, em todas as aulas |

@@ -19,3 +19,6 @@ Revisor independente: 1 quadro por segundo, transcrição do áudio final compar
 | 52–53 s | Balão cobria o celular | Enquadramento mais aberto |
 | 73–79 s | Pergunta da pausa 3 cobria a bolsa | Enquadramento mais aberto, bolsa acima da pergunta |
 | 29–31 s | "friend" aceso durante "Para apresentar alguém" | Apaga no fim da frase |
+| 20–24 s | mom, dad e brother passaram a acender atrasados | Ajuste retirado; acendem na palavra |
+| 52–54 s | Balão ainda cobria o celular | Balão à direita da cabeça do Jalim |
+| 73–79 s | Pergunta ainda cobria a bolsa | Câmera mais baixa, bolsa acima da pergunta |

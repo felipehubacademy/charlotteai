@@ -20,3 +20,6 @@
   .mcard.plain .p::before { content: none; }
   .rv .p::before { content: "= "; opacity: .6; }
   .mc { max-width: 1180px; }
+  /* título da abertura no terço de baixo, para não passar por cima dos rostos */
+  #title { top: auto; bottom: 64px; text-shadow: 0 4px 28px rgba(0,0,0,.6); }
+  #title::before { content: ""; position: absolute; left: -80px; right: -2000px; top: -60px; bottom: -64px; background: linear-gradient(to top, rgba(10,8,20,.75), rgba(10,8,20,0)); z-index: -1; }

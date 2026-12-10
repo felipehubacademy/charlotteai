@@ -154,6 +154,12 @@
       const nx = b.bubbles[j + 1];
       const until = Math.min(nx ? L[nx.id].start - .4 : b.next, qFrom(L[bb.id].start));
       bubble(bb.el, t, L[bb.id].start, until, lineWords(bb.id), H[bb.speaker], c);
+      // balão à direita da cabeça (para não tapar o que a pessoa segura perto do rosto)
+      if ((b.right || []).includes(bb.id) && bb.el.style.opacity > 0) {
+        const p = scr(c, H[bb.speaker][0], H[bb.speaker][1]), w = bb.el.offsetWidth, h = bb.el.offsetHeight;
+        bb.el.style.left = clamp(p.x + 90 * c.s, 30, 1250 - w) + "px"; bb.el.style.top = clamp(p.y - h / 2, 90, 700 - h) + "px";
+        bb.el.style.setProperty("--tx", "40px");
+      }
     });
     // o balão sai quando entra o painel da pausa (senão fica atrás dele)
     function qFrom(x) {

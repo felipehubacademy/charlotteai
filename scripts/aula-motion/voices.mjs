@@ -235,7 +235,14 @@ async function segmented(it, sp) {
   }
   const gap = it.gap ?? 0.6, raw = join(audioDir, `${it.id}.raw.mp3`);
   const n = parts.length;
-  const filt = parts.map((_, i) => `[${i}:a]aresample=44100,aformat=channel_layouts=mono,silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-55dB,areverse,afade=t=in:st=0:d=0.015,loudnorm=I=-25:TP=-3:LRA=11,aresample=44100,apad=pad_dur=0.08[s${i}]`).join(";") + ";" +
+  // volume igual entre os pedaços: cada um vai para a mesma média (o loudnorm erra em pedaço curto, como uma letra)
+  const TRIM = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-55dB,areverse";
+  const gain = parts.map((f) => {
+    const o = spawnSync("ffmpeg", ["-i", f, "-af", `${TRIM},volumedetect`, "-f", "null", "-"], { encoding: "utf8" }).stderr;
+    const mean = Number((o.match(/mean_volume: ([-\d.]+)/) || [])[1] ?? -22), max = Number((o.match(/max_volume: ([-\d.]+)/) || [])[1] ?? -3);
+    return Math.min(-24 - mean, -6 - max).toFixed(2);
+  });
+  const filt = parts.map((_, i) => `[${i}:a]aresample=44100,aformat=channel_layouts=mono,${TRIM},afade=t=in:st=0:d=0.015,volume=${gain[i]}dB,apad=pad_dur=0.08[s${i}]`).join(";") + ";" +
     parts.map((_, i) => (i < n - 1 ? `[s${i}][g${i}]` : `[s${i}]`)).join("") + `concat=n=${2 * n - 1}:v=0:a=1[o]`;
   const gaps = parts.slice(0, -1).flatMap((_, i) => ["-f", "lavfi", "-t", String(gap), "-i", "anullsrc=r=44100:cl=mono"]);
   // a ordem dos inputs precisa casar com os rótulos: pedaços primeiro, silêncios depois

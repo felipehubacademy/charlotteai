@@ -24,3 +24,6 @@ Revisor independente: 1 quadro por segundo, transcrição do áudio final compar
 | 57 s | "Igor começa com I" com o I em português | "O nome Igor começa com essa letra: I", em inglês |
 | 43 e 91 s | A mais baixo que E e I; I com ataque brusco | Volume igual entre os pedaços e entrada suave |
 | Final | "Pratique as palavras da aula" (a aula ensina letras) | "Pratique o que aprendeu na trilha." |
+| 51, 59, 73 e 95 s | I mais baixo que A e E | Volume igualado pela média de cada pedaço (A, E e I entre −25 e −27 dB) |
+
+**Mantido de propósito:** o botão final "Praticar as palavras" é o nome da próxima atividade da trilha, igual nas 10 aulas.

@@ -19,3 +19,4 @@ Revisor independente: 1 quadro por segundo, transcrição do áudio final compar
 | Pausas 2 e 3 | Resposta em 1º lugar nas duas (a pausa 2 tem só 2 opções) | Posição nunca repete a da pausa anterior |
 | 40 e 43 s | "Brazil" com som de "Brasil" | Gravado sozinho; o verificador não aceita mais a grafia "Brasil" |
 | 77–81 s | Balão atrás do cartão da pausa | Balão sai quando a pausa entra |
+| 76–78 s | Pergunta da pausa 3 entrava 1,6 s antes da fala (pegava o tempo da pausa 2) | Entra com a fala |
