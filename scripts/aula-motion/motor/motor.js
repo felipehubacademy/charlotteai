@@ -269,7 +269,9 @@
       $("q").querySelector(".opts").innerHTML = opts.map((o) => `<div class="o" data-ok="${o === cp.answer ? 1 : 0}"><span>${o}</span></div>`).join("");
     }
     const k = out(prog(t, cp.showAt - .2, cp.showAt + .25)) * (1 - prog(t, cp.revealEnd + .1, cp.revealEnd + .4));
-    $("q").style.opacity = k; $("q").style.transform = `translateX(-50%) translateY(${(1 - k) * 30}px)`;
+    // pergunta em coluna à direita quando o objeto da pergunta fica embaixo (cena.json "qSide": ["cp3"])
+    const side = (CENA.qSide || []).includes(cp.id); $("q").classList.toggle("side", side);
+    $("q").style.opacity = k; $("q").style.transform = side ? `translateY(${(1 - k) * 30}px)` : `translateX(-50%) translateY(${(1 - k) * 30}px)`;
     $("q").querySelectorAll(".o").forEach((o) => {
       const ok = out(prog(t, cp.showAt + .15, cp.showAt + .5)); o.style.opacity = ok; o.style.transform = `translateY(${(1 - ok) * 12}px)`;
       const rev = o.dataset.ok === "1" && t >= cp.at + .1;

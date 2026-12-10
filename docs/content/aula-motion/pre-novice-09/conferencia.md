@@ -22,3 +22,5 @@ Revisor independente: 1 quadro por segundo, transcrição do áudio final compar
 | 20–24 s | mom, dad e brother passaram a acender atrasados | Ajuste retirado; acendem na palavra |
 | 52–54 s | Balão ainda cobria o celular | Balão à direita da cabeça do Jalim |
 | 73–79 s | Pergunta ainda cobria a bolsa | Câmera mais baixa, bolsa acima da pergunta |
+| 19–25 s | mom, dad, brother e sister acendiam 0,4 s depois do início da palavra | Acendem no início da palavra |
+| 73–79 s | Pergunta da pausa 3 ainda cobria a bolsa | Pergunta em coluna à direita, sobre a loja; bolsa e rostos à mostra |

@@ -126,6 +126,10 @@
   /* título da abertura no terço de baixo, para não passar por cima dos rostos */
   #title { top: auto; bottom: 64px; text-shadow: 0 4px 28px rgba(0,0,0,.6); }
   #title::before { content: ""; position: absolute; left: -80px; right: -2000px; top: -60px; bottom: -64px; background: linear-gradient(to top, rgba(10,8,20,.75), rgba(10,8,20,0)); z-index: -1; }
+  /* pergunta em coluna à direita, para não cobrir o que fica embaixo na cena */
+  #q.side { left: auto; right: 28px; bottom: 50px; width: 330px; padding: 20px 20px 22px; }
+  #q.side .h { font-size: 26px; }
+  #q.side .opts { flex-direction: column; }
 </style></head>
 <body>
 <div id="stage"></div>
@@ -514,7 +518,9 @@
       $("q").querySelector(".opts").innerHTML = opts.map((o) => `<div class="o" data-ok="${o === cp.answer ? 1 : 0}"><span>${o}</span></div>`).join("");
     }
     const k = out(prog(t, cp.showAt - .2, cp.showAt + .25)) * (1 - prog(t, cp.revealEnd + .1, cp.revealEnd + .4));
-    $("q").style.opacity = k; $("q").style.transform = `translateX(-50%) translateY(${(1 - k) * 30}px)`;
+    // pergunta em coluna à direita quando o objeto da pergunta fica embaixo (cena.json "qSide": ["cp3"])
+    const side = (CENA.qSide || []).includes(cp.id); $("q").classList.toggle("side", side);
+    $("q").style.opacity = k; $("q").style.transform = side ? `translateY(${(1 - k) * 30}px)` : `translateX(-50%) translateY(${(1 - k) * 30}px)`;
     $("q").querySelectorAll(".o").forEach((o) => {
       const ok = out(prog(t, cp.showAt + .15, cp.showAt + .5)); o.style.opacity = ok; o.style.transform = `translateY(${(1 - ok) * 12}px)`;
       const rev = o.dataset.ok === "1" && t >= cp.at + .1;

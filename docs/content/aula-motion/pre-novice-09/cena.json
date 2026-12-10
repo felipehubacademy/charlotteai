@@ -48,19 +48,23 @@
       "cards": [
         {
           "en": "mom",
-          "pt": "mãe"
+          "pt": "mãe",
+          "shift": -0.4
         },
         {
           "en": "dad",
-          "pt": "pai"
+          "pt": "pai",
+          "shift": -0.4
         },
         {
           "en": "brother",
-          "pt": "irmão"
+          "pt": "irmão",
+          "shift": -0.4
         },
         {
           "en": "sister",
-          "pt": "irmã"
+          "pt": "irmã",
+          "shift": -0.4
         },
         {
           "en": "friend",
@@ -164,9 +168,12 @@
       "s": 1.1
     },
     "l13": {
-      "x": 600,
-      "y": 600,
+      "x": 560,
+      "y": 450,
       "s": 1.0
     }
-  }
+  },
+  "qSide": [
+    "cp3"
+  ]
 }

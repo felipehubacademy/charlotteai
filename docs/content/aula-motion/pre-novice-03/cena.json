@@ -107,14 +107,7 @@
       "lines": [
         "l09"
       ],
-      "focus": "presidente",
-      "ask": {
-        "speaker": "presidente",
-        "text": "Nice to meet you!",
-        "pt": "Prazer!",
-        "line": "l09",
-        "from": "nice"
-      }
+      "focus": "presidente"
     },
     {
       "type": "cards",

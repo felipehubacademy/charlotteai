@@ -23,3 +23,7 @@
   /* título da abertura no terço de baixo, para não passar por cima dos rostos */
   #title { top: auto; bottom: 64px; text-shadow: 0 4px 28px rgba(0,0,0,.6); }
   #title::before { content: ""; position: absolute; left: -80px; right: -2000px; top: -60px; bottom: -64px; background: linear-gradient(to top, rgba(10,8,20,.75), rgba(10,8,20,0)); z-index: -1; }
+  /* pergunta em coluna à direita, para não cobrir o que fica embaixo na cena */
+  #q.side { left: auto; right: 28px; bottom: 50px; width: 330px; padding: 20px 20px 22px; }
+  #q.side .h { font-size: 26px; }
+  #q.side .opts { flex-direction: column; }

@@ -176,7 +176,7 @@ const ids = Object.keys(lines);
 const hold = (id, i) => r3(Math.min(lines[id].end + .6, i + 1 < ids.length ? lines[ids[i + 1]].start - .05 : lines[id].end + .6));
 writeFileSync(join(OUT, "legendas.vtt"), `WEBVTT\n\n${ids.map((id, i) => {
   const l = lineOf(id);
-  return `${i + 1}\n${ts(lines[id].start)} --> ${ts(hold(id, i))}\n<v ${aula.speakers[l.speaker].name}>${l.text.replace(/[{}]/g, "")}${l.pt ? `\n(${l.pt})` : ""}`;
+  return `${i + 1}\n${ts(lines[id].start)} --> ${ts(hold(id, i))}\n<v ${aula.speakers[l.speaker].name}>${l.text.replace(/[{}]/g, "").replace(/([.?!]\s+)([a-zà-ú])/g, (_, a, b) => a + b.toUpperCase())}${l.pt ? `\n(${l.pt})` : ""}`;
 }).join("\n\n")}\n`);
 writeFileSync(join(OUT, "timings.json"), `${JSON.stringify({
   id: aula.id, format: "1280x720", duration: total,
