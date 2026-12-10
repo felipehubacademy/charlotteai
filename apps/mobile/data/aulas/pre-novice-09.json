@@ -1,0 +1,445 @@
+{
+  "_fonte": "Gerado de docs/content/aula-motion/pre-novice-09 (aula.json + timings.json) por scripts/aula-motion/app-json.mjs. Refez a aula? Gere de novo e publique os arquivos com nova versão (scripts/aula-motion/publicar.mjs).",
+  "id": "pre-novice-09",
+  "version": "v1",
+  "title": "Família e coisas",
+  "level": "PreNovice",
+  "moduleId": "M01",
+  "unitId": "PN09",
+  "duration": 109.632,
+  "speakers": {
+    "charlotte": "Charlotte",
+    "jalim": "Jalim Rabei"
+  },
+  "cues": [
+    {
+      "id": "l01",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Oi! Hoje você aprende a apresentar a sua família e a dizer o nome das coisas. Antes, uma revisão.",
+      "pt": null,
+      "start": 2.8,
+      "end": 11.006,
+      "words": [
+        2.8,
+        3.72,
+        3.88,
+        4.24,
+        4.62,
+        5.04,
+        5.44,
+        5.7,
+        5.92,
+        6.2,
+        6.72,
+        7.12,
+        7.12,
+        7.54,
+        7.54,
+        7.84,
+        9,
+        9.64,
+        9.8
+      ]
+    },
+    {
+      "id": "l02",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Como se pergunta, em inglês, \"como se escreve?\"",
+      "pt": null,
+      "start": 11.056,
+      "end": 15.712,
+      "words": [
+        11.06,
+        11.56,
+        11.84,
+        12.38,
+        12.86,
+        14.08,
+        14.14,
+        14.54
+      ]
+    },
+    {
+      "id": "l03",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Família: {mom}, mãe. {Dad}, pai. {Brother}, irmão. {Sister}, irmã. E {friend}: amigo ou amiga.",
+      "pt": null,
+      "start": 18.562,
+      "end": 29.48,
+      "words": [
+        18.56,
+        20.04,
+        20.8,
+        21.8,
+        22.5,
+        23.5,
+        24.1,
+        25.22,
+        25.8,
+        26.5,
+        26.66,
+        27.8,
+        27.84,
+        28.36
+      ]
+    },
+    {
+      "id": "l04",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Para apresentar alguém: {This is my mom}. {This is my friend}.",
+      "pt": null,
+      "start": 29.53,
+      "end": 35.89,
+      "words": [
+        29.53,
+        29.89,
+        30.53,
+        31.57,
+        32.03,
+        32.33,
+        32.59,
+        33.81,
+        34.13,
+        34.41,
+        34.73
+      ]
+    },
+    {
+      "id": "l05",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Sua vez! Como se diz \"irmã\"?",
+      "pt": null,
+      "start": 36.79,
+      "end": 40.438,
+      "words": [
+        36.79,
+        37.33,
+        38.43,
+        38.43,
+        38.75,
+        38.93
+      ]
+    },
+    {
+      "id": "l06",
+      "speaker": "jalim",
+      "lang": "en",
+      "text": "This is my friend, Charlotte!",
+      "pt": "Esta é minha amiga, Charlotte!",
+      "start": 43.538,
+      "end": 45.61,
+      "words": [
+        43.54,
+        43.96,
+        44.14,
+        44.32,
+        44.78
+      ]
+    },
+    {
+      "id": "l07",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "What's this?",
+      "pt": "O que é isso?",
+      "start": 45.66,
+      "end": 48.724,
+      "words": [
+        45.66,
+        46.16
+      ]
+    },
+    {
+      "id": "l08",
+      "speaker": "jalim",
+      "lang": "en",
+      "text": "It's a bag.",
+      "pt": "É uma bolsa.",
+      "start": 48.774,
+      "end": 50.196,
+      "words": [
+        48.77,
+        49.19,
+        49.39
+      ]
+    },
+    {
+      "id": "l09",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "And this?",
+      "pt": "E isso?",
+      "start": 50.246,
+      "end": 52.398,
+      "words": [
+        50.25,
+        50.87
+      ]
+    },
+    {
+      "id": "l10",
+      "speaker": "jalim",
+      "lang": "en",
+      "text": "It's a phone! My phone!",
+      "pt": "É um celular! Meu celular!",
+      "start": 52.448,
+      "end": 54.427,
+      "words": [
+        52.45,
+        52.69,
+        52.91,
+        53.37,
+        53.57
+      ]
+    },
+    {
+      "id": "l11",
+      "speaker": "jalim",
+      "lang": "en",
+      "text": "And... it's a key!",
+      "pt": "E... é uma chave!",
+      "start": 54.477,
+      "end": 56.424,
+      "words": [
+        54.48,
+        55.04,
+        55.32,
+        55.52
+      ]
+    },
+    {
+      "id": "l12",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "{What's this?} é \"o que é isso?\". Responda {It's a} e a coisa: {It's a phone}. {It's a bag}. {It's a key}. Mais de uma? {Keys}, {bags}: termina no som de z, sem \"i\" no fim.",
+      "pt": null,
+      "start": 57.074,
+      "end": 71.474,
+      "words": [
+        57.07,
+        57.45,
+        58.31,
+        58.61,
+        58.73,
+        58.85,
+        59.05,
+        59.97,
+        60.95,
+        61.15,
+        61.53,
+        61.59,
+        61.75,
+        62.59,
+        62.71,
+        63.11,
+        63.47,
+        63.67,
+        64.13,
+        64.53,
+        64.69,
+        65.05,
+        65.63,
+        65.83,
+        66.15,
+        66.87,
+        67.87,
+        68.57,
+        68.69,
+        68.89,
+        69.05,
+        69.29,
+        69.79,
+        70.13,
+        70.29,
+        70.51
+      ]
+    },
+    {
+      "id": "l13",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Sua vez! O Jalim mostra a bolsa. O que ele diz?",
+      "pt": null,
+      "start": 72.374,
+      "end": 77.942,
+      "words": [
+        72.37,
+        72.97,
+        73.95,
+        74.03,
+        74.45,
+        74.89,
+        75.37,
+        76.15,
+        76.29,
+        76.47,
+        76.71
+      ]
+    },
+    {
+      "id": "l14",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Agora é você quem pergunta. Aponte para uma coisa e pergunte o que é!",
+      "pt": null,
+      "start": 80.142,
+      "end": 87.294,
+      "words": [
+        80.14,
+        80.74,
+        81.02,
+        81.64,
+        82.02,
+        83.4,
+        83.66,
+        83.9,
+        84.18,
+        84.56,
+        85.14,
+        85.84,
+        86.24,
+        86.42
+      ]
+    },
+    {
+      "id": "l15",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Hoje você aprendeu: {mom}. {dad}. {brother}. {sister}. {friend}. {This is my}. {What's this?} {It's a}. Agora vamos praticar!",
+      "pt": null,
+      "start": 90.144,
+      "end": 106.432,
+      "words": [
+        90.14,
+        90.58,
+        91.08,
+        92.5,
+        93.76,
+        94.94,
+        96.12,
+        97.14,
+        98.28,
+        98.28,
+        98.86,
+        100.02,
+        100.46,
+        101.52,
+        102.16,
+        103.6,
+        103.6,
+        104.16
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "at": 15.712,
+      "mode": "tap",
+      "question": "Como se pergunta, em inglês, \"como se escreve?\"",
+      "options": [
+        "How do you spell it?",
+        "Where are you from?",
+        "What's your name?"
+      ],
+      "answer": "How do you spell it?",
+      "speak": [
+        "how do you spell"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f1ok",
+          "text": "Isso! {How do you spell it?}"
+        },
+        "no": {
+          "id": "f1no",
+          "text": "Quase! É: {How do you spell it?}"
+        }
+      }
+    },
+    {
+      "id": "cp2",
+      "at": 40.438,
+      "mode": "tap",
+      "question": "Como se diz \"irmã\"?",
+      "options": [
+        "sister",
+        "brother",
+        "mom"
+      ],
+      "answer": "sister",
+      "speak": [
+        "sister"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f2ok",
+          "text": "Isso! {Sister}, irmã."
+        },
+        "no": {
+          "id": "f2no",
+          "text": "Quase! Irmã é: {sister}."
+        }
+      }
+    },
+    {
+      "id": "cp3",
+      "at": 77.942,
+      "mode": "tap",
+      "question": "O Jalim mostra a bolsa. O que ele diz?",
+      "options": [
+        "It's a bag!",
+        "It's a key!",
+        "It's a phone!"
+      ],
+      "answer": "It's a bag!",
+      "speak": [
+        "it's a bag",
+        "a bag"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f3ok",
+          "text": "Isso! {It's a bag!}"
+        },
+        "no": {
+          "id": "f3no",
+          "text": "Quase! Para dizer bolsa: {It's a bag!}"
+        }
+      }
+    },
+    {
+      "id": "cp4",
+      "at": 87.294,
+      "mode": "speak",
+      "question": "Agora é você quem pergunta. Aponte para uma coisa e pergunte o que é! Toque no microfone e fale.",
+      "options": [
+        "What's this?",
+        "Thank you!",
+        "How are you?"
+      ],
+      "answer": "What's this?",
+      "speak": [
+        "what's this",
+        "what is this",
+        "what's that",
+        "what is that"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f4ok",
+          "text": "Isso! {What's this?}"
+        },
+        "no": {
+          "id": "f4no",
+          "text": "Quase! Para perguntar: {What's this?}"
+        }
+      }
+    }
+  ]
+}
