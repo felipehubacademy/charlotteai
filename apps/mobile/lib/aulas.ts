@@ -11,6 +11,24 @@
 const novice01 = require('@/data/aulas/novice-01.json');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const preNovice01 = require('@/data/aulas/pre-novice-01.json');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const preNovice02 = require('@/data/aulas/pre-novice-02.json');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const preNovice03 = require('@/data/aulas/pre-novice-03.json');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const preNovice04 = require('@/data/aulas/pre-novice-04.json');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const preNovice05 = require('@/data/aulas/pre-novice-05.json');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const preNovice06 = require('@/data/aulas/pre-novice-06.json');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const preNovice07 = require('@/data/aulas/pre-novice-07.json');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const preNovice08 = require('@/data/aulas/pre-novice-08.json');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const preNovice09 = require('@/data/aulas/pre-novice-09.json');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const preNovice10 = require('@/data/aulas/pre-novice-10.json');
 
 export const AULA_BETA_KEY = 'aula_motion';
 
@@ -52,6 +70,15 @@ export interface Aula {
 const AULAS: Record<string, Aula> = {
   'novice-01': novice01 as Aula,
   'pre-novice-01': preNovice01 as Aula,
+  'pre-novice-02': preNovice02 as Aula,
+  'pre-novice-03': preNovice03 as Aula,
+  'pre-novice-04': preNovice04 as Aula,
+  'pre-novice-05': preNovice05 as Aula,
+  'pre-novice-06': preNovice06 as Aula,
+  'pre-novice-07': preNovice07 as Aula,
+  'pre-novice-08': preNovice08 as Aula,
+  'pre-novice-09': preNovice09 as Aula,
+  'pre-novice-10': preNovice10 as Aula,
 };
 
 /** XP por pausa acertada (teto do tipo `aula` no guard charlotte.guard_practice_insert). */

@@ -1,7 +1,7 @@
 {
   "_fonte": "Gerado de docs/content/aula-motion/pre-novice-01 (aula.json + timings.json) por scripts/aula-motion/app-json.mjs. Refez a aula? Gere de novo e publique os arquivos com nova versão (scripts/aula-motion/publicar.mjs).",
   "id": "pre-novice-01",
-  "version": "v2",
+  "version": "v3",
   "title": "Oi!",
   "level": "PreNovice",
   "moduleId": "M01",
@@ -401,7 +401,7 @@
       "id": "cp2",
       "at": 74.029,
       "mode": "tap",
-      "question": "Você quer café. O que você responde para a Charlotte?",
+      "question": "Eu pergunto: \"Coffee?\" Você quer café. O que você responde?",
       "options": [
         "Yes!",
         "No!",
@@ -429,7 +429,7 @@
       "id": "cp3",
       "at": 93.811,
       "mode": "speak",
-      "question": "Diga oi para a Charlotte. Toque no microfone e fale.",
+      "question": "Eu digo: \"Hi! I'm Charlotte.\" Diga oi para mim! Toque no microfone e fale.",
       "options": [
         "Hi, Charlotte!",
         "Bye, Charlotte!",
