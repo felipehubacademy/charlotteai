@@ -3212,6 +3212,22 @@ export default function LearnSessionScreen() {
               </AppText>
             </View>
 
+            {/* Errou uma frase com número (fifty x fifteen): a dica de força da unidade, só no erro.
+                Só aparece quando o "context" do markdown marca a sílaba forte (FIF-ty, thir-TEEN). */}
+            {(() => {
+              const focus = currentStep.phrase.focus ?? '';
+              if (isCorrectState || !isPortuguese || currentStep.phrase.type !== 'repeat') return null;
+              if (!/\b[A-Z]{2,5}-[a-z]{1,4}\b|\b[a-z]{2,5}-[A-Z]{2,5}\b/.test(focus)) return null;
+              const tip = focus.includes('·') ? focus.split('·').pop()!.trim() : focus.trim();
+              return (
+                <View style={{ paddingHorizontal: 12, paddingVertical: 10, borderRadius: 12, borderWidth: 1, borderColor: panelBorder, marginBottom: 14 }}>
+                  <AppText style={{ fontSize: 13, color: C.navy, lineHeight: 19 }}>
+                    <AppText style={{ fontWeight: '800', color: textColor }}>Dica: </AppText>{tip}
+                  </AppText>
+                </View>
+              );
+            })()}
+
             {/* listen_write: show correct answer when wrong */}
             {currentStep.phrase.type === 'listen_write' && !isCorrectState && (
               <View style={{ padding: 12, backgroundColor: 'rgba(255,79,139,0.07)', borderRadius: 12, marginBottom: 14 }}>
