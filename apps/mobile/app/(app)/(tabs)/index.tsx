@@ -237,6 +237,7 @@ export default function HomeTab() {
   const [tasterDone, setTasterDone] = useState<number | null>(null);
   // "Comece aqui": o primeiro tópico como caminho, até ele ser concluído ou o aluno fechar o cartão.
   const [firstTopic, setFirstTopic] = useState<FirstTopic | null>(null);
+  const [preStage, setPreStage] = useState<{ done: number; total: number } | null>(null);
   const [startHereDismissed, setStartHereDismissed] = useState<boolean | null>(null);
   const startHereKey = `start_here_dismissed_${userId}`;
   useEffect(() => {
@@ -771,6 +772,7 @@ export default function HomeTab() {
             level={trailLevel}
             currentLevel={currentLevel}
             onLevelChange={handleLevelChange}
+            preStage={trailLevel === 'Novice' ? preStage : null}
             flush
           />
           {/* Trilhas extras da Família Queizy (influenciadores): linha fina no próprio cartão. */}
@@ -841,6 +843,7 @@ export default function HomeTab() {
           }}
           onTasteTopicDone={handleTasteTopicDone}
           onFirstTopic={setFirstTopic}
+          onPreStage={setPreStage}
           onStartHereClose={showStartHere ? dismissStartHere : undefined}
           onTrailFinished={(finished) => {
             trailFinishedRef.current = finished;

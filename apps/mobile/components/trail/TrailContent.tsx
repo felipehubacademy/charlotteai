@@ -29,6 +29,7 @@ import { track as trackEvent } from '@/lib/analytics';
 import { TASTE_DAYS, tasteDayNumber, tasteFreeUnits } from '@/lib/tasteDays';
 import { ImpressionTag } from '@/components/trail/ImpressionTag';
 import { TooltipBalloon } from '@/components/ui/TooltipBalloon';
+import { StageDoneModal } from '@/components/trail/StageDoneModal';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { aulaForUnit, aulaForPreNovice, aulaLength, AULA_BETA_KEY } from '@/lib/aulas';
 import { PRE_NOVICE_BLOCK1, PRE_NOVICE_MODULE, isBlock1, preNoviceActivities, preNoviceUnits } from '@/lib/prenovice';
@@ -502,6 +503,8 @@ interface TrailContentProps {
   onFirstTopic?:      (t: FirstTopic | null) => void;
   /** "Comece aqui": balão na 1ª atividade em aberto do 1º tópico; o X chama esta função. */
   onStartHereClose?:  () => void;
+  /** Etapa "Primeiros passos" (quem começa do zero, antes de fechar o PN05): progresso dela para o cartão do topo; null fora da etapa. */
+  onPreStage?:        (s: { done: number; total: number } | null) => void;
 }
 
 export interface FirstTopic {
@@ -509,7 +512,7 @@ export interface FirstTopic {
 }
 
 // ── Main ──────────────────────────────────────────────────────────────────────
-export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY, onTrailFinished, onTasteTopicDone, onFirstTopic, onStartHereClose }: TrailContentProps) {
+export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY, onTrailFinished, onTasteTopicDone, onFirstTopic, onStartHereClose, onPreStage }: TrailContentProps) {
   const track   = extraTrack(level);
   const isPt    = systemIsPt; // chrome da trilha: idioma do aparelho (o conteúdo dos exercícios não muda)
   const accent  = LEVEL_COLOR[level];
@@ -832,6 +835,30 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
   }, [firstTopicDone]);
   const startHereClose = onStartHereClose && firstTopicDone === false ? onStartHereClose : undefined;
 
+  // Etapa própria "Primeiros passos": enquanto o Novice está travado, o cartão do topo mostra só esta etapa.
+  const preDoneCount = preUnits.filter(u => preProgress.isUnitComplete(PRE_NOVICE_MODULE, u.id)).length;
+  const onPreStageRef = useRef(onPreStage);
+  onPreStageRef.current = onPreStage;
+  useEffect(() => {
+    onPreStageRef.current?.(noviceGated && !preProgress.loading ? { done: preDoneCount, total: preUnits.length } : null);
+  }, [noviceGated, preProgress.loading, preDoneCount, preUnits.length]);
+
+  // Fechou o PN05: a Charlotte comemora o fim da etapa uma vez (por conta).
+  const [stageDone, setStageDone] = useState(false);
+  useEffect(() => {
+    if (!startFromZero || !preBlock1Done || !isFocused || !userId) return;
+    const key = `pre_stage_done_${userId}`;
+    let cancelled = false;
+    SecureStore.getItemAsync(key).then(seen => {
+      if (seen || cancelled) return;
+      SecureStore.setItemAsync(key, '1').catch(() => {});
+      trackEvent('pre_stage_done');
+      setStageDone(true);
+    }).catch(() => {});
+    return () => { cancelled = true; };
+  }, [startFromZero, preBlock1Done, isFocused, userId]);
+  const reinforce = preNovice.find(m => !isBlock1(m.chipLabel!) && m.state !== 'done');
+
   // Ref pra scroll-to-active module
   const activeRef = useRef<View | null>(null);
   // Guard: identifica o ultimo node ja dispatchado pra evitar re-trigger
@@ -889,13 +916,13 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
         const block2 = preNovice.filter(m => !isBlock1(m.chipLabel!));
         return (
           <>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4, marginBottom: 10, paddingHorizontal: 4 }}>
+          {!noviceGated && <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4, marginBottom: 10, paddingHorizontal: 4 }}>
             <View style={{ flex: 1, height: 1, backgroundColor: C.borderMid }} />
             <AppText style={{ fontSize: 11, fontWeight: '700', color: C.navyLight, letterSpacing: 1.2, textTransform: 'uppercase' }}>
               {isPt ? 'Primeiros passos' : 'First steps'}
             </AppText>
             <View style={{ flex: 1, height: 1, backgroundColor: C.borderMid }} />
-          </View>
+          </View>}
             {preBlock1Done && !showDoneBlock1 ? (
               <TouchableOpacity
                 onPress={() => setShowDoneBlock1(true)}
@@ -949,7 +976,39 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
           </>
         );
       })()}
-      {moduleData.map((m, i) => {
+      {noviceGated && (
+        <View style={{ marginHorizontal: 20, marginTop: 10, marginBottom: 14, padding: 16, borderRadius: 20, borderWidth: 1, borderStyle: 'dashed', borderColor: C.borderMid, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <View style={{ width: 34, height: 34, borderRadius: 12, backgroundColor: C.ghost, alignItems: 'center', justifyContent: 'center' }}>
+            <Lock size={16} color={C.navyLight} weight="regular" />
+          </View>
+          <View style={{ flex: 1 }}>
+            <AppText style={{ fontSize: 11, fontWeight: '700', color: C.navyLight, letterSpacing: 1.2, textTransform: 'uppercase' }}>
+              {isPt ? 'Próxima etapa' : 'Next stage'}
+            </AppText>
+            <AppText display style={{ fontSize: 17, fontWeight: '800', color: C.navy, marginTop: 2 }}>Novice</AppText>
+            <AppText style={{ fontSize: 12, color: C.navyLight, marginTop: 2 }}>
+              {(() => { const n = new Set(modules.map(m => m._v2ModuleId).filter(Boolean)).size; return isPt ? `${n} módulos · abre quando você concluir o PN05` : `${n} modules · opens when you finish PN05`; })()}
+            </AppText>
+          </View>
+        </View>
+      )}
+      <StageDoneModal
+        visible={stageDone}
+        isPt={isPt}
+        onClose={() => setStageDone(false)}
+        onNovice={() => {
+          setStageDone(false);
+          const next = moduleData[0]?.lessons.find(l => l.state === 'next');
+          if (next) handleStartLesson(next);
+        }}
+        onReinforce={reinforce ? () => {
+          setStageDone(false);
+          if (reinforce.aula && !reinforce.aula.done) { router.push({ pathname: '/(app)/aula' as any, params: { id: reinforce.aula.id } }); return; }
+          const next = reinforce.lessons.find(l => l.state === 'next');
+          if (next) startPreNovice(next);
+        } : null}
+      />
+      {!noviceGated && moduleData.map((m, i) => {
         const prevModId = i > 0 ? modules[i - 1]?._v2ModuleId : undefined;
         const currModId = modules[i]?._v2ModuleId;
         const showDivider = !!currModId && currModId !== prevModId;
@@ -998,7 +1057,7 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
         );
       })}
       {/* Divisor final indicando proximo nivel (so v2, com modulos compilados) */}
-      {moduleData.length > 0 && (() => {
+      {moduleData.length > 0 && !noviceGated && (() => {
         const nextLabel = level === 'Novice' ? 'INTERMEDIATE'
           : level === 'Inter' ? 'ADVANCED' : null;
         if (!nextLabel) return null;
