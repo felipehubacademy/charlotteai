@@ -333,6 +333,11 @@ export function isThanksOnly(text: string): boolean {
   // Emoji_Component inclui dígitos, # e *: por isso só emojis completos e seus modificadores.
   if (/[0-9#*]/.test(text)) return false;
   const emoji = /[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]/gu;
+  // Emoji só conta se for de agradecimento ou aprovação (polegar, mãos, coração, sorriso...);
+  // polegar para baixo, raiva ou choro não encerram.
+  const POSITIVE = new Set([...'\u{1F44D}\u{1F64F}\u{2764}\u{1F49C}\u{1F49A}\u{1F499}\u{1F9E1}\u{1F49B}\u{1F90D}\u{1FA77}\u{1F60A}\u{1F642}\u{1F600}\u{1F603}\u{1F604}\u{1F601}\u{1F970}\u{1F60D}\u{1F917}\u{1F44F}\u{2705}\u{2728}\u{1F389}\u{1F973}\u{1F44C}\u{1F4AA}\u{1FAF6}'].filter(c => /\p{Extended_Pictographic}/u.test(c)));
+  const pics = text.match(/\p{Extended_Pictographic}/gu) ?? [];
+  if (pics.some(c => !POSITIVE.has(c))) return false;
   if (!text.replace(emoji, '').trim() && text.trim()) return true;
   const t = text.trim().toLowerCase().replace(emoji, ' ')
     .replace(/[!.,;:\s]+/g, ' ').trim();
