@@ -329,8 +329,12 @@ async function onlyAckAfterHumanReply(conversationId: string): Promise<boolean> 
  * não conta). Aceita só complementos de cortesia ("obrigado pela ajuda", "valeu demais").
  */
 export function isThanksOnly(text: string): boolean {
-  if (/^[\p{Extended_Pictographic}\p{Emoji_Component}\s]+$/u.test(text.trim())) return true;
-  const t = text.trim().toLowerCase().replace(/[\p{Extended_Pictographic}\p{Emoji_Component}]/gu, ' ')
+  // Número na mensagem (final do cartão, valor, código) é dado para a equipe conferir.
+  // Emoji_Component inclui dígitos, # e *: por isso só emojis completos e seus modificadores.
+  if (/[0-9#*]/.test(text)) return false;
+  const emoji = /[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]/gu;
+  if (!text.replace(emoji, '').trim() && text.trim()) return true;
+  const t = text.trim().toLowerCase().replace(emoji, ' ')
     .replace(/[!.,;:\s]+/g, ' ').trim();
   if (!t || text.includes('?')) return false;
   const ack = '(?:muito obrigad[oa]s?|obrigad[oa]s?|obrigadão|valeu|vlw|brigad[oa]|ok|okay|blz|beleza|show|perfeito|top|certo|entendi|ja consegui|já consegui|consegui|deu certo|resolvido|resolveu|thanks|thank you|thx|great|perfect|got it)';
