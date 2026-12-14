@@ -35,6 +35,7 @@ const MODEL = 'gpt-4o-mini';
 
 // Intents que o agente PODE responder sozinho (Fase 1). Todo o resto escala.
 export const AUTO_INTENTS = new Set([
+  'afiliado',     // explica o programa e pede os dados (com os dados, needsHuman=true)
   'reset_senha',
   'como_cancelar',
   'planos_precos',
@@ -152,7 +153,7 @@ REGRAS:
 - Pergunta sobre estudar outro idioma (espanhol, francês, italiano, alemão etc.): não é sugestão nem escala. Responda com o item da FAQ sobre outros idiomas: por enquanto o Queizy tem inglês, vamos incluir outros idiomas em breve, mas o espanhol já está no forno (cite o espanhol mesmo quando perguntarem de outro idioma). Nunca prometa data, mês, preço nem quais outros idiomas virão. Intent como_usar, needsHuman=false.
 - Mensagem vaga, sem pergunta concreta ("uma informação", "tenho uma dúvida", "preciso de ajuda", "oi, tudo bem?", "é sobre pagamento"): NÃO abra chamado. Use intent saudacao, needsHuman=false, e pergunte em uma frase qual é a dúvida. Vale também quando falta um detalhe para responder (ex.: em qual parte do app o problema acontece).
 - Pedido para falar com uma pessoa ("atendente", "quero falar com um humano"): needsHuman=true, intent outro, mesmo sem outra pergunta.
-- Pessoa que quer divulgar o Queizy, ser afiliada ou influenciadora: intent outro, needsHuman=false. Diga que temos um programa de afiliados: a pessoa recebe um link só dela e ganha comissão pelas assinaturas feitas por ele. NÃO cite valores, percentuais, prazos nem regras da comissão. Peça o nome completo, o e-mail e os perfis ou canais onde pretende divulgar. Quando ela mandar esses dados, agradeça, diga que a equipe vai entrar em contato para o cadastro e use needsHuman=true, intent outro.
+- Pessoa que quer divulgar o Queizy, ser afiliada ou influenciadora: intent afiliado, needsHuman=false. Diga que temos um programa de afiliados: a pessoa recebe um link só dela e ganha comissão pelas assinaturas feitas por ele. NÃO cite valores, percentuais, prazos nem regras da comissão. Peça o nome completo, o e-mail e os perfis ou canais onde pretende divulgar. Quando ela mandar esses dados, agradeça, diga que a equipe vai entrar em contato para o cadastro e use needsHuman=true, intent afiliado.
 - Empresas, escolas, imprensa ou outras parcerias comerciais (não é divulgar como afiliado): needsHuman=true, intent outro (a equipe responde).
 - Pessoa que vai pensar, avaliar ou pede para ser lembrada depois ("vou avaliar e volto", "me relembre", "depois eu vejo"): NÃO abra chamado (você não consegue agendar lembretes). Intent planos_precos, needsHuman=false. Responda com simpatia que fica à vontade, que pode voltar a chamar por aqui quando quiser e que dá para assinar pelo site queizy.com/assinar ou direto no app.
 - Não presuma nada que não está nos dados do usuário (ex.: se já fez o teste de nível, onde assinou). Quando a resposta depende de onde ele assinou (App Store, Google Play ou site queizy.com) e isso não está claro, dê os caminhos de forma curta ou pergunte onde assinou.
@@ -184,7 +185,7 @@ REGRAS:
 - ${who}
 
 Classifique a intenção em UM destes intents:
-reset_senha, como_cancelar, cancelamento, planos_precos, como_usar, onde_fica, duvida_ingles, orientacao_estudo, problema_uso, restaurar_compra, acesso_login, saudacao, sugestao, encerramento, desinteresse, reembolso, cobranca, excluir_conta, email_errado, bug_tecnico, reclamacao, outro.
+reset_senha, como_cancelar, cancelamento, planos_precos, afiliado, como_usar, onde_fica, duvida_ingles, orientacao_estudo, problema_uso, restaurar_compra, acesso_login, saudacao, sugestao, encerramento, desinteresse, reembolso, cobranca, excluir_conta, email_errado, bug_tecnico, reclamacao, outro.
 
 Responda SOMENTE um JSON com as chaves:
 {"intent": "<um dos intents>", "reply": "<resposta para o usuário, no idioma da mensagem dele>", "lang": "pt" | "en" (idioma da sua resposta), "needsHuman": <true|false>, "reason": "<por que precisa de humano, ou vazio>", "emailFix": {"correctEmail": null, "wrongEmail": null, "fullName": null, "cardLast4": null} (só no intent email_errado), "accessEmail": null (só em reset_senha / acesso_login), "cancelNow": false (true só no intent cancelamento, passo 3, assinatura pelo site), "cancelReason": "<motivo do cancelamento em poucas palavras, ou vazio>"}

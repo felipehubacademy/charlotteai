@@ -320,7 +320,22 @@ async function onlyAckAfterHumanReply(conversationId: string): Promise<boolean> 
   const lastOut = msgs[idx];
   if (lastOut.author !== 'human') return false;    // a última resposta não foi de uma pessoa da equipe
   if (lastOut.delivery_status && lastOut.delivery_status !== 'sent') return false;
-  return msgs.slice(0, idx).every(m => isPureAck(m.body));
+  return msgs.slice(0, idx).every(m => isThanksOnly(m.body));
+}
+
+/**
+ * Mais estrito que isPureAck (que só decide se a IA fica quieta): para ENCERRAR o chamado, a
+ * mensagem inteira tem de ser agradecimento/confirmação, sem texto livre depois ("ok erro persiste"
+ * não conta). Aceita só complementos de cortesia ("obrigado pela ajuda", "valeu demais").
+ */
+export function isThanksOnly(text: string): boolean {
+  if (/^[\p{Extended_Pictographic}\p{Emoji_Component}\s]+$/u.test(text.trim())) return true;
+  const t = text.trim().toLowerCase().replace(/[\p{Extended_Pictographic}\p{Emoji_Component}]/gu, ' ')
+    .replace(/[!.,;:\s]+/g, ' ').trim();
+  if (!t || text.includes('?')) return false;
+  const ack = '(?:muito obrigad[oa]s?|obrigad[oa]s?|obrigadão|valeu|vlw|brigad[oa]|ok|okay|blz|beleza|show|perfeito|top|certo|entendi|ja consegui|já consegui|consegui|deu certo|resolvido|resolveu|thanks|thank you|thx|great|perfect|got it)';
+  const courtesy = '(?: (?:pela|pelo) (?:ajuda|retorno|atenção|atencao|atendimento|resposta)| demais| a vocês| a voces| mesmo| de novo| novamente| equipe| felipe)?';
+  return new RegExp(`^(?:recebi(?: aqui)? )?${ack}${courtesy}(?: ${ack}${courtesy}){0,3}$`, 'u').test(t);
 }
 
 /**
