@@ -850,17 +850,17 @@ async function dropDeveloperErrorTokens(supabase: any, tokens: Map<string, strin
         .limit(DEV_ERROR_STREAK);
       if (error || !data || data.length < DEV_ERROR_STREAK) continue;
       if (!data.every((l: any) => l.metadata?.delivery_error === 'DeveloperError')) continue;
+      // Só se ainda for o principal do mesmo aluno (o token pode ter passado para outra conta). O gatilho
+      // tira o aparelho da lista da conta. Se já não for o principal, fica como está: só o principal tem recibo.
       const { data: cleared } = await supabase
         .from('charlotte_users')
         .update({ expo_push_token: null })
         .eq('id', userId)
         .eq('expo_push_token', token)
         .select('id');
-      // Não era mais o principal: tira só da lista de aparelhos extras.
-      if (!cleared?.length) await supabase.rpc('push_forget_devices', { p_tokens: [token] });
-      console.log(`🧹 [Expo] aparelho com ${DEV_ERROR_STREAK} DeveloperError seguidos removido (aluno ${userId})`);
+      if (cleared?.length) console.log(`[Expo] aparelho com ${DEV_ERROR_STREAK} DeveloperError seguidos removido (aluno ${userId})`);
     } catch (e) {
-      console.warn('⚠️ [Expo] limpeza de DeveloperError falhou:', e);
+      console.warn('[Expo] limpeza de DeveloperError falhou:', e);
     }
   }
 }
