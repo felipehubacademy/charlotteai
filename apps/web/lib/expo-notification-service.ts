@@ -43,7 +43,11 @@ interface ExpoTicket {
 // DeviceNotRegistered fica no segundo mapa, pela id do aluno.
 const ticketByMessage = new Map<string, ExpoTicket>();
 const deadTicketByUser = new Map<string, ExpoTicket>();
-const ticketKey = (token: string, title: string) => `${token}\n${title}`;
+// Mensagens (mesma chave) com alguma cópia aceita pelo Expo em outro aparelho da conta. O registro ganha
+// metadata.copy_ok, e o recibo de erro do aparelho principal não vira 'failed': o aluno recebeu pela
+// cópia, e o limite de frequência precisa contar o envio (15/12: 3 pushes de engajamento no mesmo dia).
+const copyOkByMessage = new Set<string>();
+const ticketKey =(token: string, title: string) => `${token}\n${title}`;
 
 // ── Message template (placeholder {name} replaced per user) ─────────────────
 interface MsgTemplate { title: string; body: string }
@@ -572,15 +576,18 @@ async function logRnPushes(
     const dev = devices.get(String(r.userId));
     const platform = r.platform ?? (dev?.platform === 'ios' || dev?.platform === 'android' ? dev.platform : null);
     let ticket: ExpoTicket | undefined = deadTicketByUser.get(String(r.userId));
+    let copyOk = false;
     if (ticket) {
       deadTicketByUser.delete(String(r.userId));
     } else if (dev?.token && r.title != null) {
       const key = ticketKey(dev.token, r.title);
       ticket = ticketByMessage.get(key);
       ticketByMessage.delete(key);
+      copyOk = copyOkByMessage.delete(key);
     }
     const metadata: Record<string, unknown> = {};
     if (r.variantHash) metadata.variant_hash = r.variantHash;
+    if (copyOk) metadata.copy_ok = true;
     if (ticket?.status === 'ok' && ticket.id) {
       metadata.ticket_id = ticket.id;
       if (dev?.token) metadata.push_token = dev.token; // para apagar o token se o recibo vier DeviceNotRegistered
@@ -616,6 +623,16 @@ async function logRnPushes(
       }
     }
   }
+}
+
+// Repetir um lote só é seguro quando o Expo com certeza não processou o pedido: resposta 429/5xx, ou a
+// conexão nem abriu. Tempo esgotado ou conexão caída no meio podem ter chegado ao Expo, e o lote repetido
+// sai em dobro para o aluno. Nesses casos o lote fica como falho (a gestão recebe o alerta).
+const RESEND_SAFE_CODES = new Set(['ECONNREFUSED', 'ENOTFOUND', 'EAI_AGAIN', 'UND_ERR_CONNECT_TIMEOUT']);
+function safeToResend(e: unknown): boolean {
+  if (e instanceof Error && /^HTTP (429|5\d\d)$/.test(e.message)) return true;
+  const code = (e as any)?.cause?.code ?? (e as any)?.code;
+  return typeof code === 'string' && RESEND_SAFE_CODES.has(code);
 }
 
 // ── Core send function ───────────────────────────────────────────────────────
@@ -669,6 +686,7 @@ async function sendExpoPush(
   // Mensagens que nunca foram logadas não podem acumular para sempre.
   if (ticketByMessage.size > 20000) ticketByMessage.clear();
   if (deadTicketByUser.size > 20000) deadTicketByUser.clear();
+  if (copyOkByMessage.size > 20000) copyOkByMessage.clear();
   // Cópias aceitas pelo Expo, pela chave da mensagem principal: se o principal falhar e uma cópia sair,
   // o aluno recebeu, e o registro precisa dizer 'sent' para o limite de frequência não mandar de novo.
   const copyAccepted = new Set<string>();
@@ -707,7 +725,7 @@ async function sendExpoPush(
           break;
         } catch (e) {
           lastRequestError = e instanceof Error ? e.message : String(e);
-          if (n === waits.length - 1) throw e;
+          if (n === waits.length - 1 || !safeToResend(e)) throw e;
         }
       }
       // Requisição inteira recusada (ex.: tokens de projetos diferentes):
@@ -759,6 +777,7 @@ async function sendExpoPush(
   // nada sobre o token principal, e um DeviceNotRegistered dela apagaria o token errado).
   for (const key of copyAccepted) {
     if (ticketByMessage.get(key)?.status === 'error') ticketByMessage.set(key, { status: 'ok' });
+    copyOkByMessage.add(key);
   }
   if (lostInRequest > 0) {
     await notifyAdmins({
@@ -804,6 +823,48 @@ async function sendExpoPush(
 // que o limite de frequência e o /admin contam); erro → status 'failed',
 // metadata.delivery = 'error' e o código em error_message. DeviceNotRegistered
 // também apaga o token do aluno, se ainda for o mesmo.
+// Aparelho cujos últimos 3 recibos vieram DeveloperError (token de outra build ou credencial que não
+// bate) nunca entrega e, como principal, fazia o envio virar 'failed' e sair de novo. Sai da conta: o
+// gatilho push_token_takeover promove o aparelho visto mais recentemente. Se muitos tokens derem
+// DeveloperError na mesma rodada, o problema é a credencial do projeto: não apaga nada e avisa a gestão.
+const DEV_ERROR_STREAK = 3;
+async function dropDeveloperErrorTokens(supabase: any, tokens: Map<string, string>, checked: number): Promise<void> {
+  if (!tokens.size) return;
+  if (tokens.size > Math.max(5, checked * 0.05)) {
+    await notifyAdmins({
+      title: 'Pushes com DeveloperError',
+      body: `${tokens.size} aparelhos voltaram DeveloperError na mesma rodada de recibos. Pode ser a credencial da Apple ou do Google no Expo. Nenhum aparelho foi removido.`,
+      url: '/admin/notifications', tag: 'push-developer-error', category: 'pushes',
+    }).catch(() => {});
+    return;
+  }
+  for (const [token, userId] of tokens) {
+    try {
+      const { data, error } = await supabase
+        .from('notification_logs')
+        .select('id, metadata')
+        .eq('user_id', userId)
+        .eq('metadata->>push_token', token)
+        .not('metadata->>delivery', 'is', null)
+        .order('created_at', { ascending: false })
+        .limit(DEV_ERROR_STREAK);
+      if (error || !data || data.length < DEV_ERROR_STREAK) continue;
+      if (!data.every((l: any) => l.metadata?.delivery_error === 'DeveloperError')) continue;
+      const { data: cleared } = await supabase
+        .from('charlotte_users')
+        .update({ expo_push_token: null })
+        .eq('id', userId)
+        .eq('expo_push_token', token)
+        .select('id');
+      // Não era mais o principal: tira só da lista de aparelhos extras.
+      if (!cleared?.length) await supabase.rpc('push_forget_devices', { p_tokens: [token] });
+      console.log(`🧹 [Expo] aparelho com ${DEV_ERROR_STREAK} DeveloperError seguidos removido (aluno ${userId})`);
+    } catch (e) {
+      console.warn('⚠️ [Expo] limpeza de DeveloperError falhou:', e);
+    }
+  }
+}
+
 export async function checkExpoReceipts(): Promise<{ checked: number; delivered: number; failed: number }> {
   const out = { checked: 0, delivered: 0, failed: 0 };
   try {
@@ -824,6 +885,7 @@ export async function checkExpoReceipts(): Promise<{ checked: number; delivered:
       .order('id'));
     const started = Date.now();
     const deadTokens: { userId: string; token: string }[] = [];
+    const devErrTokens = new Map<string, string>(); // token → aluno, recibo DeveloperError nesta rodada
 
     for (let i = 0; i < pending.length; i += 1000) { // limite do Expo por requisição
       if (Date.now() - started > 70_000) break; // o resto fica para a próxima hora (os mais antigos já foram)
@@ -848,10 +910,12 @@ export async function checkExpoReceipts(): Promise<{ checked: number; delivered:
           const rc = receipts[r.metadata.ticket_id];
           const ok = rc.status === 'ok';
           const code = ok ? null : (rc.details?.error ?? rc.message ?? 'unknown');
+          // Cópia entregue em outro aparelho da conta: o aluno recebeu, o envio segue 'sent' (conta no limite).
+          const keepSent = !ok && r.metadata.copy_ok === true;
           const { error: upErr } = await supabase
             .from('notification_logs')
             .update({
-              ...(ok ? {} : { status: 'failed', error_message: code }),
+              ...(ok || keepSent ? {} : { status: 'failed', error_message: code }),
               metadata: { ...r.metadata, delivery: ok ? 'delivered' : 'error', ...(code ? { delivery_error: code } : {}) },
             })
             .eq('id', r.id);
@@ -863,6 +927,9 @@ export async function checkExpoReceipts(): Promise<{ checked: number; delivered:
           if (ok) out.delivered += 1; else out.failed += 1;
           if (code === 'DeviceNotRegistered' && r.metadata.push_token) {
             deadTokens.push({ userId: r.user_id, token: r.metadata.push_token });
+          }
+          if (code === 'DeveloperError' && r.metadata.push_token) {
+            devErrTokens.set(r.metadata.push_token, r.user_id);
           }
         }));
       }
@@ -877,6 +944,7 @@ export async function checkExpoReceipts(): Promise<{ checked: number; delivered:
         .eq('expo_push_token', d.token);
       if (clrErr) console.warn('⚠️ [Expo] receipt token cleanup error:', clrErr.message);
     }
+    await dropDeveloperErrorTokens(supabase, devErrTokens, out.checked);
     console.log(`[Expo] Recibos: ${out.checked} conferidos, ${out.delivered} entregues, ${out.failed} com erro`);
   } catch (e) {
     console.error('❌ [Expo] receipts error:', e);
@@ -1581,14 +1649,14 @@ const ENGAGEMENT_TEMPLATES: Record<string, ReengTemplates> = {
       { title: '☕ Oi, {name}', body: 'Só passando pra ver como está. Vamos praticar?' },
       { title: '✨ Saudade de você', body: 'Vamos conversar, {name}? Só uma sessão curta.' },
       { title: '💬 Aqui do outro lado', body: '{name}, tudo bem? Bora treinar um pouquinho?' },
-      { title: '🌙 Até à noite...', body: '{name}, qualquer horinha é horinha de inglês.' },
+      { title: '⏰ Uma horinha livre?', body: '{name}, qualquer horinha é horinha de inglês.' },
     ],
     en: [
       { title: '💭 Thinking of you today', body: '{name}, got 2 minutes for some English?' },
       { title: '☕ Hey, {name}', body: 'Just checking in. Want to practice?' },
       { title: '✨ Miss you', body: 'Let\'s chat, {name}? Just a quick session.' },
       { title: '💬 From this side', body: '{name}, all good? Let\'s train a bit?' },
-      { title: '🌙 Any time is English time', body: '{name}, even small moments count.' },
+      { title: '⏰ Any time is English time', body: '{name}, even small moments count.' },
     ],
   },
   trial_ending_72h: {
