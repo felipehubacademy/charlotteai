@@ -5,7 +5,8 @@
 -- Agora o app manda, junto com o token, uma identificação do aparelho (push_device_id): no iPhone é a
 -- mesma para todos os apps da mesma empresa (identifierForVendor), então loja e versão de testes caem
 -- no mesmo aparelho. O banco guarda um token só por aparelho de cada conta: o da instalação aberta por
--- último. O app também passa a mandar o sistema (app_platform) junto com o token; antes o cadastro
+-- último. A identificação fica na conta só durante a gravação do token (o gatilho apaga em seguida).
+-- O app também passa a mandar o sistema (app_platform) junto com o token; antes o cadastro
 -- herdava o sistema que a conta tinha no momento e podia sair errado.
 --
 -- Ordem: esta migration vai ao banco ANTES da atualização do app (o app grava as colunas novas).
@@ -67,7 +68,7 @@ create or replace view public.charlotte_users with (security_invoker = true) as 
 -- Gatilho de 25/11 (20261125120000_push_devices.sql) com a identificação do aparelho.
 create or replace function charlotte.push_token_takeover() returns trigger language plpgsql security definer set search_path = charlotte, public as $$
 declare
-  v_token text; v_language text; v_platform text; v_device text;
+  v_token text; v_language text; v_platform text;
 begin
   if new.expo_push_token like 'ExponentPushToken[%' then
     -- O token passou para esta conta: sai das outras.
@@ -85,22 +86,22 @@ begin
     if new.push_device_id is not null then
       delete from charlotte.push_devices
       where user_id = new.id and device_id = new.push_device_id and token <> new.expo_push_token;
+      -- A identificação vale só para esta gravação: sai da conta logo depois. Assim um app antigo (que não
+      -- manda identificação) em outro celular nunca herda a deste. Atualizar só esta coluna não roda o gatilho.
+      update charlotte.users set push_device_id = null where id = new.id and push_device_id is not null;
     end if;
   elsif old.expo_push_token is not null and new.expo_push_token is null then
     -- Token apagado (aparelho morto ou levado por outra conta): sai da lista desta conta.
     delete from charlotte.push_devices where token = old.expo_push_token and user_id = new.id;
     -- Se a conta tem outro aparelho ativo, ele vira o principal (senão a conta sairia de todos os envios
     -- até abrir o app de novo). Esta atualização roda o gatilho outra vez, pelo ramo de cima.
-    select d.token, d.language, d.platform, d.device_id into v_token, v_language, v_platform, v_device
+    select d.token, d.language, d.platform into v_token, v_language, v_platform
     from charlotte.push_devices d
     where d.user_id = new.id and d.last_seen_at > now() - interval '60 days'
     order by d.last_seen_at desc limit 1;
     if v_token is not null then
       update charlotte.users set expo_push_token = v_token,
-        app_language = coalesce(v_language, app_language), app_platform = coalesce(v_platform, app_platform),
-        -- A identificação passa a ser a do aparelho promovido (ou nenhuma): a do aparelho que saiu
-        -- seria gravada no novo e apagaria cadastros certos.
-        push_device_id = v_device
+        app_language = coalesce(v_language, app_language), app_platform = coalesce(v_platform, app_platform)
       where id = new.id and expo_push_token is null;
     end if;
   end if;
