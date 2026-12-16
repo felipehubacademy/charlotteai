@@ -855,17 +855,20 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
   // Fechou o PN05: a Charlotte comemora o fim da etapa uma vez (por conta).
   const [stageDone, setStageDone] = useState(false);
   useEffect(() => {
-    if (!startFromZero || !preBlock1Done || !isFocused || !userId) return;
+    if (!startFromZero || !preBlock1Done || !isFocused || !userId || v2Progress.loading) return;
     const key = `pre_stage_done_${userId}`;
+    // Quem já começou o Novice antes desta versão não vê a comemoração (ela é a porta de entrada do Novice).
+    const noviceStarted = moduleData.some(m => m.lessons.some(l => l.state === 'done'));
     let cancelled = false;
     SecureStore.getItemAsync(key).then(seen => {
       if (seen || cancelled) return;
       SecureStore.setItemAsync(key, '1').catch(() => {});
+      if (noviceStarted) return;
       trackEvent('pre_stage_done');
       setStageDone(true);
     }).catch(() => {});
     return () => { cancelled = true; };
-  }, [startFromZero, preBlock1Done, isFocused, userId]);
+  }, [startFromZero, preBlock1Done, isFocused, userId, v2Progress.loading]); // eslint-disable-line react-hooks/exhaustive-deps
   const reinforce = preNovice.find(m => !isBlock1(m.chipLabel!) && m.state !== 'done');
 
   // Ref pra scroll-to-active module
@@ -1016,8 +1019,11 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
         onClose={() => setStageDone(false)}
         onNovice={() => {
           setStageDone(false);
-          const next = moduleData[0]?.lessons.find(l => l.state === 'next');
-          if (next) handleStartLesson(next);
+          // Próxima atividade do Novice, onde quer que esteja na trilha.
+          for (const m of moduleData) {
+            const next = m.lessons.find(l => l.state === 'next');
+            if (next) { handleStartLesson(next); break; }
+          }
         }}
         onReinforce={reinforce ? () => {
           setStageDone(false);
