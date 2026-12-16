@@ -14,6 +14,10 @@ export interface DayProgress {
 
 const MIN_PER_ACTIVITY = 4;
 
+// Último resultado conhecido por aluno, compartilhado entre telas: o fim da lição já busca o dia atualizado,
+// e a tela inicial, ao voltar, mostra esse número na hora em vez do antigo por um instante.
+const memory = new Map<string, { p: DayProgress; day: string }>();
+
 export async function fetchDayProgress(userId: string): Promise<DayProgress> {
   const today = localMidnightUTC().toISOString();
   const [hist, prac, rhythm] = await Promise.all([
@@ -25,13 +29,27 @@ export async function fetchDayProgress(userId: string): Promise<DayProgress> {
   const activities = new Set((hist.data ?? []).map((r: any) => `${r.module_id}|${r.unit_id}|${r.activity_type}`)).size;
   const xp = (prac.data ?? []).reduce((s: number, p: any) => s + (p.xp_earned ?? 0), 0);
   const goal = RHYTHM_OPTIONS.find(o => o.minutes === rhythm)?.lessons ?? 2;
-  return { activities, xp, minutes: activities * MIN_PER_ACTIVITY, goal };
+  const p = { activities, xp, minutes: activities * MIN_PER_ACTIVITY, goal };
+  memory.set(userId, { p, day: today });
+  return p;
+}
+
+/** O que já se sabe de hoje (só do mesmo dia: depois da meia-noite, não vale). */
+function known(userId: string | undefined): DayProgress | null {
+  if (!userId) return null;
+  const m = memory.get(userId);
+  return m && m.day === localMidnightUTC().toISOString() ? m.p : null;
 }
 
 /** Recarrega quando `tick` muda (ex.: a tela voltou ao foco). */
 export function useDayProgress(userId: string | undefined, tick: unknown = 0): DayProgress | null {
-  const [p, setP] = useState<DayProgress | null>(null);
-  const load = useCallback(() => { if (userId) fetchDayProgress(userId).then(setP).catch(() => {}); }, [userId]);
+  const [p, setP] = useState<DayProgress | null>(() => known(userId));
+  const load = useCallback(() => {
+    if (!userId) return;
+    const k = known(userId);
+    if (k) setP(k);
+    fetchDayProgress(userId).then(setP).catch(() => {});
+  }, [userId]);
   useEffect(() => { load(); }, [load, tick]);
   return p;
 }
