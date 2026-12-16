@@ -58,6 +58,8 @@ import { usePromotionVideoPrefetch } from '@/hooks/usePromotionVideoPrefetch';
 import { usePromotionPending } from '@/lib/promotionState';
 import { PlacementPromptSheet } from '@/components/onboarding/PlacementPromptSheet';
 import { prenoviceOnboardingEnabled } from '@/lib/welcome';
+import { useDayProgress } from '@/lib/dayProgress';
+import { DayGoalRow } from '@/components/goals/DayGoalRow';
 import { maybeRequestReview } from '@/lib/storeReview';
 import { AcquisitionSheet } from '@/components/onboarding/AcquisitionSheet';
 
@@ -238,20 +240,12 @@ export default function HomeTab() {
   // "Comece aqui": o primeiro tópico como caminho, até ele ser concluído ou o aluno fechar o cartão.
   const [firstTopic, setFirstTopic] = useState<FirstTopic | null>(null);
   const [preStage, setPreStage] = useState<{ done: number; total: number } | null>(null);
-  const [startHereDismissed, setStartHereDismissed] = useState<boolean | null>(null);
-  const startHereKey = `start_here_dismissed_${userId}`;
-  useEffect(() => {
-    if (!userId) return;
-    SecureStore.getItemAsync(startHereKey).then(v => setStartHereDismissed(v === '1')).catch(() => setStartHereDismissed(false));
-  }, [startHereKey, userId]);
-  const dismissStartHere = useCallback(() => {
-    setStartHereDismissed(true);
-    SecureStore.setItemAsync(startHereKey, '1').catch(() => {});
-    track('start_here_dismiss', {});
-  }, [startHereKey]);
-  // Aluno no 1º tópico: a tela inicial fica só com o essencial e a trilha mostra o balão "Comece por aqui".
-  const onFirstTopicNow = currentLevel === 'Novice' && trailLevel === currentLevel && !!firstTopic && !firstTopic.done;
-  const showStartHere = startHereDismissed === false && onFirstTopicNow;
+  // Início da trilha (Primeiros passos e Novice M01–M02): tela inicial só com o próximo passo e a meta de hoje.
+  const onNoviceTrail = currentLevel === 'Novice' && trailLevel === currentLevel && !!firstTopic;
+  const onFirstTopicNow = onNoviceTrail && (!firstTopic!.done || firstTopic!.early);
+  const [dayTick, setDayTick] = useState(0);
+  useFocusEffect(useCallback(() => { setDayTick(t => t + 1); }, []));
+  const dayProgress = useDayProgress(onFirstTopicNow ? userId : undefined, dayTick);
   // Primeiros passos: quem começa do zero não recebe convite ao teste de nível, e o tópico do dia tem 2
   // atividades (aula e Palavras), não 4.
   const startFromZero = !!profile?.start_from_zero;
@@ -756,8 +750,8 @@ export default function HomeTab() {
           </TouchableOpacity>
         </View>
         {/* Semana da sequência (some para aluno sem sequência e sem dia feito na semana). */}
-        <WeekStrip />
-        <StudyingNow />
+        {!onFirstTopicNow && <WeekStrip />}
+        {!onFirstTopicNow && <StudyingNow />}
       </View>
 
     </>
@@ -776,6 +770,7 @@ export default function HomeTab() {
             flush
           />
           {/* Trilhas extras da Família Queizy (influenciadores): linha fina no próprio cartão. */}
+          {onFirstTopicNow && dayProgress && <DayGoalRow p={dayProgress} isPt={isPt} />}
           {!onFirstTopicNow && <ExtraTracksRow />}
         </View>
       </View>
@@ -844,7 +839,6 @@ export default function HomeTab() {
           onTasteTopicDone={handleTasteTopicDone}
           onFirstTopic={setFirstTopic}
           onPreStage={setPreStage}
-          onStartHereClose={showStartHere ? dismissStartHere : undefined}
           onTrailFinished={(finished) => {
             trailFinishedRef.current = finished;
             // Limpa o Y do (ex-)modulo ativo ao finalizar — assim mesmo que o

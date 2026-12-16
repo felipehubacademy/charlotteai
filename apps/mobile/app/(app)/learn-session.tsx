@@ -45,6 +45,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { usePaywallContext } from '@/lib/paywallContext';
 import { useStreak } from '@/components/streak/StreakProvider';
 import { useTotalXP } from '@/hooks/useTotalXP';
+import { fetchDayProgress, type DayProgress } from '@/lib/dayProgress';
 import { AppText } from '@/components/ui/Text';
 import { TranslatableText } from '@/components/ui/TranslatableText';
 import CharlotteAvatar from '@/components/ui/CharlotteAvatar';
@@ -291,6 +292,13 @@ export default function LearnSessionScreen() {
   useEffect(() => { if (isComplete && firstLesson && userId) clearFirstLessonPending(userId); }, [isComplete, firstLesson, userId]);
   // Conta nova: a permissão de notificação é pedida aqui, depois da 1ª lição concluída (uma vez só).
   useEffect(() => { if (isComplete && userId) setTimeout(() => { askPushAfterFirstWin(userId).catch(() => {}); }, 1500); }, [isComplete, userId]);
+  // Resumo do dia na tela de conclusão: o que o aluno fez hoje, somando esta lição (a gravação chega logo depois).
+  const [dayProgress, setDayProgress] = useState<DayProgress | null>(null);
+  useEffect(() => {
+    if (!isComplete || !userId || isTasteExtra) return;
+    const t = setTimeout(() => { fetchDayProgress(userId).then(setDayProgress).catch(() => {}); }, 900);
+    return () => clearTimeout(t);
+  }, [isComplete, userId, isTasteExtra]);
   // Começou e largou: lesson_started ao abrir, lesson_abandoned ao sair sem terminar (em que passo parou).
   const isCompleteRef = useRef(false);
   isCompleteRef.current = isComplete;
@@ -839,24 +847,6 @@ export default function LearnSessionScreen() {
   // Unidade na chave também: um link para outra unidade reaproveita a tela e pode cair no mesmo passo.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stepIdx, params.moduleId, params.unitId, params.activity]);
-
-  // Primeiros passos: a instrução de cada tipo de passo é lida em voz alta na 1ª vez que aparece na sessão
-  // (o aluno do zero pode ainda não estar à vontade com a tela). Áudio gerado uma vez e guardado no aparelho.
-  const spokenInstr = useRef<Set<string>>(new Set());
-  useEffect(() => {
-    if (!isPreNovice || !isPortuguese || !currentStep || currentStep.kind !== 'grammar' || !celebrationClear) return;
-    const ex = currentStep.exercise;
-    const text = ex.type === 'learn_card' ? 'Toque em cada uma para ouvir.'
-      : ex.type === 'word_order' ? 'Toque nas palavras abaixo para montar a frase na ordem correta.'
-      : ex.type === 'multiple_choice' && ex.tap ? `Toque em ${ex.tap} para ver a tradução. Depois, escolha a opção correta.`
-      : ex.type === 'multiple_choice' && ex.listen ? 'Ouça e escolha a opção correta.'
-      : ex.type === 'multiple_choice' ? 'Escolha a opção correta.'
-      : null;
-    if (!text || spokenInstr.current.has(text)) return;
-    spokenInstr.current.add(text);
-    const at = stepIdx;
-    fetchTTS(text).then(uri => { if (uri && stepIdxRef.current === at) toggleAudio(`instr-${at}`, uri); }).catch(() => {});
-  }, [stepIdx, celebrationClear]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ── Grammar: botão "Ouvir" (exercícios sobre som) ──────────
   const [grammarListenLoading, setGrammarListenLoading] = useState(false);
@@ -1860,6 +1850,36 @@ export default function LearnSessionScreen() {
               </AppText>
             </View>
           )}
+          {/* Resumo do dia: o aluno sai sabendo o que fez hoje e quanto falta para a meta. */}
+          {dayProgress && dayProgress.activities > 0 && (() => {
+            const p = dayProgress; const pt = isPortuguese;
+            const hit = p.activities >= p.goal;
+            const cell = (big: string, small: string) => (
+              <View style={{ flex: 1, alignItems: 'center' }}>
+                <AppText display style={{ fontSize: 22, fontWeight: '800', color: C.navy }}>{big}</AppText>
+                <AppText style={{ fontSize: 11.5, fontWeight: '600', color: C.navyMid, marginTop: 1 }}>{small}</AppText>
+              </View>
+            );
+            return (
+              <View style={{ width: '100%', maxWidth: 360, borderRadius: 18, borderWidth: 1, borderColor: C.border, backgroundColor: C.card, paddingVertical: 14, paddingHorizontal: 12, marginTop: newWords > 0 ? -18 : 0, marginBottom: 24 }}>
+                <AppText style={{ fontSize: 11, fontWeight: '800', color: C.navyLight, letterSpacing: 0.8, textTransform: 'uppercase', textAlign: 'center', marginBottom: 10 }}>
+                  {pt ? 'Seu dia até agora' : 'Your day so far'}
+                </AppText>
+                <View style={{ flexDirection: 'row' }}>
+                  {cell(`${p.activities}`, pt ? (p.activities === 1 ? 'atividade' : 'atividades') : (p.activities === 1 ? 'activity' : 'activities'))}
+                  {cell(`+${p.xp}`, 'XP')}
+                  {cell(`${p.minutes}`, pt ? 'min de estudo' : 'min studied')}
+                </View>
+                <View style={{ marginTop: 12, borderRadius: 10, paddingVertical: 8, alignItems: 'center', backgroundColor: hit ? '#F1FFB8' : C.bg }}>
+                  <AppText style={{ fontSize: 13, fontWeight: '700', color: C.navy, textAlign: 'center' }}>
+                    {hit
+                      ? (pt ? 'Meta de hoje cumprida' : "Today's goal done")
+                      : (pt ? `Falta ${p.goal - p.activities} ${p.goal - p.activities === 1 ? 'atividade' : 'atividades'} para a meta de hoje` : `${p.goal - p.activities} more for today's goal`)}
+                  </AppText>
+                </View>
+              </View>
+            );
+          })()}
 
           {/* Banner: score < threshold ⇒ proxima atividade nao destrava */}
           {(() => {

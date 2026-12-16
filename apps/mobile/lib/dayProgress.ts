@@ -1,0 +1,37 @@
+// lib/dayProgress.ts — o dia do aluno em números simples, para a meta do início da trilha e o resumo do dia.
+// Meta em atividades (não em XP) no começo: o ritmo escolhido na abertura (Leve 1, Ideal 2, Intenso 3).
+import { useCallback, useEffect, useState } from 'react';
+import { supabase } from './supabase';
+import { localMidnightUTC } from './dateUtils';
+import { getRhythm, RHYTHM_OPTIONS } from './welcome';
+
+export interface DayProgress {
+  activities: number;   // atividades concluídas hoje (aula, gramática, pronúncia, role-play, conversa)
+  xp: number;           // XP de hoje (práticas)
+  minutes: number;      // minutos estimados de estudo hoje
+  goal: number;         // meta de hoje, em atividades
+}
+
+const MIN_PER_ACTIVITY = 4;
+
+export async function fetchDayProgress(userId: string): Promise<DayProgress> {
+  const today = localMidnightUTC().toISOString();
+  const [hist, prac, rhythm] = await Promise.all([
+    supabase.from('learn_history_v2').select('module_id, unit_id, activity_type')
+      .eq('user_id', userId).eq('completed', true).gte('updated_at', today),
+    supabase.from('charlotte_practices').select('xp_earned').eq('user_id', userId).gte('created_at', today),
+    getRhythm(userId),
+  ]);
+  const activities = new Set((hist.data ?? []).map((r: any) => `${r.module_id}|${r.unit_id}|${r.activity_type}`)).size;
+  const xp = (prac.data ?? []).reduce((s: number, p: any) => s + (p.xp_earned ?? 0), 0);
+  const goal = RHYTHM_OPTIONS.find(o => o.minutes === rhythm)?.lessons ?? 2;
+  return { activities, xp, minutes: activities * MIN_PER_ACTIVITY, goal };
+}
+
+/** Recarrega quando `tick` muda (ex.: a tela voltou ao foco). */
+export function useDayProgress(userId: string | undefined, tick: unknown = 0): DayProgress | null {
+  const [p, setP] = useState<DayProgress | null>(null);
+  const load = useCallback(() => { if (userId) fetchDayProgress(userId).then(setP).catch(() => {}); }, [userId]);
+  useEffect(() => { load(); }, [load, tick]);
+  return p;
+}
