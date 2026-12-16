@@ -67,7 +67,7 @@ create or replace view public.charlotte_users with (security_invoker = true) as 
 -- Gatilho de 25/11 (20261125120000_push_devices.sql) com a identificação do aparelho.
 create or replace function charlotte.push_token_takeover() returns trigger language plpgsql security definer set search_path = charlotte, public as $$
 declare
-  v_token text; v_language text; v_platform text;
+  v_token text; v_language text; v_platform text; v_device text;
 begin
   if new.expo_push_token like 'ExponentPushToken[%' then
     -- O token passou para esta conta: sai das outras.
@@ -91,13 +91,16 @@ begin
     delete from charlotte.push_devices where token = old.expo_push_token and user_id = new.id;
     -- Se a conta tem outro aparelho ativo, ele vira o principal (senão a conta sairia de todos os envios
     -- até abrir o app de novo). Esta atualização roda o gatilho outra vez, pelo ramo de cima.
-    select d.token, d.language, d.platform into v_token, v_language, v_platform
+    select d.token, d.language, d.platform, d.device_id into v_token, v_language, v_platform, v_device
     from charlotte.push_devices d
     where d.user_id = new.id and d.last_seen_at > now() - interval '60 days'
     order by d.last_seen_at desc limit 1;
     if v_token is not null then
       update charlotte.users set expo_push_token = v_token,
-        app_language = coalesce(v_language, app_language), app_platform = coalesce(v_platform, app_platform)
+        app_language = coalesce(v_language, app_language), app_platform = coalesce(v_platform, app_platform),
+        -- A identificação passa a ser a do aparelho promovido (ou nenhuma): a do aparelho que saiu
+        -- seria gravada no novo e apagaria cadastros certos.
+        push_device_id = v_device
       where id = new.id and expo_push_token is null;
     end if;
   end if;
