@@ -18,18 +18,35 @@ const MIN_PER_ACTIVITY = 4;
 // e a tela inicial, ao voltar, mostra esse número na hora em vez do antigo por um instante.
 const memory = new Map<string, { p: DayProgress; day: string }>();
 
+const PAGE = 1000;
+/** Lê todas as páginas. Leitura que falha (sem internet, erro do servidor) lança: quem chama fica com o
+ *  último valor conhecido em vez de um dia zerado. */
+async function readAll<T>(page: (from: number, to: number) => PromiseLike<{ data: unknown; error: unknown }>): Promise<T[]> {
+  const out: T[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await page(from, from + PAGE - 1);
+    if (error) throw error;
+    const rows = (data ?? []) as T[];
+    out.push(...rows);
+    if (rows.length < PAGE) return out;
+  }
+}
+
 export async function fetchDayProgress(userId: string): Promise<DayProgress> {
   const today = localMidnightUTC().toISOString();
+  // As duas leituras em páginas: a resposta do banco para em 1.000 linhas.
   const [hist, prac, rhythm] = await Promise.all([
-    supabase.from('learn_history_v2').select('module_id, unit_id, activity_type')
-      .eq('user_id', userId).eq('completed', true).gte('updated_at', today),
-    supabase.from('charlotte_practices').select('xp_earned').eq('user_id', userId).gte('created_at', today),
+    readAll<{ module_id: string; unit_id: string; activity_type: string }>((from, to) => supabase
+      .from('learn_history_v2').select('module_id, unit_id, activity_type')
+      .eq('user_id', userId).eq('completed', true).gte('updated_at', today)
+      .order('module_id').order('unit_id').order('activity_type').range(from, to)),
+    readAll<{ xp_earned: number | null }>((from, to) => supabase
+      .from('charlotte_practices').select('id, xp_earned').eq('user_id', userId).gte('created_at', today)
+      .order('id').range(from, to)),
     getRhythm(userId),
   ]);
-  // Leitura que falhou (sem internet, erro do servidor) não vira dia zerado: quem chama fica com o último valor.
-  if (hist.error || prac.error) throw hist.error ?? prac.error;
-  const activities = new Set((hist.data ?? []).map((r: any) => `${r.module_id}|${r.unit_id}|${r.activity_type}`)).size;
-  const xp = (prac.data ?? []).reduce((s: number, p: any) => s + (p.xp_earned ?? 0), 0);
+  const activities = new Set(hist.map(r => `${r.module_id}|${r.unit_id}|${r.activity_type}`)).size;
+  const xp = prac.reduce((s, p) => s + (p.xp_earned ?? 0), 0);
   const goal = RHYTHM_OPTIONS.find(o => o.minutes === rhythm)?.lessons ?? 2;
   const p = { activities, xp, minutes: activities * MIN_PER_ACTIVITY, goal };
   memory.set(userId, { p, day: today });

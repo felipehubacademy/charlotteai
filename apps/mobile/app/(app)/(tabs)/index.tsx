@@ -247,6 +247,11 @@ export default function HomeTab() {
   const onFirstTopicNow = onNoviceTrail && (!firstTopic!.done || firstTopic!.early);
   const [dayTick, setDayTick] = useState(0);
   useFocusEffect(useCallback(() => { setDayTick(t => t + 1); }, []));
+  // Voltou do segundo plano (ex.: virou o dia com o app aberto): recarrega a meta.
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', st => { if (st === 'active') setDayTick(t => t + 1); });
+    return () => sub.remove();
+  }, []);
   const dayProgress = useDayProgress(onFirstTopicNow ? userId : undefined, dayTick);
   // Primeiros passos: quem começa do zero não recebe convite ao teste de nível, e o tópico do dia tem 2
   // atividades (aula e Palavras), não 4.
