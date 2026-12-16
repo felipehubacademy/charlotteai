@@ -42,6 +42,8 @@ export function normaliseAnswer(s: string): string {
     .replace(/\bim\b/g, "i'm")
     // Teclado em português troca "to" por "tô" ("Nice tô meet you").
     .replace(/(^|\s)tô(?=\s|$)/g, '$1to')
+    // Teclado em português troca "See" por "Ser" ("Ser you next week").
+    .replace(/(^|\s)ser(?=\s|$)/g, '$1see')
     .replace(/\s+/g, ' ')
     .trim();
 }

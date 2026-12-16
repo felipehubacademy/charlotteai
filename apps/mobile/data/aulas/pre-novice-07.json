@@ -1,0 +1,433 @@
+{
+  "_fonte": "Gerado de docs/content/aula-motion/pre-novice-07 (aula.json + timings.json) por scripts/aula-motion/app-json.mjs. Refez a aula? Gere de novo e publique os arquivos com nova versão (scripts/aula-motion/publicar.mjs).",
+  "id": "pre-novice-07",
+  "version": "v1",
+  "title": "De onde você é?",
+  "level": "PreNovice",
+  "moduleId": "M01",
+  "unitId": "PN07",
+  "duration": 114.024,
+  "speakers": {
+    "charlotte": "Charlotte",
+    "cariri": "Cariri"
+  },
+  "cues": [
+    {
+      "id": "l01",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Oi! Hoje você aprende a dizer de onde você é. Antes, uma revisão.",
+      "pt": null,
+      "start": 2.8,
+      "end": 8.702,
+      "words": [
+        2.8,
+        3.98,
+        3.98,
+        4.3,
+        4.68,
+        5.1,
+        5.1,
+        5.42,
+        5.62,
+        6,
+        6.86,
+        7.5,
+        7.6
+      ]
+    },
+    {
+      "id": "l02",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Escute: {seven}. Que número é?",
+      "pt": null,
+      "start": 8.752,
+      "end": 14.752,
+      "words": [
+        8.75,
+        10.83,
+        12.83,
+        12.83,
+        13.29
+      ]
+    },
+    {
+      "id": "l03",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "Where are you from?",
+      "pt": "De onde você é?",
+      "start": 17.852,
+      "end": 20.317,
+      "words": [
+        17.85,
+        18.29,
+        18.61,
+        18.89
+      ]
+    },
+    {
+      "id": "l04",
+      "speaker": "cariri",
+      "lang": "en",
+      "text": "I'm from Brazil!",
+      "pt": "Sou do Brasil!",
+      "start": 20.367,
+      "end": 22.16,
+      "words": [
+        20.37,
+        20.87,
+        21.03
+      ]
+    },
+    {
+      "id": "l05",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "Nice!",
+      "pt": "Que legal!",
+      "start": 22.21,
+      "end": 23.81,
+      "words": [
+        22.21
+      ]
+    },
+    {
+      "id": "l06",
+      "speaker": "cariri",
+      "lang": "en",
+      "text": "I live in Recife.",
+      "pt": "Eu moro em Recife.",
+      "start": 23.86,
+      "end": 25.714,
+      "words": [
+        23.86,
+        24.08,
+        24.26,
+        24.56
+      ]
+    },
+    {
+      "id": "l07",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "{Where are you from?} é \"de onde você é?\". Responda {I'm from} e o país: {I'm from Brazil}. Para a cidade: {I live in} e o nome.",
+      "pt": null,
+      "start": 26.364,
+      "end": 37.932,
+      "words": [
+        26.36,
+        26.68,
+        26.86,
+        27.04,
+        28.18,
+        28.5,
+        28.72,
+        28.94,
+        29.34,
+        30.26,
+        31.16,
+        31.32,
+        32.1,
+        32.1,
+        32.46,
+        33,
+        33.22,
+        33.44,
+        34.52,
+        34.62,
+        35.12,
+        35.56,
+        35.82,
+        36.08,
+        36.78,
+        36.78,
+        37.08
+      ]
+    },
+    {
+      "id": "l08",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Em inglês, {Brazil} é com z, e a força fica no fim: {Brazil}. Se você é de outro país, troque só o nome: {I'm from Portugal}. {I'm from the USA}. {I'm from Canada}.",
+      "pt": null,
+      "start": 38.582,
+      "end": 56.173,
+      "words": [
+        38.58,
+        38.82,
+        40.1,
+        41.4,
+        41.4,
+        42,
+        42.96,
+        43.04,
+        43.34,
+        43.64,
+        44.1,
+        44.64,
+        45.22,
+        46.48,
+        46.68,
+        47.1,
+        47.44,
+        47.82,
+        47.96,
+        49.34,
+        49.42,
+        49.92,
+        50.42,
+        50.94,
+        51.24,
+        51.48,
+        52.4,
+        52.84,
+        52.98,
+        53.26,
+        54.18,
+        54.66,
+        55
+      ]
+    },
+    {
+      "id": "l09",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Cuidado com dois sons. {Live}, curtinho, é \"morar\". {Leave}, mais longo, é \"ir embora\".",
+      "pt": null,
+      "start": 56.823,
+      "end": 66.735,
+      "words": [
+        56.82,
+        57.88,
+        58.32,
+        58.76,
+        60.24,
+        60.72,
+        61.5,
+        61.64,
+        63.1,
+        63.6,
+        63.8,
+        64.54,
+        64.72,
+        64.96
+      ]
+    },
+    {
+      "id": "l10",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Sua vez! Escute: {I live in Brazil.} Morar ou ir embora?",
+      "pt": null,
+      "start": 67.635,
+      "end": 74.643,
+      "words": [
+        67.64,
+        68.18,
+        69.24,
+        70.14,
+        70.3,
+        70.54,
+        70.73,
+        71.87,
+        72.1,
+        72.69,
+        72.85
+      ]
+    },
+    {
+      "id": "l11",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Agora eu pergunto para você: {Where are you from?}",
+      "pt": null,
+      "start": 77.743,
+      "end": 83.095,
+      "words": [
+        78.3,
+        78.96,
+        79.2,
+        79.68,
+        79.92,
+        80.88,
+        81.4,
+        81.8,
+        82.02
+      ]
+    },
+    {
+      "id": "l12",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Agora é você quem pergunta. Pergunte ao Cariri de onde ele é!",
+      "pt": null,
+      "start": 86.195,
+      "end": 91.812,
+      "words": [
+        86.2,
+        86.82,
+        87.09,
+        87.52,
+        87.7,
+        89.29,
+        89.31,
+        89.49,
+        89.86,
+        90.37,
+        90.58,
+        90.81
+      ]
+    },
+    {
+      "id": "l13",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Hoje você aprendeu: {Where are you from?} {I'm from Brazil}. {I live in}. {Brazil}. {Portugal}. {the USA}. {Canada}. Agora vamos praticar!",
+      "pt": null,
+      "start": 94.662,
+      "end": 110.824,
+      "words": [
+        94.66,
+        95.66,
+        96.06,
+        96.64,
+        97.6,
+        97.92,
+        98.16,
+        99.2,
+        99.36,
+        99.64,
+        100.72,
+        101.04,
+        101.28,
+        101.76,
+        103.46,
+        104.64,
+        104.86,
+        106.46,
+        107.66,
+        107.66,
+        108.18
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "at": 14.752,
+      "mode": "tap",
+      "question": "Escute: … Que número é?",
+      "options": [
+        "7",
+        "2",
+        "9"
+      ],
+      "answer": "7",
+      "speak": [
+        "seven"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f1ok",
+          "text": "Isso! {Seven}. Sete.",
+          "segments": [
+            "Isso!",
+            "{Seven}.",
+            "Sete."
+          ],
+          "gap": 0.35
+        },
+        "no": {
+          "id": "f1no",
+          "text": "Quase! {Seven}. É sete.",
+          "segments": [
+            "Quase!",
+            "{Seven}.",
+            "É sete."
+          ],
+          "gap": 0.35
+        }
+      }
+    },
+    {
+      "id": "cp2",
+      "at": 74.643,
+      "mode": "tap",
+      "question": "Escute: … Morar ou ir embora?",
+      "options": [
+        "live (morar)",
+        "leave (ir embora)"
+      ],
+      "answer": "live (morar)",
+      "speak": [
+        "live"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f2ok",
+          "text": "Isso! {Live}, curtinho: morar."
+        },
+        "no": {
+          "id": "f2no",
+          "text": "Quase! Foi {live}, curtinho: morar."
+        }
+      }
+    },
+    {
+      "id": "cp3",
+      "at": 83.095,
+      "mode": "speak",
+      "question": "Agora eu pergunto para você: \"Where are you from?\" Toque no microfone e fale.",
+      "options": [
+        "I'm from Brazil!",
+        "I'm tired!",
+        "Thank you!"
+      ],
+      "answer": "I'm from Brazil!",
+      "speak": [
+        "i'm from",
+        "from brazil",
+        "brazil",
+        "i am from"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f3ok",
+          "text": "Que legal! Respondeu certinho."
+        },
+        "no": {
+          "id": "f3no",
+          "text": "Quase! Responda assim: {I'm from Brazil!}"
+        }
+      }
+    },
+    {
+      "id": "cp4",
+      "at": 91.812,
+      "mode": "speak",
+      "question": "Agora é você quem pergunta. Pergunte ao Cariri de onde ele é! Toque no microfone e fale.",
+      "options": [
+        "Where are you from?",
+        "What's your name?",
+        "How are you?"
+      ],
+      "answer": "Where are you from?",
+      "speak": [
+        "where are you from",
+        "where you from"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f4ok",
+          "text": "Isso! {Where are you from?}"
+        },
+        "no": {
+          "id": "f4no",
+          "text": "Quase! Para perguntar: {Where are you from?}"
+        }
+      }
+    }
+  ]
+}

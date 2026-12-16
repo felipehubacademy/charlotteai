@@ -1,0 +1,389 @@
+{
+  "_fonte": "Gerado de docs/content/aula-motion/pre-novice-03 (aula.json + timings.json) por scripts/aula-motion/app-json.mjs. Refez a aula? Gere de novo e publique os arquivos com nova versão (scripts/aula-motion/publicar.mjs).",
+  "id": "pre-novice-03",
+  "version": "v1",
+  "title": "Meu nome é...",
+  "level": "PreNovice",
+  "moduleId": "M01",
+  "unitId": "PN03",
+  "duration": 102.636,
+  "speakers": {
+    "charlotte": "Charlotte",
+    "presidente": "Presidente"
+  },
+  "cues": [
+    {
+      "id": "l01",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Oi! Hoje você vai aprender a dizer o seu nome. Antes, uma revisão rápida.",
+      "pt": null,
+      "start": 2.8,
+      "end": 10.168,
+      "words": [
+        2.8,
+        3.96,
+        4.12,
+        4.5,
+        4.78,
+        5.1,
+        5.74,
+        5.74,
+        5.96,
+        6.3,
+        7.32,
+        8,
+        8.18,
+        8.68
+      ]
+    },
+    {
+      "id": "l02",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Eu te dou um café. O que você diz?",
+      "pt": null,
+      "start": 11.068,
+      "end": 16.084,
+      "words": [
+        11.07,
+        11.41,
+        12.07,
+        12.33,
+        13.19,
+        13.81,
+        14.45,
+        14.59,
+        14.93
+      ]
+    },
+    {
+      "id": "l03",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "Hi! I'm Charlotte. And you?",
+      "pt": "Oi! Eu sou a Charlotte. E você?",
+      "start": 19.184,
+      "end": 22.44,
+      "words": [
+        19.18,
+        19.74,
+        20.3,
+        21.04,
+        21.38
+      ]
+    },
+    {
+      "id": "l04",
+      "speaker": "presidente",
+      "lang": "en",
+      "text": "My name is Igor. President Igor!",
+      "pt": "Meu nome é Igor. Presidente Igor!",
+      "start": 22.49,
+      "end": 25.212,
+      "words": [
+        22.49,
+        22.65,
+        22.89,
+        23.07,
+        23.87,
+        24.15
+      ]
+    },
+    {
+      "id": "l05",
+      "speaker": "charlotte",
+      "lang": "en",
+      "text": "Nice to meet you!",
+      "pt": "Prazer!",
+      "start": 25.262,
+      "end": 28.182,
+      "words": [
+        25.26,
+        25.86,
+        26.1,
+        26.26
+      ]
+    },
+    {
+      "id": "l06",
+      "speaker": "presidente",
+      "lang": "en",
+      "text": "Nice to meet you!",
+      "pt": "Prazer!",
+      "start": 28.232,
+      "end": 29.807,
+      "words": [
+        28.23,
+        28.51,
+        28.67,
+        28.85
+      ]
+    },
+    {
+      "id": "l07",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Para dizer o seu nome, use {I'm} e o seu nome. Ou {my name is} e o seu nome. Para perguntar o nome de alguém: {What's your name?}",
+      "pt": null,
+      "start": 30.457,
+      "end": 41.111,
+      "words": [
+        30.46,
+        31.14,
+        31.48,
+        31.74,
+        31.92,
+        32.68,
+        32.72,
+        33.32,
+        33.74,
+        34,
+        34.16,
+        34.98,
+        35.42,
+        35.7,
+        35.96,
+        36.3,
+        36.68,
+        36.86,
+        37.04,
+        37.82,
+        37.94,
+        38.46,
+        38.8,
+        38.8,
+        39.24,
+        39.76,
+        39.96,
+        40.14
+      ]
+    },
+    {
+      "id": "l08",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Quando conhece alguém, diga {nice to meet you}: \"prazer\". E {and you?} devolve a pergunta: \"e você?\".",
+      "pt": null,
+      "start": 41.161,
+      "end": 51.169,
+      "words": [
+        41.16,
+        41.52,
+        42.16,
+        43.16,
+        44.2,
+        44.2,
+        44.48,
+        44.74,
+        45.64,
+        46.88,
+        47.16,
+        47.64,
+        48.48,
+        48.84,
+        49,
+        50.02,
+        50.08
+      ]
+    },
+    {
+      "id": "l09",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Sua vez! O Presidente diz: {Nice to meet you!} O que você responde?",
+      "pt": null,
+      "start": 52.069,
+      "end": 58.574,
+      "words": [
+        52.07,
+        52.71,
+        53.57,
+        53.63,
+        54.15,
+        55.37,
+        55.37,
+        55.65,
+        55.83,
+        56.73,
+        56.81,
+        56.95,
+        57.25
+      ]
+    },
+    {
+      "id": "l10",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Agora escute a diferença. Em {is}, de {my name is}, o i é curtinho. Em {meet}, de {nice to meet you}, o som é mais longo, como num sorriso. {Is}. {Meet}.",
+      "pt": null,
+      "start": 61.424,
+      "end": 76.28,
+      "words": [
+        61.42,
+        62.12,
+        62.6,
+        63.62,
+        64.2,
+        64.3,
+        65.14,
+        65.32,
+        65.56,
+        65.8,
+        66.82,
+        66.9,
+        66.9,
+        67.08,
+        68.3,
+        68.42,
+        69.22,
+        69.42,
+        69.72,
+        70.08,
+        70.08,
+        70.9,
+        71.14,
+        71.28,
+        71.46,
+        71.8,
+        72.58,
+        72.66,
+        72.88,
+        74.12,
+        75.02
+      ]
+    },
+    {
+      "id": "l11",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Agora é você quem pergunta. Pergunte o nome do Presidente!",
+      "pt": null,
+      "start": 77.18,
+      "end": 83.3,
+      "words": [
+        77.18,
+        77.82,
+        78.12,
+        78.66,
+        78.88,
+        80.36,
+        80.42,
+        80.88,
+        80.88,
+        81.18
+      ]
+    },
+    {
+      "id": "l12",
+      "speaker": "charlotte",
+      "lang": "pt",
+      "text": "Hoje você aprendeu: {I'm}. {My name is}. {What's your name?} {Nice to meet you}. {And you?} Agora vamos praticar!",
+      "pt": null,
+      "start": 86.15,
+      "end": 99.436,
+      "words": [
+        86.15,
+        86.63,
+        87.29,
+        87.87,
+        89.63,
+        90.09,
+        90.89,
+        92.63,
+        92.79,
+        93.07,
+        94.41,
+        94.49,
+        95.03,
+        95.13,
+        95.67,
+        96.33,
+        98.05,
+        98.35,
+        98.59
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "at": 16.084,
+      "mode": "tap",
+      "question": "Eu te dou um café. O que você diz?",
+      "options": [
+        "Thank you!",
+        "Sorry!",
+        "Bye!"
+      ],
+      "answer": "Thank you!",
+      "speak": [
+        "thank you",
+        "thanks"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f1ok",
+          "text": "Isso! {Thank you!}"
+        },
+        "no": {
+          "id": "f1no",
+          "text": "Quase! Para agradecer: {Thank you!}"
+        }
+      }
+    },
+    {
+      "id": "cp2",
+      "at": 58.574,
+      "mode": "tap",
+      "question": "O Presidente diz: \"Nice to meet you!\" O que você responde?",
+      "options": [
+        "Nice to meet you!",
+        "What's your name?",
+        "Excuse me!"
+      ],
+      "answer": "Nice to meet you!",
+      "speak": [
+        "nice to meet you",
+        "you too"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f2ok",
+          "text": "Isso! {Nice to meet you!}"
+        },
+        "no": {
+          "id": "f2no",
+          "text": "Quase! Responda igual: {Nice to meet you!}"
+        }
+      }
+    },
+    {
+      "id": "cp3",
+      "at": 83.3,
+      "mode": "speak",
+      "question": "Agora é você quem pergunta. Pergunte o nome do Presidente! Toque no microfone e fale.",
+      "options": [
+        "What's your name?",
+        "Nice to meet you!",
+        "Thank you!"
+      ],
+      "answer": "What's your name?",
+      "speak": [
+        "what's your name",
+        "what is your name",
+        "your name"
+      ],
+      "feedback": {
+        "ok": {
+          "id": "f3ok",
+          "text": "Isso! {What's your name?}"
+        },
+        "no": {
+          "id": "f3no",
+          "text": "Quase! Para perguntar o nome: {What's your name?}"
+        }
+      }
+    }
+  ]
+}
