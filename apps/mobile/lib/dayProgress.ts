@@ -48,8 +48,8 @@ export function useDayProgress(userId: string | undefined, tick: unknown = 0): D
   const [p, setP] = useState<DayProgress | null>(() => known(userId));
   const load = useCallback(() => {
     if (!userId) return;
-    const k = known(userId);
-    if (k) setP(k);
+    // O que se sabe de hoje, ou nada (virou o dia: o número de ontem não aparece nem por um instante).
+    setP(known(userId));
     fetchDayProgress(userId).then(setP).catch(() => {});
   }, [userId]);
   useEffect(() => { load(); }, [load, tick]);
