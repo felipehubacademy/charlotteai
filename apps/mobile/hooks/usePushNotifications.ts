@@ -12,6 +12,7 @@ import { router } from 'expo-router';
 import { supabase } from '@/lib/supabase';
 import { systemIsPt } from '@/lib/systemLang';
 import { track } from '@/lib/analytics';
+import { Application } from '@/lib/nativeOptional';
 
 // Expo Go uses executionEnvironment === 'storeClient' OR appOwnership === 'expo'.
 // TestFlight and production builds use 'standalone'.
@@ -253,6 +254,21 @@ async function registerForPushNotifications(): Promise<string | null> {
   }
 }
 
+// Identificação do aparelho para o push. iPhone: identifierForVendor, a mesma para todos os apps
+// da mesma empresa no aparelho (loja, TestFlight e versão de desenvolvimento). Android: Android ID.
+// Sem o módulo nativo ou sem valor, segue sem identificação (o envio funciona como antes).
+async function getPushDeviceId(): Promise<string | null> {
+  try {
+    if (!Application) return null;
+    const id = Platform.OS === 'ios'
+      ? await Application.getIosIdForVendorAsync()
+      : Platform.OS === 'android' ? Application.getAndroidId() : null;
+    return id ? `${Platform.OS}:${id}` : null;
+  } catch {
+    return null;
+  }
+}
+
 // ── Save token to Supabase ───────────────────────────────────────────────────
 // Invariant: a given Expo push token belongs to exactly one charlotte_users
 // row at a time. When the same physical device logs into a second account
@@ -272,11 +288,19 @@ async function saveTokenToSupabase(userId: string, token: string) {
 
   // 2. Assign it to the current user, com o idioma do aparelho: os pushes
   //    saem nesse idioma (regra do app: tudo fora do conteúdo segue o aparelho).
-  const { error, data } = await supabase
+  //    Vão juntos o sistema e a identificação do aparelho: o banco guarda um token só
+  //    por aparelho (loja e versão de testes no mesmo iPhone não recebem o push duas vezes).
+  const base = { expo_push_token: token, app_language: systemIsPt ? 'pt' : 'en' };
+  const deviceId = await getPushDeviceId();
+  let { error, data } = await supabase
     .from('charlotte_users')
-    .update({ expo_push_token: token, app_language: systemIsPt ? 'pt' : 'en' })
+    .update({ ...base, app_platform: Platform.OS, ...(deviceId ? { push_device_id: deviceId } : {}) })
     .eq('id', userId)
     .select('id');
+  if (error && /push_device_id|app_platform/.test(error.message)) {
+    // Banco ainda sem a coluna nova: grava como antes, para o aparelho não ficar sem push.
+    ({ error, data } = await supabase.from('charlotte_users').update(base).eq('id', userId).select('id'));
+  }
 
   if (error) {
     console.warn('Failed to save push token:', error.message);

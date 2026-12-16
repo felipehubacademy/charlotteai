@@ -220,9 +220,9 @@ Igorfina fala (voz do Igor). Aluno repete; a pronúncia é avaliada.
    **Explanation**: "Give me a hand" = me dá uma mão, me ajuda. Igualzinho ao português, só que em inglês.
 
 3. **word_bank** — "Oops, my _____! I hit your water bottle."
-   **Choices**: bad / sorry / wrong / fault
+   **Choices**: bad / sorry / wrong / good
    **Answer**: bad
-   **Explanation**: "My bad" = foi mal. Pedido de desculpas informal, para coisa pequena.
+   **Explanation**: "My bad" = foi mal. Pedido de desculpas informal, para coisa pequena. "My fault" (minha culpa) também existe, mas é mais sério.
 
 4. **word_bank** — "A: Sorry I'm late! B: No _____, bro. It's all good."
    **Choices**: worries / way / bad / real

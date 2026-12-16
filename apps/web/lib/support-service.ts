@@ -271,9 +271,12 @@ export async function closeIdleConversations(): Promise<{ closed: number }> {
     const { data: last } = await supabase.from('support_messages').select('author, delivery_status')
       .eq('conversation_id', c.id).order('created_at', { ascending: false }).limit(1);
     const lastMsg = last?.[0] as { author: string; delivery_status: string | null } | undefined;
-    if (lastMsg?.author !== 'human') continue; // aluno esperando: segue na fila
-    // Resposta do atendente que não chegou ao aluno: segue na fila até alguém reenviar.
-    if (lastMsg.delivery_status && lastMsg.delivery_status !== 'sent') continue;
+    if (lastMsg?.author !== 'human') {
+      // Aluno só agradeceu depois da resposta do atendente: nada pendente, encerra também.
+      if (lastMsg?.author !== 'user' || !(await onlyAckAfterHumanReply(c.id))) continue; // aluno esperando: segue na fila
+    } else if (lastMsg.delivery_status && lastMsg.delivery_status !== 'sent') {
+      continue; // resposta do atendente que não chegou ao aluno: segue na fila até alguém reenviar
+    }
     await supabase.from('support_conversations').update({ status: 'closed', updated_at: now } as never).eq('id', c.id);
     closed++;
   }
@@ -296,7 +299,52 @@ export function isPureAck(text: string): boolean {
   if (/^[\p{Extended_Pictographic}\p{Emoji_Component}\s]+$/u.test(text.trim())) return true;
   // "ok mas não funcionou", "valeu, e o reembolso?": tem assunto novo.
   if (/\?|\b(mas|não|nao|porém|porem|ainda|e o|e a|but|not|still)\b/u.test(t) || text.includes('?')) return false;
-  return /^(obrigad[oa]s?|muito obrigad[oa]|valeu|vlw|brigad[oa]|ok|okay|blz|beleza|show|perfeito|top|certo|entendi|ja consegui|já consegui|consegui|deu certo|resolvido|resolveu|thanks|thank you|thx|great|perfect|got it)( [\p{Extended_Pictographic}\p{L} ]{0,20})?$/u.test(t);
+  // Uma ou mais confirmações seguidas ("ok, valeu"), que podem vir depois de "recebi (aqui)"
+  // ("recebi aqui, muito obrigado"). "Recebi" sozinho não conta: "recebi a cobrança de novo" é assunto.
+  const ack = '(?:obrigad[oa]s?|muito obrigad[oa]s?|valeu|vlw|brigad[oa]|ok|okay|blz|beleza|show|perfeito|top|certo|entendi|ja consegui|já consegui|consegui|deu certo|resolvido|resolveu|thanks|thank you|thx|great|perfect|got it)';
+  return new RegExp(`^(?:recebi(?: aqui)? )?${ack}(?: ${ack}){0,3}( [\\p{Extended_Pictographic}\\p{L} ]{0,20})?$`, 'u').test(t);
+}
+
+/**
+ * Chamado com atendente em que o aluno, depois da última resposta do atendente (entregue),
+ * só agradeceu ou confirmou ("recebi, muito obrigado"). Não há nada pendente: pode encerrar.
+ */
+async function onlyAckAfterHumanReply(conversationId: string): Promise<boolean> {
+  const supabase = getSupabaseAdmin();
+  const { data } = await supabase.from('support_messages').select('author, body, delivery_status')
+    .eq('conversation_id', conversationId).neq('author', 'system')
+    .order('created_at', { ascending: false }).limit(20);
+  const msgs = (data ?? []) as { author: string; body: string; delivery_status: string | null }[];
+  const idx = msgs.findIndex(m => m.author !== 'user');
+  if (idx <= 0) return false;                      // nenhuma mensagem do aluno depois da última resposta
+  const lastOut = msgs[idx];
+  if (lastOut.author !== 'human') return false;    // a última resposta não foi de uma pessoa da equipe
+  if (lastOut.delivery_status && lastOut.delivery_status !== 'sent') return false;
+  return msgs.slice(0, idx).every(m => isThanksOnly(m.body));
+}
+
+/**
+ * Mais estrito que isPureAck (que só decide se a IA fica quieta): para ENCERRAR o chamado, a
+ * mensagem inteira tem de ser agradecimento/confirmação, sem texto livre depois ("ok erro persiste"
+ * não conta). Aceita só complementos de cortesia ("obrigado pela ajuda", "valeu demais").
+ */
+export function isThanksOnly(text: string): boolean {
+  // Número na mensagem (final do cartão, valor, código) é dado para a equipe conferir.
+  // Emoji_Component inclui dígitos, # e *: por isso só emojis completos e seus modificadores.
+  if (/[0-9#*]/.test(text)) return false;
+  const emoji = /[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]/gu;
+  // Emoji só conta se for de agradecimento ou aprovação (polegar, mãos, coração, sorriso...);
+  // polegar para baixo, raiva ou choro não encerram.
+  const POSITIVE = new Set([...'\u{1F44D}\u{1F64F}\u{2764}\u{1F49C}\u{1F49A}\u{1F499}\u{1F9E1}\u{1F49B}\u{1F90D}\u{1FA77}\u{1F60A}\u{1F642}\u{1F600}\u{1F603}\u{1F604}\u{1F601}\u{1F970}\u{1F60D}\u{1F917}\u{1F44F}\u{2705}\u{2728}\u{1F389}\u{1F973}\u{1F44C}\u{1F4AA}\u{1FAF6}'].filter(c => /\p{Extended_Pictographic}/u.test(c)));
+  const pics = text.match(/\p{Extended_Pictographic}/gu) ?? [];
+  if (pics.some(c => !POSITIVE.has(c))) return false;
+  if (!text.replace(emoji, '').trim() && text.trim()) return true;
+  const t = text.trim().toLowerCase().replace(emoji, ' ')
+    .replace(/[!.,;:\s]+/g, ' ').trim();
+  if (!t || text.includes('?')) return false;
+  const ack = '(?:muito obrigad[oa]s?|obrigad[oa]s?|obrigadão|valeu|vlw|brigad[oa]|ok|okay|blz|beleza|show|perfeito|top|certo|entendi|ja consegui|já consegui|consegui|deu certo|resolvido|resolveu|thanks|thank you|thx|great|perfect|got it)';
+  const courtesy = '(?: (?:pela|pelo) (?:ajuda|retorno|atenção|atencao|atendimento|resposta)| demais| a vocês| a voces| mesmo| de novo| novamente| equipe| felipe)?';
+  return new RegExp(`^(?:recebi(?: aqui)? )?${ack}${courtesy}(?: ${ack}${courtesy}){0,3}$`, 'u').test(t);
 }
 
 /**

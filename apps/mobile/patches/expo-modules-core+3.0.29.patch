@@ -1,0 +1,56 @@
+diff --git a/node_modules/expo-modules-core/ios/Core/SharedObjects/SharedObjectRegistry.swift b/node_modules/expo-modules-core/ios/Core/SharedObjects/SharedObjectRegistry.swift
+index ac04246..e1ccd87 100644
+--- a/node_modules/expo-modules-core/ios/Core/SharedObjects/SharedObjectRegistry.swift
++++ b/node_modules/expo-modules-core/ios/Core/SharedObjects/SharedObjectRegistry.swift
+@@ -36,6 +36,19 @@ public final class SharedObjectRegistry {
+    */
+   internal var pairs = [SharedObjectId: SharedObjectPair]()
+ 
++  /**
++   Queizy patch (crash CHARLOTTE-MOBILE-9): set by `clear()` when the JS runtime goes away (app reload).
++   From then on, the JS weak references of this registry are never destroyed: the blocks on `lockQueue`
++   run after the runtime is freed, and destroying a `jsi::WeakObject` then dereferences freed memory
++   (EXC_BAD_ACCESS in `jsi::Pointer::~Pointer`). Each AppContext (one per runtime) has its own registry,
++   so this only leaks a few bytes per shared object of the dead runtime, once per reload.
++   */
++  private var runtimeReleased = false
++
++  private static func keepAliveForever(_ weakObject: JavaScriptWeakObject) {
++    _ = Unmanaged.passRetained(weakObject)
++  }
++
+   /**
+    The lock queue to keep thread safety for internal data structures.
+    */
+@@ -118,6 +131,10 @@ public final class SharedObjectRegistry {
+     // Save the pair in the dictionary.
+     let jsWeakObject = jsObject.createWeak()
+     Self.lockQueue.async {
++      if self.runtimeReleased {
++        Self.keepAliveForever(jsWeakObject)
++        return
++      }
+       self.pairs[id] = (native: nativeObject, javaScript: jsWeakObject)
+     }
+ 
+@@ -130,6 +147,9 @@ public final class SharedObjectRegistry {
+   internal func delete(_ id: SharedObjectId) {
+     Self.lockQueue.async {
+       if let pair = self.pairs[id] {
++        if self.runtimeReleased {
++          Self.keepAliveForever(pair.javaScript)
++        }
+         pair.native.sharedObjectWillRelease()
+         // Reset an ID on the objects.
+         pair.native.sharedObjectId = 0
+@@ -185,6 +205,10 @@ public final class SharedObjectRegistry {
+ 
+   internal func clear() {
+     Self.lockQueue.async {
++      self.runtimeReleased = true
++      for pair in self.pairs.values {
++        Self.keepAliveForever(pair.javaScript)
++      }
+       self.pairs.removeAll()
+     }
+   }

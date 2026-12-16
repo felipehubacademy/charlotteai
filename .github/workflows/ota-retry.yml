@@ -1,0 +1,46 @@
+# .github/workflows/ota-retry.yml
+# Nova tentativa da OTA quando o GitHub não arranja um Mac para rodá-la.
+# Em 10/12, 11/12 e 14/12 o job "Publish EAS OTA" foi cancelado depois de 15 min sem nem começar
+# ("The job was not acquired by Runner ... after multiple attempts": falta de Mac arm64 na nuvem do GitHub).
+# Aí a atualização só saía na rodada seguinte, ~10 h depois.
+#
+# Aqui: quando uma rodada da OTA termina cancelada ou com falha SEM nenhum passo executado, espera 30 min
+# e roda a mesma rodada de novo, UMA vez só (só na 1ª tentativa). Uma rodada que começou e falhou de
+# verdade (erro de código, do EAS etc.) não é repetida: precisa de alguém olhar.
+# A repetição mantém o evento original (agendado), então a checagem "nada mudou desde a última OTA"
+# continua valendo e não publica OTA repetida.
+
+name: OTA Update retry
+
+on:
+  workflow_run:
+    workflows: ['OTA Update (production)']
+    types: [completed]
+
+permissions:
+  actions: write
+
+jobs:
+  retry:
+    if: >-
+      github.event.workflow_run.run_attempt == 1 &&
+      (github.event.workflow_run.conclusion == 'cancelled' || github.event.workflow_run.conclusion == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Repete a rodada se ela nem começou
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          STEPS=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs" --jq '[.jobs[].steps // [] | length] | add // 0')
+          echo "Passos executados na rodada $RUN_ID: $STEPS"
+          if [ "$STEPS" != "0" ]; then
+            echo "A rodada chegou a rodar; falha de verdade, não repito."
+            exit 0
+          fi
+          echo "A rodada nem começou (sem Mac disponível). Nova tentativa em 30 min."
+          sleep 1800
+          gh run rerun "$RUN_ID"
+          echo "Rodada $RUN_ID disparada de novo."

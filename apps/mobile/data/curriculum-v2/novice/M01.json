@@ -625,7 +625,7 @@
         {
           "type": "read_answer",
           "passage": "I have two friends abroad. Anna is from Italy and she lives in Rome. Lucas is from Brazil but lives in Lisbon.",
-          "question": "De onde Anna é?",
+          "question": "De onde Anna é? (responda em inglês)",
           "answer": "Italy",
           "explanation": "O texto diz \"Anna is from Italy\". Note que ela MORA em Roma, mas é DE Itália."
         }
@@ -1069,9 +1069,10 @@
             "great",
             "good",
             "wonderful",
-            "lovely"
+            "lovely",
+            "happy"
           ],
-          "explanation": "\"Have a nice day!\" é a despedida mais comum. \"Great\", \"good\" e \"wonderful\" também funcionam."
+          "explanation": "\"Have a nice day!\" é a despedida mais comum. \"Great\", \"good\" e \"wonderful\" também funcionam. \"Have a happy day\" também vale, mas soa menos natural no dia a dia: prefira \"nice\"."
         },
         {
           "type": "fill_gap",

@@ -527,8 +527,8 @@ A Charlotte pergunta como o aluno está. Aceita good, fine ou great, com ou sem 
    **Answer**: five
    **Explanation**: Você ouviu five: cinco.
 
-3. **learn_card** — "As letras que mais confundem"
-   **Cards**: A, E, I = ei, í, ai | G, J = dji, djei | H, R = eitch, ar | W, Y = dâbliu, uai | How do you spell it? = Como se escreve?
+3. **learn_card** — "As vogais que mais confundem"
+   **Cards**: A = ei | E = í | I = ai | How do you spell it? = Como se escreve?
    **Explanation**: Toque em cada linha para ouvir. Em inglês, o E tem som de í e o I tem som de ai.
 
 4. **multiple_choice** — "Em inglês, a letra I tem o som de:"
@@ -542,10 +542,10 @@ A Charlotte pergunta como o aluno está. Aceita good, fine ou great, com ou sem 
    **Explanation**: O E em inglês soa como í. O som de ei é da letra A.
 
 6. **multiple_choice** — "Qual letra você ouviu?"
-   **Listen**: G
-   **Options**: G / J
-   **Answer**: G
-   **Explanation**: G soa como dji. J soa como djei.
+   **Listen**: E
+   **Options**: E / I
+   **Answer**: E
+   **Explanation**: E soa como í. I soa como ai.
 
 7. **multiple_choice** — "O que quer dizer How do you spell it?"
    **Options**: Como se escreve? / Como se diz? / Qual é o seu nome?
