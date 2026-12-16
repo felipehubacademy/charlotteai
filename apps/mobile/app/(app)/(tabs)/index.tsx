@@ -39,7 +39,7 @@ import { splashGate } from '@/lib/splashGate';
 import { getAppVersionFields } from '@/lib/appVersion';
 import { voiceSFX } from '@/lib/voiceSFX';
 import { ArrowDown, ArrowUp } from 'phosphor-react-native';
-import { TrailContent } from '@/components/trail/TrailContent';
+import { TrailContent, type FirstTopic } from '@/components/trail/TrailContent';
 import { TasteCallCard } from '@/components/trail/TasteCallCard';
 import { TasteTomorrowCard } from '@/components/trail/TasteTomorrowCard';
 import { useStreak } from '@/components/streak/StreakProvider';
@@ -59,6 +59,8 @@ import { usePromotionVideoPrefetch } from '@/hooks/usePromotionVideoPrefetch';
 import { usePromotionPending } from '@/lib/promotionState';
 import { PlacementPromptSheet } from '@/components/onboarding/PlacementPromptSheet';
 import { prenoviceOnboardingEnabled } from '@/lib/welcome';
+import { useDayProgress } from '@/lib/dayProgress';
+import { DayGoalRow } from '@/components/goals/DayGoalRow';
 import { maybeRequestReview } from '@/lib/storeReview';
 import { AcquisitionSheet } from '@/components/onboarding/AcquisitionSheet';
 
@@ -237,6 +239,15 @@ export default function HomeTab() {
 
   // Uma coisa de cada vez (todos): 1ª abertura = só a Família; o convite do teste de nível vem depois da 1ª atividade.
   const [tasterDone, setTasterDone] = useState<number | null>(null);
+  // "Comece aqui": o primeiro tópico como caminho, até ele ser concluído ou o aluno fechar o cartão.
+  const [firstTopic, setFirstTopic] = useState<FirstTopic | null>(null);
+  const [preStage, setPreStage] = useState<{ done: number; total: number } | null>(null);
+  // Início da trilha (Primeiros passos e Novice M01–M02): tela inicial só com o próximo passo e a meta de hoje.
+  const onNoviceTrail = currentLevel === 'Novice' && trailLevel === currentLevel && !!firstTopic;
+  const onFirstTopicNow = onNoviceTrail && (!firstTopic!.done || firstTopic!.early);
+  const [dayTick, setDayTick] = useState(0);
+  useFocusEffect(useCallback(() => { setDayTick(t => t + 1); }, []));
+  const dayProgress = useDayProgress(onFirstTopicNow ? userId : undefined, dayTick);
   // Primeiros passos: quem começa do zero não recebe convite ao teste de nível, e o tópico do dia tem 2
   // atividades (aula e Palavras), não 4.
   const startFromZero = !!profile?.start_from_zero;
@@ -748,8 +759,8 @@ export default function HomeTab() {
           </TouchableOpacity>
         </View>
         {/* Semana da sequência (some para aluno sem sequência e sem dia feito na semana). */}
-        <WeekStrip />
-        <StudyingNow />
+        {!onFirstTopicNow && <WeekStrip />}
+        {!onFirstTopicNow && <StudyingNow />}
       </View>
 
     </>
@@ -764,10 +775,12 @@ export default function HomeTab() {
             level={trailLevel}
             currentLevel={currentLevel}
             onLevelChange={handleLevelChange}
+            preStage={trailLevel === 'Novice' ? preStage : null}
             flush
           />
           {/* Trilhas extras da Família Queizy (influenciadores): linha fina no próprio cartão. */}
-          <ExtraTracksRow />
+          {onFirstTopicNow && dayProgress && <DayGoalRow p={dayProgress} isPt={isPt} />}
+          {!onFirstTopicNow && <ExtraTracksRow />}
         </View>
       </View>
     </>
@@ -816,9 +829,9 @@ export default function HomeTab() {
         {/* Degustação sem nenhuma atividade concluída (passada a 1ª meia hora): a ligação como alternativa. */}
         {isTaster && tasterDone === 0 && !!profile?.created_at && Date.now() - new Date(profile.created_at).getTime() > 30 * 60000 && <TasteCallCard />}
         {/* Faltou ontem e a proteção da semana segurou: avisa e pede a prática de hoje. */}
-        {protectedYesterday(streakStatus) && !streakStatus!.practiced_today && <StreakProtectedCard streak={streakStatus!.streak} protectedDay={streakStatus!.protected_day!} />}
+        {!onFirstTopicNow && protectedYesterday(streakStatus) && !streakStatus!.practiced_today && <StreakProtectedCard streak={streakStatus!.streak} protectedDay={streakStatus!.protected_day!} />}
         {/* Palavras do Vocabulário vencidas (3 ou mais): revisão rápida direto daqui. */}
-        {!isTaster && <VocabReviewCard userId={userId} />}
+        {!isTaster && !onFirstTopicNow && <VocabReviewCard userId={userId} />}
         {/* Degustação com o tópico grátis de hoje feito (4 atividades por tópico) e mais dias pela frente: volte amanhã. */}
         {isTaster && tasterDone !== null && !!profile?.created_at && tasterDone >= activitiesPerTasteUnit * tasteFreeUnits(profile.created_at)
           && tasteDayNumber(profile.created_at) < TASTE_DAYS && <TasteTomorrowCard />}
@@ -833,6 +846,8 @@ export default function HomeTab() {
             if (y > 0) activeTopicYRef.current = y + (scrollLevel ? topBlockHRef.current : 0);
           }}
           onTasteTopicDone={handleTasteTopicDone}
+          onFirstTopic={setFirstTopic}
+          onPreStage={setPreStage}
           onTrailFinished={(finished) => {
             trailFinishedRef.current = finished;
             // Limpa o Y do (ex-)modulo ativo ao finalizar — assim mesmo que o
