@@ -57,9 +57,11 @@ interface TrailBannerProps {
   currentLevel?: TrailLevel;
   /** Callback ao trocar de nivel via dropdown. Se ausente, dropdown nao aparece. */
   onLevelChange?: (level: TrailLevel) => void;
+  /** Etapa "Primeiros passos" (quem começa do zero, antes do PN05): o cartão mostra só ela. */
+  preStage?: { done: number; total: number } | null;
 }
 
-export function TrailBanner({ userId, level, flush = false, currentLevel, onLevelChange }: TrailBannerProps) {
+export function TrailBanner({ userId, level, flush = false, currentLevel, onLevelChange, preStage }: TrailBannerProps) {
   const isPortuguese = systemIsPt; // chrome: idioma do aparelho
   const accent       = LEVEL_COLOR[level];
   const modules      = listModuleSummaries(level as Level);
@@ -73,13 +75,18 @@ export function TrailBanner({ userId, level, flush = false, currentLevel, onLeve
   // Hierarquia: Nivel > Modulos (22) > Topicos (110 = 22*5) > Exercicios (440 = 110*4)
   // Progresso por TOPICOS completos (= unidade com todas 4 atividades done): sensação de progresso a cada tópico fechado.
   const allUnits    = listModules(level as Level).flatMap(m => m.units.map(u => ({ moduleId: m.id, unitId: u.id })));
-  const total       = allUnits.length;
-  const completed   = allUnits.filter(u => v2Progress.isUnitComplete(u.moduleId, u.unitId)).length;
+  const total       = preStage ? preStage.total : allUnits.length;
+  const completed   = preStage ? preStage.done : allUnits.filter(u => v2Progress.isUnitComplete(u.moduleId, u.unitId)).length;
   const moduleCount = modules.length;
+  const title       = preStage ? (isPortuguese ? 'Primeiros passos' : 'First steps') : LEVEL_LABELS[level];
+  const subtitle    = preStage
+    ? (isPortuguese ? `${preStage.total} tópicos · depois, o Novice` : `${preStage.total} topics · then Novice`)
+    : `${moduleCount} ${isPortuguese ? 'módulos' : 'modules'}`;
   const itemLabel   = isPortuguese ? 'tópicos' : 'topics';
   const pct       = total > 0 ? Math.min(100, Math.round((completed / total) * 100)) : 0;
   // Progresso ainda não conhecido (abertura a frio): os números ficam invisíveis em vez de mostrar 0.
-  const hide      = v2Progress.loading ? { opacity: 0 } : null;
+  // Primeiros passos: os números chegam prontos do TrailContent (só depois de carregar).
+  const hide      = !preStage && v2Progress.loading ? { opacity: 0 } : null;
 
   const wrapperStyle = flush
     ? { padding: 20 }
@@ -106,20 +113,20 @@ export function TrailBanner({ userId, level, flush = false, currentLevel, onLeve
         </View>
         <View style={{ flex: 1 }}>
           <AppText display style={{ fontSize: 16, fontWeight: '800', color: C.navy }}>
-            {LEVEL_LABELS[level]}
+            {title}
           </AppText>
           <AppText style={{ fontSize: 12, color: C.navyLight, fontWeight: '500' }}>
-            {moduleCount} {isPortuguese ? 'módulos' : 'modules'}
+            {subtitle}
           </AppText>
         </View>
-        {onLevelChange ? (
+        {onLevelChange && !preStage ? (
           <LevelDropdown
             selectedLevel={level as Level}
             currentLevel={(currentLevel ?? level) as Level}
             onSelect={(l) => onLevelChange(l as TrailLevel)}
             userId={userId}
           />
-        ) : (
+        ) : preStage && flush ? null : (
           <AppText display style={[{ fontSize: 18, fontWeight: '900', color: accent }, hide]}>{pct}%</AppText>
         )}
       </View>

@@ -28,6 +28,8 @@ import { extraTrack, unitImpression } from '@/lib/tracks';
 import { track as trackEvent } from '@/lib/analytics';
 import { TASTE_DAYS, tasteDayNumber, tasteFreeUnits } from '@/lib/tasteDays';
 import { ImpressionTag } from '@/components/trail/ImpressionTag';
+import { StageDoneModal } from '@/components/trail/StageDoneModal';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import { aulaForUnit, aulaForPreNovice, aulaLength, AULA_BETA_KEY } from '@/lib/aulas';
 import { PRE_NOVICE_BLOCK1, PRE_NOVICE_MODULE, isBlock1, preNoviceActivities, preNoviceUnits } from '@/lib/prenovice';
 import { LEVEL_ACCENT_BG } from '@/lib/levelColors';
@@ -325,10 +327,33 @@ function AulaRow({ aula, isPt, locked }: { aula: { id: string; length: string; d
   );
 }
 
+// ── Próximo passo: botão Volt no tópico atual (início da trilha) ─────────────
+// "Começar" no 1º tópico, "Continuar" nos seguintes. Leva direto à próxima atividade em aberto.
+function NextStepButton({ isPt, first, label, onPress }: { isPt: boolean; first: boolean; label: string; onPress: () => void }) {
+  return (
+    <Animated.View entering={FadeIn.delay(250).duration(300)} style={{ marginTop: 10, marginBottom: 6 }}>
+      <TouchableOpacity onPress={onPress} activeOpacity={0.85} accessibilityRole="button"
+        style={{ backgroundColor: NEXT_GREEN, borderRadius: 16, paddingVertical: 14, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <View style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: C.navy, alignItems: 'center', justifyContent: 'center' }}>
+          <Play size={15} color={NEXT_GREEN} weight="fill" />
+        </View>
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <AppText style={{ fontSize: 17, fontWeight: '800', color: C.navy }}>
+            {first ? (isPt ? 'Começar' : 'Start') : (isPt ? 'Continuar' : 'Continue')}
+          </AppText>
+          <AppText numberOfLines={1} style={{ fontSize: 12.5, fontWeight: '600', color: C.navy, opacity: 0.75, marginTop: 1 }}>{label}</AppText>
+        </View>
+      </TouchableOpacity>
+    </Animated.View>
+  );
+}
+
 // ── Module card ───────────────────────────────────────────────────────────────
 function ModuleCard({
-  data, accent, expanded, onToggle, onStartLesson, isPt, isCurrentModule, onRef, onLayoutY, host, tagBg,
+  data, accent, expanded, onToggle, onStartLesson, isPt, isCurrentModule, onRef, onLayoutY, host, tagBg, nextStep,
 }: {
+  /** Início da trilha: botão Volt com o próximo passo deste tópico ("first" = 1º tópico, diz "Começar"). */
+  nextStep?: { first: boolean };
   host?:          CharacterId;   // anfitrião da trilha extra (para o selo de imitação)
   tagBg?:         string;
   data:           ModuleData;
@@ -436,10 +461,19 @@ function ModuleCard({
           borderTopWidth: 1, borderTopColor: C.border,
           paddingTop: 6,
         }}>
+          {nextStep && (() => {
+            const aulaOpen = !!data.aula && !data.aula.done && !!data.aulaCounts;
+            const next = data.lessons.find(x => x.state === 'next');
+            if (!aulaOpen && !next) return null;
+            const label = aulaOpen ? `${isPt ? 'Aula em vídeo' : 'Video lesson'} · ${data.aula!.length}` : next!.label;
+            const go = aulaOpen ? () => router.push({ pathname: '/(app)/aula' as any, params: { id: data.aula!.id } }) : () => onStartLesson(next!);
+            return <NextStepButton isPt={isPt} first={nextStep.first} label={label} onPress={go} />;
+          })()}
           {data.aula && (
             <AulaRow aula={data.aula} isPt={isPt} />
           )}
           {data.lessons.map((l, i) => (
+            <React.Fragment key={l.key}>
             <LessonRow
               key={l.key}
               lesson={l}
@@ -448,6 +482,7 @@ function ModuleCard({
               isPt={isPt}
               isPrimary={i === data.lessons.findIndex(x => x.state === 'next')}
             />
+            </React.Fragment>
           ))}
         </View>
       )}
@@ -470,10 +505,20 @@ interface TrailContentProps {
   /** Degustação: terminou o tópico do dia. O pai pode mostrar algo antes da oferta (convite do teste de nível)
    *  e chamar openOffer depois; devolve true se cuidou disso, false para a oferta abrir direto. */
   onTasteTopicDone?:  (openOffer: () => void) => boolean;
+  /** Primeiro tópico da trilha: avisa a tela inicial se ele já foi concluído (null enquanto carrega). */
+  onFirstTopic?:      (t: FirstTopic | null) => void;
+  /** Etapa "Primeiros passos" (quem começa do zero, antes de fechar o PN05): progresso dela para o cartão do topo; null fora da etapa. */
+  onPreStage?:        (s: { done: number; total: number } | null) => void;
+}
+
+export interface FirstTopic {
+  done: boolean;
+  /** Início da trilha (Primeiros passos e Novice M01–M02): tela inicial enxuta, só o próximo passo. */
+  early: boolean;
 }
 
 // ── Main ──────────────────────────────────────────────────────────────────────
-export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY, onTrailFinished, onTasteTopicDone }: TrailContentProps) {
+export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY, onTrailFinished, onTasteTopicDone, onFirstTopic, onPreStage }: TrailContentProps) {
   const track   = extraTrack(level);
   const isPt    = systemIsPt; // chrome da trilha: idioma do aparelho (o conteúdo dos exercícios não muda)
   const accent  = LEVEL_COLOR[level];
@@ -786,6 +831,46 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
     }
   }, [level, isTaster, openPaywall, track, tasteRank, freeUnits, tasteDone, tasteNext]);
 
+  // "Comece aqui": o primeiro tópico (o 1º dos Primeiros passos para quem começa do zero, senão o 1º da trilha).
+  const firstTopicDone = preNovice[0] ? preNovice[0].state === 'done'
+    : moduleData[0] && !v2Progress.loading ? moduleData[0].state === 'done' : null;
+  // Início da trilha: Primeiros passos (enquanto o Novice está travado) ou Novice M01 e M02.
+  const earlyStage = level === 'Novice' && (noviceGated
+    || (activeIdx >= 0 && ['M01', 'M02'].includes(moduleData[activeIdx]?.lessons[0]?.v2ModuleId ?? '')));
+  const onFirstTopicRef = useRef(onFirstTopic);
+  onFirstTopicRef.current = onFirstTopic;
+  useEffect(() => {
+    onFirstTopicRef.current?.(firstTopicDone === null ? null : { done: firstTopicDone, early: earlyStage });
+  }, [firstTopicDone, earlyStage]);
+
+  // Etapa própria "Primeiros passos": enquanto o Novice está travado, o cartão do topo mostra só esta etapa.
+  const block1DoneCount = PRE_NOVICE_BLOCK1.filter(u => preProgress.isUnitComplete(PRE_NOVICE_MODULE, u)).length;
+  const onPreStageRef = useRef(onPreStage);
+  onPreStageRef.current = onPreStage;
+  useEffect(() => {
+    // A etapa que abre o Novice é o bloco 1 (PN01 a PN05); PN06 a PN10 aparecem à parte, como reforço.
+    onPreStageRef.current?.(noviceGated && !preProgress.loading ? { done: block1DoneCount, total: PRE_NOVICE_BLOCK1.length } : null);
+  }, [noviceGated, preProgress.loading, block1DoneCount]);
+
+  // Fechou o PN05: a Charlotte comemora o fim da etapa uma vez (por conta).
+  const [stageDone, setStageDone] = useState(false);
+  useEffect(() => {
+    if (!startFromZero || !preBlock1Done || !isFocused || !userId || v2Progress.loading) return;
+    const key = `pre_stage_done_${userId}`;
+    // Quem já começou o Novice antes desta versão não vê a comemoração (ela é a porta de entrada do Novice).
+    const noviceStarted = moduleData.some(m => m.lessons.some(l => l.state === 'done'));
+    let cancelled = false;
+    SecureStore.getItemAsync(key).then(seen => {
+      if (seen || cancelled) return;
+      SecureStore.setItemAsync(key, '1').catch(() => {});
+      if (noviceStarted) return;
+      trackEvent('pre_stage_done');
+      setStageDone(true);
+    }).catch(() => {});
+    return () => { cancelled = true; };
+  }, [startFromZero, preBlock1Done, isFocused, userId, v2Progress.loading]); // eslint-disable-line react-hooks/exhaustive-deps
+  const reinforce = preNovice.find(m => !isBlock1(m.chipLabel!) && m.state !== 'done');
+
   // Ref pra scroll-to-active module
   const activeRef = useRef<View | null>(null);
   // Guard: identifica o ultimo node ja dispatchado pra evitar re-trigger
@@ -845,19 +930,20 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
             onStartLesson={startPreNovice}
             isPt={isPt}
             isCurrentModule={m.chipLabel === preActiveId}
+            nextStep={noviceGated && m.chipLabel === preActiveId ? { first: m === preNovice[0] && m.completedCount === 0 } : undefined}
           />
         );
         const block1 = preNovice.filter(m => isBlock1(m.chipLabel!));
         const block2 = preNovice.filter(m => !isBlock1(m.chipLabel!));
         return (
           <>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4, marginBottom: 10, paddingHorizontal: 4 }}>
+          {!noviceGated && <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4, marginBottom: 10, paddingHorizontal: 4 }}>
             <View style={{ flex: 1, height: 1, backgroundColor: C.borderMid }} />
             <AppText style={{ fontSize: 11, fontWeight: '700', color: C.navyLight, letterSpacing: 1.2, textTransform: 'uppercase' }}>
               {isPt ? 'Primeiros passos' : 'First steps'}
             </AppText>
             <View style={{ flex: 1, height: 1, backgroundColor: C.borderMid }} />
-          </View>
+          </View>}
             {preBlock1Done && !showDoneBlock1 ? (
               <TouchableOpacity
                 onPress={() => setShowDoneBlock1(true)}
@@ -911,7 +997,42 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
           </>
         );
       })()}
-      {moduleData.map((m, i) => {
+      {noviceGated && (
+        <View style={{ marginHorizontal: 20, marginTop: 10, marginBottom: 14, padding: 16, borderRadius: 20, borderWidth: 1, borderStyle: 'dashed', borderColor: C.borderMid, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <View style={{ width: 34, height: 34, borderRadius: 12, backgroundColor: C.ghost, alignItems: 'center', justifyContent: 'center' }}>
+            <Lock size={16} color={C.navyLight} weight="regular" />
+          </View>
+          <View style={{ flex: 1 }}>
+            <AppText style={{ fontSize: 11, fontWeight: '700', color: C.navyLight, letterSpacing: 1.2, textTransform: 'uppercase' }}>
+              {isPt ? 'Próxima etapa' : 'Next stage'}
+            </AppText>
+            <AppText display style={{ fontSize: 17, fontWeight: '800', color: C.navy, marginTop: 2 }}>Novice</AppText>
+            <AppText style={{ fontSize: 12, color: C.navyLight, marginTop: 2 }}>
+              {(() => { const n = new Set(modules.map(m => m._v2ModuleId).filter(Boolean)).size; return isPt ? `${n} módulos · abre quando você concluir o PN05` : `${n} modules · opens when you finish PN05`; })()}
+            </AppText>
+          </View>
+        </View>
+      )}
+      <StageDoneModal
+        visible={stageDone}
+        isPt={isPt}
+        onClose={() => setStageDone(false)}
+        onNovice={() => {
+          setStageDone(false);
+          // Próxima atividade do Novice, onde quer que esteja na trilha.
+          for (const m of moduleData) {
+            const next = m.lessons.find(l => l.state === 'next');
+            if (next) { handleStartLesson(next); break; }
+          }
+        }}
+        onReinforce={reinforce ? () => {
+          setStageDone(false);
+          if (reinforce.aula && !reinforce.aula.done) { router.push({ pathname: '/(app)/aula' as any, params: { id: reinforce.aula.id } }); return; }
+          const next = reinforce.lessons.find(l => l.state === 'next');
+          if (next) startPreNovice(next);
+        } : null}
+      />
+      {!noviceGated && moduleData.map((m, i) => {
         const prevModId = i > 0 ? modules[i - 1]?._v2ModuleId : undefined;
         const currModId = modules[i]?._v2ModuleId;
         const showDivider = !!currModId && currModId !== prevModId;
@@ -943,6 +1064,7 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
               onStartLesson={handleStartLesson}
               isPt={isPt}
               isCurrentModule={i === activeIdx}
+              nextStep={earlyStage && !noviceGated && i === activeIdx ? { first: i === 0 && m.completedCount === 0 } : undefined}
               onRef={i === activeIdx ? (r) => {
                 activeRef.current = r;
                 // Dispatch SO se for um node novo (primeira attach pra esse
@@ -959,7 +1081,7 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
         );
       })}
       {/* Divisor final indicando proximo nivel (so v2, com modulos compilados) */}
-      {moduleData.length > 0 && (() => {
+      {moduleData.length > 0 && !noviceGated && (() => {
         const nextLabel = level === 'Novice' ? 'INTERMEDIATE'
           : level === 'Inter' ? 'ADVANCED' : null;
         if (!nextLabel) return null;
