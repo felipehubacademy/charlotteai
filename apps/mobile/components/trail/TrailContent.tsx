@@ -844,12 +844,13 @@ export function TrailContent({ userId, level, onCurrentTopicRef, onActiveModuleY
   }, [firstTopicDone, earlyStage]);
 
   // Etapa própria "Primeiros passos": enquanto o Novice está travado, o cartão do topo mostra só esta etapa.
-  const preDoneCount = preUnits.filter(u => preProgress.isUnitComplete(PRE_NOVICE_MODULE, u.id)).length;
+  const block1DoneCount = PRE_NOVICE_BLOCK1.filter(u => preProgress.isUnitComplete(PRE_NOVICE_MODULE, u)).length;
   const onPreStageRef = useRef(onPreStage);
   onPreStageRef.current = onPreStage;
   useEffect(() => {
-    onPreStageRef.current?.(noviceGated && !preProgress.loading ? { done: preDoneCount, total: preUnits.length } : null);
-  }, [noviceGated, preProgress.loading, preDoneCount, preUnits.length]);
+    // A etapa que abre o Novice é o bloco 1 (PN01 a PN05); PN06 a PN10 aparecem à parte, como reforço.
+    onPreStageRef.current?.(noviceGated && !preProgress.loading ? { done: block1DoneCount, total: PRE_NOVICE_BLOCK1.length } : null);
+  }, [noviceGated, preProgress.loading, block1DoneCount]);
 
   // Fechou o PN05: a Charlotte comemora o fim da etapa uma vez (por conta).
   const [stageDone, setStageDone] = useState(false);

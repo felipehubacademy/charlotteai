@@ -26,6 +26,8 @@ export async function fetchDayProgress(userId: string): Promise<DayProgress> {
     supabase.from('charlotte_practices').select('xp_earned').eq('user_id', userId).gte('created_at', today),
     getRhythm(userId),
   ]);
+  // Leitura que falhou (sem internet, erro do servidor) não vira dia zerado: quem chama fica com o último valor.
+  if (hist.error || prac.error) throw hist.error ?? prac.error;
   const activities = new Set((hist.data ?? []).map((r: any) => `${r.module_id}|${r.unit_id}|${r.activity_type}`)).size;
   const xp = (prac.data ?? []).reduce((s: number, p: any) => s + (p.xp_earned ?? 0), 0);
   const goal = RHYTHM_OPTIONS.find(o => o.minutes === rhythm)?.lessons ?? 2;
