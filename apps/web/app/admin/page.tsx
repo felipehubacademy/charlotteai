@@ -291,13 +291,16 @@ export default function AdminOverviewPage() {
                   {[
                     { label: 'Degustação', value: u.taste, sub: 'nos 5 dias, ainda podem converter' },
                     { label: 'Em teste grátis', value: u.trial, sub: u.trialCancelled ? `${int(u.trialCancelled)} ${u.trialCancelled === 1 ? 'cancelou e usa' : 'cancelaram e usam'} até o fim` : `loja ${u.trialStore} · site ${u.trialSite}` },
-                    { label: 'Pagantes', value: u.paying, sub: u.payingCancelled ? `${int(u.payingCancelled)} ${u.payingCancelled === 1 ? 'cancelou e usa' : 'cancelaram e usam'} até o fim` : 'com renovação ativa' },
+                    u.payingEver != null
+                      ? { label: 'Pagantes', value: u.payingEver, sub: `${int(u.paying)} ${u.paying === 1 ? 'ativo' : 'ativos'} · ${int(u.payingLost ?? 0)} ${u.payingLost === 1 ? 'saiu' : 'saíram'}`, sub2: u.payingCancelled ? `${int(u.payingCancelled)} ${u.payingCancelled === 1 ? 'cancelou e usa' : 'cancelaram e usam'} até o fim` : undefined }
+                      : { label: 'Pagantes', value: u.paying, sub: u.payingCancelled ? `${int(u.payingCancelled)} ${u.payingCancelled === 1 ? 'cancelou e usa' : 'cancelaram e usam'} até o fim` : 'com renovação ativa' },
                     { label: 'Sem acesso', value: u.noAccess, sub: u.tasteEnded != null ? `${int(u.tasteEnded)} da degustação · ${int(u.noAccess - u.tasteEnded)} de teste ou assinatura` : 'degustação, teste ou assinatura encerrados' },
                   ].map(g => (
                     <div key={g.label} style={{ background: 'rgba(255,255,255,0.07)', borderRadius: 'var(--r2)', padding: '12px 14px' }}>
                       <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>{g.label}</div>
                       <div style={{ fontSize: 24, fontWeight: 700, fontVariantNumeric: 'tabular-nums', margin: '4px 0 2px' }}>{int(g.value)}</div>
                       <div style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.6)' }}>{g.sub}</div>
+                      {'sub2' in g && g.sub2 && <div style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.45)', marginTop: 2 }}>{g.sub2}</div>}
                     </div>
                   ))}
                 </div>

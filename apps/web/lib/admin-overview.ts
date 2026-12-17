@@ -107,6 +107,8 @@ export interface Overview {
     tasteEnded?: number; // passaram dos 5 dias sem teste nem assinatura: já contam em noAccess
     trial: number; trialCancelled: number; trialStore: number; trialSite: number; trialLegacy: number;
     paying: number; payingCancelled: number;
+    payingEver?: number; // já pagaram alguma vez (sem quem teve tudo reembolsado): supabase/migrations/20261217120000
+    payingLost?: number; // desses, quantos já perderam o acesso
     noAccess: number;
   };
   todayVsYesterday: TodayMetric[];
