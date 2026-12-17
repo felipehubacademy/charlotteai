@@ -52,6 +52,18 @@ const ticketKey =(token: string, title: string) => `${token}\n${title}`;
 // ── Message template (placeholder {name} replaced per user) ─────────────────
 interface MsgTemplate { title: string; body: string }
 
+// Trava das variantes escritas pela IA: o aluno estuda INGLÊS. Descarta a variante que fale em
+// estudar português (ou outra língua), que perca o {name} ou que venha vazia (17/12: "estou aqui
+// para praticar português com você" saiu para 42 alunos no lembrete diário).
+const WRONG_SUBJECT = /portugu[eê]s|portuguese|espanhol|spanish|franc[eê]s|french/i;
+function safeVariants(list: unknown): MsgTemplate[] {
+  if (!Array.isArray(list)) return [];
+  return list.filter((v: any): v is MsgTemplate =>
+    !!v && typeof v.title === 'string' && typeof v.body === 'string'
+    && v.title.trim() !== '' && v.body.includes('{name}')
+    && !WRONG_SUBJECT.test(v.title) && !WRONG_SUBJECT.test(v.body));
+}
+
 // Generate a pool of N variant templates in a single GPT call.
 // Uses {name} placeholder — replaced per user at send time.
 async function generateTemplatePool(
@@ -70,6 +82,7 @@ async function generateTemplatePool(
 - Use {name} as placeholder for the student's first name
 - Use {streak} as placeholder for streak days (e.g. "your {streak}-day streak")— only include if it adds value
 - Language: ${lang}
+- The student is a Brazilian learning ENGLISH. If you mention what they practice, it is English (in Portuguese: \"inglês\"). NEVER say they practice or learn Portuguese.
 - Tone: warm, personal, gently motivating — like a friend checking in
 - Write in FIRST PERSON as Charlotte ("I", "me", "my")
 ${streakNote ? `- Context: ${streakNote}` : ''}
@@ -83,6 +96,7 @@ Return ONLY valid JSON: {"variants": [{"title": "...", "body": "..."}, ...]}`;
 - Use {xp} as placeholder for XP earned today (e.g. "{xp} XP")
 - Use {streak} as placeholder for streak days (e.g. "{streak}-day streak") — only include if it adds value
 - Language: ${lang}
+- The student is a Brazilian learning ENGLISH. If you mention what they practice, it is English (in Portuguese: \"inglês\"). NEVER say they practice or learn Portuguese.
 - Tone: warm, personal, genuinely proud — like a teacher celebrating effort
 - Write in FIRST PERSON as Charlotte ("I", "me", "my")
 - Title: 4-6 words max, use 1 relevant emoji (never use 🌈)
@@ -117,8 +131,9 @@ Return ONLY valid JSON: {"variants": [{"title": "...", "body": "..."}, ...]}`;
     }
     const parsed = JSON.parse(json.choices?.[0]?.message?.content ?? '{}');
     const sanitize = (s: string) => s.replace(/🌈/g, '✨');
-    if (Array.isArray(parsed.variants) && parsed.variants.length > 0)
-      return parsed.variants.map((v: MsgTemplate) => ({ title: sanitize(v.title), body: sanitize(v.body) }));
+    const ok = safeVariants(parsed.variants);
+    if (ok.length > 0)
+      return ok.map((v: MsgTemplate) => ({ title: sanitize(v.title), body: sanitize(v.body) }));
   } catch (e) {
     console.warn('⚠️ [Expo] GPT pool generation failed:', e);
   }
@@ -182,6 +197,7 @@ async function generateEngagementGptPool(
 
   const prompt = `You are Charlotte, an AI English teacher. Write ${count} different push notification variants IN FIRST PERSON.
 - Language: ${lang}
+- The student is a Brazilian learning ENGLISH. If you mention what they practice, it is English (in Portuguese: \"inglês\"). NEVER say they practice or learn Portuguese.
 - Tone: warm, personal, human — never pushy or robotic
 - Title: 4-6 words, 1 relevant emoji
 - Body: 1 sentence under 90 chars, include {name}, first person
@@ -211,7 +227,8 @@ Return ONLY valid JSON: {"variants": [{"title": "...", "body": "..."}, ...]}`;
       });
     }
     const parsed = JSON.parse(json.choices?.[0]?.message?.content ?? '{}');
-    if (Array.isArray(parsed.variants) && parsed.variants.length > 0) return parsed.variants;
+    const ok = safeVariants(parsed.variants);
+    if (ok.length > 0) return ok;
   } catch (e) {
     console.warn(`⚠️ [Engagement] GPT pool generation failed (${type}):`, e);
   }
