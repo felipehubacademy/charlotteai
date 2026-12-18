@@ -4,9 +4,10 @@
 # ("The job was not acquired by Runner ... after multiple attempts": falta de Mac arm64 na nuvem do GitHub).
 # Aí a atualização só saía na rodada seguinte, ~10 h depois.
 #
-# Aqui: quando uma rodada da OTA termina cancelada ou com falha SEM nenhum passo executado, espera 30 min
-# e roda a mesma rodada de novo, UMA vez só (só na 1ª tentativa). Uma rodada que começou e falhou de
-# verdade (erro de código, do EAS etc.) não é repetida: precisa de alguém olhar.
+# Aqui: quando o job "Publish EAS OTA" termina cancelado SEM nenhum passo executado, espera 30 min e roda a
+# mesma rodada de novo, até 3 tentativas no total (em 15 e 17/12 a 2ª também ficou sem Mac). Uma rodada que
+# começou e falhou de verdade (erro de código, do EAS etc.) não é repetida: precisa de alguém olhar.
+# Só chega aqui quem tem o que publicar: sem mudança no app, o ota-update.yml nem pede o Mac.
 # A repetição mantém o evento original (agendado), então a checagem "nada mudou desde a última OTA"
 # continua valendo e não publica OTA repetida.
 
@@ -23,7 +24,7 @@ permissions:
 jobs:
   retry:
     if: >-
-      github.event.workflow_run.run_attempt == 1 &&
+      github.event.workflow_run.run_attempt < 3 &&
       (github.event.workflow_run.conclusion == 'cancelled' || github.event.workflow_run.conclusion == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -34,10 +35,10 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
-          STEPS=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs" --jq '[.jobs[].steps // [] | length] | add // 0')
-          echo "Passos executados na rodada $RUN_ID: $STEPS"
-          if [ "$STEPS" != "0" ]; then
-            echo "A rodada chegou a rodar; falha de verdade, não repito."
+          SEM_MAC=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs" \
+            --jq '[.jobs[] | select(.name == "Publish EAS OTA" and .conclusion == "cancelled" and ((.steps // []) | length) == 0)] | length')
+          if [ "$SEM_MAC" = "0" ]; then
+            echo "A publicação chegou a rodar, ou nem foi pedida: não repito."
             exit 0
           fi
           echo "A rodada nem começou (sem Mac disponível). Nova tentativa em 30 min."
