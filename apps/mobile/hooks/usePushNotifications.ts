@@ -12,7 +12,7 @@ import { router } from 'expo-router';
 import { supabase } from '@/lib/supabase';
 import { systemIsPt } from '@/lib/systemLang';
 import { track } from '@/lib/analytics';
-import { Application } from '@/lib/nativeOptional';
+import { Application, Device } from '@/lib/nativeOptional';
 
 // Expo Go uses executionEnvironment === 'storeClient' OR appOwnership === 'expo'.
 // TestFlight and production builds use 'standalone'.
@@ -226,8 +226,27 @@ export function usePushNotifications(userId?: string, opts?: { ready: boolean; d
 }
 
 // ── Registration ─────────────────────────────────────────────────────────────
+// Simulador e versão de desenvolvimento não cadastram push: o token deles entrava na conta como mais um
+// aparelho (ou no lugar do telefone de verdade) e a Apple recusava a entrega (DeveloperError).
+async function isTestInstall(): Promise<boolean> {
+  if (__DEV__) return true;
+  try {
+    if (Device?.isDevice === false) return true; // simulador do iPhone ou emulador Android
+    if (Platform.OS === 'ios' && Application) {
+      const type = await Application.getIosApplicationReleaseTypeAsync();
+      return type === Application.ApplicationReleaseType.SIMULATOR
+        || type === Application.ApplicationReleaseType.DEVELOPMENT;
+    }
+  } catch { /* sem como saber: segue como aparelho de verdade */ }
+  return false;
+}
+
 async function registerForPushNotifications(): Promise<string | null> {
   try {
+    if (await isTestInstall()) {
+      console.log('Push: simulador ou versão de desenvolvimento, sem cadastro');
+      return null;
+    }
     const { status: existingStatus } = await Notifications.getPermissionsAsync();
     let finalStatus = existingStatus;
 
