@@ -15,6 +15,7 @@ export const ViewShot = optional(() => require('react-native-view-shot') as type
 export const Sharing = optional(() => require('expo-sharing') as typeof import('expo-sharing'));
 export const Clipboard = optional(() => require('expo-clipboard') as typeof import('expo-clipboard'));
 export const Application = optional(() => require('expo-application') as typeof import('expo-application'));
+export const Device = optional(() => require('expo-device') as typeof import('expo-device'));
 
 // Binário 2.0.2 (runtime 2.2.0): Story do Instagram e avaliação na loja.
 export const RNShare = optional(() => require('react-native-share').default as typeof import('react-native-share').default);

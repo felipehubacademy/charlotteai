@@ -10,9 +10,9 @@ import { notifyAdmins } from '@/lib/admin-push';
 import { logOpenAIUsage } from './openai-usage';
 import { allFriendPairs } from '@/lib/friends';
 import { tasteDay, TASTE_DAYS } from '@/lib/taste';
+import { postExpoBatch } from '@/lib/expo-push-request';
 import { readAll as dbReadAll, readIn as dbReadIn } from '@/lib/db-batch';
 
-const EXPO_PUSH_URL = 'https://exp.host/--/api/v2/push/send';
 const EXPO_RECEIPTS_URL = 'https://exp.host/--/api/v2/push/getReceipts';
 // Canal Android criado pelo app (hooks/usePushNotifications.ts, importância MAX).
 // Sem channelId o Android usa o canal padrão. No iOS o campo é ignorado.
@@ -642,16 +642,6 @@ async function logRnPushes(
   }
 }
 
-// Repetir um lote só é seguro quando o Expo com certeza não processou o pedido: resposta 429/5xx, ou a
-// conexão nem abriu. Tempo esgotado ou conexão caída no meio podem ter chegado ao Expo, e o lote repetido
-// sai em dobro para o aluno. Nesses casos o lote fica como falho (a gestão recebe o alerta).
-const RESEND_SAFE_CODES = new Set(['ECONNREFUSED', 'ENOTFOUND', 'EAI_AGAIN', 'UND_ERR_CONNECT_TIMEOUT']);
-function safeToResend(e: unknown): boolean {
-  if (e instanceof Error && /^HTTP (429|5\d\d)$/.test(e.message)) return true;
-  const code = (e as any)?.cause?.code ?? (e as any)?.code;
-  return typeof code === 'string' && RESEND_SAFE_CODES.has(code);
-}
-
 // ── Core send function ───────────────────────────────────────────────────────
 async function sendExpoPush(
   messages: ExpoMessage[],
@@ -719,32 +709,12 @@ async function sendExpoPush(
   let lastRequestError = '';
   const sendBatch = async (batch: ExpoMessage[]) => {
     try {
-      // Até 3 tentativas: falha de rede, tempo esgotado, 429 ou 5xx do Expo costumam passar em segundos.
-      let result: any = null;
-      let httpStatus = 0;
+      // Até 3 tentativas, só quando o Expo com certeza não recebeu o lote (lib/expo-push-request).
       // Se um lote já caiu de vez, o Expo está fora: os seguintes tentam uma vez só, para não estourar o tempo.
-      const waits = lostInRequest ? [0] : [0, 3000, 8000];
-      for (const [n, waitMs] of waits.entries()) {
-        if (waitMs) await new Promise(r => setTimeout(r, waitMs));
-        try {
-          const response = await fetch(EXPO_PUSH_URL, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json',
-            },
-            body: JSON.stringify(batch.map(m => ({ channelId: ANDROID_PUSH_CHANNEL, ...m }))),
-            signal: AbortSignal.timeout(15000),
-          });
-          httpStatus = response.status;
-          if (response.status === 429 || response.status >= 500) throw new Error(`HTTP ${response.status}`);
-          result = await response.json();
-          break;
-        } catch (e) {
-          lastRequestError = e instanceof Error ? e.message : String(e);
-          if (n === waits.length - 1 || !safeToResend(e)) throw e;
-        }
-      }
+      const { result, httpStatus } = await postExpoBatch(
+        batch.map(m => ({ channelId: ANDROID_PUSH_CHANNEL, ...m })),
+        { label: String(batch[0]?.data?.type ?? 'push'), waits: lostInRequest ? [0] : [0, 3000, 8000] },
+      );
       // Requisição inteira recusada (ex.: tokens de projetos diferentes):
       // o Expo responde só com `errors`, sem um ticket por mensagem.
       if (!Array.isArray(result?.data)) {
@@ -775,6 +745,7 @@ async function sendExpoPush(
         }
       });
     } catch (e) {
+      lastRequestError = e instanceof Error ? e.message : String(e);
       console.error('❌ Expo Push batch error:', e);
       const primaries = batch.filter(m => !copies.has(m)).length;
       errors += primaries;
@@ -798,8 +769,8 @@ async function sendExpoPush(
   }
   if (lostInRequest > 0) {
     await notifyAdmins({
-      title: 'Pushes para os alunos não saíram',
-      body: `${lostInRequest} de ${total} pushes falharam no envio, mesmo depois de 3 tentativas (${lastRequestError}). Exemplo: "${messages[0]?.title ?? ''}".`.slice(0, 300),
+      title: 'Pushes para os alunos sem confirmação',
+      body: `${lostInRequest} de ${total} pushes ficaram sem confirmação de envio (${lastRequestError}). Não foram repetidos, para ninguém receber em dobro. Exemplo: "${messages[0]?.title ?? ''}".`.slice(0, 300),
       url: '/admin/notifications', tag: 'push-failed', category: 'pushes',
     }).catch(e => console.warn('[Expo] alerta da gestão falhou:', e));
   }
