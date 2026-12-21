@@ -161,6 +161,9 @@ async function finishStep(r: CampaignSend, out: Record<string, any>, result: Rec
   // Push que falhou no pedido ao serviço (request_failed): uma nova tentativa só para esses (retryFailedPush reserva
   // cada falha uma vez e pula quem já recebeu). O que continuar falhando vira aviso para a gestão; nada é reenviado a mais.
   const push = out.push as { sent?: number; errors?: number; targeted?: number; errorCodes?: Record<string, number> } | undefined;
+  // Lote sem confirmação (5xx, tempo esgotado): pode ter chegado, então não é repetido. Só avisa a gestão.
+  const unconfirmed = push?.errorCodes?.request_unconfirmed ?? 0;
+  if (unconfirmed > 0) await notifyAdmins({ title: 'Push da campanha sem confirmação', body: `${r.label}: ${unconfirmed} pushes ficaram sem confirmação do serviço de push. Podem ter chegado; não foram repetidos, para ninguém receber em dobro.`, url: '/admin/notifications', tag: `camp_push_unconf_${r.id}`, category: 'pushes' }).catch(() => 0);
   if (push?.errorCodes?.request_failed) {
     const retry = await callAdmin('/api/admin/release-broadcast', { campaign: r.id, confirm: true, retryFailedPush: true });
     result.pushRetry = retry.push ?? retry;

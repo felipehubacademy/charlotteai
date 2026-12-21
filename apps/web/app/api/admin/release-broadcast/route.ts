@@ -24,6 +24,7 @@ import { getAdmin, can } from '@/lib/admin-auth';
 import { isInternalCron } from '@/lib/internal-auth';
 import { getSupabaseAdmin } from '@/lib/supabase-admin';
 import { readAll } from '@/lib/db-batch';
+import { postExpoBatch, safeToResend } from '@/lib/expo-push-request';
 import { randomUUID } from 'crypto';
 // Email do projeto vai por Microsoft Graph (Office 365), o MESMO caminho do
 // reset de senha / signup / welcome. Template no padrao usual do projeto.
@@ -493,7 +494,7 @@ export async function POST(req: NextRequest) {
     // Um ticket por aluno: o id vai para o registro (metadata.ticket_id + push_token) e a conferência de
     // recibos de hora em hora (checkExpoReceipts, no scheduler) marca entregue ou erro e apaga token morto.
     // Antes a campanha só contava os tickets: a entrega real nunca era conferida.
-    const tickets: { row: Row; ticket?: { status?: string; id?: string; message?: string; details?: { error?: string } } }[] = [];
+    const tickets: { row: Row; ticket?: { status?: string; id?: string; message?: string; details?: { error?: string } }; failCode?: string }[] = [];
     const dead: Row[] = [];
     const errorCodes: Record<string, number> = {};
     for (let i = 0; i < pushRows.length; i += BATCH) {
@@ -504,24 +505,10 @@ export async function POST(req: NextRequest) {
         data: { type: LOG_TYPE, ...(isNewYear ? { campaign: NY_UTM[campaignId] } : {}) },
       }));
       try {
-        // O serviço de push às vezes devolve erro de gateway ("upstream connect error") em vez de JSON:
-        // tenta de novo até 3 vezes antes de dar o lote como falho (30/11: 800 de 1002 caíram assim).
-        let json: { data?: unknown } | null = null;
-        let lastErr: unknown = null;
-        for (let attempt = 0; attempt < 3 && !json; attempt++) {
-          if (attempt) await new Promise(res => setTimeout(res, attempt * 3000));
-          try {
-            const resp = await fetch(EXPO_PUSH_URL, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-              body: JSON.stringify(messages),
-            });
-            const text = await resp.text();
-            if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${text.slice(0, 120)}`);
-            json = JSON.parse(text);
-          } catch (e) { lastErr = e; }
-        }
-        if (!json) throw lastErr ?? new Error('push sem resposta');
+        // Nova tentativa só quando o serviço de push com certeza não recebeu o lote (429 ou conexão que nem
+        // abriu). Erro 5xx ("upstream connect error", 503) chega aos alunos mesmo assim: repetir mandava em
+        // dobro (confirmado no push diário em 12/2026). Cada tentativa vai para o log (lib/expo-push-request).
+        const { result: json } = await postExpoBatch(messages, { label: LOG_TYPE, waits: [0, 3000, 6000] });
         const data = (json.data ?? []) as { status?: string; id?: string; message?: string; details?: { error?: string } }[];
         batch.forEach((row, k) => {
           const t = data[k];
@@ -533,9 +520,12 @@ export async function POST(req: NextRequest) {
           if (code === 'DeviceNotRegistered') dead.push(row);
         });
       } catch (e) {
+        // request_failed: o lote com certeza não chegou, e a nova tentativa (retryFailedPush) pode mandar.
+        // request_unconfirmed: pode ter chegado (5xx, tempo esgotado, conexão caída): não é repetido.
+        const code = safeToResend(e) ? 'request_failed' : 'request_unconfirmed';
         errors += batch.length;
-        errorCodes.request_failed = (errorCodes.request_failed ?? 0) + batch.length;
-        batch.forEach(row => tickets.push({ row }));
+        errorCodes[code] = (errorCodes[code] ?? 0) + batch.length;
+        batch.forEach(row => tickets.push({ row, failCode: code }));
         console.error('release-broadcast push batch error:', e);
       }
     }
@@ -551,9 +541,9 @@ export async function POST(req: NextRequest) {
     // Log (é ele que faz a trava de 24 h acima funcionar). Erro do banco vem no retorno, não como exceção.
     try {
       const { error: logErr } = await supabase.from('notification_logs').insert(
-        tickets.map(({ row, ticket }) => {
+        tickets.map(({ row, ticket, failCode }) => {
           const ok = ticket?.status === 'ok';
-          const code = ok ? null : (ticket?.details?.error ?? (ticket ? 'unknown' : 'request_failed'));
+          const code = ok ? null : (ticket?.details?.error ?? (ticket ? 'unknown' : (failCode ?? 'request_failed')));
           return {
             user_id: row.id,
             notification_type: LOG_TYPE,
