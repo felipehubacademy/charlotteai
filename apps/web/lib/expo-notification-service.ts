@@ -688,7 +688,9 @@ async function sendExpoPush(
 
   let sent = 0;
   let errors = 0;
-  const BATCH_SIZE = 100;
+  // Lotes de 25: com 100 por pedido o serviço de push demorava ~9,5 s e respondia 503 sem os comprovantes,
+  // embora entregasse (19 a 21/12). O push chegava, mas ficava registrado como falha e sem recibo.
+  const BATCH_SIZE = 25;
   const invalidTokens: string[] = [];
   // Mensagens que nunca foram logadas não podem acumular para sempre.
   if (ticketByMessage.size > 20000) ticketByMessage.clear();
@@ -753,12 +755,12 @@ async function sendExpoPush(
       batch.forEach(m => keep(m, { status: 'error', message: `request_failed: ${lastRequestError}`.slice(0, 200) }));
     }
   };
-  // Lotes de 100 (limite do Expo), 4 em paralelo: com dezenas de milhares de pushes na mesma hora,
-  // um lote por vez não caberia nos 120 s da rodada. O Expo aceita 600 por segundo por projeto.
+  // 6 lotes em paralelo: com dezenas de milhares de pushes na mesma hora, um lote por vez não caberia nos
+  // 120 s da rodada. O Expo aceita 600 por segundo por projeto (6 x 25 = 150 por vez).
   const batches: ExpoMessage[][] = [];
   for (let i = 0; i < messages.length; i += BATCH_SIZE) batches.push(messages.slice(i, i + BATCH_SIZE));
   let next = 0;
-  await Promise.all(Array.from({ length: Math.min(4, batches.length) }, async () => {
+  await Promise.all(Array.from({ length: Math.min(6, batches.length) }, async () => {
     while (next < batches.length) await sendBatch(batches[next++]);
   }));
   // Principal falhou e alguma cópia saiu: registra como enviado, sem ticket (o recibo da cópia não diz

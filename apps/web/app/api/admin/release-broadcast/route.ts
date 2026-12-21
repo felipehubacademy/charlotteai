@@ -490,15 +490,16 @@ export async function POST(req: NextRequest) {
   // ── PUSH (Expo) ──────────────────────────────────────────────────────────
   if (channels.includes('push')) {
     let sent = 0, errors = 0;
-    const BATCH = 100;
+    // Lotes de 25, 4 em paralelo: com 100 por pedido o serviço de push respondia 503 depois de ~9,5 s, sem os
+    // comprovantes, embora entregasse (19 a 21/12). Em paralelo para a campanha inteira caber no tempo da função.
+    const BATCH = 25;
     // Um ticket por aluno: o id vai para o registro (metadata.ticket_id + push_token) e a conferência de
     // recibos de hora em hora (checkExpoReceipts, no scheduler) marca entregue ou erro e apaga token morto.
     // Antes a campanha só contava os tickets: a entrega real nunca era conferida.
     const tickets: { row: Row; ticket?: { status?: string; id?: string; message?: string; details?: { error?: string } }; failCode?: string }[] = [];
     const dead: Row[] = [];
     const errorCodes: Record<string, number> = {};
-    for (let i = 0; i < pushRows.length; i += BATCH) {
-      const batch = pushRows.slice(i, i + BATCH);
+    const sendBatch = async (batch: Row[]) => {
       const messages = batch.map(r => ({
         to: r.expo_push_token!, title: PUSH_TITLE, body: PUSH_BODY,
         sound: 'default' as const, priority: 'high' as const, channelId: 'charlotte',
@@ -528,7 +529,13 @@ export async function POST(req: NextRequest) {
         batch.forEach(row => tickets.push({ row, failCode: code }));
         console.error('release-broadcast push batch error:', e);
       }
-    }
+    };
+    const batches: Row[][] = [];
+    for (let i = 0; i < pushRows.length; i += BATCH) batches.push(pushRows.slice(i, i + BATCH));
+    let next = 0;
+    await Promise.all(Array.from({ length: Math.min(4, batches.length) }, async () => {
+      while (next < batches.length) await sendBatch(batches[next++]);
+    }));
     result.push = { sent, errors, targeted: pushRows.length, ...(errors ? { errorCodes } : {}), deadTokensCleared: dead.length };
 
     // Token que o Expo já recusou no envio: apaga (só se ainda for o mesmo; o aluno pode ter reinstalado).
