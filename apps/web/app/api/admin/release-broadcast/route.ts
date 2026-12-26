@@ -137,7 +137,8 @@ const CAMPAIGNS = {
     pushBody: 'Último aviso: o BLACK40 vale só até 23h59 de hoje. Depois, o Anual volta para R$ 199,99. O link está no seu e-mail.',
     template: cyberMondayMidnightTemplate,
   },
-  // "Ano novo, vida nova" (26/12/2026 a 04/01/2027): sem desconto, planos no preço normal; mesmo público da Black Friday.
+  // "Ano novo, vida nova" (26/12/2026 a 04/01/2027): Anual com o cupom ANONOVO30 (30% no 1º ano, cobrado na hora,
+  // sem teste grátis, até 04/01 às 23h59), só no e-mail; mesmo público da Black Friday.
   // Sai sozinho pelo cron /api/cron/campaigns (tabela campaign_sends), só depois da aprovação no /admin.
   // O toque no push abre a oferta no app (tipos ny_*); o link do site vai só no e-mail.
   ny_teaser: {
