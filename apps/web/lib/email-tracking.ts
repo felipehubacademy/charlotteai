@@ -10,12 +10,12 @@ const SITE = 'https://queizy.com';
 
 /** Campanhas com medição de aberturas e cliques, e para onde o botão leva (UTM por envio). */
 export const TRACKED_CAMPAIGNS: Record<string, string> = {
-  ny_teaser:  `${SITE}/assinar?plano=anual&destaque=anonovo&utm_source=email&utm_medium=campanha&utm_campaign=anonovo_teaser`,
-  ny_open:    `${SITE}/assinar?plano=anual&destaque=anonovo&utm_source=email&utm_medium=campanha&utm_campaign=anonovo_abertura`,
-  ny_remind:  `${SITE}/assinar?plano=anual&destaque=anonovo&utm_source=email&utm_medium=campanha&utm_campaign=anonovo_lembrete`,
-  ny_lastday: `${SITE}/assinar?plano=anual&destaque=anonovo&utm_source=email&utm_medium=campanha&utm_campaign=anonovo_ultimo_do_ano`,
-  ny_newyear: `${SITE}/assinar?plano=anual&destaque=anonovo&utm_source=email&utm_medium=campanha&utm_campaign=anonovo_ano_novo`,
-  ny_monday:  `${SITE}/assinar?plano=anual&destaque=anonovo&utm_source=email&utm_medium=campanha&utm_campaign=anonovo_primeira_segunda`,
+  ny_teaser:  `${SITE}/assinar?plano=anual&destaque=anonovo&cupom=ANONOVO30&utm_source=email&utm_medium=campanha&utm_campaign=anonovo_teaser`,
+  ny_open:    `${SITE}/assinar?plano=anual&destaque=anonovo&cupom=ANONOVO30&utm_source=email&utm_medium=campanha&utm_campaign=anonovo_abertura`,
+  ny_remind:  `${SITE}/assinar?plano=anual&destaque=anonovo&cupom=ANONOVO30&utm_source=email&utm_medium=campanha&utm_campaign=anonovo_lembrete`,
+  ny_lastday: `${SITE}/assinar?plano=anual&destaque=anonovo&cupom=ANONOVO30&utm_source=email&utm_medium=campanha&utm_campaign=anonovo_ultimo_do_ano`,
+  ny_newyear: `${SITE}/assinar?plano=anual&destaque=anonovo&cupom=ANONOVO30&utm_source=email&utm_medium=campanha&utm_campaign=anonovo_ano_novo`,
+  ny_monday:  `${SITE}/assinar?plano=anual&destaque=anonovo&cupom=ANONOVO30&utm_source=email&utm_medium=campanha&utm_campaign=anonovo_primeira_segunda`,
 };
 
 export function trackSig(userId: string, campaign: string): string {

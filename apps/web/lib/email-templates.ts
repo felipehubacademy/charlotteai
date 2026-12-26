@@ -350,13 +350,15 @@ const NY_FEATURES: Partial<Record<NewYearStage, string[]>> = {
   ],
 };
 const nyFeatures = (stage: NewYearStage) => features(NY_FEATURES[stage] ?? NY_FEATURES.ny_teaser!);
+// Cupom da campanha (ANONOVO30, até 04/01/2027): 30% no Anual só no 1º ano, cobrado na hora (sem teste grátis:
+// o público já testou o app). O botão leva o cupom aplicado (lib/email-tracking).
 const nyPlans = () => `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="max-width:420px;margin:4px auto 18px;">
   <tr><td style="background:#F4F1EA;border:1px solid #E8E4DA;border-radius:14px;padding:14px 16px;font-size:15px;color:#16131F;line-height:1.55;">
-    <strong>Anual:</strong> R$ 199,99 por ano, cerca de R$ 16,67 por mês, no cartão ou no Pix<br>
-    <strong>Mensal:</strong> R$ 29,99 por mês
+    <strong>Anual com 30% de desconto no 1º ano:</strong> <s style="color:#8A8494;">R$ 199,99</s> <strong>R$ 139,99</strong>, cerca de R$ 11,67 por mês, no cartão ou no Pix<br>
+    Cupom <strong>ANONOVO30</strong>, já aplicado pelo botão. Vale até 04/01, às 23h59.
   </td></tr>
 </table>`;
-const nyTerms = () => note('Assinatura pelo site, para quem ainda não assina. No cartão, são 7 dias grátis antes da primeira cobrança, e você cancela quando quiser.');
+const nyTerms = () => note('Assinatura pelo site, para quem ainda não assina. A cobrança é na hora. O desconto vale no 1º ano; depois, o Anual no cartão renova por R$ 199,99, e você cancela quando quiser. No Pix, o pagamento é único e não renova sozinho.');
 
 export function newYearTemplate(stage: NewYearStage, opts: { name?: string | null; unsubscribeUrl?: string; userId?: string | null }) {
   const first = esc((opts.name ?? '').trim().split(/\s+/)[0]);
@@ -372,8 +374,9 @@ export function newYearTemplate(stage: NewYearStage, opts: { name?: string | nul
       ${nyFamily()}
       ${p(`${ola}<br>Se o inglês está na lista de novo, a gente tem uma proposta: em 2027, ele sai do papel com <strong style="color:#16131F;">poucos minutos por dia</strong>, conversando com a Família Queizy, no seu ritmo.`)}
       ${nyFeatures('ny_teaser')}
-      ${p('Amanhã a gente te conta como começar. Se quiser adiantar, dá para assinar hoje e entrar em 2027 já estudando.')}
-      ${btn('Começar agora', go)}
+      ${p('Para começar 2027 já estudando, separamos um desconto de ano novo no Anual:')}
+      ${nyPlans()}
+      ${btn('Começar com 30% de desconto', go)}
       ${nyTerms()}`;
   } else if (stage === 'ny_lastday') {
     subject = 'Último e-mail do ano: o primeiro passo de 2027';
@@ -393,10 +396,11 @@ export function newYearTemplate(stage: NewYearStage, opts: { name?: string | nul
       ${btn('Começar hoje', go)}
       ${nyTerms()}`;
   } else if (stage === 'ny_monday') {
-    subject = 'Primeira segunda do ano: comece hoje';
+    subject = 'Último dia: 30% no Anual para começar o ano';
     body = `${h1('Primeira segunda do ano.')}
       ${nyFamily()}
       ${p(`${ola}<br>É nesta semana que a meta vira rotina. Separe poucos minutos hoje: um tópico da trilha e uma conversa curta com a Charlotte ou com o Igorfina. Amanhã, de novo.`)}
+      ${p(`${B('Hoje é o último dia do desconto de ano novo.')} Amanhã o Anual volta para R$ 199,99.`)}
       ${nyPlans()}
       ${btn('Começar hoje', go)}
       ${nyTerms()}`;
