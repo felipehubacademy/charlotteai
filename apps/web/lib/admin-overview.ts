@@ -61,7 +61,7 @@ export interface UnitCost {
 // o ponto de equilíbrio é quantos pagantes cobrem o custo do mês inteiro.
 export interface PnlMonth {
   month: string; label: string;
-  gross: number; salesFees: number; refunds: number; taxes: number; netRevenue: number;
+  gross: number; salesFees: number; refunds: number; refundsCount: number; taxes: number; netRevenue: number;
   opex: number; ebitda: number; marginPct: number | null;
 }
 export interface Breakeven {
@@ -144,7 +144,7 @@ type OverviewAgg = {
   dau7: { d: number; n: number }[];
   trials7: { d: number; n: number }[];
   newSubs7: { d: number; n: number }[];
-  revDays: { d: number; gross: number; net: number; fees: number; charges: number; refunds: number; refunds_net: number; refunds_abs: number }[];
+  revDays: { d: number; gross: number; net: number; fees: number; charges: number; refunds: number; refunds_net: number; refunds_abs: number; refunds_gross?: number }[];
   activeMonth: number;
   funnel: { signups: number; first: number; trial: number; paid: number };
   money: { renewing: number; mrr: number; trialsToCharge: number; trialMrr: number };
@@ -314,15 +314,18 @@ export async function computeOverview(nowMs = Date.now()): Promise<Overview> {
     const inKey = agg.revDays.filter(r => dayKey(r.d).slice(0, 7) === key);
     const gross = sumOf(inKey, r => r.gross);
     const fees = sumOf(inKey, r => r.fees);
-    const refunds = sumOf(inKey, r => r.refunds_abs);
+    // Bruto, taxas e líquido já vêm sem as vendas estornadas (admin_overview_aggregates). Os estornos ficam
+    // só para acompanhamento: não são descontados de novo.
+    const refunds = sumOf(inKey, r => r.refunds_gross ?? r.refunds_abs);
+    const refundsCount = sumOf(inKey, r => r.refunds);
     const taxes = finRows.filter(e => e.category === 'Impostos').reduce((s, e) => s + shareIn(e, key), 0);
     const opex = finRows.filter(e => !PNL_EXCLUDED.includes(e.category)).reduce((s, e) => s + shareIn(e, key), 0);
-    const netRevenue = gross - fees - refunds - taxes;
+    const netRevenue = gross - fees - taxes;
     const ebitda = netRevenue - opex;
     return {
       month: key,
       label: new Date(Date.parse(`${key}-15T12:00:00Z`)).toLocaleDateString('pt-BR', { month: 'long', timeZone: 'UTC' }),
-      gross: round2(gross), salesFees: round2(fees), refunds: round2(refunds), taxes: round2(taxes), netRevenue: round2(netRevenue),
+      gross: round2(gross), salesFees: round2(fees), refunds: round2(refunds), refundsCount, taxes: round2(taxes), netRevenue: round2(netRevenue),
       opex: round2(opex), ebitda: round2(ebitda), marginPct: netRevenue > 0 ? Math.round((ebitda / netRevenue) * 100) : null,
     };
   }).filter((m, i, all) => m.gross > 0 || m.opex > 0 || i === all.length - 1);
@@ -385,7 +388,7 @@ export async function computeOverview(nowMs = Date.now()): Promise<Overview> {
       net: round2(sumOf(monthDays, r => r.net)),
       charges: sumOf(monthDays, r => r.charges),
       refunds: sumOf(monthDays, r => r.refunds),
-      refundsBrl: round2(sumOf(monthDays, r => r.refunds_net)),
+      refundsBrl: round2(sumOf(monthDays, r => r.refunds_gross ?? Math.abs(r.refunds_net))),
     },
     firstCharges7d: { total: charge7Days.reduce((s, d) => s + d.store + d.site, 0), days: charge7Days },
     cancelledWithAccess: {
