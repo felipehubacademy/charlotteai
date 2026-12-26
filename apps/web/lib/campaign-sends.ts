@@ -39,9 +39,10 @@ export async function sendCampaignTest(id: string, channels: string[]): Promise<
 /** Trava a linha por 6 min (uma rodada por vez). Devolve false se outra rodada já está com ela. */
 async function lock(id: string): Promise<boolean> {
   const now = new Date();
-  const { data } = await getSupabaseAdmin().from('campaign_sends')
+  const { data, error } = await getSupabaseAdmin().from('campaign_sends')
     .update({ lock_until: new Date(now.getTime() + 6 * 60_000).toISOString() } as never)
     .eq('id', id).or(`lock_until.is.null,lock_until.lt.${now.toISOString()}`).select('id');
+  if (error) console.warn('[campaigns] trava falhou', id, error.message);
   return !!(data && (data as unknown[]).length);
 }
 async function save(id: string, patch: Record<string, unknown>) {
@@ -54,6 +55,11 @@ export async function runCampaignSends(now = Date.now()): Promise<Record<string,
     .in('status', ['scheduled', 'sending', 'sent']).order('send_at');
   if (error) throw new Error(error.message);
   const log: Record<string, unknown>[] = [];
+  // Registro de cada rodada (o que foi lido e a decisão de teste), para conferir no log da Vercel.
+  console.log('[campaigns] linhas', JSON.stringify(((data ?? []) as CampaignSend[]).map(r => ({
+    id: r.id, status: r.status, test_at: r.test_at, test_sent: !!r.test_sent_at, lock_until: r.lock_until,
+    testDue: r.status === 'scheduled' && !r.test_sent_at && now >= Date.parse(r.test_at) && now < Date.parse(r.send_at) + LATE_LIMIT_MS,
+  }))));
   for (const r of (data ?? []) as CampaignSend[]) {
     const sendAt = Date.parse(r.send_at), testAt = Date.parse(r.test_at);
 
