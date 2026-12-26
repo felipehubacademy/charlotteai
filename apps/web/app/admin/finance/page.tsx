@@ -883,7 +883,7 @@ function LtvPanel() {
 
 // ── Página ──────────────────────────────────────────────────────────────────
 // ── Resultado (EBITDA) e ponto de equilíbrio ────────────────────────────────
-interface PnlMonth { month: string; label: string; gross: number; salesFees: number; refunds: number; taxes: number; netRevenue: number; opex: number; ebitda: number; marginPct: number | null }
+interface PnlMonth { month: string; label: string; gross: number; salesFees: number; refunds: number; refundsCount?: number; taxes: number; netRevenue: number; opex: number; ebitda: number; marginPct: number | null }
 interface UnitCost { label: string; total: number; byCategory: { category: string; brl: number }[]; salesFees: number; activeUsers: number; perActive: number | null; payers: number; perPayer: number | null }
 interface Breakeven { ticketNet: number | null; payers: number; payersNeeded: number | null; revenueNeeded: number | null; activeUsers: number; conversionPct: number | null; minConversionPct: number | null }
 
@@ -901,7 +901,7 @@ function PnlPanel() {
     <div className="adm-panel col-12">
       <div className="adm-panel-hdr">
         <div className="adm-panel-title">Resultado e ponto de equilíbrio</div>
-        <div className="adm-panel-sub">EBITDA = receita líquida (bruto - taxas de venda - reembolsos - impostos) - custos de operação (todas as saídas, menos impostos e reembolsos). Despesa anual entra como 1/12 por mês.</div>
+        <div className="adm-panel-sub">EBITDA = receita líquida (bruto - taxas de venda - impostos) - custos de operação (todas as saídas, menos impostos e reembolsos). O bruto é só o que entra em caixa: venda estornada não conta. Despesa anual entra como 1/12 por mês.</div>
       </div>
       <div className="adm-panel-body">
         {err && <div className="adm-alert crit">{err}</div>}
@@ -932,12 +932,12 @@ function PnlPanel() {
             </div>
             <div style={{ overflowX: 'auto' }}>
               <table className="adm-table" style={{ width: '100%', fontSize: 12.5 }}>
-                <thead><tr><th>Mês</th><th className="num">Bruto</th><th className="num">Taxas</th><th className="num">Reembolsos</th><th className="num">Impostos</th><th className="num">Receita líquida</th><th className="num">Custos</th><th className="num">EBITDA</th><th className="num">Margem</th></tr></thead>
+                <thead><tr><th>Mês</th><th className="num">Bruto</th><th className="num">Taxas</th><th className="num">Impostos</th><th className="num">Receita líquida</th><th className="num">Custos</th><th className="num">EBITDA</th><th className="num">Margem</th></tr></thead>
                 <tbody>
                   {[...d.months].reverse().map(m => (
                     <tr key={m.month}>
                       <td style={{ textTransform: 'capitalize' }}>{m.label}</td>
-                      <td className="num">{brl(m.gross)}</td><td className="num">{brl(m.salesFees)}</td><td className="num">{brl(m.refunds)}</td><td className="num">{brl(m.taxes)}</td>
+                      <td className="num">{brl(m.gross)}</td><td className="num">{brl(m.salesFees)}</td><td className="num">{brl(m.taxes)}</td>
                       <td className="num">{brl(m.netRevenue)}</td><td className="num">{brl(m.opex)}</td>
                       <td className="num" style={{ fontWeight: 700, color: m.ebitda < 0 ? 'var(--err)' : 'var(--ok)' }}>{brl(m.ebitda)}</td>
                       <td className="num">{m.marginPct == null ? '—' : `${m.marginPct}%`}</td>
@@ -946,6 +946,12 @@ function PnlPanel() {
                 </tbody>
               </table>
             </div>
+            {d.months.some(m => m.refunds > 0) && (
+              <div className="kpi-context" style={{ marginTop: 10 }}>
+                Estornos, só para acompanhamento (já fora do bruto e da receita líquida):{' '}
+                {[...d.months].reverse().filter(m => m.refunds > 0).map(m => `${m.label} ${m.refundsCount ?? ''}${m.refundsCount ? ` (${brl(m.refunds)})` : brl(m.refunds)}`).join(' · ')}
+              </div>
+            )}
             <div style={{ marginTop: 18, paddingTop: 14, borderTop: '1px solid var(--b1)' }}>
               <div className="kpi-label">Custo por usuário em {d.unitCost.label}</div>
               <div style={{ fontSize: 13, color: 'var(--t2)', marginTop: 4 }}>
