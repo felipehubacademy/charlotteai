@@ -181,6 +181,8 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
   const couponValid = info?.coupon?.ok ? couponUntil(info.coupon.annualExpiresAt) : null; // só quando o cupom define o preço do Anual
   const trialFor = (p: 'monthly' | 'annual') => info?.trialDaysByPlan?.[p] ?? info?.trialDays ?? 7;
   const trial = trialFor(plan === 'monthly' ? 'monthly' : 'annual');
+  // Anual cobrado na hora (cupom sem teste, como o da campanha de ano novo): cartão e Pix começam juntos.
+  const annualNow = !!info && trialFor('annual') === 0;
   const method = plan === 'monthly' ? 'monthly' : annualPay === 'card' ? 'annual' : 'annual_pix';
   // Cupom só nas primeiras cobranças (ex.: Black Friday, só o 1º ano): avisa o preço da renovação.
   const renewAnnual = info?.renewPrices?.annual ?? null;
@@ -343,8 +345,8 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
             {payOption('card', 'Cartão de crédito à vista', trial > 0
               ? `${trial} dias grátis: a primeira cobrança é só no ${trial + 1}º dia. Depois ${annualRenewTxt}`
               : `${annualRenewTxt} Cancele quando quiser.`)}
-            {payOption('pix', 'Pix à vista', `Paga ${brl(annual)} agora. Não gostou? Reembolso em até 7 dias. Não renova sozinho.`,
-              newYear ? 'Comece hoje, sem cartão' : undefined)}
+            {payOption('pix', 'Pix à vista', `Paga ${brl(annual)} agora. Não gostou? Reembolso em até 7 dias.${newYear && annualNow ? '' : ' Não renova sozinho.'}`,
+              newYear ? (annualNow ? 'Não renova sozinho' : 'Comece hoje, sem cartão') : undefined)}
             {annualPay !== 'card' && (
               <details className="wc-help">
                 <summary>Como peço o reembolso?</summary>
@@ -424,8 +426,12 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
         <div style={{ background: INK, color: '#fff', borderRadius: 16, padding: '16px 18px', marginBottom: 16 }}>
           <div style={{ color: LIME, fontWeight: 800, fontSize: 17, marginBottom: 4 }}>Ano novo, vida nova</div>
           <div style={{ fontSize: 14.5, lineHeight: 1.5 }}>
-            Sua meta de 2027 cabe em poucos minutos por dia. Comece na primeira semana do ano.
-            {' '}<strong style={{ color: LIME }}>No Pix, o Anual começa na hora e sem cartão</strong>: pagamento único, não renova sozinho e tem reembolso em até 7 dias.
+            {annualNow ? (
+              <>Sua meta de 2027 cabe em poucos minutos por dia. <strong style={{ color: LIME }}>No cartão ou no Pix, o Anual começa na hora</strong>, com reembolso em até 7 dias.</>
+            ) : (
+              <>Sua meta de 2027 cabe em poucos minutos por dia. Comece na primeira semana do ano.
+              {' '}<strong style={{ color: LIME }}>No Pix, o Anual começa na hora e sem cartão</strong>: pagamento único, não renova sozinho e tem reembolso em até 7 dias.</>
+            )}
           </div>
         </div>
       )}
