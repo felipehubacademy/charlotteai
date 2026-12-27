@@ -56,7 +56,10 @@ const maskExpiry = (v: string) => {
 };
 const maskCep = (v: string) => v.replace(/\D/g, '').slice(0, 8).replace(/^(\d{5})(\d)/, '$1-$2');
 
-export default function WebCheckout({ initialPlan, notice, forceMode }: { initialPlan: Plan; notice?: string; forceMode?: Mode }) {
+export default function WebCheckout({ initialPlan, notice, forceMode, hasCoupon = false }: { initialPlan: Plan; notice?: string; forceMode?: Mode; hasCoupon?: boolean }) {
+  // Link com ?cupom=: a oferta (aviso, planos e formulário) só aparece com a resposta do cupom, para não mostrar
+  // por um instante o preço cheio e os dias grátis. Se o cupom falhar ou demorar, a página abre normal.
+  const [couponReady, setCouponReady] = useState(!hasCoupon);
   const [plan, setPlan] = useState<Plan>(initialPlan);
   const [annualPay, setAnnualPay] = useState<AnnualPay>('card');
   // "Ano novo, vida nova" (26/12 a 04/01, horário de Brasília) ou link da campanha (?destaque=anonovo): destaque com o
@@ -153,9 +156,10 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
     // Campanha pode trazer o cupom no link: queizy.com/assinar?cupom=CODIGO
     const fromUrl = new URLSearchParams(window.location.search).get('cupom');
     if (fromUrl) { setCouponOpen(true); setCouponInput(fromUrl.toUpperCase()); }
+    const giveUp = setTimeout(() => setCouponReady(true), 5000);
     (async () => {
       try {
-        if (fromUrl) { await loadInfo(code, null); await applyCouponWith(code, fromUrl); }
+        if (fromUrl) { await applyCouponWith(code, fromUrl); }
         else if (code) {
           // Veio pelo link de um afiliado: mostra o código dele já aplicado no campo de cupom.
           setCouponOpen(true); setCouponInput(code);
@@ -163,7 +167,9 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
         }
         else await loadInfo(code, null);
       } catch { setInfo(null); }
+      finally { clearTimeout(giveUp); setCouponReady(true); }
     })();
+    return () => clearTimeout(giveUp);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Igual ao applyCoupon, mas com o afiliado já lido (o estado ainda não atualizou na primeira carga).
@@ -422,6 +428,11 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
       <p style={{ color: MID, margin: '0 0 22px', lineHeight: 1.5 }}>
         Acesso completo: conversa por voz com a Charlotte, correção na hora e a trilha inteira, do básico ao avançado.
       </p>
+      {!couponReady ? (
+        <div role="status" aria-live="polite" style={{ border: `1px solid ${BORDER}`, borderRadius: 18, padding: '28px 18px', textAlign: 'center', color: MID, background: '#fff' }}>
+          Carregando sua oferta...
+        </div>
+      ) : (<>
       {newYear && (
         <div style={{ background: INK, color: '#fff', borderRadius: 16, padding: '16px 18px', marginBottom: 16 }}>
           <div style={{ color: LIME, fontWeight: 800, fontSize: 17, marginBottom: 4 }}>Ano novo, vida nova</div>
@@ -592,6 +603,7 @@ export default function WebCheckout({ initialPlan, notice, forceMode }: { initia
       </form>
       )}
 
+      </>)}
       <div style={{ borderTop: `1px solid ${BORDER}`, marginTop: 28, paddingTop: 22, textAlign: 'center' }}>
         <p style={{ fontSize: 14, color: MID, margin: '0 0 12px' }}>Prefere assinar pela App Store ou pelo Google Play?</p>
         <StoreCTA variant="nav" label="Baixar o app" direct />
