@@ -16,7 +16,7 @@ export default async function AssinarPage({ searchParams }: { searchParams: Prom
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: '#FAF7F0', fontFamily: "'Inter',-apple-system,'Segoe UI',Arial,sans-serif" }}>
       <PublicHeader cta="none" />
-      <WebCheckout initialPlan={sp.plano === 'mensal' ? 'monthly' : 'annual'} notice={notice} />
+      <WebCheckout initialPlan={sp.plano === 'mensal' ? 'monthly' : 'annual'} notice={notice} hasCoupon={!!sp.cupom} />
       <PublicFooter />
     </div>
   );
