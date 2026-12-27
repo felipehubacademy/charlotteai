@@ -367,11 +367,13 @@ export default function AdminOverviewPage() {
                   <div className="kpi-label" style={{ textTransform: 'uppercase' }}>Receita de {data.money.month.label}</div>
                   <div className="kpi-value" style={{ fontSize: '1.5rem' }}>{brl(data.money.month.gross)}</div>
                   <div className="kpi-context">{brl(data.money.month.net)} líquido · {int(data.money.month.charges)} {data.money.month.charges === 1 ? 'cobrança' : 'cobranças'}</div>
-                  {data.money.month.refunds > 0 && (
-                    <div className="kpi-context" style={{ marginTop: 2 }}>{data.money.month.refunds} {data.money.month.refunds === 1 ? 'reembolso' : 'reembolsos'} ({brl(data.money.month.refundsBrl)})</div>
-                  )}
                 </div>
               </div>
+              {data.money.month.refunds > 0 && (
+                <div className="kpi-context" style={{ marginTop: 10 }}>
+                  Estornos em {data.money.month.label}, só para acompanhamento (já fora da receita): {data.money.month.refunds} ({brl(data.money.month.refundsBrl)})
+                </div>
+              )}
               <div style={{ marginTop: 18 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
                   <div style={{ fontSize: 12.5, fontWeight: 600 }}>Primeiras cobranças nos próximos 7 dias: {int(data.money.firstCharges7d.total)}</div>
