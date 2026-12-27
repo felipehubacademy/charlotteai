@@ -12,6 +12,8 @@ const SITE = 'https://queizy.com';
 export const TRACKED_CAMPAIGNS: Record<string, string> = {
   ny_teaser:  `${SITE}/assinar?plano=anual&destaque=anonovo&cupom=ANONOVO30&utm_source=email&utm_medium=campanha&utm_campaign=anonovo_teaser`,
   ny_open:    `${SITE}/assinar?plano=anual&destaque=anonovo&cupom=ANONOVO30&utm_source=email&utm_medium=campanha&utm_campaign=anonovo_abertura`,
+  ny_habit:   `${SITE}/assinar?plano=anual&destaque=anonovo&cupom=ANONOVO30&utm_source=email&utm_medium=campanha&utm_campaign=anonovo_habito`,
+  ny_ready:   `${SITE}/assinar?plano=anual&destaque=anonovo&cupom=ANONOVO30&utm_source=email&utm_medium=campanha&utm_campaign=anonovo_da_tempo`,
   ny_remind:  `${SITE}/assinar?plano=anual&destaque=anonovo&cupom=ANONOVO30&utm_source=email&utm_medium=campanha&utm_campaign=anonovo_lembrete`,
   ny_lastday: `${SITE}/assinar?plano=anual&destaque=anonovo&cupom=ANONOVO30&utm_source=email&utm_medium=campanha&utm_campaign=anonovo_ultimo_do_ano`,
   ny_newyear: `${SITE}/assinar?plano=anual&destaque=anonovo&cupom=ANONOVO30&utm_source=email&utm_medium=campanha&utm_campaign=anonovo_ano_novo`,

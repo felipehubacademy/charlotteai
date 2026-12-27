@@ -321,7 +321,7 @@ export const cyberMondayMidnightTemplate = (o: { name?: string | null; unsubscri
 // Apelo: meta de ano novo, poucos minutos por dia, a Família Queizy (Charlotte e Igorfina) em destaque.
 // O Pix aparece só como forma de pagamento, sem card próprio nem explicação (pedido do Felipe, 02/12).
 // O botão passa pelo contador de cliques (lib/email-tracking) e leva ao /assinar com o destaque da campanha e a UTM do envio.
-export type NewYearStage = 'ny_teaser' | 'ny_open' | 'ny_remind' | 'ny_lastday' | 'ny_newyear' | 'ny_monday';
+export type NewYearStage = 'ny_teaser' | 'ny_open' | 'ny_habit' | 'ny_remind' | 'ny_ready' | 'ny_lastday' | 'ny_newyear' | 'ny_monday';
 const nyFamily = () => {
   const avatar = (src: string, alt: string) =>
     `<td style="padding:0 6px;" valign="middle"><img src="${src}" alt="${alt}" width="64" height="64" style="display:block;border:0;width:64px;height:64px;border-radius:32px;" /></td>`;
@@ -342,6 +342,16 @@ const NY_FEATURES: Partial<Record<NewYearStage, string[]>> = {
     `${B('Ligue e fale de verdade')}: com a Charlotte ou com o Igorfina, por voz, quando quiser`,
     `${B('Sete imitações do Igorfina')}: escolha uma e a conversa inteira vira um personagem`,
     `${B('Manual do F#did@')}: a trilha do Igorfina com o inglês de sobrevivência para o dia a dia e para viajar`,
+  ],
+  ny_habit: [
+    `${B('Sequência de dias')}: o app conta cada dia que você treina e te lembra na hora certa`,
+    `${B('Uma conversa curta por voz')}: poucos minutos com a Charlotte ou com o Igorfina já contam`,
+    `${B('Revisão no ponto certo')}: as palavras que você aprendeu voltam antes de você esquecer`,
+  ],
+  ny_ready: [
+    `${B('Começa no seu nível')}: a trilha monta o caminho a partir do que você já sabe`,
+    `${B('Treino de fala de verdade')}: você ouve, repete e conversa, com correção na hora`,
+    `${B('Do seu jeito')}: no celular, quando der, sem horário marcado`,
   ],
   ny_newyear: [
     `${B('Uma trilha do seu nível')}: a Charlotte monta o caminho, tópico por tópico`,
@@ -377,6 +387,24 @@ export function newYearTemplate(stage: NewYearStage, opts: { name?: string | nul
       ${p('Para começar 2027 já estudando, separamos um desconto de ano novo no Anual:')}
       ${nyPlans()}
       ${btn('Começar com 30% de desconto', go)}
+      ${nyTerms()}`;
+  } else if (stage === 'ny_habit') {
+    subject = 'O segredo da meta de 2027: poucos minutos, todo dia';
+    body = `${h1('Pequeno, todo dia.')}
+      ${nyFamily()}
+      ${p(`${ola}<br>Meta grande costuma morrer em fevereiro. O que fica é o hábito pequeno: <strong style="color:#16131F;">poucos minutos por dia</strong>, no celular, quando der. É assim que o Queizy funciona:`)}
+      ${nyFeatures('ny_habit')}
+      ${nyPlans()}
+      ${btn('Começar meu hábito', go)}
+      ${nyTerms()}`;
+  } else if (stage === 'ny_ready') {
+    subject = 'Dá tempo de começar 2027 já estudando';
+    body = `${h1('Ainda dá tempo.')}
+      ${nyFamily()}
+      ${p(`${ola}<br>Faltam dois dias para 2027. Se você assinar hoje, chega na virada com os primeiros tópicos da trilha já feitos, e a meta do inglês começa andando, não no papel.`)}
+      ${nyFeatures('ny_ready')}
+      ${nyPlans()}
+      ${btn('Começar hoje', go)}
       ${nyTerms()}`;
   } else if (stage === 'ny_lastday') {
     subject = 'Último e-mail do ano: o primeiro passo de 2027';
