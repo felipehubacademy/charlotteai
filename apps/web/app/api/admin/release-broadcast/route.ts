@@ -153,6 +153,19 @@ const CAMPAIGNS = {
     pushBody: 'Comece 2027 falando inglês com a Família Queizy: poucos minutos por dia. Toque e escolha seu plano.',
     template: (o: NyOpts) => newYearTemplate('ny_open', o),
   },
+  // 28/12 e 30/12 (Felipe, 27/12): só e-mail. Os textos de push ficam só por consistência do tipo; o envio não usa.
+  ny_habit: {
+    logType: 'ny_habit',
+    pushTitle: 'Poucos minutos, todo dia',
+    pushBody: 'É assim que a meta do inglês fica de pé em 2027. Toque e comece.',
+    template: (o: NyOpts) => newYearTemplate('ny_habit', o),
+  },
+  ny_ready: {
+    logType: 'ny_ready',
+    pushTitle: 'Dá tempo de começar 2027 estudando',
+    pushBody: 'Assine hoje e chegue na virada com a trilha já começada. Toque e comece.',
+    template: (o: NyOpts) => newYearTemplate('ny_ready', o),
+  },
   ny_remind: {
     logType: 'ny_remind',
     pushTitle: 'Sua meta de 2027 começa agora',
@@ -178,10 +191,11 @@ const CAMPAIGNS = {
     template: (o: NyOpts) => newYearTemplate('ny_monday', o),
   },
 } as const;
-const NEW_YEAR_CAMPAIGNS = ['ny_teaser', 'ny_open', 'ny_remind', 'ny_lastday', 'ny_newyear', 'ny_monday'];
+const NEW_YEAR_CAMPAIGNS = ['ny_teaser', 'ny_open', 'ny_habit', 'ny_remind', 'ny_ready', 'ny_lastday', 'ny_newyear', 'ny_monday'];
 // UTM de cada envio (o e-mail leva a do botão, em lib/email-tracking; o push leva no dado do toque).
 const NY_UTM: Record<string, string> = {
   ny_teaser: 'anonovo_teaser', ny_open: 'anonovo_abertura', ny_remind: 'anonovo_lembrete',
+  ny_habit: 'anonovo_habito', ny_ready: 'anonovo_da_tempo',
   ny_lastday: 'anonovo_ultimo_do_ano', ny_newyear: 'anonovo_ano_novo', ny_monday: 'anonovo_primeira_segunda',
 };
 const BLACK_FRIDAY_CAMPAIGNS = ['bf_teaser', 'bf_offer', 'bf_sat', 'bf_sat_night', 'bf_last', 'bf_hours', 'bf_midnight', 'cm_noon', 'cm_evening', 'cm_midnight'];
