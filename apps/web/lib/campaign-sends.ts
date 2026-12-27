@@ -39,11 +39,17 @@ export async function sendCampaignTest(id: string, channels: string[]): Promise<
 /** Trava a linha por 6 min (uma rodada por vez). Devolve false se outra rodada já está com ela. */
 async function lock(id: string): Promise<boolean> {
   const now = new Date();
-  const { data, error } = await getSupabaseAdmin().from('campaign_sends')
-    .update({ lock_until: new Date(now.getTime() + 6 * 60_000).toISOString() } as never)
-    .eq('id', id).or(`lock_until.is.null,lock_until.lt.${now.toISOString()}`).select('id');
-  if (error) console.warn('[campaigns] trava falhou', id, error.message);
-  return !!(data && (data as unknown[]).length);
+  // Duas atualizações condicionais (trava vazia; depois, trava vencida), cada uma atômica. O filtro com or()
+  // num update falhava na API ("column campaign_sends.lock_until does not exist") e nenhum teste ou envio saía.
+  const until = new Date(now.getTime() + 6 * 60_000).toISOString();
+  const tryLock = async (expired: boolean) => {
+    let q = getSupabaseAdmin().from('campaign_sends').update({ lock_until: until } as never).eq('id', id);
+    q = expired ? q.lt('lock_until', now.toISOString()) : q.is('lock_until', null);
+    const { data, error } = await q.select('id');
+    if (error) console.warn('[campaigns] trava falhou', id, error.message);
+    return !!(data && (data as unknown[]).length);
+  };
+  return (await tryLock(false)) || (await tryLock(true));
 }
 async function save(id: string, patch: Record<string, unknown>) {
   await getSupabaseAdmin().from('campaign_sends').update({ ...patch, lock_until: null } as never).eq('id', id);
