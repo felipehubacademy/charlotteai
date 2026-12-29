@@ -34,6 +34,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RUN_ID: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          CREATED: ${{ github.event.workflow_run.created_at }}
         run: |
           SEM_MAC=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs" \
             --jq '[.jobs[] | select(.name == "Publish EAS OTA" and .conclusion == "cancelled" and ((.steps // []) | length) == 0)] | length')
@@ -43,5 +45,20 @@ jobs:
           fi
           echo "A rodada nem começou (sem Mac disponível). Nova tentativa em 30 min."
           sleep 1800
+          # Nesses 30 min alguém pode ter repetido a rodada à mão, ou uma rodada mais nova pode ter publicado
+          # (29/12: a 2ª tentativa, manual, publicou às 13h49 e esta repetiu à toa às 14h14, com e-mail de erro falso).
+          RUN=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID" --jq '"\(.run_attempt) \(.status) \(.conclusion)"')
+          read -r NOW_ATTEMPT NOW_STATUS NOW_CONCL <<< "$RUN"
+          if [ "$NOW_ATTEMPT" != "$ATTEMPT" ] || [ "$NOW_STATUS" != "completed" ] || [ "$NOW_CONCL" = "success" ]; then
+            echo "A rodada já foi repetida ou publicou (tentativa $NOW_ATTEMPT, $NOW_STATUS $NOW_CONCL): não repito."
+            exit 0
+          fi
+          WF_ID=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID" --jq '.workflow_id')
+          NEWER_OK=$(gh api "repos/$GH_REPO/actions/workflows/$WF_ID/runs?status=success&per_page=20" \
+            --jq "[.workflow_runs[] | select(.id != $RUN_ID and .created_at > \"$CREATED\")] | length")
+          if [ "$NEWER_OK" != "0" ]; then
+            echo "Uma rodada mais nova da OTA já publicou: não repito."
+            exit 0
+          fi
           gh run rerun "$RUN_ID"
           echo "Rodada $RUN_ID disparada de novo."
