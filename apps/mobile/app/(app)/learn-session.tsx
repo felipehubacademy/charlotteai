@@ -722,9 +722,8 @@ export default function LearnSessionScreen() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text, source: 'learn', ...(userId ? { userId } : {}), ...(isIgor ? { character: 'igorfina', ...(unitImpression ? { impression: unitImpression } : {}) } : {}) }),
       });
-      clearTimeout(ttsTimer);
-      if (!res.ok) return null;
-      const data = await res.json();
+      if (!res.ok) { clearTimeout(ttsTimer); return null; }
+      const data = await res.json().finally(() => clearTimeout(ttsTimer)); // o limite vale até ler o corpo
       if (!data.audio) return null;
       await FileSystem.writeAsStringAsync(localUri, data.audio, { encoding: 'base64' as any });
       return localUri;
