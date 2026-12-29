@@ -225,10 +225,10 @@ Igorfina fala (voz do Igor). Aluno repete; a pronúncia é avaliada.
    **Explanation**: "My bad" = foi mal. Pedido de desculpas informal, para coisa pequena. "My fault" (minha culpa) também existe, mas é mais sério.
 
 4. **word_bank** — "A: Sorry I'm late! B: No _____, bro. It's all good."
-   **Choices**: worries / way / bad / real
+   **Choices**: worries / worry / bad / real
    **Hint**: De boa (No ___), sempre no plural
    **Answer**: worries
-   **Explanation**: "No worries" = de boa, sem problema. Primo do "no problem".
+   **Explanation**: "No worries" = de boa, sem problema. Primo do "no problem". Sempre no plural: "no worry" não existe.
 
 5. **fill_gap** — "What's _____, bro? Long time no see!"
    **Hint**: E aí? (What's ___?)
@@ -716,9 +716,9 @@ Igorfina fala (voz do Igor). Aluno repete; a pronúncia é avaliada.
    **Explanation**: "Give me a hand" = me ajuda. Revisão da F17.
 
 3. **word_bank** — "Oops, my _____! I spilled your soda."
-   **Choices**: bad / fault / sorry / wrong
+   **Choices**: bad / good / sorry / wrong
    **Answer**: bad
-   **Explanation**: "My bad" = foi mal. Para coisas pequenas.
+   **Explanation**: "My bad" = foi mal. Para coisas pequenas. "My fault" (minha culpa) também existe, mas é mais sério.
 
 4. **word_bank** — "A: Sorry! B: No _____, bro. It happens."
    **Choices**: worries / way / bad / real

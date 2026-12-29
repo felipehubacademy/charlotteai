@@ -617,7 +617,10 @@
           "sentence": "Do you know where is the bus?",
           "hint": "Depois de \"where\", a ordem fica \"the bus is\"",
           "answer": "Do you know where the bus is?",
-          "explanation": "Com \"Do you know where...\", a ordem fica \"where the bus is\". Parece estranho, mas é assim que o nativo fala."
+          "explanation": "Com \"Do you know where...\", a ordem fica \"where the bus is\". Parece estranho, mas é assim que o nativo fala.",
+          "accepts": [
+            "Do you know where the bus stop is?"
+          ]
         },
         {
           "type": "read_answer",

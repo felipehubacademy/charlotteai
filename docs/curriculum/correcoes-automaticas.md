@@ -75,3 +75,19 @@ Ficam como estão (erro real de iniciante, 3 a 5 alunos cada): Are, Is, are, is,
    - Motivo: o reconhecimento entendeu "She is 15" (17 vezes) e "He is 23". A correção continua igual: aceitar 15 por 50 seria aprovar o erro. Algarismo certo ("She is 50") já passava.
 
 Fica como está: **Inter M01, fala "I was studying at 8pm."**. Quando o reconhecimento entende "I was study at 8 p.m", a nota é 83% e o aluno passa (4 de 4 vezes). As reprovações da frase foram áudio vazio (microfone), não o "-ing".
+
+## 29/12/2026 (decisão do Felipe)
+
+1. **Igorfina M01 / F03, gramática (fix_error "Do you know where is the bus?")**
+   - Depois: "Do you know where the bus stop is?" também vale (Accepts).
+   - Motivo: falha da correção. A resposta é inglês correto e mantém a ordem certa depois de "where".
+
+2. **Igorfina M04 / F20, gramática (word_bank "Oops, my _____! I spilled your soda.")**
+   - Antes: opções bad / fault / sorry / wrong. Depois: bad / good / sorry / wrong.
+   - A explicação acrescenta: "My fault" (minha culpa) também existe, mas é mais sério.
+   - Motivo: enunciado ambíguo. "My fault" também cabe na frase.
+
+3. **Igorfina M04 / F17, gramática (word_bank "A: Sorry I'm late! B: No _____, bro. It's all good.")**
+   - Antes: opções worries / way / bad / real. Depois: worries / worry / bad / real.
+   - A explicação acrescenta: Sempre no plural: "no worry" não existe.
+   - Motivo: "No way" confundia com a resposta. A opção nova treina o plural, que é a dica do exercício.

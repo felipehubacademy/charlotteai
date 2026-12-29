@@ -331,13 +331,13 @@
           "sentence": "A: Sorry I'm late! B: No _____, bro. It's all good.",
           "choices": [
             "worries",
-            "way",
+            "worry",
             "bad",
             "real"
           ],
           "hint": "De boa (No ___), sempre no plural",
           "answer": "worries",
-          "explanation": "\"No worries\" = de boa, sem problema. Primo do \"no problem\"."
+          "explanation": "\"No worries\" = de boa, sem problema. Primo do \"no problem\". Sempre no plural: \"no worry\" não existe."
         },
         {
           "type": "fill_gap",
@@ -1085,12 +1085,12 @@
           "sentence": "Oops, my _____! I spilled your soda.",
           "choices": [
             "bad",
-            "fault",
+            "good",
             "sorry",
             "wrong"
           ],
           "answer": "bad",
-          "explanation": "\"My bad\" = foi mal. Para coisas pequenas."
+          "explanation": "\"My bad\" = foi mal. Para coisas pequenas. \"My fault\" (minha culpa) também existe, mas é mais sério."
         },
         {
           "type": "word_bank",
