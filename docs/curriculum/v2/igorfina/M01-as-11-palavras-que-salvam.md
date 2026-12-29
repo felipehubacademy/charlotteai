@@ -409,6 +409,7 @@ Igorfina fala (voz do Igor). Aluno repete; a pronúncia é avaliada.
 9. **fix_error** — "Do you know where is the bus?"
    **Hint**: Depois de "where", a ordem fica "the bus is"
    **Answer**: Do you know where the bus is?
+   **Accepts**: Do you know where the bus stop is?
    **Explanation**: Com "Do you know where...", a ordem fica "where the bus is". Parece estranho, mas é assim que o nativo fala.
 
 10. **read_answer**

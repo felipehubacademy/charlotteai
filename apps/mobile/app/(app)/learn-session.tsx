@@ -140,6 +140,25 @@ function pickNoviceCorrectMessage(host = 'Charlotte'): string {
 // Comparação da fala com a frase: lib/speechMatch (números por extenso = algarismos, contrações).
 
 // ── Main screen ────────────────────────────────────────────────
+// Download com limite de tempo: com internet lenta (Android, reporte da F02 do Igorfina em 24/12) o download
+// do áudio ficava sem resposta e a frase presa em "carregando", sem erro. Passado o limite, cancela, apaga o
+// arquivo parcial (senão o cache acharia um áudio quebrado depois) e segue: a frase aparece e o microfone libera.
+async function downloadWithTimeout(url: string, dest: string, ms = 8000): Promise<boolean> {
+  const dl = FileSystem.createDownloadResumable(url, dest);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const res = await Promise.race([
+      dl.downloadAsync(),
+      new Promise<null>(resolve => { timer = setTimeout(() => resolve(null), ms); }),
+    ]);
+    if (res && res.status === 200) return true;
+    if (!res) await dl.cancelAsync().catch(() => {});
+  } catch {}
+  finally { if (timer) clearTimeout(timer); }
+  await FileSystem.deleteAsync(dest, { idempotent: true }).catch(() => {});
+  return false;
+}
+
 export default function LearnSessionScreen() {
   const params = useLocalSearchParams<{
     level: string; moduleIndex?: string; topicIndex?: string;
@@ -680,9 +699,7 @@ export default function LearnSessionScreen() {
         const v2Uri  = `${cacheDir}v2_${urlKey}`;
         const v2Info = await FileSystem.getInfoAsync(v2Uri);
         if (v2Info.exists) return v2Uri;
-        const v2Dl = await FileSystem.downloadAsync(preferredUrl, v2Uri);
-        if (v2Dl.status === 200) return v2Uri;
-        await FileSystem.deleteAsync(v2Uri, { idempotent: true });
+        if (await downloadWithTimeout(preferredUrl, v2Uri)) return v2Uri;
         // fall through to legacy flow on miss (network error etc)
       }
 
@@ -693,19 +710,20 @@ export default function LearnSessionScreen() {
       // 2. Pre-generated file served as static asset from Vercel CDN (voz da Charlotte)
       if (!isIgor) {
         const fileUrl = `${API_BASE_URL}/tts/${fileKey}.mp3`;
-        const dl = await FileSystem.downloadAsync(fileUrl, localUri);
-        if (dl.status === 200) return localUri;
-        await FileSystem.deleteAsync(localUri, { idempotent: true });
+        if (await downloadWithTimeout(fileUrl, localUri)) return localUri;
       }
 
-      // 3. Fallback: generate via ElevenLabs API and cache
+      // 3. Fallback: generate via ElevenLabs API and cache (também com limite de tempo)
+      const ttsAbort = new AbortController();
+      const ttsTimer = setTimeout(() => ttsAbort.abort(), 12000);
       const res = await fetch(`${API_BASE_URL}/api/tts`, {
+        signal: ttsAbort.signal,
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text, source: 'learn', ...(userId ? { userId } : {}), ...(isIgor ? { character: 'igorfina', ...(unitImpression ? { impression: unitImpression } : {}) } : {}) }),
       });
-      if (!res.ok) return null;
-      const data = await res.json();
+      if (!res.ok) { clearTimeout(ttsTimer); return null; }
+      const data = await res.json().finally(() => clearTimeout(ttsTimer)); // o limite vale até ler o corpo
       if (!data.audio) return null;
       await FileSystem.writeAsStringAsync(localUri, data.audio, { encoding: 'base64' as any });
       return localUri;
