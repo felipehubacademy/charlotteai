@@ -91,3 +91,7 @@ Fica como está: **Inter M01, fala "I was studying at 8pm."**. Quando o reconhec
    - Antes: opções worries / way / bad / real. Depois: worries / worry / bad / real.
    - A explicação acrescenta: Sempre no plural: "no worry" não existe.
    - Motivo: "No way" confundia com a resposta. A opção nova treina o plural, que é a dica do exercício.
+
+4. **Igorfina M04 / F20, gramática (word_bank "A: Sorry! B: No _____, bro. It happens.")**
+   - Antes: opções worries / way / bad / real. Depois: worries / worry / bad / real.
+   - Motivo: o mesmo da F17. "No way" confundia com a resposta, e a opção nova treina o plural.

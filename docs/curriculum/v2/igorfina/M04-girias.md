@@ -721,7 +721,7 @@ Igorfina fala (voz do Igor). Aluno repete; a pronúncia é avaliada.
    **Explanation**: "My bad" = foi mal. Para coisas pequenas. "My fault" (minha culpa) também existe, mas é mais sério.
 
 4. **word_bank** — "A: Sorry! B: No _____, bro. It happens."
-   **Choices**: worries / way / bad / real
+   **Choices**: worries / worry / bad / real
    **Hint**: De boa (No ___), sempre no plural
    **Answer**: worries
    **Explanation**: "No worries" = de boa.
