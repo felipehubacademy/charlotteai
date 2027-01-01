@@ -121,7 +121,7 @@ export function WebSubscriptionSheet({ visible, isPt, product, status, expiresAt
       } else if (action === 'refund') {
         setDone({ ok: true, title: isPt ? 'Reembolso pedido' : 'Refund requested',
           text: isPix
-            ? (isPt ? 'O valor volta para a mesma conta do Pix em instantes. Seu acesso foi encerrado.' : 'The money goes back to the same Pix account in moments. Your access has ended.')
+            ? (isPt ? 'No Pix, a liberação passa por uma conferência manual, e o valor volta para a mesma conta do Pix assim que for liberado. Avisamos por e-mail. Seu acesso foi encerrado.' : 'Pix refunds go through a manual review, and the money goes back to the same Pix account as soon as it is released. We will email you. Your access has ended.')
             : (isPt ? 'O estorno aparece na fatura do cartão (pode levar até duas faturas). Seu acesso foi encerrado.' : 'The refund shows on your card statement (may take up to two statements). Your access has ended.') });
         onChanged();
       } else {
@@ -224,8 +224,8 @@ export function WebSubscriptionSheet({ visible, isPt, product, status, expiresAt
               <AppText display style={{ fontSize: 22, fontWeight: '800', color: C.navy, marginBottom: 8 }}>{isPt ? 'Pedir reembolso?' : 'Request a refund?'}</AppText>
               <AppText style={{ fontSize: 15, color: C.navyMid, lineHeight: 22 }}>
                 {isPt
-                  ? `Vale até ${refundUntil ?? '7 dias depois do pagamento'}. ${isPix ? 'O valor volta para a mesma conta do Pix em instantes' : 'O estorno aparece na fatura do cartão'} e o acesso termina na hora.`
-                  : `Available until ${refundUntil ?? '7 days after payment'}. ${isPix ? 'The money goes back to your Pix account in moments' : 'The refund shows on your card statement'} and access ends right away.`}
+                  ? `Vale até ${refundUntil ?? '7 dias depois do pagamento'}. ${isPix ? 'No Pix, o valor volta para a mesma conta depois de uma conferência manual,' : 'O estorno aparece na fatura do cartão'} e o acesso termina na hora.`
+                  : `Available until ${refundUntil ?? '7 days after payment'}. ${isPix ? 'For Pix, the money goes back to your account after a manual review,' : 'The refund shows on your card statement'} and access ends right away.`}
               </AppText>
               <Btn label={isPt ? 'Sim, pedir reembolso' : 'Yes, request refund'} kind="danger" onPress={() => call('refund')} />
               <Btn label={isPt ? 'Voltar' : 'Back'} onPress={() => setStep('main')} />

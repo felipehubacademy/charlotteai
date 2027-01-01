@@ -131,12 +131,13 @@ export async function sendCancelledNotice(checkoutId: string, subscriptionId: st
 }
 
 /** Reembolso: feito na hora (app, painel ou webhook) ou pedido registrado para o suporte fazer. */
-export async function sendRefundNotice(checkoutId: string, paymentId: string, queued: boolean, value?: number): Promise<void> {
+export async function sendRefundNotice(checkoutId: string, paymentId: string, queued: boolean, value?: number, pixPending = false): Promise<void> {
   const r = await loadCk(checkoutId);
   if (!r) return;
-  if (!(await once(`refund_${paymentId}${queued ? '_pedido' : ''}`))) return;
+  // Pix pedido pelo app tem trava própria: assim o "foi feito" do PAYMENT_REFUNDED ainda sai depois.
+  if (!(await once(`refund_${paymentId}${queued ? '_pedido' : pixPending ? '_pix_pedido' : ''}`))) return;
   const u = await userOf(r.user_id);
   if (!u?.email) return;
-  const { subject, html } = webRefundTemplate({ name: u.name, plan: r.plan, method: r.method, value: brl(value ?? r.value_brl), queued });
+  const { subject, html } = webRefundTemplate({ name: u.name, plan: r.plan, method: r.method, value: brl(value ?? r.value_brl), queued, pixPending: pixPending && r.method === 'annual_pix' });
   await sendOrQueue({ kind: 'web_notice', to: u.email, subject, html });
 }

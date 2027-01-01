@@ -629,13 +629,28 @@ export function webCancelledTemplate(opts: { name?: string | null; plan: 'monthl
 }
 
 /** Reembolso feito (ou pedido registrado, quando o processador não devolveu na hora). */
-export function webRefundTemplate(opts: { name?: string | null; plan: 'monthly' | 'annual'; method: string | null; value: string; queued: boolean }) {
+export function webRefundTemplate(opts: { name?: string | null; plan: 'monthly' | 'annual'; method: string | null; value: string; queued: boolean; pixPending?: boolean }) {
   const first = esc(firstName(opts.name));
   const planName = PLAN_NAME(opts.plan);
   const isPix = opts.method === 'annual_pix';
+  // Pix pedido pelo app: o processador aceitou, mas a liberação é manual. O "foi feito" só sai com o PAYMENT_REFUNDED.
+  if (opts.pixPending) {
+    const html = base(`
+      ${h1(first ? `${first}, recebemos seu pedido de reembolso` : 'Recebemos seu pedido de reembolso')}
+      ${p(`Registramos o reembolso do seu ${planName}. No Pix, a liberação passa por uma conferência manual. O valor volta para a mesma conta do Pix assim que for liberado, e avisamos por e-mail.`)}
+      ${meta([
+        { label: 'Plano', value: planName },
+        { label: 'Valor', value: opts.value },
+        { label: 'Forma', value: 'Pix' },
+      ])}
+      ${p('Seu acesso ao Queizy foi encerrado e não haverá novas cobranças. Seu progresso continua salvo, se quiser voltar.')}
+      ${note('Dúvidas? É só responder este e-mail.')}
+    `);
+    return { subject: 'Recebemos seu pedido de reembolso', html };
+  }
   const subject = opts.queued ? 'Recebemos seu pedido de reembolso' : 'Seu reembolso foi feito';
   const how = isPix
-    ? 'O valor volta para a mesma conta do Pix em instantes.'
+    ? 'O valor voltou para a mesma conta do Pix.'
     : 'O estorno aparece na fatura do cartão em até duas faturas, conforme o seu banco.';
   const html = base(`
     ${h1(opts.queued ? (first ? `${first}, recebemos seu pedido` : 'Recebemos seu pedido') : (first ? `${first}, seu reembolso foi feito` : 'Seu reembolso foi feito'))}
