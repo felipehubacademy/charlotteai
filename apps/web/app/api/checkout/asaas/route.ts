@@ -210,7 +210,8 @@ export async function POST(req: NextRequest) {
     // Encerra o acesso já (o app relê na hora); o webhook PAYMENT_REFUNDED estorna receita e comissão.
     const nowIso = new Date().toISOString();
     await supabase.from('asaas_checkouts').update({ refunded_at: nowIso } as never).eq('id', r.id);
-    await sendRefundNotice(r.id, r.asaas_payment_id, false, Number(r.value_brl)).catch(() => null);
+    // Pix: a liberação é manual no processador, então aqui o e-mail é de pedido; o "foi feito" sai no webhook.
+    await sendRefundNotice(r.id, r.asaas_payment_id, false, Number(r.value_brl), r.method === 'annual_pix').catch(() => null);
     await supabase.from('charlotte_users').update({ subscription_status: 'expired', is_active: false, subscription_expires_at: nowIso, updated_at: nowIso } as never).eq('id', user.id);
     return NextResponse.json({ ok: true });
   }

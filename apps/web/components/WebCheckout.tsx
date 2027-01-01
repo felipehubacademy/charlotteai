@@ -357,7 +357,7 @@ export default function WebCheckout({ initialPlan, notice, forceMode, hasCoupon 
               <details className="wc-help">
                 <summary>Como peço o reembolso?</summary>
                 <p>Em até 7 dias depois do pagamento, no app: <strong>Perfil &gt; Assinatura &gt; Gerenciar assinatura &gt; Pedir reembolso</strong>. Se preferir, escreva para <a href="mailto:suporte@queizy.com">suporte@queizy.com</a> com o e-mail da sua conta.</p>
-                <p>O valor volta para a mesma conta do Pix em instantes. O acesso termina quando o reembolso é feito.</p>
+                <p>A liberação passa por uma conferência manual, e o valor volta para a mesma conta do Pix assim que for liberado. O acesso termina quando o reembolso é pedido.</p>
               </details>
             )}
           </div>
